@@ -332,3 +332,90 @@ describe('TransactionsHttpAdapter', () => {
     );
   });
 });
+
+describe('TransactionsHttpAdapter seller problem reports and disputes (backend contract)', () => {
+  const TX_ID = '11111111-1111-4111-8111-111111111111';
+
+  it('posts the report as multipart and returns {report_id, status}', async () => {
+    const post = vi.fn(async (_path: string, _opts?: HttpRequest) => ({
+      report_id: '9c0e1f2a-3b4c-4d5e-8f6a-7b8c9d0e1f2a',
+      status: 'open',
+    }));
+    const adapter = new TransactionsHttpAdapter(createHttpStub({ post }));
+    const evidence = new File(['%PDF-1.4'], 'rechazo-organizador.pdf', {
+      type: 'application/pdf',
+    });
+
+    const result = await adapter.createSellerProblemReport({
+      transactionId: TX_ID,
+      category: 'race_rejected_transfer',
+      message: 'La organizacion no acepta el cambio de titular',
+      files: [evidence],
+    });
+
+    expect(result).toEqual({ report_id: '9c0e1f2a-3b4c-4d5e-8f6a-7b8c9d0e1f2a', status: 'open' });
+    const [path, opts] = post.mock.calls[0] as [string, HttpRequest];
+    expect(path).toBe(`api/v1/transactions/${TX_ID}/seller-problem-reports`);
+    const body = opts.body as FormData;
+    expect(body).toBeInstanceOf(FormData);
+    expect(body.get('category')).toBe('race_rejected_transfer');
+    expect(body.get('message')).toBe('La organizacion no acepta el cambio de titular');
+    expect(body.getAll('files')).toHaveLength(1);
+  });
+
+  it('sends no files field when there are no attachments', async () => {
+    const post = vi.fn(async (_path: string, _opts?: HttpRequest) => ({
+      report_id: '9c0e1f2a-3b4c-4d5e-8f6a-7b8c9d0e1f2a',
+      status: 'open',
+    }));
+    const adapter = new TransactionsHttpAdapter(createHttpStub({ post }));
+
+    await adapter.createSellerProblemReport({
+      transactionId: TX_ID,
+      category: 'other',
+      message: 'Otro problema',
+    });
+
+    const body = (post.mock.calls[0] as [string, HttpRequest])[1].body as FormData;
+    expect(body.has('files')).toBe(false);
+  });
+
+  it('rejects a report response without report_id', async () => {
+    const post = vi.fn(async () => ({
+      id: '88888888-8888-4888-8888-888888888888',
+      transaction_id: TX_ID,
+      status: 'open',
+    }));
+    const adapter = new TransactionsHttpAdapter(createHttpStub({ post }));
+
+    await expect(
+      adapter.createSellerProblemReport({
+        transactionId: TX_ID,
+        category: 'other',
+        message: 'Otro problema',
+      }),
+    ).rejects.toThrow();
+  });
+
+  it.each(['open', 'admin_reviewing', 'resolved_seller', 'resolved_buyer', 'auto_resolved'])(
+    'parses a dispute returned with status %s',
+    async (status) => {
+      const post = vi.fn(async () => ({
+        id: '99999999-9999-4999-8999-999999999999',
+        transaction_id: TX_ID,
+        opened_by: '22222222-2222-4222-8222-222222222222',
+        reason: 'La transferencia no ha llegado',
+        status,
+        resolution_notes: null,
+        created_at: '2026-12-04T11:20:00.654321',
+      }));
+      const adapter = new TransactionsHttpAdapter(createHttpStub({ post }));
+
+      const dispute = await adapter.openDispute(TX_ID, {
+        reason: 'La transferencia no ha llegado',
+      });
+
+      expect(dispute.status).toBe(status);
+    },
+  );
+});

@@ -101,6 +101,53 @@ describe('DorsalDetail', () => {
   });
 });
 
+describe('DorsalDetail.seller_name', () => {
+  const backendDetail = {
+    id: '550e8400-e29b-41d4-a716-446655440010',
+    seller_id: '550e8400-e29b-41d4-a716-446655440001',
+    photo_url: 'http://localhost:8000/api/v1/dorsals/photos/abc.jpg',
+    race_name: 'Maraton de Valencia',
+    race_date: '2027-12-05',
+    location: 'Valencia',
+    distance: '42k',
+    bib_number: '18234',
+    start_corral: 'C',
+    included_items: { chip: true, shirt: true, bag: true, medal: true, refreshments: true },
+    purchase_requirements: {
+      requires_estimated_time: true,
+      requires_shirt_size: true,
+      requires_emergency_contact: true,
+      fixed_shirt_size: null,
+    },
+    price_amount: '19.99',
+    contact_phone: '612345678',
+    contact_email: null,
+    sale_reason: 'Lesion de rodilla',
+    status: 'published',
+    created_at: '2026-12-04T08:00:00.000000',
+    updated_at: '2026-12-04T08:00:00.000000',
+  };
+
+  it('keeps the seller name sent by the backend', () => {
+    const parsed = DorsalDetail.parse({ ...backendDetail, seller_name: 'Local Seller' });
+
+    expect(parsed.seller_name).toBe('Local Seller');
+    expect(parsed.price_amount).toBe(19.99);
+  });
+
+  it('accepts an explicit null seller name', () => {
+    expect(DorsalDetail.parse({ ...backendDetail, seller_name: null }).seller_name).toBeNull();
+  });
+
+  it('defaults to null when the field is missing (old MSW/back)', () => {
+    expect(DorsalDetail.parse(backendDetail).seller_name).toBeNull();
+  });
+
+  it('rejects a non-string seller name', () => {
+    expect(DorsalDetail.safeParse({ ...backendDetail, seller_name: 42 }).success).toBe(false);
+  });
+});
+
 describe('DorsalListResponse', () => {
   it('requires items + pagination fields', () => {
     const empty = { items: [], total: 0, page: 1, page_size: 20, total_pages: 0 };
@@ -221,6 +268,159 @@ describe('PublishDorsalInput', () => {
         contact: { phone: '611111111', email: '', phone_visible: true, email_visible: false },
       }),
     ).toThrow(/talla fija/i);
+  });
+});
+
+describe('PublishDorsalInput price and contact invariants', () => {
+  const publishable = {
+    publish: true,
+    photo_url: 'http://localhost:8000/api/v1/dorsals/photos/abc.jpg',
+    race_name: 'Maraton de Valencia',
+    bib_number: '18234',
+    race_date: '2027-12-05',
+    location: 'Valencia',
+    distance: '42k',
+    start_corral: 'C',
+    included_items: { chip: true, shirt: true, bag: false, medal: true, refreshments: true },
+    price_amount: 19.99,
+    contact: { phone: '612345678', email: '', phone_visible: true, email_visible: false },
+    sale_reason: 'Lesion de rodilla',
+  };
+
+  function issuesOf(input: unknown) {
+    const result = PublishDorsalInput.safeParse(input);
+    if (result.success) return [];
+    return result.error.issues.map((issue) => ({
+      path: issue.path.join('.'),
+      message: issue.message,
+    }));
+  }
+
+  it('accepts a complete publication', () => {
+    expect(PublishDorsalInput.parse(publishable).price_amount).toBe(19.99);
+  });
+
+  it.each([0.5, 1, 19.99, 0.1 + 0.2 + 0.2, 999_999.99, '35.50'])(
+    'accepts price %s',
+    (price_amount) => {
+      expect(PublishDorsalInput.safeParse({ ...publishable, price_amount }).success).toBe(true);
+    },
+  );
+
+  it.each([
+    [0.49, 'El precio minimo es 0,50 €'],
+    [0, 'El precio minimo es 0,50 €'],
+    [-5, 'El precio minimo es 0,50 €'],
+    [1_000_000, 'El precio maximo es 999.999,99 €'],
+    [19.999, 'El precio admite como mucho dos decimales'],
+    [0.505, 'El precio admite como mucho dos decimales'],
+  ])('rejects price %s with "%s"', (price_amount, message) => {
+    expect(issuesOf({ ...publishable, price_amount })).toContainEqual({
+      path: 'price_amount',
+      message,
+    });
+  });
+
+  it('applies the price limits to drafts too', () => {
+    const draft = { publish: false, photo_url: publishable.photo_url, price_amount: 0.3 };
+
+    expect(issuesOf(draft)).toContainEqual({
+      path: 'price_amount',
+      message: 'El precio minimo es 0,50 €',
+    });
+    expect(PublishDorsalInput.safeParse({ ...draft, price_amount: 0.5 }).success).toBe(true);
+  });
+
+  it('allows a draft without price', () => {
+    expect(
+      PublishDorsalInput.safeParse({ publish: false, photo_url: publishable.photo_url }).success,
+    ).toBe(true);
+  });
+
+  it('rejects publishing with an empty contact on contact.phone', () => {
+    const input = {
+      ...publishable,
+      contact: { phone: '', email: '', phone_visible: true, email_visible: true },
+    };
+
+    expect(issuesOf(input)).toEqual([
+      { path: 'contact.phone', message: 'Introduce un telefono o un email de contacto' },
+    ]);
+  });
+
+  it('rejects publishing with a whitespace-only phone and no email', () => {
+    const input = {
+      ...publishable,
+      contact: { phone: '   ', email: null, phone_visible: true, email_visible: false },
+    };
+
+    expect(issuesOf(input).map((i) => i.path)).toContain('contact.phone');
+  });
+
+  it('rejects publishing without contact object', () => {
+    const { contact: _contact, ...withoutContact } = publishable;
+
+    expect(issuesOf(withoutContact).map((i) => i.path)).toContain('contact.phone');
+  });
+
+  it('accepts publishing with only email', () => {
+    const parsed = PublishDorsalInput.parse({
+      ...publishable,
+      contact: {
+        phone: '',
+        email: 'vendedor@example.com',
+        phone_visible: false,
+        email_visible: true,
+      },
+    });
+
+    expect(parsed.contact).toMatchObject({ phone: null, email: 'vendedor@example.com' });
+  });
+
+  it('does not require contact in drafts', () => {
+    const draft = {
+      publish: false,
+      photo_url: publishable.photo_url,
+      contact: { phone: '', email: '', phone_visible: true, email_visible: true },
+    };
+
+    expect(PublishDorsalInput.safeParse(draft).success).toBe(true);
+  });
+
+  it.each([
+    ['race_name', 'Introduce el nombre de la carrera'],
+    ['location', 'Introduce la ubicacion'],
+  ])('treats a blank %s as missing when publishing', (field, message) => {
+    expect(issuesOf({ ...publishable, [field]: '   ' })).toContainEqual({ path: field, message });
+  });
+
+  it('treats blank texts as absent in drafts', () => {
+    const parsed = PublishDorsalInput.parse({
+      publish: false,
+      photo_url: publishable.photo_url,
+      race_name: '  ',
+      bib_number: '\t',
+      location: ' ',
+    });
+
+    expect(parsed.race_name).toBeUndefined();
+    expect(parsed.bib_number).toBeUndefined();
+    expect(parsed.location).toBeUndefined();
+  });
+
+  it('trims race_name, bib_number and location', () => {
+    const parsed = PublishDorsalInput.parse({
+      ...publishable,
+      race_name: '  Maraton de Valencia ',
+      bib_number: ' 18234 ',
+      location: ' Valencia  ',
+    });
+
+    expect(parsed).toMatchObject({
+      race_name: 'Maraton de Valencia',
+      bib_number: '18234',
+      location: 'Valencia',
+    });
   });
 });
 
