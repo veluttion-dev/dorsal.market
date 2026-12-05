@@ -5,13 +5,20 @@ import { SellerCard } from './seller-card';
  * Streams the seller card independently of the dorsal detail. Fetching the
  * public profile is a second backend hop (and 404s while a seller has no public
  * profile yet), so it lives behind a <Suspense> boundary to avoid blocking the
- * page render.
+ * page render. When the profile fails or has no name, the card falls back to
+ * the `seller_name` of the dorsal detail; without either, nothing is rendered.
  */
-export async function SellerSection({ sellerId }: { sellerId: string }) {
+export async function SellerSection({
+  sellerId,
+  sellerName,
+}: {
+  sellerId: string;
+  sellerName: string | null;
+}) {
   const api = await getServerApi();
   const seller = await api.users.getPublicProfile(sellerId).catch(() => null);
-  if (!seller) return null;
-  return <SellerCard seller={seller} />;
+  if (!seller && !sellerName) return null;
+  return <SellerCard seller={seller} fallbackName={sellerName} />;
 }
 
 export function SellerCardSkeleton() {

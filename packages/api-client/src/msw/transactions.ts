@@ -1,6 +1,5 @@
 import type {
   BuyerTransactionDetail,
-  SellerProblemCategory,
   SellerTransactionDetail,
   TimelineEvent,
   TransactionListItem,
@@ -310,26 +309,10 @@ export const transactionsHandlers = [
     );
   }),
 
-  http.post(
-    `${BASE}/api/v1/transactions/:id/seller-problem-reports`,
-    async ({ params, request }) => {
-      const fd = await request.formData();
-      return HttpResponse.json(
-        {
-          id: crypto.randomUUID(),
-          transaction_id: params.id as string,
-          seller_id: SELLER_ID,
-          category: fd.get('category') as SellerProblemCategory,
-          message: String(fd.get('message') ?? ''),
-          attachments: [],
-          status: 'open',
-          resolution_notes: null,
-          created_at: new Date().toISOString(),
-        },
-        { status: 201 },
-      );
-    },
-  ),
+  http.post(`${BASE}/api/v1/transactions/:id/seller-problem-reports`, async ({ request }) => {
+    await request.formData();
+    return HttpResponse.json({ report_id: crypto.randomUUID(), status: 'open' }, { status: 201 });
+  }),
 
   http.get(`${BASE}/api/v1/me/purchases`, ({ request }) => {
     const userId = currentUserId(request);

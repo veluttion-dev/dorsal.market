@@ -6,7 +6,7 @@ import type {
   RunnerDataInput,
   SellerOnboardingResponse,
   SellerProblemCategory,
-  SellerProblemReport,
+  SellerProblemReportCreated,
   SellerTransactionDetail,
   TransactionListResponse,
 } from '@dorsal/schemas';
@@ -41,7 +41,7 @@ export interface TransactionsPort {
     category: SellerProblemCategory;
     message: string;
     files?: File[];
-  }): Promise<SellerProblemReport>;
+  }): Promise<SellerProblemReportCreated>;
 
   listMyPurchases(query?: {
     status?: string;

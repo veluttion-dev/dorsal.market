@@ -22,8 +22,20 @@ export const reviewsHandlers = [
     return HttpResponse.json(review, { status: 201 });
   }),
 
-  http.get(`${BASE}/api/v1/users/:id/reviews`, ({ params }) => {
-    const list = [...mockStore.reviews.values()].filter((r) => r.reviewee_id === params.id);
-    return HttpResponse.json(list);
+  http.get(`${BASE}/api/v1/users/:id/reviews`, ({ params, request }) => {
+    const url = new URL(request.url);
+    const page = Number(url.searchParams.get('page') ?? '1');
+    const pageSize = Number(url.searchParams.get('page_size') ?? '20');
+    const all = [...mockStore.reviews.values()]
+      .filter((r) => r.reviewee_id === params.id)
+      .sort((a, b) => b.created_at.localeCompare(a.created_at));
+    const items = all.slice((page - 1) * pageSize, page * pageSize);
+    return HttpResponse.json({
+      items,
+      total: all.length,
+      page,
+      page_size: pageSize,
+      total_pages: all.length === 0 ? 0 : Math.ceil(all.length / pageSize),
+    });
   }),
 ];

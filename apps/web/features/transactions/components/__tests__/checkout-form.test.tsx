@@ -13,6 +13,13 @@ const mocks = vi.hoisted(() => ({
   toastError: vi.fn(),
   currentProfile: undefined as UserProfile | undefined,
   profileError: null as unknown,
+  session: {
+    data: { user: { id: 'cognito-sub-1' } },
+    status: 'authenticated',
+  } as {
+    data: { user: { id: string } } | null;
+    status: 'authenticated' | 'loading' | 'unauthenticated';
+  },
 }));
 
 vi.mock('@/features/transactions/hooks/use-reserve-listing', () => ({
@@ -53,7 +60,7 @@ vi.mock('@/features/users/hooks/use-me', () => ({
 }));
 
 vi.mock('next-auth/react', () => ({
-  useSession: () => ({ data: { user: { id: 'cognito-sub-1' } } }),
+  useSession: () => mocks.session,
   signOut: vi.fn(),
 }));
 
@@ -94,6 +101,7 @@ function makeDorsal(overrides: Partial<DorsalDetail> = {}): DorsalDetail {
     contact_email: 'ana.runner@example.com',
     sale_reason: 'Lesion muscular, no puedo correr',
     status: 'published',
+    seller_name: 'Lucia Martin',
     created_at: '2026-06-20T09:58:41.674225Z',
     updated_at: '2026-06-27T00:53:19.933388Z',
     ...overrides,
@@ -111,6 +119,7 @@ describe('CheckoutForm', () => {
     mocks.push.mockReset();
     mocks.toastError.mockReset();
     mocks.profileError = null;
+    mocks.session = { data: { user: { id: 'cognito-sub-1' } }, status: 'authenticated' };
     mocks.currentProfile = {
       id: '11111111-1111-4111-8111-111111111111',
       email: 'buyer@example.com',
@@ -216,6 +225,49 @@ describe('CheckoutForm', () => {
     expect(mocks.push).not.toHaveBeenCalledWith(
       '/perfil/completar?callbackUrl=%2Fcompra%2Fcheckout%2F55555555-5555-4555-8555-555555555555',
     );
+  });
+
+  it('neither redirects to login nor reserves while the session is still loading', async () => {
+    mocks.session = { data: null, status: 'loading' };
+    mocks.mutateAsync.mockResolvedValueOnce({
+      transaction_id: '11111111-1111-4111-8111-111111111111',
+      payment_client_secret: 'secret',
+      reservation_expires_at: new Date(Date.now() + 15 * 60 * 1000).toISOString(),
+    });
+
+    const { rerender } = render(<CheckoutForm dorsal={makeDorsal()} />);
+
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(mocks.push).not.toHaveBeenCalled();
+    expect(mocks.toastError).not.toHaveBeenCalled();
+    expect(mocks.mutateAsync).not.toHaveBeenCalled();
+
+    mocks.session = { data: { user: { id: 'cognito-sub-1' } }, status: 'authenticated' };
+    rerender(<CheckoutForm dorsal={makeDorsal()} />);
+
+    await waitFor(() =>
+      expect(mocks.mutateAsync).toHaveBeenCalledWith({
+        dorsalId: '55555555-5555-4555-8555-555555555555',
+      }),
+    );
+    expect(mocks.mutateAsync).toHaveBeenCalledTimes(1);
+    expect(mocks.push).not.toHaveBeenCalledWith(
+      '/login?callbackUrl=%2Fcompra%2Fcheckout%2F55555555-5555-4555-8555-555555555555',
+    );
+  });
+
+  it('redirects to login without reserving once the session resolves as anonymous', async () => {
+    mocks.session = { data: null, status: 'unauthenticated' };
+
+    render(<CheckoutForm dorsal={makeDorsal()} />);
+
+    await waitFor(() =>
+      expect(mocks.push).toHaveBeenCalledWith(
+        '/login?callbackUrl=%2Fcompra%2Fcheckout%2F55555555-5555-4555-8555-555555555555',
+      ),
+    );
+    expect(mocks.toastError).toHaveBeenCalledWith('Inicia sesion para comprar');
+    expect(mocks.mutateAsync).not.toHaveBeenCalled();
   });
 
   it('reserves automatically when the authenticated buyer enters checkout', async () => {

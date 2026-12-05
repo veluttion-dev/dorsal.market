@@ -6,7 +6,7 @@ import {
   type RunnerDataInput,
   SellerOnboardingResponse,
   type SellerProblemCategory,
-  SellerProblemReport,
+  SellerProblemReportCreated,
   SellerTransactionDetail,
   TransactionListResponse,
 } from '@dorsal/schemas';
@@ -125,7 +125,7 @@ export class TransactionsHttpAdapter implements TransactionsPort {
     fd.append('category', input.category);
     fd.append('message', input.message);
     for (const file of input.files ?? []) fd.append('files', file);
-    return SellerProblemReport.parse(
+    return SellerProblemReportCreated.parse(
       await this.http.post(`api/v1/transactions/${input.transactionId}/seller-problem-reports`, {
         body: fd,
       }),
