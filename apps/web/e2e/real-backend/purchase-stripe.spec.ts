@@ -113,7 +113,7 @@ test.describe('compra contra el back real', () => {
 
     await page.setInputFiles('input[type="file"]', PHOTO_FIXTURE);
     await page.getByRole('button', { name: 'Subir prueba' }).click();
-    await expect(page.getByText('Prueba enviada')).toBeVisible();
+    await expect(page.getByText('Prueba enviada', { exact: true })).toBeVisible();
     await expect
       .poll(() => getTransactionStatus(request, SELLER_TOKEN, 'seller', transactionId), {
         timeout: 30_000,

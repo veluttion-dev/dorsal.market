@@ -207,7 +207,7 @@ export function CheckoutForm({
 }) {
   const t = useTranslations('checkout');
   const router = useRouter();
-  const { data } = useSession();
+  const { data, status: sessionStatus } = useSession();
   const me = useMe();
   const reserve = useReserveListing();
   const expireReservation = useExpireReservation();
@@ -296,6 +296,9 @@ export function CheckoutForm({
   }, [activeReservation, dorsalId, expireReservation.mutateAsync, router.push]);
 
   const createReservation = useCallback(async () => {
+    if (sessionStatus === 'loading') {
+      return false;
+    }
     if (!data?.user?.id) {
       toast.error(t('need_login'));
       router.push(`/login?callbackUrl=${encodeURIComponent(`/compra/checkout/${dorsalId}`)}`);
@@ -357,18 +360,19 @@ export function CheckoutForm({
     me.isLoading,
     reserve.mutateAsync,
     router.push,
+    sessionStatus,
     t,
   ]);
 
   useEffect(() => {
     if (activeReservation || reserve.isPending || autoReserveStartedRef.current) return;
-    if (me.isLoading) return;
+    if (sessionStatus === 'loading' || me.isLoading) return;
 
     autoReserveStartedRef.current = true;
     void createReservation().then((created) => {
       if (!created) autoReserveStartedRef.current = false;
     });
-  }, [activeReservation, createReservation, me.isLoading, reserve.isPending]);
+  }, [activeReservation, createReservation, me.isLoading, reserve.isPending, sessionStatus]);
 
   useEffect(() => {
     return () => {
