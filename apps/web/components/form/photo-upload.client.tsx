@@ -5,6 +5,10 @@ import { Image as ImageIcon, Upload, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
+import { toast } from 'sonner';
+
+// Limite de `POST /api/v1/dorsals/photos` en el back.
+const MAX_PHOTO_BYTES = 4 * 1024 * 1024;
 
 export function PhotoUpload({
   value,
@@ -48,8 +52,13 @@ export function PhotoUpload({
 
   const { getRootProps, getInputProps, isDragActive, open } = useDropzone({
     onDrop,
-    accept: { 'image/*': ['.png', '.jpg', '.jpeg', '.webp'] },
-    maxSize: 8 * 1024 * 1024,
+    onDropRejected: () => toast.error(t('rejected')),
+    accept: {
+      'image/jpeg': ['.jpg', '.jpeg'],
+      'image/png': ['.png'],
+      'image/webp': ['.webp'],
+    },
+    maxSize: MAX_PHOTO_BYTES,
     multiple: false,
     noClick: true,
   });

@@ -9,7 +9,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { toast } from 'sonner';
 
-const REVIEWABLE_STATUSES: TransactionStatus[] = ['RELEASED_TO_SELLER'];
+const REVIEWABLE_STATUSES: TransactionStatus[] = ['RELEASED_TO_SELLER', 'REFUNDED_TO_BUYER'];
 
 export function isReviewableStatus(status: TransactionStatus) {
   return REVIEWABLE_STATUSES.includes(status);

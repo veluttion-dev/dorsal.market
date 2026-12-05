@@ -19,6 +19,7 @@ pnpm turbo run typecheck                        # solo tsc --noEmit en todo el m
 pnpm turbo run test                             # vitest run en todos los paquetes
 pnpm --filter @dorsal/schemas test              # tests de un solo paquete
 pnpm --filter @dorsal/web test:e2e              # Playwright (requiere navegadores instalados)
+# E2E contra el back real: proyecto Playwright `real-backend` (`apps/web/e2e/real-backend/`): `NEXT_PUBLIC_REAL_API_MODULES=dorsals,users,transactions,reviews E2E_SELLER_TOKEN=… E2E_BUYER_TOKEN=… pnpm --filter @dorsal/web exec playwright test --project real-backend`, con el back en `:8000` (`ENVIRONMENT=local`), `stripe listen` y `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_…` en `apps/web/.env.local`. Tokens con `scripts/issue_local_token.py` del back; `E2E_RELEASE=1` libera el pago y exige un vendedor con Connect de test real. Sin tokens, la spec se salta.
 pnpm format                                     # auto-formatea con Biome
 ```
 
@@ -47,7 +48,7 @@ Un solo test: `pnpm --filter @dorsal/<pkg> exec vitest run -t "nombre del test"`
 ### Mock layer intercambiable (ADR-004 — clave del proyecto)
 `packages/api-client` define un **puerto** (interfaz TS) por bounded context del backend: `DorsalsPort`, `UsersPort`, `TransactionsPort`, `ReviewsPort`. Cada puerto tiene un **HTTP adapter** real. Los módulos del backend que aún no existen se interceptan con **MSW** (`src/msw/`).
 
-La env var `NEXT_PUBLIC_REAL_API_MODULES` (CSV) decide qué módulos van contra el backend real; el resto los mockea MSW en dev. Estado backend: Catalog, Transaction e **Identity** tienen contrato real; **Review** sigue **mockeado** (sin contrato back estable). `.env.example` trae `NEXT_PUBLIC_REAL_API_MODULES=dorsals` como default de dev.
+La env var `NEXT_PUBLIC_REAL_API_MODULES` (CSV) decide qué módulos van contra el backend real; el resto los mockea MSW en dev. Estado backend: Catalog, Transaction, Identity y Review tienen contrato real (Review: página `{items,total,page,page_size,total_pages}` desenvuelta en `ReviewsHttpAdapter`, ADR-041 del back). El front se adapta al contrato del back (ADR-040): los esquemas zod reflejan sus respuestas. `.env.example` trae `NEXT_PUBLIC_REAL_API_MODULES=dorsals` como default de dev.
 
 **Catalog (`dorsals`) no tiene handler MSW** y nunca se mockea: el tipo `ApiModule` de `src/msw/index.ts` lo excluye y `msw-bootstrap.tsx` lo filtra antes de `buildHandlers`. Si trabajas el front sin backend, `dorsals` debe ir a un Catalog real en `:8000` (o ajusta el set de módulos reales). Solo hay handlers MSW para `users`, `transactions` y `reviews`.
 
@@ -67,7 +68,7 @@ PATCH /api/v1/me                       # update parcial; solo campos presentes; 
 GET   /api/v1/users/{user_id}/public   # perfil público + reputación, sin auth
 ```
 
-Perfil **plano** (sin objetos anidados) en `packages/schemas/src/user.ts` (`UserProfile`, `PatchUserProfileInput`, `PublicUserProfile`). El backend devuelve los flags `profile_complete` y `runner_data_complete`; **`runner_data_complete` es el gate de compra** (checkout). El front vive en `features/users` (UC-01/09/10/11) y los planes en `docs/superpowers/plans/2026-05-30-feat-usuarios-backend-sync.md`. Reviews (UC-11) siguen en MSW.
+Perfil **plano** (sin objetos anidados) en `packages/schemas/src/user.ts` (`UserProfile`, `PatchUserProfileInput`, `PublicUserProfile`). El backend devuelve los flags `profile_complete` y `runner_data_complete`; **`profile_complete` es el gate de compra** (checkout, `canBuyWithProfile`). El front vive en `features/users` (UC-01/09/10/11) y los planes en `docs/superpowers/plans/2026-05-30-feat-usuarios-backend-sync.md`. Reviews (UC-11) tienen contrato real.
 
 ### Transaction (estados de la operación)
 Contrato real (ver `postman/transaction_bounded_context.postman_collection.json`). El detalle expone `status` (técnico) y `lifecycle_state`; el listado de historial expone `technical_status`, `ui_status` y `ui_status_label`.
@@ -103,4 +104,4 @@ Los planes de implementación paso a paso están en `docs/superpowers/plans/2026
 
 ## Backend (repo paralelo)
 
-FastAPI + SQLModel + PostgreSQL + Stripe Connect + S3 + Cognito, hexagonal. Contratos en `postman/dorsales-api.postman_collection.json` (Catalog), `postman/transaction_bounded_context.postman_collection.json` (Transaction) y `postman/identity_bounded_context.postman_collection.json` (Identity). Levantar en `http://localhost:8000` para trabajar contra módulos reales.
+FastAPI + SQLAlchemy 2 (Alembic) + PostgreSQL + Stripe Connect + S3 + Cognito, hexagonal. Contratos en `postman/dorsales-api.postman_collection.json` (Catalog), `postman/transaction_bounded_context.postman_collection.json` (Transaction) y `postman/identity_bounded_context.postman_collection.json` (Identity). Levantar en `http://localhost:8000` para trabajar contra módulos reales.

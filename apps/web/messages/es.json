@@ -221,8 +221,9 @@
     "remove_aria": "Quitar foto",
     "uploading": "Subiendo…",
     "drop_hint": "Arrastra una foto o haz clic",
-    "file_types": "PNG / JPG / WEBP · Máx 8 MB",
-    "upload_error": "No se pudo subir la foto"
+    "file_types": "PNG / JPG / WEBP · Máx 4 MB",
+    "upload_error": "No se pudo subir la foto",
+    "rejected": "La foto debe ser PNG, JPG o WEBP de hasta 4 MB"
   },
   "publish_wizard": {
     "step1_title": "Foto del dorsal",

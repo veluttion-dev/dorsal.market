@@ -159,12 +159,21 @@ export const ProofUploadUrlResponse = z.object({
 });
 export type ProofUploadUrlResponse = z.infer<typeof ProofUploadUrlResponse>;
 
+export const DisputeStatus = z.enum([
+  'open',
+  'admin_reviewing',
+  'resolved_seller',
+  'resolved_buyer',
+  'auto_resolved',
+]);
+export type DisputeStatus = z.infer<typeof DisputeStatus>;
+
 export const Dispute = z.object({
   id: Uuid,
   transaction_id: Uuid,
   opened_by: Uuid,
   reason: z.string(),
-  status: z.enum(['open', 'in_review', 'resolved_buyer', 'resolved_seller']),
+  status: DisputeStatus,
   resolution_notes: z.string().nullable(),
   created_at: IsoDateTime,
 });
@@ -178,6 +187,9 @@ export const SellerProblemCategory = z.enum([
 ]);
 export type SellerProblemCategory = z.infer<typeof SellerProblemCategory>;
 
+export const SellerProblemReportStatus = z.enum(['open', 'in_review', 'resolved']);
+export type SellerProblemReportStatus = z.infer<typeof SellerProblemReportStatus>;
+
 export const SellerProblemReport = z.object({
   id: Uuid,
   transaction_id: Uuid,
@@ -185,11 +197,17 @@ export const SellerProblemReport = z.object({
   category: SellerProblemCategory,
   message: z.string(),
   attachments: z.array(z.string().url()).default([]),
-  status: z.enum(['open', 'in_review', 'resolved']),
+  status: SellerProblemReportStatus,
   resolution_notes: z.string().nullable(),
   created_at: IsoDateTime,
 });
 export type SellerProblemReport = z.infer<typeof SellerProblemReport>;
+
+export const SellerProblemReportCreated = z.object({
+  report_id: Uuid,
+  status: SellerProblemReportStatus,
+});
+export type SellerProblemReportCreated = z.infer<typeof SellerProblemReportCreated>;
 
 export const TransactionListItem = z.object({
   transaction_id: Uuid,
