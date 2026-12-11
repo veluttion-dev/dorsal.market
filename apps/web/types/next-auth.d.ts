@@ -2,7 +2,8 @@ import type { DefaultSession } from 'next-auth';
 
 declare module 'next-auth' {
   interface Session {
-    user: { id: string; token?: string } & DefaultSession['user'];
+    /** `isAdmin` solo pinta la UI: el back exige el grupo `admin` de Cognito. */
+    user: { id: string; token?: string; isAdmin?: boolean } & DefaultSession['user'];
   }
   interface User {
     id: string;
@@ -17,5 +18,6 @@ declare module 'next-auth/jwt' {
     authTokenExpiresAt?: number | null;
     refreshToken?: string;
     authTokenError?: 'RefreshAccessTokenError' | undefined;
+    isAdmin?: boolean;
   }
 }
