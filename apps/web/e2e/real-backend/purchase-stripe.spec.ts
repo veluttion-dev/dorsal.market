@@ -40,7 +40,6 @@ test.describe('compra contra el back real', () => {
     raceName = `Playwright Real ${stamp}`;
     dorsalId = await publishDorsal(request, SELLER_TOKEN, {
       raceName,
-      bibNumber: `PW-${stamp}`,
       priceAmount: '19.99',
       contactEmail: seller.email,
     });
