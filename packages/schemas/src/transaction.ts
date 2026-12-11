@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { IsoDateTime, Uuid } from './common';
+import { IsoDateTime, Pagination, PhoneNumber, Uuid } from './common';
 import { ShirtSize } from './user';
 
 // Canonical Transaction status set returned by the backend (Transaction bounded
@@ -140,7 +140,7 @@ export const RunnerDataInput = z.object({
     .regex(/^\d{2}:\d{2}:\d{2}$/)
     .optional(),
   t_shirt_size: ShirtSize.optional(),
-  emergency_contact: z.string().max(120).optional(),
+  emergency_contact: PhoneNumber.optional(),
 });
 export type RunnerDataInput = z.infer<typeof RunnerDataInput>;
 
@@ -179,6 +179,137 @@ export const Dispute = z.object({
 });
 export type Dispute = z.infer<typeof Dispute>;
 
+// Limites de `OpenDisputeRequestSchema.reason` del back.
+export const DISPUTE_REASON_MIN = 10;
+export const DISPUTE_REASON_MAX = 1000;
+
+export const OpenDisputeInput = z.object({
+  reason: z
+    .string()
+    .trim()
+    .min(DISPUTE_REASON_MIN, `Explica el problema con al menos ${DISPUTE_REASON_MIN} caracteres`)
+    .max(DISPUTE_REASON_MAX, `El motivo admite como máximo ${DISPUTE_REASON_MAX} caracteres`),
+});
+export type OpenDisputeInput = z.infer<typeof OpenDisputeInput>;
+
+export const DisputeMessageAuthorRole = z.enum(['buyer', 'seller', 'admin']);
+export type DisputeMessageAuthorRole = z.infer<typeof DisputeMessageAuthorRole>;
+
+export const DisputeMessage = z.object({
+  id: Uuid,
+  author_id: Uuid,
+  author_role: DisputeMessageAuthorRole,
+  author_name: z.string().nullable(),
+  body: z.string(),
+  created_at: IsoDateTime,
+});
+export type DisputeMessage = z.infer<typeof DisputeMessage>;
+
+export const DisputeThreadTransaction = z.object({
+  transaction_id: Uuid,
+  status: TransactionStatus,
+  amount_eur: z.string(),
+  dorsal_id: Uuid,
+  race_name: z.string().nullable(),
+  bib_number: z.string().nullable(),
+  buyer_id: Uuid,
+  buyer_name: z.string().nullable(),
+  seller_id: Uuid,
+  seller_name: z.string().nullable(),
+  transfer_proof_url: z.string().nullable(),
+  disputed_at: IsoDateTime.nullable(),
+});
+export type DisputeThreadTransaction = z.infer<typeof DisputeThreadTransaction>;
+
+// `reason` y `resolution_notes` no llegan como mensajes: el front pinta el motivo como
+// primer mensaje del comprador y las notas como cierre del administrador.
+export const DisputeThread = z.object({
+  dispute_id: Uuid,
+  transaction_id: Uuid,
+  opened_by: Uuid,
+  reason: z.string(),
+  status: DisputeStatus,
+  resolution_notes: z.string().nullable(),
+  resolved_at: IsoDateTime.nullable(),
+  created_at: IsoDateTime,
+  viewer_role: DisputeMessageAuthorRole,
+  can_post: z.boolean(),
+  transaction: DisputeThreadTransaction,
+  messages: z.array(DisputeMessage),
+});
+export type DisputeThread = z.infer<typeof DisputeThread>;
+
+export const MyDisputeRole = z.enum(['buyer', 'seller']);
+export type MyDisputeRole = z.infer<typeof MyDisputeRole>;
+
+export const MyDisputeItem = z.object({
+  dispute_id: Uuid,
+  transaction_id: Uuid,
+  my_role: MyDisputeRole,
+  status: DisputeStatus,
+  reason: z.string(),
+  race_name: z.string().nullable(),
+  transaction_status: TransactionStatus,
+  created_at: IsoDateTime,
+  resolved_at: IsoDateTime.nullable(),
+});
+export type MyDisputeItem = z.infer<typeof MyDisputeItem>;
+
+export const MyDisputePage = Pagination.extend({ items: z.array(MyDisputeItem) });
+export type MyDisputePage = z.infer<typeof MyDisputePage>;
+
+// `open` = open + admin_reviewing; `resolved` = resolved_* + auto_resolved.
+export const DisputeListFilter = z.enum(['open', 'resolved', 'all']);
+export type DisputeListFilter = z.infer<typeof DisputeListFilter>;
+
+export const AdminDisputeSummary = z.object({
+  dispute_id: Uuid,
+  transaction_id: Uuid,
+  opened_by: Uuid,
+  reason: z.string(),
+  status: DisputeStatus,
+  created_at: IsoDateTime,
+  resolved_at: IsoDateTime.nullable().default(null),
+});
+export type AdminDisputeSummary = z.infer<typeof AdminDisputeSummary>;
+
+export const AdminDisputePage = Pagination.extend({ items: z.array(AdminDisputeSummary) });
+export type AdminDisputePage = z.infer<typeof AdminDisputePage>;
+
+export const DISPUTE_MESSAGE_MAX = 2000;
+
+export const PostDisputeMessageInput = z.object({
+  body: z
+    .string()
+    .trim()
+    .min(1, 'Escribe un mensaje')
+    .max(DISPUTE_MESSAGE_MAX, `El mensaje admite como máximo ${DISPUTE_MESSAGE_MAX} caracteres`),
+});
+export type PostDisputeMessageInput = z.infer<typeof PostDisputeMessageInput>;
+
+export const DisputeResolution = z.enum(['buyer', 'seller']);
+export type DisputeResolution = z.infer<typeof DisputeResolution>;
+
+// El back acepta notas opcionales de 1 a 2000 caracteres; el front las exige.
+export const DISPUTE_RESOLUTION_NOTES_MIN = 10;
+export const DISPUTE_RESOLUTION_NOTES_MAX = 2000;
+
+export const ResolveDisputeInput = z.object({
+  resolution: DisputeResolution,
+  notes: z
+    .string()
+    .trim()
+    .min(
+      DISPUTE_RESOLUTION_NOTES_MIN,
+      `Explica la decisión con al menos ${DISPUTE_RESOLUTION_NOTES_MIN} caracteres`,
+    )
+    .max(
+      DISPUTE_RESOLUTION_NOTES_MAX,
+      `Las notas admiten como máximo ${DISPUTE_RESOLUTION_NOTES_MAX} caracteres`,
+    ),
+});
+export type ResolveDisputeInput = z.infer<typeof ResolveDisputeInput>;
+
 export const SellerProblemCategory = z.enum([
   'buyer_data_issue',
   'race_rejected_transfer',
@@ -189,6 +320,9 @@ export type SellerProblemCategory = z.infer<typeof SellerProblemCategory>;
 
 export const SellerProblemReportStatus = z.enum(['open', 'in_review', 'resolved']);
 export type SellerProblemReportStatus = z.infer<typeof SellerProblemReportStatus>;
+
+export const SELLER_PROBLEM_MESSAGE_MIN = 10;
+export const SELLER_PROBLEM_MESSAGE_MAX = 1000;
 
 export const SellerProblemReport = z.object({
   id: Uuid,

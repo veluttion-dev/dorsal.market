@@ -1,8 +1,15 @@
 import type {
+  AdminDisputePage,
   BuyerTransactionDetail,
   Dispute,
+  DisputeListFilter,
+  DisputeMessage,
+  DisputeThread,
+  MyDisputePage,
+  PostDisputeMessageInput,
   ProofUploadUrlResponse,
   ReserveListingResponse,
+  ResolveDisputeInput,
   RunnerDataInput,
   SellerOnboardingResponse,
   SellerProblemCategory,
@@ -35,6 +42,25 @@ export interface TransactionsPort {
 
   confirmTransfer(id: string): Promise<{ processed: boolean }>;
   openDispute(id: string, input: { reason: string }): Promise<Dispute>;
+
+  getDisputeThread(transactionId: string): Promise<DisputeThread>;
+  postDisputeMessage(
+    transactionId: string,
+    input: PostDisputeMessageInput,
+  ): Promise<DisputeMessage>;
+  listMyDisputes(query?: { page?: number; page_size?: number }): Promise<MyDisputePage>;
+
+  listAdminDisputes(query?: {
+    status?: DisputeListFilter;
+    page?: number;
+    page_size?: number;
+  }): Promise<AdminDisputePage>;
+  getAdminDispute(disputeId: string): Promise<DisputeThread>;
+  postAdminDisputeMessage(
+    disputeId: string,
+    input: PostDisputeMessageInput,
+  ): Promise<DisputeMessage>;
+  resolveDispute(disputeId: string, input: ResolveDisputeInput): Promise<void>;
 
   createSellerProblemReport(input: {
     transactionId: string;

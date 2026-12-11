@@ -1,5 +1,12 @@
 import type {
+  AdminDisputeSummary,
   BuyerTransactionDetail,
+  DisputeListFilter,
+  DisputeMessage,
+  DisputeMessageAuthorRole,
+  DisputeStatus,
+  DisputeThread,
+  MyDisputeItem,
   SellerTransactionDetail,
   TimelineEvent,
   TransactionListItem,
@@ -153,6 +160,143 @@ function paginated(items: TransactionListItem[], url: URL) {
   };
 }
 
+type MockDispute = {
+  dispute_id: string;
+  transaction_id: string;
+  opened_by: string;
+  reason: string;
+  status: DisputeStatus;
+  resolution_notes: string | null;
+  resolved_at: string | null;
+  created_at: string;
+  messages: DisputeMessage[];
+};
+
+// Una disputa por transacción, como la tabla `disputes` del back (clave = transaction_id).
+const disputes = new Map<string, MockDispute>();
+
+const OPEN_DISPUTE_STATUSES: readonly DisputeStatus[] = ['open', 'admin_reviewing'];
+const DISPUTE_CLOSED_DETAIL = 'La disputa está cerrada y no admite mensajes';
+const PARTICIPANT_ONLY_DETAIL = 'Solo el comprador o el vendedor pueden acceder a la disputa';
+
+function disputeById(disputeId: string) {
+  return [...disputes.values()].find((dispute) => dispute.dispute_id === disputeId);
+}
+
+function participantRole(tx: MockTransaction, userId: string): 'buyer' | 'seller' | null {
+  if (tx.buyer_id === userId) return 'buyer';
+  // Igual que `GET /me/sales`: el usuario demo actúa también como vendedor.
+  if (tx.seller_id === userId || userId === mockStore.SEED_USER_ID) return 'seller';
+  return null;
+}
+
+function toDisputeThread(
+  dispute: MockDispute,
+  tx: MockTransaction,
+  viewerRole: DisputeMessageAuthorRole,
+): DisputeThread {
+  return {
+    dispute_id: dispute.dispute_id,
+    transaction_id: dispute.transaction_id,
+    opened_by: dispute.opened_by,
+    reason: dispute.reason,
+    status: dispute.status,
+    resolution_notes: dispute.resolution_notes,
+    resolved_at: dispute.resolved_at,
+    created_at: dispute.created_at,
+    viewer_role: viewerRole,
+    can_post: OPEN_DISPUTE_STATUSES.includes(dispute.status),
+    transaction: {
+      transaction_id: tx.transaction_id,
+      status: tx.status,
+      amount_eur: tx.amount_eur.toFixed(2),
+      dorsal_id: tx.dorsal_id,
+      race_name: tx.race_name,
+      bib_number: tx.bib_number,
+      buyer_id: tx.buyer_id,
+      buyer_name: displayName(tx.buyer_id),
+      seller_id: tx.seller_id,
+      seller_name: displayName(tx.seller_id),
+      transfer_proof_url: tx.proof_file_url,
+      disputed_at: dispute.created_at,
+    },
+    messages: dispute.messages,
+  };
+}
+
+function addDisputeMessage(
+  dispute: MockDispute,
+  authorId: string,
+  authorRole: DisputeMessageAuthorRole,
+  rawBody: unknown,
+) {
+  if (!OPEN_DISPUTE_STATUSES.includes(dispute.status)) {
+    return HttpResponse.json({ detail: DISPUTE_CLOSED_DETAIL }, { status: 409 });
+  }
+  const text = typeof rawBody === 'string' ? rawBody.trim() : '';
+  if (!text || text.length > 2000) {
+    return HttpResponse.json(
+      { detail: 'El mensaje debe tener entre 1 y 2000 caracteres' },
+      { status: 422 },
+    );
+  }
+  const message: DisputeMessage = {
+    id: crypto.randomUUID(),
+    author_id: authorId,
+    author_role: authorRole,
+    author_name: authorRole === 'admin' ? null : displayName(authorId),
+    body: text,
+    created_at: new Date().toISOString(),
+  };
+  disputes.set(dispute.transaction_id, {
+    ...dispute,
+    // El primer mensaje de un administrador pasa la disputa a revisión.
+    status:
+      authorRole === 'admin' && dispute.status === 'open' ? 'admin_reviewing' : dispute.status,
+    messages: [...dispute.messages, message],
+  });
+  return HttpResponse.json(message, { status: 201 });
+}
+
+function matchesFilter(status: DisputeStatus, filter: DisputeListFilter) {
+  if (filter === 'all') return true;
+  const isOpen = OPEN_DISPUTE_STATUSES.includes(status);
+  return filter === 'open' ? isOpen : !isOpen;
+}
+
+function pageParams(url: URL) {
+  const page = Math.max(1, Number(url.searchParams.get('page') || 1));
+  const pageSize = Math.min(100, Math.max(1, Number(url.searchParams.get('page_size') || 20)));
+  return { page, pageSize };
+}
+
+function paged<T>(items: T[], url: URL) {
+  const { page, pageSize } = pageParams(url);
+  return {
+    items: items.slice((page - 1) * pageSize, page * pageSize),
+    total: items.length,
+    page,
+    page_size: pageSize,
+    total_pages: items.length > 0 ? Math.ceil(items.length / pageSize) : 0,
+  };
+}
+
+function byCreatedAt(a: { created_at: string }, b: { created_at: string }) {
+  return a.created_at.localeCompare(b.created_at);
+}
+
+function toAdminSummary(dispute: MockDispute): AdminDisputeSummary {
+  return {
+    dispute_id: dispute.dispute_id,
+    transaction_id: dispute.transaction_id,
+    opened_by: dispute.opened_by,
+    reason: dispute.reason,
+    status: dispute.status,
+    created_at: dispute.created_at,
+    resolved_at: dispute.resolved_at,
+  };
+}
+
 export const transactionsHandlers = [
   http.post(`${BASE}/api/v1/sellers/onboard`, () =>
     HttpResponse.json({
@@ -288,25 +432,69 @@ export const transactionsHandlers = [
   }),
 
   http.post(`${BASE}/api/v1/transactions/:id/dispute`, async ({ params, request }) => {
+    const id = params.id as string;
     const body = (await request.json()) as { reason: string };
-    const updated = updateTransaction(
-      params.id as string,
-      'IN_DISPUTE',
-      event('disputed', 'Dispute opened'),
-    );
-    if (!updated) return HttpResponse.json({ detail: 'not found' }, { status: 404 });
+    const current = mockStore.transactions.get(id);
+    if (!current) return HttpResponse.json({ detail: 'not found' }, { status: 404 });
+    if (disputes.has(id)) {
+      return HttpResponse.json(
+        { detail: `Cannot open dispute: current status is ${current.status}` },
+        { status: 409 },
+      );
+    }
+    updateTransaction(id, 'IN_DISPUTE', event('in_dispute', 'Disputa abierta'));
+    const dispute: MockDispute = {
+      dispute_id: crypto.randomUUID(),
+      transaction_id: id,
+      opened_by: currentUserId(request),
+      reason: body.reason.trim(),
+      status: 'open',
+      resolution_notes: null,
+      resolved_at: null,
+      created_at: new Date().toISOString(),
+      messages: [],
+    };
+    disputes.set(id, dispute);
     return HttpResponse.json(
       {
-        id: crypto.randomUUID(),
-        transaction_id: params.id as string,
-        opened_by: currentUserId(request),
-        reason: body.reason,
-        status: 'open',
+        id: dispute.dispute_id,
+        transaction_id: id,
+        opened_by: dispute.opened_by,
+        reason: dispute.reason,
+        status: dispute.status,
         resolution_notes: null,
-        created_at: new Date().toISOString(),
+        created_at: dispute.created_at,
       },
       { status: 201 },
     );
+  }),
+
+  http.get(`${BASE}/api/v1/transactions/:id/dispute`, ({ params, request }) => {
+    const id = params.id as string;
+    const tx = mockStore.transactions.get(id);
+    if (!tx) return HttpResponse.json({ detail: 'not found' }, { status: 404 });
+    const role = participantRole(tx, currentUserId(request));
+    if (!role) return HttpResponse.json({ detail: PARTICIPANT_ONLY_DETAIL }, { status: 403 });
+    const dispute = disputes.get(id);
+    if (!dispute) {
+      return HttpResponse.json({ detail: `No dispute for transaction ${id}` }, { status: 404 });
+    }
+    return HttpResponse.json(toDisputeThread(dispute, tx, role));
+  }),
+
+  http.post(`${BASE}/api/v1/transactions/:id/dispute/messages`, async ({ params, request }) => {
+    const id = params.id as string;
+    const tx = mockStore.transactions.get(id);
+    if (!tx) return HttpResponse.json({ detail: 'not found' }, { status: 404 });
+    const userId = currentUserId(request);
+    const role = participantRole(tx, userId);
+    if (!role) return HttpResponse.json({ detail: PARTICIPANT_ONLY_DETAIL }, { status: 403 });
+    const dispute = disputes.get(id);
+    if (!dispute) {
+      return HttpResponse.json({ detail: `No dispute for transaction ${id}` }, { status: 404 });
+    }
+    const body = (await request.json()) as { body?: unknown };
+    return addDisputeMessage(dispute, userId, role, body.body);
   }),
 
   http.post(`${BASE}/api/v1/transactions/:id/seller-problem-reports`, async ({ request }) => {
@@ -330,5 +518,109 @@ export const transactionsHandlers = [
       .filter((tx) => tx.seller_id === userId || userId === mockStore.SEED_USER_ID)
       .map((tx) => toListItem(tx));
     return HttpResponse.json(paginated(items, url));
+  }),
+
+  http.get(`${BASE}/api/v1/me/disputes`, ({ request }) => {
+    const userId = currentUserId(request);
+    const items: MyDisputeItem[] = [];
+    for (const dispute of disputes.values()) {
+      const tx = mockStore.transactions.get(dispute.transaction_id);
+      const role = tx ? participantRole(tx, userId) : null;
+      if (!tx || !role) continue;
+      items.push({
+        dispute_id: dispute.dispute_id,
+        transaction_id: dispute.transaction_id,
+        my_role: role,
+        status: dispute.status,
+        reason: dispute.reason,
+        race_name: tx.race_name,
+        transaction_status: tx.status,
+        created_at: dispute.created_at,
+        resolved_at: dispute.resolved_at,
+      });
+    }
+    items.sort((a, b) => byCreatedAt(b, a));
+    return HttpResponse.json(paged(items, new URL(request.url)));
+  }),
+
+  // Rutas de administración: en el mock vale cualquier usuario autenticado del store.
+  http.get(`${BASE}/api/v1/admin/disputes`, ({ request }) => {
+    const url = new URL(request.url);
+    const raw = url.searchParams.get('status') ?? 'open';
+    if (raw !== 'open' && raw !== 'resolved' && raw !== 'all') {
+      return HttpResponse.json(
+        {
+          detail: [
+            {
+              loc: ['query', 'status'],
+              msg: "Input should be 'open', 'resolved' or 'all'",
+              type: 'enum',
+            },
+          ],
+        },
+        { status: 422 },
+      );
+    }
+    const filter: DisputeListFilter = raw;
+    const items = [...disputes.values()]
+      .filter((dispute) => mockStore.transactions.has(dispute.transaction_id))
+      .filter((dispute) => matchesFilter(dispute.status, filter))
+      .sort((a, b) => (filter === 'open' ? byCreatedAt(a, b) : byCreatedAt(b, a)))
+      .map(toAdminSummary);
+    return HttpResponse.json(paged(items, url));
+  }),
+
+  http.get(`${BASE}/api/v1/admin/disputes/:disputeId`, ({ params }) => {
+    const dispute = disputeById(params.disputeId as string);
+    const tx = dispute ? mockStore.transactions.get(dispute.transaction_id) : undefined;
+    if (!dispute || !tx) {
+      return HttpResponse.json({ detail: 'Dispute not found' }, { status: 404 });
+    }
+    return HttpResponse.json(toDisputeThread(dispute, tx, 'admin'));
+  }),
+
+  http.post(`${BASE}/api/v1/admin/disputes/:disputeId/messages`, async ({ params, request }) => {
+    const dispute = disputeById(params.disputeId as string);
+    if (!dispute || !mockStore.transactions.has(dispute.transaction_id)) {
+      return HttpResponse.json({ detail: 'Dispute not found' }, { status: 404 });
+    }
+    const body = (await request.json()) as { body?: unknown };
+    return addDisputeMessage(dispute, currentUserId(request), 'admin', body.body);
+  }),
+
+  http.post(`${BASE}/api/v1/admin/disputes/:disputeId/resolve`, async ({ params, request }) => {
+    const dispute = disputeById(params.disputeId as string);
+    if (!dispute || !mockStore.transactions.has(dispute.transaction_id)) {
+      return HttpResponse.json({ detail: 'Dispute not found' }, { status: 404 });
+    }
+    if (!OPEN_DISPUTE_STATUSES.includes(dispute.status)) {
+      return HttpResponse.json(
+        { detail: `Cannot resolve dispute from status ${dispute.status}` },
+        { status: 409 },
+      );
+    }
+    const body = (await request.json()) as { resolution?: unknown; notes?: unknown };
+    if (body.resolution !== 'buyer' && body.resolution !== 'seller') {
+      return HttpResponse.json(
+        { detail: `Invalid dispute resolution: ${String(body.resolution)}` },
+        { status: 422 },
+      );
+    }
+    const notes = typeof body.notes === 'string' && body.notes.trim() ? body.notes.trim() : null;
+    const favoursBuyer = body.resolution === 'buyer';
+    disputes.set(dispute.transaction_id, {
+      ...dispute,
+      status: favoursBuyer ? 'resolved_buyer' : 'resolved_seller',
+      resolution_notes: notes,
+      resolved_at: new Date().toISOString(),
+    });
+    updateTransaction(
+      dispute.transaction_id,
+      favoursBuyer ? 'REFUNDED_TO_BUYER' : 'RELEASED_TO_SELLER',
+      favoursBuyer
+        ? event('refunded', 'Comprador reembolsado')
+        : event('completed', 'Fondos liberados al vendedor'),
+    );
+    return new HttpResponse(null, { status: 204 });
   }),
 ];

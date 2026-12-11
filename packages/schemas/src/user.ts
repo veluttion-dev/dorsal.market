@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { Uuid } from './common';
+import { PhoneNumber, Uuid, blankToNull } from './common';
 
 export const Gender = z.enum(['male', 'female', 'other', 'prefer_not_to_say']);
 export type Gender = z.infer<typeof Gender>;
@@ -80,7 +80,12 @@ export const PatchUserProfileInput = UserProfile.omit({
   t_shirt_size: true,
   profile_complete: true,
   runner_data_complete: true,
-}).partial();
+})
+  .partial()
+  .extend({
+    phone_number: z.preprocess(blankToNull, PhoneNumber.nullable()).optional(),
+    emergency_contact: z.preprocess(blankToNull, PhoneNumber.nullable()).optional(),
+  });
 export type PatchUserProfileInput = z.infer<typeof PatchUserProfileInput>;
 
 export const PublicUserProfile = z.object({
