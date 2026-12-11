@@ -1,13 +1,20 @@
 'use client';
 import { ConfirmAction } from '@/components/transaction/confirm-action.client';
+import { DisputeThread } from '@/components/transaction/dispute-thread.client';
 import { SellerProblemReport } from '@/components/transaction/seller-problem-report.client';
 import { SellerProofCard } from '@/components/transaction/seller-proof-card';
 import { TrackingTimeline } from '@/components/transaction/tracking-timeline.client';
 import { TransferActions } from '@/components/transaction/transfer-actions.client';
 import { useBuyerTransaction } from '@/features/transactions/hooks/use-buyer-transaction';
+import {
+  useDisputeThread,
+  usePostDisputeMessage,
+} from '@/features/transactions/hooks/use-dispute-thread';
 import { useSellerTransaction } from '@/features/transactions/hooks/use-seller-transaction';
+import { getTransactionErrorMessage } from '@/features/transactions/lib/errors';
 import { STATUS_LABEL } from '@/features/transactions/lib/labels';
 import { ReviewForm } from '@/features/users/components/review-form.client';
+import { NotFoundError } from '@dorsal/api-client';
 import { formatPrice } from '@dorsal/domain';
 import type {
   BuyerTransactionDetail,
@@ -16,9 +23,21 @@ import type {
 } from '@dorsal/schemas';
 import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
-import { use } from 'react';
+import { use, useEffect } from 'react';
+import { toast } from 'sonner';
 
 const SELLER_PROBLEM_STATUSES: TransactionStatus[] = ['RELEASED_TO_SELLER', 'REFUNDED_TO_BUYER'];
+
+// Estados en los que la operación puede tener (o haber tenido) una disputa. En
+// `TRANSFER_SUBMITTED` aún no la hay: abrirla pasa la operación a `IN_DISPUTE`.
+const DISPUTE_STATUSES: TransactionStatus[] = [
+  'IN_DISPUTE',
+  'REFUNDED_TO_BUYER',
+  'RELEASED_TO_SELLER',
+];
+
+// Ancla del hilo para los enlaces de «Mis disputas» y de las notificaciones.
+const DISPUTE_ANCHOR = 'disputa';
 
 function isSellerTransaction(
   tx: BuyerTransactionDetail | SellerTransactionDetail,
@@ -44,6 +63,75 @@ function Header({
         {STATUS_LABEL[tx.status]} - {formatPrice(tx.order_summary.amount_eur)}
       </p>
     </header>
+  );
+}
+
+/**
+ * Hilo de la disputa para comprador y vendedor. Solo se consulta en los estados con disputa
+ * posible; un 404 significa que la operación no la tiene y no se pinta nada.
+ */
+function TransactionDispute({
+  transactionId,
+  status,
+  viewerId,
+}: {
+  transactionId: string;
+  status: TransactionStatus;
+  viewerId: string | undefined;
+}) {
+  const t = useTranslations('dispute_thread');
+  const thread = useDisputeThread(transactionId, { enabled: DISPUTE_STATUSES.includes(status) });
+  const post = usePostDisputeMessage(transactionId);
+  const loaded = Boolean(thread.data);
+
+  // El hilo llega después del primer render: el navegador no puede saltar solo al ancla
+  // de los enlaces de «Mis disputas» y de las notificaciones.
+  useEffect(() => {
+    if (!loaded || window.location.hash !== `#${DISPUTE_ANCHOR}`) return;
+    document.getElementById(DISPUTE_ANCHOR)?.scrollIntoView({ behavior: 'smooth' });
+  }, [loaded]);
+
+  if (!DISPUTE_STATUSES.includes(status)) return null;
+  if (thread.isError && thread.error instanceof NotFoundError) return null;
+
+  if (thread.isError && !thread.data) {
+    return (
+      <div
+        id={DISPUTE_ANCHOR}
+        role="alert"
+        className="rounded-lg border border-border bg-bg-card p-5 text-sm text-text-secondary"
+      >
+        {getTransactionErrorMessage(thread.error)}
+      </div>
+    );
+  }
+
+  if (!thread.data) {
+    // Una operación cerrada puede no haber tenido disputa: no se anuncia la carga.
+    if (status !== 'IN_DISPUTE') return null;
+    return (
+      <div
+        id={DISPUTE_ANCHOR}
+        className="rounded-lg border border-border bg-bg-card p-5 text-sm text-text-secondary"
+      >
+        {t('loading')}
+      </div>
+    );
+  }
+
+  return (
+    <DisputeThread
+      id={DISPUTE_ANCHOR}
+      className="scroll-mt-24"
+      thread={thread.data}
+      title={t('view')}
+      isPosting={post.isPending}
+      {...(viewerId ? { viewerId } : {})}
+      onPost={async (body) => {
+        await post.mutateAsync({ body });
+        toast.success(t('sent_toast'));
+      }}
+    />
   );
 }
 
@@ -94,14 +182,23 @@ export default function TransactionTrackingPage({
     <main className="container mx-auto max-w-4xl px-4 py-10">
       <Header tx={tx} role={role} />
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
-        <section>
+        <section className="space-y-6">
+          <TransactionDispute
+            transactionId={tx.transaction_id}
+            status={tx.status}
+            viewerId={userId}
+          />
           <TrackingTimeline events={tx.timeline} />
         </section>
         <aside className="space-y-5">
           <SellerProofCard proofUrl={tx.transfer_proof_url} />
           {role === 'buyer' && (
             <>
-              <ConfirmAction transactionId={tx.transaction_id} status={tx.status} />
+              {/* Confirmar o abrir disputa solo es posible con la prueba enviada; en el resto
+                  de estados la tarjeta quedaría vacía. Con disputa, la sustituye el hilo. */}
+              {tx.status === 'TRANSFER_SUBMITTED' && (
+                <ConfirmAction transactionId={tx.transaction_id} status={tx.status} />
+              )}
               <ReviewForm transactionId={tx.transaction_id} status={tx.status} />
             </>
           )}

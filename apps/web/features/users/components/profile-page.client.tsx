@@ -64,6 +64,9 @@ export function ProfilePage({ completeMode = false }: { completeMode?: boolean }
           <Button asChild variant="outline">
             <Link href="/perfil/historial">{t('history_cta')}</Link>
           </Button>
+          <Button asChild variant="outline">
+            <Link href="/perfil/disputas">Mis disputas</Link>
+          </Button>
         </div>
       </section>
       <ProfileForm
