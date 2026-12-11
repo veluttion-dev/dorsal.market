@@ -179,7 +179,11 @@
     "title": "Abrir disputa",
     "description": "Describe el problema para que soporte pueda revisarlo.",
     "opened_toast": "Disputa abierta",
-    "submit": "Abrir disputa"
+    "submit": "Abrir disputa",
+    "reason_label": "Motivo de la disputa",
+    "reason_placeholder": "Cuenta qué ha pasado con el cambio de titular",
+    "min_hint": "Escribe al menos {min} caracteres para poder abrir la disputa (te faltan {missing}).",
+    "max_hint": "El motivo admite como máximo {max} caracteres."
   },
   "seller_actions": {
     "title": "Acciones del vendedor",
@@ -197,7 +201,11 @@
     "cat_buyer_data": "Datos del comprador",
     "cat_race_rejected": "Carrera rechazo el cambio",
     "cat_payment": "Pago o cobro",
-    "cat_other": "Otro"
+    "cat_other": "Otro",
+    "message_label": "Describe el problema",
+    "message_placeholder": "Explica qué ha pasado para que soporte pueda ayudarte",
+    "min_hint": "Escribe al menos {min} caracteres para poder enviar el reporte (te faltan {missing}).",
+    "max_hint": "El reporte admite como máximo {max} caracteres."
   },
   "feedback": {
     "tab_aria": "Enviar feedback",

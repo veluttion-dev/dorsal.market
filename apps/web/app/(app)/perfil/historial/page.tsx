@@ -7,21 +7,36 @@ import type { TransactionListItem } from '@dorsal/schemas';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
-function TransactionRow({ item }: { item: TransactionListItem }) {
+function TransactionRow({
+  item,
+  showReceipt,
+}: { item: TransactionListItem; showReceipt: boolean }) {
   return (
-    <Link
-      href={`/compra/${item.transaction_id}`}
-      className="grid gap-1 rounded-lg border border-border bg-bg-card p-4 hover:bg-bg-elevated sm:grid-cols-[1fr_auto]"
-    >
-      <div>
-        <p className="font-semibold">{item.race_name ?? 'Carrera sin nombre'}</p>
-        <p className="text-sm text-text-secondary">{item.location ?? item.payment_method}</p>
-      </div>
-      <div className="text-left sm:text-right">
-        <p className="font-semibold">{formatPrice(item.price)}</p>
-        <p className="text-sm text-text-secondary">{item.ui_status_label}</p>
-      </div>
-    </Link>
+    <div className="rounded-lg border border-border bg-bg-card hover:bg-bg-elevated">
+      <Link
+        href={`/compra/${item.transaction_id}`}
+        className="grid gap-1 p-4 sm:grid-cols-[1fr_auto]"
+      >
+        <div>
+          <p className="font-semibold">{item.race_name ?? 'Carrera sin nombre'}</p>
+          <p className="text-sm text-text-secondary">{item.location ?? item.payment_method}</p>
+        </div>
+        <div className="text-left sm:text-right">
+          <p className="font-semibold">{formatPrice(item.price)}</p>
+          <p className="text-sm text-text-secondary">{item.ui_status_label}</p>
+        </div>
+      </Link>
+      {showReceipt && (
+        <div className="border-t border-border px-4 py-2 text-right">
+          <Link
+            href={`/compra/${item.transaction_id}/recibo`}
+            className="text-sm font-medium text-coral hover:underline"
+          >
+            Ver recibo
+          </Link>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -30,6 +45,7 @@ function List({
   emptyLabel,
   loadingLabel,
   errorLabel,
+  showReceipt = false,
 }: {
   query: {
     isLoading: boolean;
@@ -39,6 +55,7 @@ function List({
   emptyLabel: string;
   loadingLabel: string;
   errorLabel: string;
+  showReceipt?: boolean;
 }) {
   if (query.isLoading) {
     return (
@@ -68,7 +85,7 @@ function List({
   return (
     <div className="space-y-3">
       {items.map((item) => (
-        <TransactionRow key={item.transaction_id} item={item} />
+        <TransactionRow key={item.transaction_id} item={item} showReceipt={showReceipt} />
       ))}
     </div>
   );
@@ -95,6 +112,7 @@ export default function HistoryPage() {
             emptyLabel={t('no_items')}
             loadingLabel={t('loading')}
             errorLabel={t('load_error')}
+            showReceipt
           />
         </TabsContent>
         <TabsContent value="sales" className="mt-5">

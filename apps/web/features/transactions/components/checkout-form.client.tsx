@@ -17,7 +17,13 @@ import { useMe } from '@/features/users/hooks/use-me';
 import { canBuyWithProfile } from '@/features/users/lib/profile-completion';
 import { SESSION_EXPIRED_MESSAGE, isSessionAuthError } from '@/features/users/lib/session-errors';
 import { formatPrice, formatRaceDate } from '@dorsal/domain';
-import { type DorsalDetail, type RunnerDataInput, ShirtSize } from '@dorsal/schemas';
+import {
+  type DorsalDetail,
+  PHONE_NUMBER_MESSAGE,
+  PHONE_NUMBER_REGEX,
+  type RunnerDataInput,
+  ShirtSize,
+} from '@dorsal/schemas';
 import { Elements, PaymentElement, useElements, useStripe } from '@stripe/react-stripe-js';
 import { Clock, CreditCard, Loader2 } from 'lucide-react';
 import { signOut, useSession } from 'next-auth/react';
@@ -400,8 +406,13 @@ export function CheckoutForm({
     if (purchaseRequirements.requires_shirt_size && !runnerData.t_shirt_size) {
       errors.t_shirt_size = 'Selecciona una talla';
     }
-    if (purchaseRequirements.requires_emergency_contact && !runnerData.emergency_contact.trim()) {
-      errors.emergency_contact = 'Introduce un contacto de emergencia';
+    if (purchaseRequirements.requires_emergency_contact) {
+      const emergencyContact = runnerData.emergency_contact.trim();
+      if (!emergencyContact) {
+        errors.emergency_contact = 'Introduce un contacto de emergencia';
+      } else if (!PHONE_NUMBER_REGEX.test(emergencyContact)) {
+        errors.emergency_contact = PHONE_NUMBER_MESSAGE;
+      }
     }
     setFieldErrors(errors);
     if (Object.keys(errors).length) return null;
@@ -583,6 +594,9 @@ export function CheckoutForm({
                 <Input
                   id="checkout-emergency-contact"
                   aria-label="Contacto de emergencia"
+                  type="tel"
+                  inputMode="tel"
+                  placeholder="+34 600 123 456"
                   value={runnerData.emergency_contact}
                   onChange={(event) => {
                     emergencyContactEdited.current = true;

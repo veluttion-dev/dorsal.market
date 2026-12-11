@@ -1,9 +1,11 @@
 'use client';
+import { CharCounter } from '@/components/form/char-counter';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { getTransactionErrorMessage } from '@/features/transactions/lib/errors';
 import { useCreateReview } from '@/features/users/hooks/use-create-review';
-import type { TransactionStatus } from '@dorsal/schemas';
+import { REVIEW_COMMENT_MAX, type TransactionStatus } from '@dorsal/schemas';
 import { Star } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
@@ -55,7 +57,7 @@ export function ReviewForm({
         toast.error(t('already_reviewed_toast'));
         return;
       }
-      throw error;
+      toast.error(getTransactionErrorMessage(error));
     }
   }
 
@@ -81,9 +83,11 @@ export function ReviewForm({
         <Input
           id="review-comment"
           value={comment}
-          maxLength={500}
+          maxLength={REVIEW_COMMENT_MAX}
+          aria-describedby="review-comment-counter"
           onChange={(event) => setComment(event.target.value)}
         />
+        <CharCounter id="review-comment-counter" count={comment.length} max={REVIEW_COMMENT_MAX} />
       </div>
       <Button type="submit" className="mt-4 w-full" disabled={createReview.isPending}>
         {t('save')}

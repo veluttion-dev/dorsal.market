@@ -23,6 +23,19 @@ export const EVENT_LABEL: Record<TimelineEventType, string> = {
   refunded: 'Reembolso emitido',
 };
 
+// Pasos del timeline del back (`TransactionTimelinePresenter`), por `key` estable. El
+// `label` del back queda como reserva para claves que el front aún no conozca.
+export const BACKEND_STEP_LABEL: Record<string, string> = {
+  payment_held: 'Pago retenido',
+  data_released: 'Datos del comprador liberados',
+  transfer_in_progress: 'Cambio de titular en curso',
+  proof_submitted: 'Prueba del vendedor enviada',
+  in_dispute: 'Disputa abierta',
+  completed: 'Fondos liberados al vendedor',
+  refunded: 'Comprador reembolsado',
+  cancelled: 'Reserva cancelada',
+};
+
 export function formatEventDate(value: string) {
   return new Intl.DateTimeFormat('es-ES', {
     day: '2-digit',

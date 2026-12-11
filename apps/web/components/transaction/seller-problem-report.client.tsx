@@ -1,6 +1,8 @@
 'use client';
+import { CharCounter } from '@/components/form/char-counter';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
@@ -9,7 +11,12 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { useSellerProblemReport } from '@/features/transactions/hooks/use-seller-problem-report';
-import type { SellerProblemCategory } from '@dorsal/schemas';
+import { getTransactionErrorMessage } from '@/features/transactions/lib/errors';
+import {
+  SELLER_PROBLEM_MESSAGE_MAX,
+  SELLER_PROBLEM_MESSAGE_MIN,
+  type SellerProblemCategory,
+} from '@dorsal/schemas';
 import { Send } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
@@ -21,7 +28,30 @@ export function SellerProblemReport({ transactionId }: { transactionId: string }
   const [category, setCategory] = useState<SellerProblemCategory>('buyer_data_issue');
   const [message, setMessage] = useState('');
   const [files, setFiles] = useState<File[]>([]);
-  const valid = message.trim().length >= 10 && message.trim().length <= 1000;
+  const [error, setError] = useState('');
+  const length = message.trim().length;
+  const tooShort = length < SELLER_PROBLEM_MESSAGE_MIN;
+  const tooLong = length > SELLER_PROBLEM_MESSAGE_MAX;
+  const valid = !tooShort && !tooLong;
+
+  function hint() {
+    if (tooShort) {
+      return t('min_hint', {
+        min: SELLER_PROBLEM_MESSAGE_MIN,
+        missing: SELLER_PROBLEM_MESSAGE_MIN - length,
+      });
+    }
+    if (tooLong) return t('max_hint', { max: SELLER_PROBLEM_MESSAGE_MAX });
+    return null;
+  }
+  const helper = hint();
+  const describedBy = [
+    'seller-problem-counter',
+    helper ? 'seller-problem-hint' : null,
+    error ? 'seller-problem-error' : null,
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   const CATEGORIES: Array<{ value: SellerProblemCategory; label: string }> = [
     { value: 'buyer_data_issue', label: t('cat_buyer_data') },
@@ -32,7 +62,15 @@ export function SellerProblemReport({ transactionId }: { transactionId: string }
 
   async function submit() {
     if (!valid) return;
-    await report.mutateAsync({ category, message: message.trim(), files });
+    setError('');
+    try {
+      await report.mutateAsync({ category, message: message.trim(), files });
+    } catch (submitError) {
+      const errorMessage = getTransactionErrorMessage(submitError);
+      setError(errorMessage);
+      toast.error(errorMessage);
+      return;
+    }
     toast.success(t('sent_toast'));
     setMessage('');
     setFiles([]);
@@ -56,11 +94,32 @@ export function SellerProblemReport({ transactionId }: { transactionId: string }
           ))}
         </SelectContent>
       </Select>
-      <textarea
-        className="min-h-28 w-full rounded-md border border-border bg-bg-elevated p-3 text-sm outline-none focus:ring-1 focus:ring-coral"
-        value={message}
-        onChange={(event) => setMessage(event.currentTarget.value)}
-      />
+      <div className="grid gap-2">
+        <Label htmlFor="seller-problem-message">{t('message_label')}</Label>
+        <textarea
+          id="seller-problem-message"
+          className="min-h-28 w-full rounded-md border border-border bg-bg-elevated p-3 text-sm outline-none placeholder:text-text-muted focus:ring-1 focus:ring-coral"
+          value={message}
+          placeholder={t('message_placeholder')}
+          aria-invalid={length > 0 && !valid}
+          aria-describedby={describedBy}
+          onChange={(event) => {
+            setMessage(event.currentTarget.value);
+            if (error) setError('');
+          }}
+        />
+        <CharCounter
+          id="seller-problem-counter"
+          count={length}
+          min={SELLER_PROBLEM_MESSAGE_MIN}
+          max={SELLER_PROBLEM_MESSAGE_MAX}
+        />
+        {error ? (
+          <p id="seller-problem-error" role="alert" className="text-sm text-red-600">
+            {error}
+          </p>
+        ) : null}
+      </div>
       <Input
         type="file"
         multiple
@@ -71,6 +130,11 @@ export function SellerProblemReport({ transactionId }: { transactionId: string }
         <Send />
         {t('submit')}
       </Button>
+      {helper ? (
+        <p id="seller-problem-hint" className="text-sm text-text-secondary">
+          {helper}
+        </p>
+      ) : null}
     </div>
   );
 }

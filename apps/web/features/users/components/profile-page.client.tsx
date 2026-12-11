@@ -57,9 +57,14 @@ export function ProfilePage({ completeMode = false }: { completeMode?: boolean }
       <section className="rounded-lg border border-border bg-bg-card p-5">
         <h2 className="text-lg font-semibold">{t('history_title')}</h2>
         <p className="mt-2 text-sm text-text-secondary">{t('history_body')}</p>
-        <Button asChild className="mt-4" variant="outline">
-          <Link href="/perfil/historial">{t('history_cta')}</Link>
-        </Button>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <Button asChild>
+            <Link href="/perfil/historial">Mis compras</Link>
+          </Button>
+          <Button asChild variant="outline">
+            <Link href="/perfil/historial">{t('history_cta')}</Link>
+          </Button>
+        </div>
       </section>
       <ProfileForm
         user={me.data}
