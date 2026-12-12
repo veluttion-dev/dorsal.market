@@ -5,7 +5,7 @@ import type {
   SellerTransactionDetail,
   TransactionStatus,
 } from '@dorsal/schemas';
-import { render, screen, waitFor } from '@testing-library/react';
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import TransactionTrackingPage from '../page';
@@ -33,8 +33,12 @@ vi.mock('react', async (importOriginal) => {
   };
 });
 
+const sessionState = vi.hoisted(() => ({ isAdmin: false }));
+
 vi.mock('next-auth/react', () => ({
-  useSession: () => ({ data: { user: { id: '22222222-2222-4222-8222-222222222222' } } }),
+  useSession: () => ({
+    data: { user: { id: '22222222-2222-4222-8222-222222222222', isAdmin: sessionState.isAdmin } },
+  }),
 }));
 
 vi.mock('sonner', () => ({
@@ -226,6 +230,27 @@ describe('TransactionTrackingPage', () => {
     expect(screen.queryByText('Confirm action')).not.toBeInTheDocument();
     expect(screen.getByLabelText('Tu respuesta')).toBeVisible();
     expect(mocks.threadCalls.at(-1)?.options).toEqual({ enabled: true });
+  });
+
+  it('ofrece al admin el acceso al panel de la disputa, y a nadie más', () => {
+    mocks.buyer = loaded(buyerTx('IN_DISPUTE'));
+    mocks.seller = failed;
+    mocks.thread = loaded(thread());
+
+    renderPage();
+    expect(screen.queryByRole('link', { name: /panel de admin/i })).not.toBeInTheDocument();
+    cleanup();
+
+    sessionState.isAdmin = true;
+    try {
+      renderPage();
+      expect(screen.getByRole('link', { name: /panel de admin/i })).toHaveAttribute(
+        'href',
+        expect.stringMatching(/^\/admin\/disputas\/.+/),
+      );
+    } finally {
+      sessionState.isAdmin = false;
+    }
   });
 
   it('anchors the thread as #disputa and scrolls to it from a link', async () => {

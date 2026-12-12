@@ -214,6 +214,7 @@
     "images_too_big": "«{name}» supera el máximo de {mb} MB.",
     "images_uploading": "Subiendo imágenes...",
     "image_alt": "Imagen {index} de {count} adjunta por {author} (se abre en una pestaña nueva)",
+    "admin_manage_hint": "Eres administrador: abre el panel de admin para responder como juez y resolver esta disputa",
     "admin_reviewing_title": "Admin revisando la disputa",
     "admin_reviewing_body": "Tu disputa ya ha llegado a nuestro equipo y un administrador de dorsal.market la está revisando. Puede pedirte más información en este chat.",
     "resolution_title": "Resolución",

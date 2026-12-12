@@ -24,6 +24,7 @@ import type {
 } from '@dorsal/schemas';
 import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
+import Link from 'next/link';
 import { use, useEffect } from 'react';
 import { toast } from 'sonner';
 
@@ -81,6 +82,7 @@ function TransactionDispute({
   viewerId: string | undefined;
 }) {
   const t = useTranslations('dispute_thread');
+  const isAdmin = Boolean(useSession().data?.user?.isAdmin);
   const thread = useDisputeThread(transactionId, { enabled: DISPUTE_STATUSES.includes(status) });
   const post = usePostDisputeMessage(transactionId);
   const upload = useUploadDisputeImage(transactionId);
@@ -122,19 +124,30 @@ function TransactionDispute({
   }
 
   return (
-    <DisputeThread
-      id={DISPUTE_ANCHOR}
-      className="scroll-mt-24"
-      thread={thread.data}
-      title={t('view')}
-      isPosting={post.isPending}
-      {...(viewerId ? { viewerId } : {})}
-      onPost={async (input) => {
-        await post.mutateAsync(input);
-        toast.success(t('sent_toast'));
-      }}
-      onUploadImage={(file) => upload.mutateAsync(file)}
-    />
+    <div className="space-y-3">
+      {isAdmin ? (
+        <Link
+          href={`/admin/disputas/${thread.data.dispute_id}`}
+          className="flex items-center justify-between gap-3 rounded-lg border-l-4 border-coral bg-coral/15 p-4 text-sm font-semibold ring-1 ring-coral/30 hover:bg-coral/25"
+        >
+          <span>{t('admin_manage_hint')}</span>
+          <span aria-hidden="true">→</span>
+        </Link>
+      ) : null}
+      <DisputeThread
+        id={DISPUTE_ANCHOR}
+        className="scroll-mt-24"
+        thread={thread.data}
+        title={t('view')}
+        isPosting={post.isPending}
+        {...(viewerId ? { viewerId } : {})}
+        onPost={async (input) => {
+          await post.mutateAsync(input);
+          toast.success(t('sent_toast'));
+        }}
+        onUploadImage={(file) => upload.mutateAsync(file)}
+      />
+    </div>
   );
 }
 
