@@ -15,7 +15,7 @@ import {
   type DisputeStatus,
   type DisputeThread as DisputeThreadData,
 } from '@dorsal/schemas';
-import { ImagePlus, Send, ShieldCheck, X } from 'lucide-react';
+import { CircleCheck, CircleX, ImagePlus, Send, ShieldCheck, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { type ClipboardEvent, useEffect, useId, useRef, useState } from 'react';
 
@@ -69,6 +69,23 @@ export function disputeStatusClass(status: DisputeStatus) {
   if (status === 'admin_reviewing') return 'bg-blue-100 text-blue-800';
   return 'bg-bg-elevated text-text-secondary';
 }
+
+type Outcome = 'won' | 'lost' | 'neutral' | null;
+
+/** Resultado de una disputa resuelta desde el punto de vista de quien la mira. */
+function disputeOutcome(status: DisputeStatus, viewerRole: DisputeMessageAuthorRole): Outcome {
+  if (status !== 'resolved_buyer' && status !== 'resolved_seller') {
+    return status === 'auto_resolved' ? 'neutral' : null;
+  }
+  if (viewerRole === 'admin') return 'neutral';
+  const winner: DisputeMessageAuthorRole = status === 'resolved_buyer' ? 'buyer' : 'seller';
+  return viewerRole === winner ? 'won' : 'lost';
+}
+
+const OUTCOME_BADGE: Record<'won' | 'lost', string> = {
+  won: 'bg-emerald-500 text-white',
+  lost: 'bg-red-500 text-white',
+};
 
 function bubbleClass(role: DisputeMessageAuthorRole, own: boolean) {
   if (own) return 'bg-coral/10';
@@ -267,6 +284,7 @@ export function DisputeThread({
     setBody('');
   }
 
+  const outcome = disputeOutcome(thread.status, thread.viewer_role);
   const reason = disabledReason();
   const counterId = `${fieldId}-counter`;
   const hintId = `${fieldId}-hint`;
@@ -288,12 +306,52 @@ export function DisputeThread({
         <span
           className={cn(
             'rounded-full px-2.5 py-0.5 text-xs font-medium',
-            disputeStatusClass(thread.status),
+            outcome === 'won' || outcome === 'lost'
+              ? OUTCOME_BADGE[outcome]
+              : disputeStatusClass(thread.status),
           )}
         >
           {t(`status.${thread.status}`)}
         </span>
       </header>
+      {outcome === 'won' || outcome === 'lost' ? (
+        <output
+          data-testid={`dispute-outcome-${outcome}`}
+          className={cn(
+            'flex items-center gap-4 rounded-lg border-l-4 p-4 shadow-sm ring-1',
+            outcome === 'won'
+              ? 'border-emerald-500 bg-emerald-500/15 ring-emerald-500/30'
+              : 'border-red-500 bg-red-500/15 ring-red-500/30',
+          )}
+        >
+          <span
+            aria-hidden="true"
+            className={cn(
+              'flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white',
+              outcome === 'won' ? 'bg-emerald-500' : 'bg-red-500',
+            )}
+          >
+            {outcome === 'won' ? (
+              <CircleCheck className="h-6 w-6" />
+            ) : (
+              <CircleX className="h-6 w-6" />
+            )}
+          </span>
+          <span className="space-y-0.5">
+            <strong
+              className={cn(
+                'block text-base font-bold',
+                outcome === 'won' ? 'text-emerald-300' : 'text-red-300',
+              )}
+            >
+              {t(outcome === 'won' ? 'outcome_won_title' : 'outcome_lost_title')}
+            </strong>
+            <span className="block text-sm text-text-primary">
+              {t(outcome === 'won' ? 'outcome_won_body' : 'outcome_lost_body')}
+            </span>
+          </span>
+        </output>
+      ) : null}
       {thread.status === 'admin_reviewing' || thread.status === 'open' ? (
         <output
           data-testid="dispute-admin-reviewing"

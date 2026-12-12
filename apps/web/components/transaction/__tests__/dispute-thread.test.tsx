@@ -288,6 +288,36 @@ describe('aviso de revisión por un admin', () => {
   });
 });
 
+describe('resultado de la disputa según quién mira', () => {
+  it('en verde para el ganador', () => {
+    render(
+      <DisputeThread
+        thread={makeThread({ status: 'resolved_buyer', can_post: false, viewer_role: 'buyer' })}
+      />,
+    );
+    expect(screen.getByTestId('dispute-outcome-won')).toHaveTextContent('a tu favor');
+  });
+
+  it('en rojo para el perdedor', () => {
+    render(
+      <DisputeThread
+        thread={makeThread({ status: 'resolved_buyer', can_post: false, viewer_role: 'seller' })}
+      />,
+    );
+    expect(screen.getByTestId('dispute-outcome-lost')).toHaveTextContent('en tu contra');
+  });
+
+  it('sin resultado destacado para el admin', () => {
+    render(
+      <DisputeThread
+        thread={makeThread({ status: 'resolved_seller', can_post: false, viewer_role: 'admin' })}
+      />,
+    );
+    expect(screen.queryByTestId('dispute-outcome-won')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('dispute-outcome-lost')).not.toBeInTheDocument();
+  });
+});
+
 function png(name: string, size?: number) {
   const file = new File(['png-bytes'], name, { type: 'image/png' });
   if (size !== undefined) Object.defineProperty(file, 'size', { value: size });
