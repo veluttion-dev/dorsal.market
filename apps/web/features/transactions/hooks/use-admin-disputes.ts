@@ -1,7 +1,11 @@
 'use client';
 import { useApi } from '@/lib/api-client';
 import { ForbiddenError, NotFoundError } from '@dorsal/api-client';
-import type { DisputeListFilter, ResolveDisputeInput } from '@dorsal/schemas';
+import type {
+  DisputeListFilter,
+  PostDisputeMessageInput,
+  ResolveDisputeInput,
+} from '@dorsal/schemas';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 
@@ -56,7 +60,7 @@ export function usePostAdminDisputeMessage(disputeId: string) {
   const api = useApi();
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (input: { body: string }) =>
+    mutationFn: (input: PostDisputeMessageInput) =>
       api.transactions.postAdminDisputeMessage(disputeId, input),
     onSuccess: () => {
       // El primer mensaje del admin pasa la disputa a «en revisión»: cambia también el listado.
@@ -64,6 +68,15 @@ export function usePostAdminDisputeMessage(disputeId: string) {
       void qc.invalidateQueries({ queryKey: ['transactions', 'dispute-thread'] });
       void qc.invalidateQueries({ queryKey: ['transactions', 'my-disputes'] });
     },
+  });
+}
+
+/** Sube una imagen para el próximo mensaje del administrador y devuelve su clave. */
+export function useUploadAdminDisputeImage(disputeId: string) {
+  const api = useApi();
+  return useMutation({
+    mutationFn: async (file: File) =>
+      (await api.transactions.uploadAdminDisputeImage(disputeId, file)).image_key,
   });
 }
 

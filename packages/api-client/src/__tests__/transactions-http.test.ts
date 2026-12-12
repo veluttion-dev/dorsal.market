@@ -515,9 +515,79 @@ describe('TransactionsHttpAdapter dispute thread, messages and admin (backend co
     const message = await adapter.postDisputeMessage(TX_ID, { body: '  Hice el cambio  ' });
 
     expect(post).toHaveBeenCalledWith(`api/v1/transactions/${TX_ID}/dispute/messages`, {
-      body: { body: 'Hice el cambio' },
+      body: { body: 'Hice el cambio', image_keys: [] },
     });
     expect(message.created_at).toBe('2026-12-04T12:00:00.123456Z');
+    expect(message.images).toEqual([]);
+  });
+
+  it('posts a message with only images and parses the returned images', async () => {
+    const images = [{ key: 'disputes/k1', url: 'https://s3.example.com/disputes/k1.png?sig=1' }];
+    const post = vi.fn(async (_path: string, _opts?: HttpRequest) => ({
+      ...backendMessage,
+      body: '',
+      images,
+    }));
+    const adapter = new TransactionsHttpAdapter(createHttpStub({ post }));
+
+    const message = await adapter.postDisputeMessage(TX_ID, {
+      body: '   ',
+      image_keys: ['disputes/k1'],
+    });
+
+    expect(post).toHaveBeenCalledWith(`api/v1/transactions/${TX_ID}/dispute/messages`, {
+      body: { body: '', image_keys: ['disputes/k1'] },
+    });
+    expect(message.images).toEqual(images);
+  });
+
+  it('rejects more than 3 image keys before calling the backend', async () => {
+    const post = vi.fn();
+    const adapter = new TransactionsHttpAdapter(createHttpStub({ post }));
+
+    await expect(
+      adapter.postDisputeMessage(TX_ID, { body: 'Hola', image_keys: ['a', 'b', 'c', 'd'] }),
+    ).rejects.toThrow();
+    expect(post).not.toHaveBeenCalled();
+  });
+
+  it('uploads a participant image as multipart `file` without forcing Content-Type', async () => {
+    const post = vi.fn(async (_path: string, _opts?: HttpRequest) => ({
+      image_key: 'disputes/99999999/aaa.png',
+    }));
+    const adapter = new TransactionsHttpAdapter(createHttpStub({ post }));
+    const file = new File(['png'], 'captura.png', { type: 'image/png' });
+
+    const result = await adapter.uploadDisputeImage(TX_ID, file);
+
+    expect(result).toEqual({ image_key: 'disputes/99999999/aaa.png' });
+    const [path, opts] = post.mock.calls[0] ?? [];
+    expect(path).toBe(`api/v1/transactions/${TX_ID}/dispute/images`);
+    expect(opts?.body).toBeInstanceOf(FormData);
+    expect((opts?.body as FormData).get('file')).toBe(file);
+    expect(opts?.headers).toBeUndefined();
+  });
+
+  it('uploads an admin image by dispute id', async () => {
+    const post = vi.fn(async (_path: string, _opts?: HttpRequest) => ({ image_key: 'k-admin' }));
+    const adapter = new TransactionsHttpAdapter(createHttpStub({ post }));
+    const file = new File(['gif'], 'prueba.gif', { type: 'image/gif' });
+
+    const result = await adapter.uploadAdminDisputeImage(DISPUTE_ID, file);
+
+    expect(result.image_key).toBe('k-admin');
+    const [path, opts] = post.mock.calls[0] ?? [];
+    expect(path).toBe(`api/v1/admin/disputes/${DISPUTE_ID}/images`);
+    expect((opts?.body as FormData).get('file')).toBe(file);
+  });
+
+  it('rejects an upload response without image_key', async () => {
+    const post = vi.fn(async () => ({ key: 'x' }));
+    const adapter = new TransactionsHttpAdapter(createHttpStub({ post }));
+
+    await expect(
+      adapter.uploadDisputeImage(TX_ID, new File(['x'], 'x.png', { type: 'image/png' })),
+    ).rejects.toThrow();
   });
 
   it('rejects an empty or too long message before calling the backend', async () => {
@@ -605,7 +675,7 @@ describe('TransactionsHttpAdapter dispute thread, messages and admin (backend co
     });
 
     expect(post).toHaveBeenCalledWith(`api/v1/admin/disputes/${DISPUTE_ID}/messages`, {
-      body: { body: 'Necesito la captura del email de la organización' },
+      body: { body: 'Necesito la captura del email de la organización', image_keys: [] },
     });
     expect(message.author_role).toBe('admin');
   });

@@ -20,6 +20,7 @@ const mocks = vi.hoisted(() => ({
   thread: {} as unknown,
   threadCalls: [] as Array<{ transactionId: unknown; options: unknown }>,
   postMutateAsync: vi.fn(),
+  uploadMutateAsync: vi.fn(),
   postPending: false,
   toastSuccess: vi.fn(),
 }));
@@ -57,6 +58,7 @@ vi.mock('@/features/transactions/hooks/use-dispute-thread', () => ({
     mutateAsync: mocks.postMutateAsync,
     isPending: mocks.postPending,
   }),
+  useUploadDisputeImage: () => ({ mutateAsync: mocks.uploadMutateAsync, isPending: false }),
 }));
 
 vi.mock('@/components/transaction/confirm-action.client', () => ({
@@ -169,6 +171,7 @@ describe('TransactionTrackingPage', () => {
     mocks.thread = { isError: false, error: null, data: undefined };
     mocks.threadCalls = [];
     mocks.postMutateAsync.mockReset();
+    mocks.uploadMutateAsync.mockReset();
     mocks.postPending = false;
     mocks.toastSuccess.mockReset();
   });
@@ -313,8 +316,39 @@ describe('TransactionTrackingPage', () => {
     await user.type(screen.getByLabelText('Tu respuesta'), 'Hice el cambio el lunes');
     await user.click(screen.getByRole('button', { name: 'Enviar mensaje' }));
 
-    expect(mocks.postMutateAsync).toHaveBeenCalledWith({ body: 'Hice el cambio el lunes' });
+    expect(mocks.postMutateAsync).toHaveBeenCalledWith({
+      body: 'Hice el cambio el lunes',
+      image_keys: [],
+    });
     await waitFor(() => expect(mocks.toastSuccess).toHaveBeenCalledWith('Mensaje enviado'));
+  });
+
+  it('uploads attached images through the transaction and posts text with their keys', async () => {
+    const createObjectURL = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:captura');
+    const revokeObjectURL = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+    mocks.buyer = loaded(buyerTx('IN_DISPUTE'));
+    mocks.seller = failed;
+    mocks.thread = loaded(thread());
+    mocks.uploadMutateAsync.mockResolvedValueOnce('disputes/k1');
+    mocks.postMutateAsync.mockResolvedValueOnce({});
+    const user = userEvent.setup();
+    renderPage();
+    const file = new File(['png'], 'captura.png', { type: 'image/png' });
+
+    await user.type(screen.getByLabelText('Tu respuesta'), 'Adjunto la captura');
+    await user.upload(screen.getByLabelText('Seleccionar imágenes para adjuntar'), file);
+    await user.click(screen.getByRole('button', { name: 'Enviar mensaje' }));
+
+    await waitFor(() =>
+      expect(mocks.postMutateAsync).toHaveBeenCalledWith({
+        body: 'Adjunto la captura',
+        image_keys: ['disputes/k1'],
+      }),
+    );
+    expect(mocks.uploadMutateAsync).toHaveBeenCalledWith(file);
+    await waitFor(() => expect(mocks.toastSuccess).toHaveBeenCalledWith('Mensaje enviado'));
+    createObjectURL.mockRestore();
+    revokeObjectURL.mockRestore();
   });
 
   it('shows the seller problem report only on closed sales', () => {

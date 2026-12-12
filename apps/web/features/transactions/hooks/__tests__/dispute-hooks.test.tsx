@@ -10,8 +10,13 @@ import {
   useAdminDisputes,
   usePostAdminDisputeMessage,
   useResolveDispute,
+  useUploadAdminDisputeImage,
 } from '../use-admin-disputes';
-import { useDisputeThread, usePostDisputeMessage } from '../use-dispute-thread';
+import {
+  useDisputeThread,
+  usePostDisputeMessage,
+  useUploadDisputeImage,
+} from '../use-dispute-thread';
 import { useMyDisputes } from '../use-my-disputes';
 import { useOpenDispute } from '../use-open-dispute';
 
@@ -33,6 +38,8 @@ const mocks = vi.hoisted(() => ({
     getAdminDispute: vi.fn(),
     postAdminDisputeMessage: vi.fn(),
     resolveDispute: vi.fn(),
+    uploadDisputeImage: vi.fn(),
+    uploadAdminDisputeImage: vi.fn(),
   },
 }));
 
@@ -150,10 +157,13 @@ describe('dispute mutations invalidate the right queries', () => {
     const { wrapper, invalidatedKeys } = setup();
 
     const { result } = renderHook(() => usePostDisputeMessage(TX_ID), { wrapper });
-    result.current.mutate({ body: 'Hola' });
+    result.current.mutate({ body: 'Hola', image_keys: ['disputes/k1'] });
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
-    expect(mocks.api.postDisputeMessage).toHaveBeenCalledWith(TX_ID, { body: 'Hola' });
+    expect(mocks.api.postDisputeMessage).toHaveBeenCalledWith(TX_ID, {
+      body: 'Hola',
+      image_keys: ['disputes/k1'],
+    });
     expect(invalidatedKeys()).toEqual([
       ['transactions', 'dispute-thread'],
       ['transactions', 'my-disputes'],
@@ -197,11 +207,12 @@ describe('dispute mutations invalidate the right queries', () => {
     const { wrapper, invalidatedKeys } = setup();
 
     const { result } = renderHook(() => usePostAdminDisputeMessage(DISPUTE_ID), { wrapper });
-    result.current.mutate({ body: 'Necesito más datos' });
+    result.current.mutate({ body: 'Necesito más datos', image_keys: [] });
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     expect(mocks.api.postAdminDisputeMessage).toHaveBeenCalledWith(DISPUTE_ID, {
       body: 'Necesito más datos',
+      image_keys: [],
     });
     expect(invalidatedKeys()).toEqual([
       ['admin', 'disputes'],
@@ -223,6 +234,64 @@ describe('dispute mutations invalidate the right queries', () => {
       notes: 'Reembolso por falta de prueba',
     });
     expect(invalidatedKeys()).toEqual([['admin', 'disputes'], ['transactions']]);
+  });
+});
+
+describe('dispute image uploads', () => {
+  beforeEach(() => {
+    for (const fn of Object.values(mocks.api)) fn.mockReset();
+    signIn(true);
+  });
+
+  const file = new File(['png'], 'captura.png', { type: 'image/png' });
+
+  it('useUploadDisputeImage uploads by transaction, resolves the key and invalidates nothing', async () => {
+    mocks.api.uploadDisputeImage.mockResolvedValueOnce({ image_key: 'disputes/k1' });
+    const { wrapper, invalidatedKeys } = setup();
+
+    const { result } = renderHook(() => useUploadDisputeImage(TX_ID), { wrapper });
+    const key = await result.current.mutateAsync(file);
+
+    expect(key).toBe('disputes/k1');
+    expect(mocks.api.uploadDisputeImage).toHaveBeenCalledWith(TX_ID, file);
+    expect(invalidatedKeys()).toEqual([]);
+  });
+
+  it('useUploadDisputeImage supports parallel uploads with their own keys', async () => {
+    mocks.api.uploadDisputeImage
+      .mockResolvedValueOnce({ image_key: 'disputes/a' })
+      .mockResolvedValueOnce({ image_key: 'disputes/b' });
+    const { wrapper } = setup();
+
+    const { result } = renderHook(() => useUploadDisputeImage(TX_ID), { wrapper });
+    const keys = await Promise.all([
+      result.current.mutateAsync(file),
+      result.current.mutateAsync(new File(['x'], 'otra.png', { type: 'image/png' })),
+    ]);
+
+    expect(keys).toEqual(['disputes/a', 'disputes/b']);
+  });
+
+  it('useUploadDisputeImage rejects with the API error', async () => {
+    const error = new ServerError(503);
+    mocks.api.uploadDisputeImage.mockRejectedValueOnce(error);
+    const { wrapper } = setup();
+
+    const { result } = renderHook(() => useUploadDisputeImage(TX_ID), { wrapper });
+
+    await expect(result.current.mutateAsync(file)).rejects.toBe(error);
+  });
+
+  it('useUploadAdminDisputeImage uploads by dispute id and resolves the key', async () => {
+    mocks.api.uploadAdminDisputeImage.mockResolvedValueOnce({ image_key: 'disputes/admin' });
+    const { wrapper, invalidatedKeys } = setup();
+
+    const { result } = renderHook(() => useUploadAdminDisputeImage(DISPUTE_ID), { wrapper });
+    const key = await result.current.mutateAsync(file);
+
+    expect(key).toBe('disputes/admin');
+    expect(mocks.api.uploadAdminDisputeImage).toHaveBeenCalledWith(DISPUTE_ID, file);
+    expect(invalidatedKeys()).toEqual([]);
   });
 });
 

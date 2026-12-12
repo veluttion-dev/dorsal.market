@@ -18,6 +18,7 @@ const mocks = vi.hoisted(() => ({
   dispute: {} as unknown,
   requested: [] as string[],
   postMutateAsync: vi.fn(),
+  uploadMutateAsync: vi.fn(),
   resolveMutateAsync: vi.fn(),
   resolvePending: false,
   toastSuccess: vi.fn(),
@@ -49,6 +50,7 @@ vi.mock('@/features/transactions/hooks/use-admin-disputes', () => ({
     return mocks.dispute;
   },
   usePostAdminDisputeMessage: () => ({ mutateAsync: mocks.postMutateAsync, isPending: false }),
+  useUploadAdminDisputeImage: () => ({ mutateAsync: mocks.uploadMutateAsync, isPending: false }),
   useResolveDispute: () => ({
     mutateAsync: mocks.resolveMutateAsync,
     isPending: mocks.resolvePending,
@@ -111,6 +113,7 @@ describe('AdminDisputePage', () => {
     mocks.dispute = loaded(makeThread());
     mocks.requested = [];
     mocks.postMutateAsync.mockReset();
+    mocks.uploadMutateAsync.mockReset();
     mocks.resolveMutateAsync.mockReset();
     mocks.resolvePending = false;
     mocks.toastSuccess.mockReset();
@@ -241,7 +244,34 @@ describe('AdminDisputePage', () => {
     await user.type(screen.getByLabelText('Tu respuesta'), 'Comprador, ¿te llegó el email?');
     await user.click(screen.getByRole('button', { name: 'Enviar mensaje' }));
 
-    expect(mocks.postMutateAsync).toHaveBeenCalledWith({ body: 'Comprador, ¿te llegó el email?' });
+    expect(mocks.postMutateAsync).toHaveBeenCalledWith({
+      body: 'Comprador, ¿te llegó el email?',
+      image_keys: [],
+    });
+    expect(mocks.uploadMutateAsync).not.toHaveBeenCalled();
+  });
+
+  it('lets the admin attach an image: uploads it by dispute and posts its key', async () => {
+    const createObjectURL = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:ampliada');
+    const revokeObjectURL = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+    mocks.uploadMutateAsync.mockResolvedValueOnce('disputes/admin-k1');
+    mocks.postMutateAsync.mockResolvedValueOnce({});
+    const user = userEvent.setup();
+    renderPage();
+    const file = new File(['png'], 'ampliada.png', { type: 'image/png' });
+
+    await user.upload(screen.getByLabelText('Seleccionar imágenes para adjuntar'), file);
+    await user.click(screen.getByRole('button', { name: 'Enviar mensaje' }));
+
+    await waitFor(() =>
+      expect(mocks.postMutateAsync).toHaveBeenCalledWith({
+        body: '',
+        image_keys: ['disputes/admin-k1'],
+      }),
+    );
+    expect(mocks.uploadMutateAsync).toHaveBeenCalledWith(file);
+    createObjectURL.mockRestore();
+    revokeObjectURL.mockRestore();
   });
 
   it('opens a confirmation with notes before refunding the buyer', async () => {

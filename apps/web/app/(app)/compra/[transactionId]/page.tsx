@@ -9,6 +9,7 @@ import { useBuyerTransaction } from '@/features/transactions/hooks/use-buyer-tra
 import {
   useDisputeThread,
   usePostDisputeMessage,
+  useUploadDisputeImage,
 } from '@/features/transactions/hooks/use-dispute-thread';
 import { useSellerTransaction } from '@/features/transactions/hooks/use-seller-transaction';
 import { getTransactionErrorMessage } from '@/features/transactions/lib/errors';
@@ -82,6 +83,7 @@ function TransactionDispute({
   const t = useTranslations('dispute_thread');
   const thread = useDisputeThread(transactionId, { enabled: DISPUTE_STATUSES.includes(status) });
   const post = usePostDisputeMessage(transactionId);
+  const upload = useUploadDisputeImage(transactionId);
   const loaded = Boolean(thread.data);
 
   // El hilo llega después del primer render: el navegador no puede saltar solo al ancla
@@ -127,10 +129,11 @@ function TransactionDispute({
       title={t('view')}
       isPosting={post.isPending}
       {...(viewerId ? { viewerId } : {})}
-      onPost={async (body) => {
-        await post.mutateAsync({ body });
+      onPost={async (input) => {
+        await post.mutateAsync(input);
         toast.success(t('sent_toast'));
       }}
+      onUploadImage={(file) => upload.mutateAsync(file)}
     />
   );
 }

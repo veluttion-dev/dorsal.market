@@ -2,6 +2,7 @@ import {
   AdminDisputePage,
   BuyerTransactionDetail,
   Dispute,
+  DisputeImageUpload,
   type DisputeListFilter,
   DisputeMessage,
   DisputeThread,
@@ -58,6 +59,13 @@ function normalizeDisputeDates<T extends { created_at: string; resolved_at: stri
     created_at: normalizeUtcDateTime(item.created_at),
     resolved_at: normalizeOptionalUtcDateTime(item.resolved_at),
   };
+}
+
+// Multipart con el campo `file`; el cliente HTTP deja que el navegador fije el boundary.
+function disputeImageForm(file: File) {
+  const fd = new FormData();
+  fd.append('file', file);
+  return fd;
 }
 
 export class TransactionsHttpAdapter implements TransactionsPort {
@@ -169,6 +177,14 @@ export class TransactionsHttpAdapter implements TransactionsPort {
     );
   }
 
+  async uploadDisputeImage(transactionId: string, file: File) {
+    return DisputeImageUpload.parse(
+      await this.http.post(`api/v1/transactions/${transactionId}/dispute/images`, {
+        body: disputeImageForm(file),
+      }),
+    );
+  }
+
   async listMyDisputes(query?: { page?: number; page_size?: number }) {
     const page = MyDisputePage.parse(
       await this.http.get('api/v1/me/disputes', { query: query ?? {} }),
@@ -200,6 +216,14 @@ export class TransactionsHttpAdapter implements TransactionsPort {
           body: PostDisputeMessageInput.parse(input),
         }),
       ),
+    );
+  }
+
+  async uploadAdminDisputeImage(disputeId: string, file: File) {
+    return DisputeImageUpload.parse(
+      await this.http.post(`api/v1/admin/disputes/${disputeId}/images`, {
+        body: disputeImageForm(file),
+      }),
     );
   }
 

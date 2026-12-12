@@ -14,6 +14,7 @@ import {
   useAdminDispute,
   usePostAdminDisputeMessage,
   useResolveDispute,
+  useUploadAdminDisputeImage,
 } from '@/features/transactions/hooks/use-admin-disputes';
 import { getTransactionErrorMessage } from '@/features/transactions/lib/errors';
 import { STATUS_LABEL, formatEventDate } from '@/features/transactions/lib/labels';
@@ -280,6 +281,7 @@ function AdminDisputeDetail({
 }: { disputeId: string; viewerId: string | undefined }) {
   const dispute = useAdminDispute(disputeId);
   const postMessage = usePostAdminDisputeMessage(disputeId);
+  const uploadImage = useUploadAdminDisputeImage(disputeId);
   const thread = dispute.data;
 
   // `isPending` también cubre la espera de la sesión (consulta aún deshabilitada).
@@ -313,7 +315,8 @@ function AdminDisputeDetail({
       <SellerProof proofUrl={thread.transaction.transfer_proof_url} />
       <DisputeThread
         thread={thread}
-        onPost={(body) => postMessage.mutateAsync({ body })}
+        onPost={(input) => postMessage.mutateAsync(input)}
+        onUploadImage={(file) => uploadImage.mutateAsync(file)}
         isPosting={postMessage.isPending}
         {...(viewerId ? { viewerId } : {})}
         title="Conversación con las partes"

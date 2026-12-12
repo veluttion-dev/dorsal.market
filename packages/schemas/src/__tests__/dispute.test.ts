@@ -1,8 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
   AdminDisputePage,
+  DISPUTE_IMAGE_MAX,
+  DISPUTE_IMAGE_MAX_BYTES,
+  DISPUTE_IMAGE_TYPES,
   DISPUTE_MESSAGE_MAX,
+  DisputeImageUpload,
   DisputeListFilter,
+  DisputeMessage,
   DisputeThread,
   MyDisputePage,
   OpenDisputeInput,
@@ -99,6 +104,34 @@ describe('DisputeThread', () => {
     ['missing can_post', { can_post: undefined }],
   ])('rejects %s', (_label, override) => {
     expect(DisputeThread.safeParse({ ...backendThread, ...override }).success).toBe(false);
+  });
+
+  it('defaults images to [] for messages from older responses', () => {
+    const parsed = DisputeThread.parse(backendThread);
+
+    expect(parsed.messages.map((m) => m.images)).toEqual([[], []]);
+  });
+
+  it('parses the images of a message as {key, url}', () => {
+    const [first] = backendThread.messages;
+    const images = [
+      { key: 'disputes/99999999/aaa.png', url: 'https://s3.example.com/disputes/aaa.png?sig=1' },
+      { key: 'disputes/99999999/bbb.webp', url: 'http://localhost:8000/media/bbb.webp' },
+    ];
+
+    const parsed = DisputeMessage.parse({ ...first, body: '', images });
+
+    expect(parsed.images).toEqual(images);
+    expect(parsed.body).toBe('');
+  });
+
+  it.each([
+    ['image without url', [{ key: 'k' }]],
+    ['image without key', [{ url: 'https://x/y.png' }]],
+    ['images not an array', 'k1'],
+  ])('rejects a message with an %s', (_label, images) => {
+    const [first] = backendThread.messages;
+    expect(DisputeMessage.safeParse({ ...first, images }).success).toBe(false);
   });
 
   it('rejects a message with an unknown author role', () => {
@@ -219,6 +252,30 @@ describe('AdminDisputePage', () => {
   });
 });
 
+describe('dispute image constants', () => {
+  it('match the backend upload contract', () => {
+    expect(DISPUTE_IMAGE_MAX).toBe(3);
+    expect(DISPUTE_IMAGE_MAX_BYTES).toBe(3 * 1024 * 1024);
+    expect(DISPUTE_IMAGE_TYPES).toEqual(['image/png', 'image/jpeg', 'image/webp', 'image/gif']);
+  });
+});
+
+describe('DisputeImageUpload', () => {
+  it('parses the 201 response of the upload', () => {
+    expect(DisputeImageUpload.parse({ image_key: 'disputes/9999/abc.png' })).toEqual({
+      image_key: 'disputes/9999/abc.png',
+    });
+  });
+
+  it.each([
+    ['missing key', {}],
+    ['empty key', { image_key: '' }],
+    ['non string key', { image_key: 7 }],
+  ])('rejects a response with %s', (_label, response) => {
+    expect(DisputeImageUpload.safeParse(response).success).toBe(false);
+  });
+});
+
 describe('PostDisputeMessageInput', () => {
   it.each([
     ['empty', '', false],
@@ -226,19 +283,58 @@ describe('PostDisputeMessageInput', () => {
     ['1 char', 'a', true],
     ['2000 chars', 'a'.repeat(DISPUTE_MESSAGE_MAX), true],
     ['2001 chars', 'a'.repeat(DISPUTE_MESSAGE_MAX + 1), false],
-  ])('validates a body with %s', (_label, body, ok) => {
+  ])('validates a body with %s and no images', (_label, body, ok) => {
     expect(PostDisputeMessageInput.safeParse({ body }).success).toBe(ok);
   });
 
-  it('trims the body', () => {
-    expect(PostDisputeMessageInput.parse({ body: '  Hola  ' }).body).toBe('Hola');
+  it('trims the body and defaults image_keys to []', () => {
+    expect(PostDisputeMessageInput.parse({ body: '  Hola  ' })).toEqual({
+      body: 'Hola',
+      image_keys: [],
+    });
+  });
+
+  it.each([
+    ['empty body', ''],
+    ['blank body', '   '],
+  ])('accepts an %s when there is at least one image', (_label, body) => {
+    expect(PostDisputeMessageInput.parse({ body, image_keys: ['disputes/k1'] })).toEqual({
+      body: '',
+      image_keys: ['disputes/k1'],
+    });
+  });
+
+  it('accepts text with up to 3 images and rejects 4', () => {
+    const keys = ['k1', 'k2', 'k3', 'k4'];
+    expect(
+      PostDisputeMessageInput.safeParse({ body: 'Mira', image_keys: keys.slice(0, 3) }).success,
+    ).toBe(true);
+    const tooMany = PostDisputeMessageInput.safeParse({ body: 'Mira', image_keys: keys });
+    expect(tooMany.success || tooMany.error.issues[0]?.message).toBe(
+      'Puedes adjuntar como máximo 3 imágenes',
+    );
+  });
+
+  it('rejects an empty image key', () => {
+    expect(PostDisputeMessageInput.safeParse({ body: 'Hola', image_keys: [''] }).success).toBe(
+      false,
+    );
+  });
+
+  it('still limits the body to 2000 characters with images', () => {
+    expect(
+      PostDisputeMessageInput.safeParse({ body: 'a'.repeat(2001), image_keys: ['k1'] }).success,
+    ).toBe(false);
   });
 
   it('gives Spanish messages', () => {
-    const empty = PostDisputeMessageInput.safeParse({ body: '' });
+    const empty = PostDisputeMessageInput.safeParse({ body: '', image_keys: [] });
     const long = PostDisputeMessageInput.safeParse({ body: 'a'.repeat(2001) });
 
-    expect(empty.success || empty.error.issues[0]?.message).toBe('Escribe un mensaje');
+    expect(empty.success || empty.error.issues[0]?.message).toBe(
+      'Escribe un mensaje o adjunta una imagen',
+    );
+    expect(empty.success || empty.error.issues[0]?.path).toEqual(['body']);
     expect(long.success || long.error.issues[0]?.message).toBe(
       'El mensaje admite como máximo 2000 caracteres',
     );

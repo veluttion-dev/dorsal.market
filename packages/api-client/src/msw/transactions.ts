@@ -1,3 +1,9 @@
+import {
+  DISPUTE_IMAGE_MAX,
+  DISPUTE_IMAGE_MAX_BYTES,
+  DISPUTE_IMAGE_TYPES,
+  DISPUTE_MESSAGE_MAX,
+} from '@dorsal/schemas';
 import type {
   AdminDisputeSummary,
   BuyerTransactionDetail,
@@ -179,6 +185,43 @@ const OPEN_DISPUTE_STATUSES: readonly DisputeStatus[] = ['open', 'admin_reviewin
 const DISPUTE_CLOSED_DETAIL = 'La disputa está cerrada y no admite mensajes';
 const PARTICIPANT_ONLY_DETAIL = 'Solo el comprador o el vendedor pueden acceder a la disputa';
 
+// Imágenes subidas para el chat (clave → disputa y URL). En el mock la URL es un `data:`
+// para que el navegador la pinte sin servidor de ficheros.
+type MockDisputeImage = { disputeId: string; url: string };
+const disputeImages = new Map<string, MockDisputeImage>();
+
+async function toDataUrl(file: File) {
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  }
+  return `data:${file.type};base64,${btoa(binary)}`;
+}
+
+async function uploadDisputeImage(dispute: MockDispute, request: Request) {
+  if (!OPEN_DISPUTE_STATUSES.includes(dispute.status)) {
+    return HttpResponse.json({ detail: DISPUTE_CLOSED_DETAIL }, { status: 409 });
+  }
+  const form = await request.formData().catch(() => null);
+  const file = form?.get('file');
+  if (!(file instanceof File)) {
+    return HttpResponse.json({ detail: 'Falta la imagen en el campo file' }, { status: 422 });
+  }
+  if (!(DISPUTE_IMAGE_TYPES as readonly string[]).includes(file.type)) {
+    return HttpResponse.json(
+      { detail: 'Formato de imagen no admitido: usa PNG, JPEG, WEBP o GIF' },
+      { status: 415 },
+    );
+  }
+  if (file.size > DISPUTE_IMAGE_MAX_BYTES) {
+    return HttpResponse.json({ detail: 'La imagen supera el máximo de 3 MB' }, { status: 413 });
+  }
+  const imageKey = `disputes/${dispute.dispute_id}/${crypto.randomUUID()}`;
+  disputeImages.set(imageKey, { disputeId: dispute.dispute_id, url: await toDataUrl(file) });
+  return HttpResponse.json({ image_key: imageKey }, { status: 201 });
+}
+
 function disputeById(disputeId: string) {
   return [...disputes.values()].find((dispute) => dispute.dispute_id === disputeId);
 }
@@ -224,21 +267,41 @@ function toDisputeThread(
   };
 }
 
+function invalidMessage(detail: string) {
+  return HttpResponse.json({ detail }, { status: 422 });
+}
+
 function addDisputeMessage(
   dispute: MockDispute,
   authorId: string,
   authorRole: DisputeMessageAuthorRole,
-  rawBody: unknown,
+  payload: { body?: unknown; image_keys?: unknown },
 ) {
   if (!OPEN_DISPUTE_STATUSES.includes(dispute.status)) {
     return HttpResponse.json({ detail: DISPUTE_CLOSED_DETAIL }, { status: 409 });
   }
-  const text = typeof rawBody === 'string' ? rawBody.trim() : '';
-  if (!text || text.length > 2000) {
-    return HttpResponse.json(
-      { detail: 'El mensaje debe tener entre 1 y 2000 caracteres' },
-      { status: 422 },
-    );
+  const text = typeof payload.body === 'string' ? payload.body.trim() : '';
+  if (text.length > DISPUTE_MESSAGE_MAX) {
+    return invalidMessage(`El mensaje admite como máximo ${DISPUTE_MESSAGE_MAX} caracteres`);
+  }
+  const rawKeys = payload.image_keys ?? [];
+  if (!Array.isArray(rawKeys) || rawKeys.some((key) => typeof key !== 'string')) {
+    return invalidMessage('image_keys debe ser una lista de claves');
+  }
+  const keys = rawKeys as string[];
+  if (keys.length > DISPUTE_IMAGE_MAX) {
+    return invalidMessage(`Puedes adjuntar como máximo ${DISPUTE_IMAGE_MAX} imágenes`);
+  }
+  if (!text && keys.length === 0) {
+    return invalidMessage('Escribe un mensaje o adjunta una imagen');
+  }
+  const images: DisputeMessage['images'] = [];
+  for (const key of keys) {
+    const image = disputeImages.get(key);
+    if (!image || image.disputeId !== dispute.dispute_id) {
+      return invalidMessage('Alguna imagen no existe o no pertenece a esta disputa');
+    }
+    images.push({ key, url: image.url });
   }
   const message: DisputeMessage = {
     id: crypto.randomUUID(),
@@ -247,6 +310,7 @@ function addDisputeMessage(
     author_name: authorRole === 'admin' ? null : displayName(authorId),
     body: text,
     created_at: new Date().toISOString(),
+    images,
   };
   disputes.set(dispute.transaction_id, {
     ...dispute,
@@ -493,8 +557,22 @@ export const transactionsHandlers = [
     if (!dispute) {
       return HttpResponse.json({ detail: `No dispute for transaction ${id}` }, { status: 404 });
     }
-    const body = (await request.json()) as { body?: unknown };
-    return addDisputeMessage(dispute, userId, role, body.body);
+    const body = (await request.json()) as { body?: unknown; image_keys?: unknown };
+    return addDisputeMessage(dispute, userId, role, body);
+  }),
+
+  http.post(`${BASE}/api/v1/transactions/:id/dispute/images`, async ({ params, request }) => {
+    const id = params.id as string;
+    const tx = mockStore.transactions.get(id);
+    if (!tx) return HttpResponse.json({ detail: 'not found' }, { status: 404 });
+    if (!participantRole(tx, currentUserId(request))) {
+      return HttpResponse.json({ detail: PARTICIPANT_ONLY_DETAIL }, { status: 403 });
+    }
+    const dispute = disputes.get(id);
+    if (!dispute) {
+      return HttpResponse.json({ detail: `No dispute for transaction ${id}` }, { status: 404 });
+    }
+    return uploadDisputeImage(dispute, request);
   }),
 
   http.post(`${BASE}/api/v1/transactions/:id/seller-problem-reports`, async ({ request }) => {
@@ -584,8 +662,16 @@ export const transactionsHandlers = [
     if (!dispute || !mockStore.transactions.has(dispute.transaction_id)) {
       return HttpResponse.json({ detail: 'Dispute not found' }, { status: 404 });
     }
-    const body = (await request.json()) as { body?: unknown };
-    return addDisputeMessage(dispute, currentUserId(request), 'admin', body.body);
+    const body = (await request.json()) as { body?: unknown; image_keys?: unknown };
+    return addDisputeMessage(dispute, currentUserId(request), 'admin', body);
+  }),
+
+  http.post(`${BASE}/api/v1/admin/disputes/:disputeId/images`, async ({ params, request }) => {
+    const dispute = disputeById(params.disputeId as string);
+    if (!dispute || !mockStore.transactions.has(dispute.transaction_id)) {
+      return HttpResponse.json({ detail: 'Dispute not found' }, { status: 404 });
+    }
+    return uploadDisputeImage(dispute, request);
   }),
 
   http.post(`${BASE}/api/v1/admin/disputes/:disputeId/resolve`, async ({ params, request }) => {

@@ -1,7 +1,9 @@
 import {
   AdminDisputePage,
   BuyerTransactionDetail,
+  DISPUTE_IMAGE_MAX_BYTES,
   Dispute,
+  DisputeImageUpload,
   DisputeMessage,
   DisputeThread,
   MyDisputePage,
@@ -422,6 +424,241 @@ describe('MSW disputes: listings', () => {
     expect(asSeller.items.every((item) => item.my_role === 'seller')).toBe(true);
     expect(asSeller.total).toBe(3);
     expect(stranger).toMatchObject({ items: [], total: 0, total_pages: 0 });
+  });
+});
+
+function image(name: string, type = 'image/png') {
+  return new File([new Uint8Array([0x89, 0x50, 0x4e, 0x47])], name, { type });
+}
+
+async function upload(path: string, file: File | null, userId?: string) {
+  const form = new FormData();
+  if (file) form.append('file', file);
+  return fetch(`${BASE}${path}`, {
+    method: 'POST',
+    headers: userId ? { 'x-user-id': userId } : {},
+    body: form,
+  });
+}
+
+async function uploadAsBuyer(txId: string, file: File) {
+  const res = await upload(`/api/v1/transactions/${txId}/dispute/images`, file, BUYER_ID);
+  return DisputeImageUpload.parse(await res.json()).image_key;
+}
+
+describe('MSW disputes: images', () => {
+  it.each([
+    ['PNG', 'image/png'],
+    ['JPEG', 'image/jpeg'],
+    ['WEBP', 'image/webp'],
+    ['GIF', 'image/gif'],
+  ])('uploads a %s image for a participant with 201 {image_key}', async (_label, type) => {
+    const txId = await reserveAsBuyer();
+    await openDispute(txId);
+
+    const res = await upload(
+      `/api/v1/transactions/${txId}/dispute/images`,
+      image('captura', type),
+      BUYER_ID,
+    );
+
+    expect(res.status).toBe(201);
+    expect(DisputeImageUpload.parse(await res.json()).image_key).toMatch(/^disputes\//);
+  });
+
+  it('answers 415 for a non image file and 413 over 3 MB, with Spanish details', async () => {
+    const txId = await reserveAsBuyer();
+    await openDispute(txId);
+    const path = `/api/v1/transactions/${txId}/dispute/images`;
+
+    const pdf = await upload(path, image('justificante.pdf', 'application/pdf'), BUYER_ID);
+    const big = await upload(
+      path,
+      new File([new Uint8Array(DISPUTE_IMAGE_MAX_BYTES + 1)], 'enorme.png', { type: 'image/png' }),
+      BUYER_ID,
+    );
+    const exact = await upload(
+      path,
+      new File([new Uint8Array(DISPUTE_IMAGE_MAX_BYTES)], 'justa.png', { type: 'image/png' }),
+      BUYER_ID,
+    );
+
+    expect(pdf.status).toBe(415);
+    expect(await pdf.json()).toEqual({
+      detail: 'Formato de imagen no admitido: usa PNG, JPEG, WEBP o GIF',
+    });
+    expect(big.status).toBe(413);
+    expect(await big.json()).toEqual({ detail: 'La imagen supera el máximo de 3 MB' });
+    expect(exact.status).toBe(201);
+  });
+
+  it('answers 422 without the file field', async () => {
+    const txId = await reserveAsBuyer();
+    await openDispute(txId);
+
+    const res = await upload(`/api/v1/transactions/${txId}/dispute/images`, null, BUYER_ID);
+
+    expect(res.status).toBe(422);
+  });
+
+  it('answers 403 to a stranger and 404 without dispute', async () => {
+    const txId = await reserveAsBuyer();
+    const path = `/api/v1/transactions/${txId}/dispute/images`;
+
+    const noDispute = await upload(path, image('a.png'), BUYER_ID);
+    await openDispute(txId);
+    const stranger = await upload(path, image('a.png'), STRANGER_ID);
+
+    expect(noDispute.status).toBe(404);
+    expect(stranger.status).toBe(403);
+  });
+
+  it('answers 409 to uploads once the dispute is resolved', async () => {
+    const txId = await reserveAsBuyer();
+    await openDispute(txId);
+    const disputeId = await disputeIdOf(txId);
+    await call(`/api/v1/admin/disputes/${disputeId}/resolve`, {
+      body: { resolution: 'buyer', notes: 'Reembolso por falta de prueba' },
+    });
+
+    const participant = await upload(
+      `/api/v1/transactions/${txId}/dispute/images`,
+      image('a.png'),
+      BUYER_ID,
+    );
+    const admin = await upload(`/api/v1/admin/disputes/${disputeId}/images`, image('a.png'));
+
+    expect(participant.status).toBe(409);
+    expect(await participant.json()).toEqual({
+      detail: 'La disputa está cerrada y no admite mensajes',
+    });
+    expect(admin.status).toBe(409);
+  });
+
+  it('posts a message with only images and returns them in the thread with a displayable url', async () => {
+    const txId = await reserveAsBuyer();
+    await openDispute(txId);
+    const first = await uploadAsBuyer(txId, image('captura.png'));
+    const second = await uploadAsBuyer(txId, image('email.jpg', 'image/jpeg'));
+
+    const res = await call(`/api/v1/transactions/${txId}/dispute/messages`, {
+      userId: BUYER_ID,
+      body: { body: '   ', image_keys: [first, second] },
+    });
+
+    expect(res.status).toBe(201);
+    const message = DisputeMessage.parse(await res.json());
+    expect(message.body).toBe('');
+    expect(message.images.map((img) => img.key)).toEqual([first, second]);
+    expect(message.images[0]?.url).toMatch(/^data:image\/png;base64,/);
+    expect(message.images[1]?.url).toMatch(/^data:image\/jpeg;base64,/);
+    const thread = DisputeThread.parse(
+      await (await call(`/api/v1/transactions/${txId}/dispute`)).json(),
+    );
+    expect(thread.messages[0]?.images).toEqual(message.images);
+  });
+
+  it('returns images: [] for text-only messages', async () => {
+    const txId = await reserveAsBuyer();
+    await openDispute(txId);
+
+    const res = await call(`/api/v1/transactions/${txId}/dispute/messages`, {
+      userId: BUYER_ID,
+      body: { body: 'Solo texto' },
+    });
+
+    expect((await res.json()).images).toEqual([]);
+  });
+
+  it.each([
+    ['no text and no images', { body: '', image_keys: [] }],
+    ['an unknown image key', { body: 'Hola', image_keys: ['disputes/inventada'] }],
+    ['image_keys not a list', { body: 'Hola', image_keys: 'k1' }],
+  ])('answers 422 for a message with %s', async (_label, body) => {
+    const txId = await reserveAsBuyer();
+    await openDispute(txId);
+
+    const res = await call(`/api/v1/transactions/${txId}/dispute/messages`, {
+      userId: BUYER_ID,
+      body,
+    });
+
+    expect(res.status).toBe(422);
+  });
+
+  it('answers 422 for more than 3 images', async () => {
+    const txId = await reserveAsBuyer();
+    await openDispute(txId);
+    const keys = [];
+    for (const name of ['1.png', '2.png', '3.png', '4.png']) {
+      keys.push(await uploadAsBuyer(txId, image(name)));
+    }
+
+    const res = await call(`/api/v1/transactions/${txId}/dispute/messages`, {
+      userId: BUYER_ID,
+      body: { body: 'Muchas capturas', image_keys: keys },
+    });
+
+    expect(res.status).toBe(422);
+    expect(await res.json()).toEqual({ detail: 'Puedes adjuntar como máximo 3 imágenes' });
+  });
+
+  it('rejects an image key uploaded for another dispute', async () => {
+    const txA = await reserveAsBuyer();
+    const txB = await reserveAsBuyer();
+    await openDispute(txA);
+    await openDispute(txB);
+    const fromA = await uploadAsBuyer(txA, image('a.png'));
+
+    const res = await call(`/api/v1/transactions/${txB}/dispute/messages`, {
+      userId: BUYER_ID,
+      body: { body: 'Hola', image_keys: [fromA] },
+    });
+
+    expect(res.status).toBe(422);
+  });
+
+  it('lets the admin upload and post images by dispute id', async () => {
+    const txId = await reserveAsBuyer();
+    await openDispute(txId);
+    const disputeId = await disputeIdOf(txId);
+
+    const uploaded = await upload(
+      `/api/v1/admin/disputes/${disputeId}/images`,
+      image('ampliada.webp', 'image/webp'),
+    );
+    const { image_key } = DisputeImageUpload.parse(await uploaded.json());
+    const res = await call(`/api/v1/admin/disputes/${disputeId}/messages`, {
+      body: { body: 'Os adjunto la captura ampliada', image_keys: [image_key] },
+    });
+
+    expect(uploaded.status).toBe(201);
+    expect(res.status).toBe(201);
+    expect(DisputeMessage.parse(await res.json())).toMatchObject({
+      author_role: 'admin',
+      images: [{ key: image_key }],
+    });
+    const unknown = await upload(
+      '/api/v1/admin/disputes/12121212-1212-4121-8121-121212121212/images',
+      image('a.png'),
+    );
+    expect(unknown.status).toBe(404);
+  });
+
+  it('is consumed by TransactionsHttpAdapter upload + post', async () => {
+    const txId = await reserveAsBuyer();
+    await openDispute(txId);
+    const adapter = new TransactionsHttpAdapter(createHttp({ baseUrl: BASE }));
+
+    const { image_key } = await adapter.uploadDisputeImage(txId, image('captura.gif', 'image/gif'));
+    const posted = await adapter.postDisputeMessage(txId, { body: '', image_keys: [image_key] });
+    const unsupported = await adapter
+      .uploadDisputeImage(txId, image('x.txt', 'text/plain'))
+      .catch((error: unknown) => error);
+
+    expect(posted.images[0]?.key).toBe(image_key);
+    expect(unsupported).toBeInstanceOf(ApiError);
+    expect(unsupported).toMatchObject({ status: 415 });
   });
 });
 

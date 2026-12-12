@@ -2,6 +2,7 @@ import type {
   AdminDisputePage,
   BuyerTransactionDetail,
   Dispute,
+  DisputeImageUpload,
   DisputeListFilter,
   DisputeMessage,
   DisputeThread,
@@ -48,6 +49,8 @@ export interface TransactionsPort {
     transactionId: string,
     input: PostDisputeMessageInput,
   ): Promise<DisputeMessage>;
+  /** Sube una imagen para un mensaje del hilo (participante). Devuelve su clave. */
+  uploadDisputeImage(transactionId: string, file: File): Promise<DisputeImageUpload>;
   listMyDisputes(query?: { page?: number; page_size?: number }): Promise<MyDisputePage>;
 
   listAdminDisputes(query?: {
@@ -60,6 +63,8 @@ export interface TransactionsPort {
     disputeId: string,
     input: PostDisputeMessageInput,
   ): Promise<DisputeMessage>;
+  /** Sube una imagen para un mensaje del hilo (administración). Devuelve su clave. */
+  uploadAdminDisputeImage(disputeId: string, file: File): Promise<DisputeImageUpload>;
   resolveDispute(disputeId: string, input: ResolveDisputeInput): Promise<void>;
 
   createSellerProblemReport(input: {

@@ -195,6 +195,18 @@ export type OpenDisputeInput = z.infer<typeof OpenDisputeInput>;
 export const DisputeMessageAuthorRole = z.enum(['buyer', 'seller', 'admin']);
 export type DisputeMessageAuthorRole = z.infer<typeof DisputeMessageAuthorRole>;
 
+// Imágenes de los mensajes del chat de disputa: se suben antes del mensaje
+// (`POST .../dispute/images`, multipart `file`) y el mensaje las referencia por clave.
+export const DISPUTE_IMAGE_MAX = 3;
+export const DISPUTE_IMAGE_MAX_BYTES = 3 * 1024 * 1024;
+export const DISPUTE_IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'] as const;
+
+export const DisputeImageUpload = z.object({ image_key: z.string().min(1) });
+export type DisputeImageUpload = z.infer<typeof DisputeImageUpload>;
+
+export const DisputeMessageImage = z.object({ key: z.string(), url: z.string() });
+export type DisputeMessageImage = z.infer<typeof DisputeMessageImage>;
+
 export const DisputeMessage = z.object({
   id: Uuid,
   author_id: Uuid,
@@ -202,6 +214,8 @@ export const DisputeMessage = z.object({
   author_name: z.string().nullable(),
   body: z.string(),
   created_at: IsoDateTime,
+  // Las respuestas anteriores a las imágenes no traen el campo.
+  images: z.array(DisputeMessageImage).default([]),
 });
 export type DisputeMessage = z.infer<typeof DisputeMessage>;
 
@@ -278,14 +292,24 @@ export type AdminDisputePage = z.infer<typeof AdminDisputePage>;
 
 export const DISPUTE_MESSAGE_MAX = 2000;
 
-export const PostDisputeMessageInput = z.object({
-  body: z
-    .string()
-    .trim()
-    .min(1, 'Escribe un mensaje')
-    .max(DISPUTE_MESSAGE_MAX, `El mensaje admite como máximo ${DISPUTE_MESSAGE_MAX} caracteres`),
-});
-export type PostDisputeMessageInput = z.infer<typeof PostDisputeMessageInput>;
+// El texto puede ir vacío si el mensaje lleva al menos una imagen.
+export const PostDisputeMessageInput = z
+  .object({
+    body: z
+      .string()
+      .trim()
+      .max(DISPUTE_MESSAGE_MAX, `El mensaje admite como máximo ${DISPUTE_MESSAGE_MAX} caracteres`),
+    image_keys: z
+      .array(z.string().min(1))
+      .max(DISPUTE_IMAGE_MAX, `Puedes adjuntar como máximo ${DISPUTE_IMAGE_MAX} imágenes`)
+      .default([]),
+  })
+  .refine((input) => input.body.length > 0 || input.image_keys.length > 0, {
+    message: 'Escribe un mensaje o adjunta una imagen',
+    path: ['body'],
+  });
+// Tipo de entrada: `image_keys` es opcional (se envía `[]` si falta).
+export type PostDisputeMessageInput = z.input<typeof PostDisputeMessageInput>;
 
 export const DisputeResolution = z.enum(['buyer', 'seller']);
 export type DisputeResolution = z.infer<typeof DisputeResolution>;
