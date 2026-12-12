@@ -274,19 +274,17 @@ describe('aviso de revisión por un admin', () => {
     );
   });
 
-  it('con la disputa abierta avisa de que un admin la revisará en breve', () => {
+  it('con la disputa abierta también indica que un admin la está revisando', () => {
     render(<DisputeThread thread={makeThread({ status: 'open' })} />);
-    expect(screen.queryByTestId('dispute-admin-reviewing')).not.toBeInTheDocument();
-    expect(screen.getByTestId('dispute-waiting-admin')).toHaveTextContent(
-      /esperando a un administrador/i,
+    expect(screen.getByTestId('dispute-admin-reviewing')).toHaveTextContent(
+      'Admin revisando la disputa',
     );
-    expect(screen.getByText(/revisará la disputa en breve/i)).toBeInTheDocument();
+    expect(screen.queryByText(/esperando a un administrador/i)).not.toBeInTheDocument();
   });
 
   it('no muestra ningún aviso si la disputa está resuelta', () => {
     render(<DisputeThread thread={makeThread({ status: 'resolved_buyer', can_post: false })} />);
     expect(screen.queryByTestId('dispute-admin-reviewing')).not.toBeInTheDocument();
-    expect(screen.queryByText(/revisará en breve/i)).not.toBeInTheDocument();
   });
 });
 

@@ -15,7 +15,7 @@ import {
   type DisputeStatus,
   type DisputeThread as DisputeThreadData,
 } from '@dorsal/schemas';
-import { Hourglass, ImagePlus, Send, ShieldCheck, X } from 'lucide-react';
+import { ImagePlus, Send, ShieldCheck, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { type ClipboardEvent, useEffect, useId, useRef, useState } from 'react';
 
@@ -294,7 +294,7 @@ export function DisputeThread({
           {t(`status.${thread.status}`)}
         </span>
       </header>
-      {thread.status === 'admin_reviewing' ? (
+      {thread.status === 'admin_reviewing' || thread.status === 'open' ? (
         <output
           data-testid="dispute-admin-reviewing"
           className="flex items-center gap-4 rounded-lg border-l-4 border-blue-500 bg-blue-500/15 p-4 shadow-sm ring-1 ring-blue-500/30"
@@ -311,25 +311,6 @@ export function DisputeThread({
               {t('admin_reviewing_title')}
             </strong>
             <span className="block text-sm text-text-primary">{t('admin_reviewing_body')}</span>
-          </span>
-        </output>
-      ) : null}
-      {thread.status === 'open' ? (
-        <output
-          data-testid="dispute-waiting-admin"
-          className="flex items-center gap-4 rounded-lg border-l-4 border-amber-500 bg-amber-500/15 p-4 shadow-sm ring-1 ring-amber-500/30"
-        >
-          <span
-            aria-hidden="true"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-amber-500 text-white"
-          >
-            <Hourglass className="h-6 w-6" />
-          </span>
-          <span className="space-y-0.5">
-            <strong className="block text-base font-bold text-amber-300">
-              {t('waiting_admin_title')}
-            </strong>
-            <span className="block text-sm text-text-primary">{t('waiting_admin')}</span>
           </span>
         </output>
       ) : null}
