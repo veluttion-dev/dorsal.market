@@ -37,8 +37,8 @@ jobs:
       - run: pnpm turbo run lint typecheck test build
         env:
           NEXTAUTH_SECRET: ci-secret-ci-secret-ci-secret-ci
-          BACKEND_API_URL: https://jokx7yo285.execute-api.eu-north-1.amazonaws.com
-          NEXT_PUBLIC_BACKEND_API_URL: https://jokx7yo285.execute-api.eu-north-1.amazonaws.com
+          BACKEND_API_URL: http://localhost:8000
+          NEXT_PUBLIC_BACKEND_API_URL: http://localhost:8000
           NEXT_PUBLIC_REAL_API_MODULES: ""
 
   e2e:
