@@ -9,7 +9,7 @@ describe('FeedbackTab', () => {
 
     const tab = screen.getByRole('button', { name: /enviar feedback/i });
 
-    expect(tab).toHaveTextContent('Feedback');
+    expect(tab).toHaveTextContent('¡Ayúdanos a mejorar!');
     expect(tab).toHaveClass('h-11');
   });
 
