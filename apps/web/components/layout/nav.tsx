@@ -3,8 +3,8 @@ import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { NotificationBell } from '../notifications/notification-bell.client';
 import { NavMobile } from './nav-mobile.client';
-import { SignOutButton } from './sign-out-button.client';
 import { ThemeToggle } from './theme-toggle';
+import { type UserAvatarUser, UserMenu } from './user-avatar';
 
 export function Brand() {
   return (
@@ -22,7 +22,7 @@ const NAV_LINK =
 export async function Nav({
   session,
 }: {
-  session?: { user?: { name?: string | null } } | null;
+  session?: { user?: UserAvatarUser } | null;
 }) {
   const t = await getTranslations('nav');
 
@@ -39,12 +39,7 @@ export async function Nav({
           {session?.user ? (
             <div className="flex items-center gap-2">
               <NotificationBell />
-              <Link href="/perfil">
-                <Button variant="secondary" size="sm">
-                  {session.user.name ?? t('profile')}
-                </Button>
-              </Link>
-              <SignOutButton />
+              <UserMenu user={session.user} />
             </div>
           ) : (
             <div className="flex items-center gap-2">

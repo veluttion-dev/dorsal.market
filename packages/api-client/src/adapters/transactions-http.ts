@@ -1,12 +1,20 @@
 import {
+  AdminDisputePage,
   BuyerTransactionDetail,
   Dispute,
+  DisputeImageUpload,
+  type DisputeListFilter,
+  DisputeMessage,
+  DisputeThread,
+  MyDisputePage,
+  PostDisputeMessageInput,
   ProofUploadUrlResponse,
   ReserveListingResponse,
+  ResolveDisputeInput,
   type RunnerDataInput,
   SellerOnboardingResponse,
   type SellerProblemCategory,
-  SellerProblemReport,
+  SellerProblemReportCreated,
   SellerTransactionDetail,
   TransactionListResponse,
 } from '@dorsal/schemas';
@@ -20,6 +28,44 @@ const TransactionActionResponse = z.object({ processed: z.boolean() });
 
 function normalizeUtcDateTime(value: string) {
   return /(?:Z|[+-]\d{2}:\d{2})$/i.test(value) ? value : `${value}Z`;
+}
+
+function normalizeOptionalUtcDateTime(value: string | null) {
+  return value === null ? null : normalizeUtcDateTime(value);
+}
+
+function normalizeDisputeMessage(message: DisputeMessage): DisputeMessage {
+  return { ...message, created_at: normalizeUtcDateTime(message.created_at) };
+}
+
+function normalizeDisputeThread(thread: DisputeThread): DisputeThread {
+  return {
+    ...thread,
+    created_at: normalizeUtcDateTime(thread.created_at),
+    resolved_at: normalizeOptionalUtcDateTime(thread.resolved_at),
+    transaction: {
+      ...thread.transaction,
+      disputed_at: normalizeOptionalUtcDateTime(thread.transaction.disputed_at),
+    },
+    messages: thread.messages.map(normalizeDisputeMessage),
+  };
+}
+
+function normalizeDisputeDates<T extends { created_at: string; resolved_at: string | null }>(
+  item: T,
+): T {
+  return {
+    ...item,
+    created_at: normalizeUtcDateTime(item.created_at),
+    resolved_at: normalizeOptionalUtcDateTime(item.resolved_at),
+  };
+}
+
+// Multipart con el campo `file`; el cliente HTTP deja que el navegador fije el boundary.
+function disputeImageForm(file: File) {
+  const fd = new FormData();
+  fd.append('file', file);
+  return fd;
 }
 
 export class TransactionsHttpAdapter implements TransactionsPort {
@@ -115,6 +161,78 @@ export class TransactionsHttpAdapter implements TransactionsPort {
     );
   }
 
+  async getDisputeThread(transactionId: string) {
+    return normalizeDisputeThread(
+      DisputeThread.parse(await this.http.get(`api/v1/transactions/${transactionId}/dispute`)),
+    );
+  }
+
+  async postDisputeMessage(transactionId: string, input: PostDisputeMessageInput) {
+    return normalizeDisputeMessage(
+      DisputeMessage.parse(
+        await this.http.post(`api/v1/transactions/${transactionId}/dispute/messages`, {
+          body: PostDisputeMessageInput.parse(input),
+        }),
+      ),
+    );
+  }
+
+  async uploadDisputeImage(transactionId: string, file: File) {
+    return DisputeImageUpload.parse(
+      await this.http.post(`api/v1/transactions/${transactionId}/dispute/images`, {
+        body: disputeImageForm(file),
+      }),
+    );
+  }
+
+  async listMyDisputes(query?: { page?: number; page_size?: number }) {
+    const page = MyDisputePage.parse(
+      await this.http.get('api/v1/me/disputes', { query: query ?? {} }),
+    );
+    return { ...page, items: page.items.map(normalizeDisputeDates) };
+  }
+
+  async listAdminDisputes(query?: {
+    status?: DisputeListFilter;
+    page?: number;
+    page_size?: number;
+  }) {
+    const page = AdminDisputePage.parse(
+      await this.http.get('api/v1/admin/disputes', { query: query ?? {} }),
+    );
+    return { ...page, items: page.items.map(normalizeDisputeDates) };
+  }
+
+  async getAdminDispute(disputeId: string) {
+    return normalizeDisputeThread(
+      DisputeThread.parse(await this.http.get(`api/v1/admin/disputes/${disputeId}`)),
+    );
+  }
+
+  async postAdminDisputeMessage(disputeId: string, input: PostDisputeMessageInput) {
+    return normalizeDisputeMessage(
+      DisputeMessage.parse(
+        await this.http.post(`api/v1/admin/disputes/${disputeId}/messages`, {
+          body: PostDisputeMessageInput.parse(input),
+        }),
+      ),
+    );
+  }
+
+  async uploadAdminDisputeImage(disputeId: string, file: File) {
+    return DisputeImageUpload.parse(
+      await this.http.post(`api/v1/admin/disputes/${disputeId}/images`, {
+        body: disputeImageForm(file),
+      }),
+    );
+  }
+
+  async resolveDispute(disputeId: string, input: ResolveDisputeInput) {
+    await this.http.post(`api/v1/admin/disputes/${disputeId}/resolve`, {
+      body: ResolveDisputeInput.parse(input),
+    });
+  }
+
   async createSellerProblemReport(input: {
     transactionId: string;
     category: SellerProblemCategory;
@@ -125,7 +243,7 @@ export class TransactionsHttpAdapter implements TransactionsPort {
     fd.append('category', input.category);
     fd.append('message', input.message);
     for (const file of input.files ?? []) fd.append('files', file);
-    return SellerProblemReport.parse(
+    return SellerProblemReportCreated.parse(
       await this.http.post(`api/v1/transactions/${input.transactionId}/seller-problem-reports`, {
         body: fd,
       }),

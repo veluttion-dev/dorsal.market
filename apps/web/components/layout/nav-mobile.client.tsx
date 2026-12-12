@@ -13,11 +13,12 @@ import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useState } from 'react';
 import { SignOutButton } from './sign-out-button.client';
+import { UserAvatar, type UserAvatarUser, userMenuLinks } from './user-avatar';
 
 export function NavMobile({
   session,
 }: {
-  session: { user?: { name?: string | null } } | null | undefined;
+  session: { user?: UserAvatarUser } | null | undefined;
 }) {
   const t = useTranslations('nav');
   const [open, setOpen] = useState(false);
@@ -65,12 +66,25 @@ export function NavMobile({
                 </Link>
               </SheetClose>
               <SheetClose asChild>
-                <Link href="/perfil">
-                  <Button variant="secondary" className="w-full">
-                    {session.user.name ?? t('profile')}
-                  </Button>
+                <Link
+                  href="/perfil"
+                  className="-mx-2 flex items-center gap-3 rounded-md px-2 py-2 font-medium transition-colors hover:bg-bg-elevated"
+                >
+                  <UserAvatar user={session.user} />
+                  <span className="truncate">{session.user.name ?? t('profile')}</span>
                 </Link>
               </SheetClose>
+              {userMenuLinks(session.user.isAdmin)
+                .filter((link) => link.href !== '/perfil')
+                .map((link) => (
+                  <SheetClose asChild key={link.href}>
+                    <Link href={link.href}>
+                      <Button variant="ghost" className="w-full justify-start">
+                        {link.label}
+                      </Button>
+                    </Link>
+                  </SheetClose>
+                ))}
               <SignOutButton />
             </>
           ) : (

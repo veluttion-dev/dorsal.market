@@ -28,6 +28,7 @@ export async function POST(request: Request) {
     candidate.message = payload.message;
     candidate.contactEmail = payload.contactEmail;
     candidate.pageUrl = payload.pageUrl;
+    candidate.attachments = payload.attachments;
   }
 
   const userAgent = request.headers.get('user-agent');

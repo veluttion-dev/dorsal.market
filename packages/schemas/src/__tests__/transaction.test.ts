@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
   BuyerTransactionDetail,
+  Dispute,
+  DisputeStatus,
   ProofUploadUrlResponse,
   ReserveListingResponse,
   SellerProblemReport,
+  SellerProblemReportCreated,
+  SellerProblemReportStatus,
   SellerTransactionDetail,
   TransactionListResponse,
   TransactionStatus,
@@ -196,5 +200,101 @@ describe('SellerProblemReport', () => {
     });
 
     expect(parsed.category).toBe('race_rejected_transfer');
+  });
+});
+
+describe('SellerProblemReportStatus', () => {
+  it.each(['open', 'in_review', 'resolved'])('accepts %s', (status) => {
+    expect(SellerProblemReportStatus.parse(status)).toBe(status);
+  });
+
+  it('rejects unknown or uppercase statuses', () => {
+    expect(SellerProblemReportStatus.safeParse('OPEN').success).toBe(false);
+    expect(SellerProblemReportStatus.safeParse('closed').success).toBe(false);
+  });
+
+  it('is shared by the full report schema', () => {
+    const base = {
+      id: '88888888-8888-4888-8888-888888888888',
+      transaction_id: '11111111-1111-4111-8111-111111111111',
+      seller_id: '33333333-3333-4333-8333-333333333333',
+      category: 'buyer_data_issue',
+      message: 'El DNI del comprador no coincide',
+      status: 'in_review',
+      resolution_notes: null,
+      created_at: '2026-12-04T09:00:00.000000',
+    };
+
+    expect(SellerProblemReport.parse(base).attachments).toEqual([]);
+    expect(SellerProblemReport.safeParse({ ...base, status: 'closed' }).success).toBe(false);
+  });
+});
+
+describe('SellerProblemReportCreated', () => {
+  it('parses the backend 201 response {report_id, status}', () => {
+    const parsed = SellerProblemReportCreated.parse({
+      report_id: '9c0e1f2a-3b4c-4d5e-8f6a-7b8c9d0e1f2a',
+      status: 'open',
+    });
+
+    expect(parsed).toEqual({ report_id: '9c0e1f2a-3b4c-4d5e-8f6a-7b8c9d0e1f2a', status: 'open' });
+  });
+
+  it('rejects a non-uuid report_id', () => {
+    expect(SellerProblemReportCreated.safeParse({ report_id: 'r-1', status: 'open' }).success).toBe(
+      false,
+    );
+  });
+
+  it('rejects the full report shape the old front expected', () => {
+    expect(
+      SellerProblemReportCreated.safeParse({
+        id: '88888888-8888-4888-8888-888888888888',
+        status: 'open',
+      }).success,
+    ).toBe(false);
+  });
+});
+
+describe('Dispute', () => {
+  const backendDispute = {
+    id: '99999999-9999-4999-8999-999999999999',
+    transaction_id: '11111111-1111-4111-8111-111111111111',
+    opened_by: '22222222-2222-4222-8222-222222222222',
+    reason: 'La transferencia no ha llegado',
+    status: 'open',
+    resolution_notes: null,
+    created_at: '2026-12-04T11:20:00.654321',
+  };
+
+  it.each(['open', 'admin_reviewing', 'resolved_seller', 'resolved_buyer', 'auto_resolved'])(
+    'parses a dispute in status %s',
+    (status) => {
+      expect(Dispute.parse({ ...backendDispute, status }).status).toBe(status);
+    },
+  );
+
+  it('exposes exactly the backend dispute statuses', () => {
+    expect(DisputeStatus.options).toEqual([
+      'open',
+      'admin_reviewing',
+      'resolved_seller',
+      'resolved_buyer',
+      'auto_resolved',
+    ]);
+  });
+
+  it('parses a resolved dispute with notes', () => {
+    const parsed = Dispute.parse({
+      ...backendDispute,
+      status: 'resolved_buyer',
+      resolution_notes: 'Reembolso al comprador',
+    });
+
+    expect(parsed.resolution_notes).toBe('Reembolso al comprador');
+  });
+
+  it.each(['resolved', 'closed', 'OPEN'])('rejects unknown status %s', (status) => {
+    expect(Dispute.safeParse({ ...backendDispute, status }).success).toBe(false);
   });
 });

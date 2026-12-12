@@ -90,7 +90,7 @@ export default async function DorsalDetailPage({ params }: { params: Promise<Par
             <p className="mt-2 text-center text-xs text-text-muted">{t('payment_escrow')}</p>
           </div>
           <Suspense fallback={<SellerCardSkeleton />}>
-            <SellerSection sellerId={d.seller_id} />
+            <SellerSection sellerId={d.seller_id} sellerName={d.seller_name} />
           </Suspense>
           {(d.contact_phone || d.contact_email) && (
             <div className="rounded-lg border border-border bg-bg-card p-5 text-sm">

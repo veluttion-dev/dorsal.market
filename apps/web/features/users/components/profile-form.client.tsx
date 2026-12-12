@@ -11,7 +11,12 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { ApiError } from '@dorsal/api-client';
-import type { PatchUserProfileInput, UserProfile } from '@dorsal/schemas';
+import {
+  PHONE_NUMBER_MESSAGE,
+  PHONE_NUMBER_REGEX,
+  type PatchUserProfileInput,
+  type UserProfile,
+} from '@dorsal/schemas';
 import { FileText, IdCard, Phone, Save } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
@@ -20,12 +25,12 @@ const PLACEHOLDERS: Partial<Record<keyof ProfileFormValues, string>> = {
   first_name: 'Ej: Maria',
   last_name: 'Ej: Garcia Lopez',
   dni: 'Ej: 12345678A',
-  phone_number: 'Ej: 612 345 678',
+  phone_number: '+34 600 123 456',
   postal_code: 'Ej: 28001',
   address: 'Ej: Calle Mayor 12, 3ºB',
   club: 'Ej: Club Atletismo Madrid',
   federation_license: 'Ej: RFEA-123456',
-  emergency_contact: 'Ej: Juan Perez - 612 345 678',
+  emergency_contact: '+34 600 123 456',
   medical_info: 'Ej: alergias, medicacion habitual...',
   additional_info: 'Cualquier informacion que quieras compartir...',
 };
@@ -68,6 +73,7 @@ const TEXT_FIELDS = [
 
 type TextField = (typeof TEXT_FIELDS)[number];
 
+const PHONE_FIELDS = ['phone_number', 'emergency_contact'] as const;
 const DNI_PATTERN = /^\d{8}[A-Za-z]$/;
 const DNI_FORMAT_ERROR = 'El DNI debe tener 8 numeros y una letra';
 const REQUIRED_ERROR: Partial<Record<keyof ProfileFormValues, string>> = {
@@ -195,6 +201,13 @@ function validate(values: ProfileFormValues): Partial<Record<keyof ProfileFormVa
     }
   }
 
+  for (const fieldName of PHONE_FIELDS) {
+    const phone = values[fieldName].trim();
+    if (!errors[fieldName] && phone && !PHONE_NUMBER_REGEX.test(phone)) {
+      errors[fieldName] = PHONE_NUMBER_MESSAGE;
+    }
+  }
+
   return errors;
 }
 
@@ -220,6 +233,7 @@ function field(
         id={id}
         aria-label={label}
         type={type}
+        inputMode={type === 'tel' ? 'tel' : undefined}
         value={values[id]}
         onChange={(event) => setFieldValue(id, event.target.value)}
         onBlur={() => validateField(id)}
@@ -419,7 +433,7 @@ export function ProfileForm({
             setFieldValue,
             validateField,
             fieldErrors,
-            'text',
+            'tel',
             'optional',
           )}
           {field(
@@ -449,7 +463,7 @@ export function ProfileForm({
             setFieldValue,
             validateField,
             fieldErrors,
-            'text',
+            'tel',
             'optional',
           )}
         </div>

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { IsoDateTime, Uuid } from './common';
+import { IsoDateTime, Pagination, REVIEW_COMMENT_MAX, Uuid } from './common';
 
 export const Review = z.object({
   id: Uuid,
@@ -12,9 +12,12 @@ export const Review = z.object({
 });
 export type Review = z.infer<typeof Review>;
 
+export const ReviewPage = Pagination.extend({ items: z.array(Review) });
+export type ReviewPage = z.infer<typeof ReviewPage>;
+
 export const CreateReviewInput = z.object({
   transaction_id: Uuid,
   rating: z.number().int().min(1).max(5),
-  comment: z.string().max(500).optional(),
+  comment: z.string().max(REVIEW_COMMENT_MAX).optional(),
 });
 export type CreateReviewInput = z.infer<typeof CreateReviewInput>;

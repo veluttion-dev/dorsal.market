@@ -28,7 +28,7 @@ export function FeedbackTab() {
           ref={tabRef}
           type="button"
           aria-label={t('tab_aria')}
-          className="fixed right-[-34px] top-1/2 z-40 h-11 w-28 -translate-y-1/2 -rotate-90 rounded-t-md bg-coral text-sm font-medium text-white shadow-elevated transition-colors hover:bg-coral-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
+          className="fixed right-[-66px] top-1/2 z-40 h-11 w-44 whitespace-nowrap -translate-y-1/2 -rotate-90 rounded-t-md bg-coral text-sm font-medium text-white shadow-elevated transition-colors hover:bg-coral-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
           onClick={() => setOpen(true)}
         >
           {t('tab_button')}

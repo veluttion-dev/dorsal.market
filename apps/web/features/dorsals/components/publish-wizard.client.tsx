@@ -13,15 +13,21 @@ import {
   savePublishDraft,
 } from '@/features/dorsals/lib/publish-draft-storage';
 import {
+  SPAIN_PROVINCES,
+  formatSpainLocation,
+  getProvinceCities,
+  parseSpainLocation,
+} from '@/features/dorsals/lib/spain-locations';
+import {
   getTransactionErrorMessage,
   isSellerOnboardingRequiredError,
 } from '@/features/transactions/lib/errors';
-import { Distance, PublishDorsalInput, ShirtSize } from '@dorsal/schemas';
+import { Distance, PublishDorsalInput, ShirtSize, todayIsoDate } from '@dorsal/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Camera, CreditCard, MapPin, Phone, Trophy } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import type { z } from 'zod';
@@ -33,9 +39,21 @@ const distances: Distance[] = [...Distance.options];
 const shirtSizes: ShirtSize[] = [...ShirtSize.options];
 const itemKeys = ['chip', 'shirt', 'bag', 'medal', 'refreshments'] as const;
 
+const NON_DIGITS = /\D/g;
+// Mensaje genérico de `IsoDate` (en inglés) que se sustituye por uno en español.
+const ISO_DATE_FORMAT_MESSAGE = 'must be YYYY-MM-DD';
+
 function FieldError({ message }: { message: string | undefined }) {
   if (!message) return null;
   return <p className="text-sm text-red-500">{message}</p>;
+}
+
+function draftLocation(location: unknown): string {
+  return typeof location === 'string' && parseSpainLocation(location) ? location : '';
+}
+
+function raceDateErrorMessage(message: string | undefined): string | undefined {
+  return message === ISO_DATE_FORMAT_MESSAGE ? 'Introduce una fecha válida' : message;
 }
 
 export function PublishWizard({ draftOwnerId }: { draftOwnerId?: string | null } = {}) {
@@ -59,8 +77,15 @@ export function PublishWizard({ draftOwnerId }: { draftOwnerId?: string | null }
       },
       contact: { phone: '', email: '', phone_visible: true, email_visible: true },
       ...persistedDraft,
+      // Un borrador antiguo con ubicación en texto libre no encaja en el selector: se vacía.
+      location: draftLocation(persistedDraft?.location),
     },
   });
+  const [province, setProvince] = useState(
+    () => parseSpainLocation(draftLocation(persistedDraft?.location))?.province ?? '',
+  );
+  const provinceCities = getProvinceCities(province);
+  const bibNumberField = form.register('bib_number');
 
   useEffect(() => {
     const subscription = form.watch((value) => {
@@ -144,22 +169,73 @@ export function PublishWizard({ draftOwnerId }: { draftOwnerId?: string | null }
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="bib_number">{t('label_bib_number')}</Label>
-            <Input id="bib_number" {...form.register('bib_number')} />
+            <Input
+              id="bib_number"
+              inputMode="numeric"
+              pattern="[0-9]*"
+              maxLength={10}
+              autoComplete="off"
+              {...bibNumberField}
+              onChange={(event) => {
+                event.target.value = event.target.value.replace(NON_DIGITS, '');
+                return bibNumberField.onChange(event);
+              }}
+            />
             <FieldError message={form.formState.errors.bib_number?.message} />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="race_date">{t('label_race_date')}</Label>
-            <Input id="race_date" type="date" {...form.register('race_date')} />
-            <FieldError message={form.formState.errors.race_date?.message} />
+            <Input
+              id="race_date"
+              type="date"
+              min={todayIsoDate()}
+              {...form.register('race_date')}
+            />
+            <FieldError message={raceDateErrorMessage(form.formState.errors.race_date?.message)} />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="location">{t('label_location')}</Label>
-            <Input
+            <Label htmlFor="location_province">Provincia</Label>
+            <select
+              id="location_province"
+              value={province}
+              onChange={(event) => {
+                setProvince(event.target.value);
+                form.setValue('location', '', { shouldDirty: true });
+              }}
+              className="w-full rounded-md border border-border bg-bg-elevated px-3 py-2 text-sm"
+            >
+              <option value="">Selecciona una provincia</option>
+              {SPAIN_PROVINCES.map((p) => (
+                <option key={p.name} value={p.name}>
+                  {p.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="location">Ciudad</Label>
+            <select
               id="location"
+              disabled={!province}
               {...form.register('location')}
-              placeholder={t('location_placeholder')}
+              className="w-full rounded-md border border-border bg-bg-elevated px-3 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <option value="">
+                {province ? 'Selecciona una ciudad' : 'Selecciona primero la provincia'}
+              </option>
+              {provinceCities.map((city) => (
+                <option key={city} value={formatSpainLocation(city, province)}>
+                  {city}
+                </option>
+              ))}
+            </select>
+            <FieldError
+              message={
+                form.formState.errors.location
+                  ? 'Selecciona la provincia y la ciudad de la carrera'
+                  : undefined
+              }
             />
-            <FieldError message={form.formState.errors.location?.message} />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="distance">{t('label_distance')}</Label>

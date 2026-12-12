@@ -2,17 +2,14 @@
 import { DisputeDialog } from '@/components/transaction/dispute-dialog.client';
 import { Button } from '@/components/ui/button';
 import { useConfirmTransfer } from '@/features/transactions/hooks/use-confirm-transfer';
+import { getTransactionErrorMessage } from '@/features/transactions/lib/errors';
 import type { TransactionStatus } from '@dorsal/schemas';
 import { CheckCircle2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 
-const DISPUTABLE: TransactionStatus[] = [
-  'PAYMENT_RECEIVED',
-  'TRANSFER_IN_PROGRESS',
-  'TRANSFER_SUBMITTED',
-  'IN_DISPUTE',
-];
+// El back solo admite abrir disputa desde `TRANSFER_SUBMITTED` (409 en cualquier otro estado).
+const DISPUTABLE: TransactionStatus[] = ['TRANSFER_SUBMITTED'];
 
 export function ConfirmAction({
   transactionId,
@@ -26,7 +23,12 @@ export function ConfirmAction({
   const canConfirm = status === 'TRANSFER_SUBMITTED';
 
   async function submit() {
-    await confirm.mutateAsync();
+    try {
+      await confirm.mutateAsync();
+    } catch (error) {
+      toast.error(getTransactionErrorMessage(error));
+      return;
+    }
     toast.success(t('confirmed_toast'));
   }
 

@@ -9,6 +9,11 @@ export function useOpenDispute(id: string) {
     mutationFn: (input: { reason: string }) => api.transactions.openDispute(id, input),
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ['transactions', 'buyer'] });
+      void qc.invalidateQueries({ queryKey: ['transactions', 'seller'] });
+      void qc.invalidateQueries({ queryKey: ['transactions', 'purchases'] });
+      void qc.invalidateQueries({ queryKey: ['transactions', 'sales'] });
+      void qc.invalidateQueries({ queryKey: ['transactions', 'dispute-thread'] });
+      void qc.invalidateQueries({ queryKey: ['transactions', 'my-disputes'] });
     },
   });
 }

@@ -1,7 +1,8 @@
-import { CreateReviewInput, Review } from '@dorsal/schemas';
-import { z } from 'zod';
+import { CreateReviewInput, Review, ReviewPage } from '@dorsal/schemas';
 import type { HttpClient } from '../http';
 import type { ReviewsPort } from '../ports';
+
+const REVIEWS_PAGE_SIZE = 100;
 
 export class ReviewsHttpAdapter implements ReviewsPort {
   constructor(private http: HttpClient) {}
@@ -13,6 +14,12 @@ export class ReviewsHttpAdapter implements ReviewsPort {
   }
 
   async listForUser(userId: string): Promise<Review[]> {
-    return z.array(Review).parse(await this.http.get(`api/v1/users/${userId}/reviews`));
+    const page = ReviewPage.parse(
+      await this.http.get(`api/v1/users/${userId}/reviews`, {
+        query: { page: 1, page_size: REVIEWS_PAGE_SIZE },
+        auth: false,
+      }),
+    );
+    return page.items;
   }
 }

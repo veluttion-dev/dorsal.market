@@ -1,5 +1,13 @@
 import { z } from 'zod';
-import { IsoDate, IsoDateTime, Pagination, Uuid } from './common';
+import {
+  IsoDate,
+  IsoDateTime,
+  Pagination,
+  PhoneNumber,
+  Uuid,
+  blankToNull,
+  todayIsoDate,
+} from './common';
 import { ShirtSize } from './user';
 
 // `distance` modela el tipo de prueba (no solo la distancia). El orden aquí es
@@ -40,7 +48,7 @@ export const PurchaseRequirements = z.object({
 export type PurchaseRequirements = z.infer<typeof PurchaseRequirements>;
 
 export const ContactInfo = z.object({
-  phone: z.preprocess((v) => (v === '' ? null : v), z.string().nullable().optional()),
+  phone: z.preprocess(blankToNull, PhoneNumber.nullable().optional()),
   email: z.preprocess((v) => (v === '' ? null : v), z.string().email().nullable().optional()),
   phone_visible: z.boolean(),
   email_visible: z.boolean(),
@@ -73,6 +81,7 @@ export const DorsalDetail = DorsalSummary.extend({
   contact_email: z.string().email().nullable(),
   sale_reason: z.string().nullable(),
   seller_id: Uuid,
+  seller_name: z.string().nullable().default(null),
   created_at: IsoDateTime,
   updated_at: IsoDateTime,
 });
@@ -89,15 +98,31 @@ const emptyStringToUndefined = (v: unknown) => (v === '' ? undefined : v);
 const emptyStringToNull = (v: unknown) => (v === '' ? null : v);
 const emptyNumberToUndefined = (v: unknown) =>
   v === '' || (typeof v === 'number' && Number.isNaN(v)) ? undefined : v;
+const blankStringToUndefined = (v: unknown) =>
+  typeof v === 'string' && v.trim() === '' ? undefined : v;
+
+// Mismos limites que `PublishDorsalRequest.price_amount` del back (tambien en borradores).
+const MIN_PRICE_EUR = 0.5;
+const MAX_PRICE_EUR = 999_999.99;
+// Mismo patron que `PublishDorsalRequest.bib_number` del back.
+export const BIB_NUMBER_REGEX = /^\d{1,10}$/;
+const hasAtMostTwoDecimals = (v: number) => Math.abs(v * 100 - Math.round(v * 100)) < 1e-6;
 
 export const PublishDorsalInput = z
   .object({
     publish: z.boolean(),
     photo_url: z.string().url(),
-    race_name: z.preprocess(emptyStringToUndefined, z.string().min(1).optional()),
-    bib_number: z.preprocess(emptyStringToUndefined, z.string().min(1).optional()),
+    race_name: z.preprocess(blankStringToUndefined, z.string().trim().min(1).optional()),
+    bib_number: z.preprocess(
+      blankStringToUndefined,
+      z
+        .string()
+        .trim()
+        .regex(BIB_NUMBER_REGEX, 'El dorsal solo admite números (hasta 10 cifras)')
+        .optional(),
+    ),
     race_date: z.preprocess(emptyStringToUndefined, IsoDate.optional()),
-    location: z.preprocess(emptyStringToUndefined, z.string().min(1).optional()),
+    location: z.preprocess(blankStringToUndefined, z.string().trim().min(1).optional()),
     distance: z.preprocess(emptyStringToUndefined, Distance.optional()),
     start_corral: z.preprocess(emptyStringToNull, z.string().nullable().optional()),
     included_items: IncludedItems.optional(),
@@ -107,7 +132,15 @@ export const PublishDorsalInput = z
       requires_emergency_contact: false,
       fixed_shirt_size: null,
     }),
-    price_amount: z.preprocess(emptyNumberToUndefined, z.coerce.number().nonnegative().optional()),
+    price_amount: z.preprocess(
+      emptyNumberToUndefined,
+      z.coerce
+        .number()
+        .min(MIN_PRICE_EUR, 'El precio minimo es 0,50 €')
+        .max(MAX_PRICE_EUR, 'El precio maximo es 999.999,99 €')
+        .refine(hasAtMostTwoDecimals, 'El precio admite como mucho dos decimales')
+        .optional(),
+    ),
     contact: ContactInfo.optional(),
     sale_reason: z.preprocess(emptyStringToNull, z.string().nullable().optional()),
   })
@@ -136,13 +169,28 @@ export const PublishDorsalInput = z
       ['distance', v.distance, 'Selecciona una distancia'],
       ['included_items', v.included_items, 'Indica que incluye el dorsal'],
       ['price_amount', v.price_amount, 'Introduce un precio valido'],
-      ['contact', v.contact, 'Introduce los datos de contacto'],
     ] as const;
 
     for (const [path, value, message] of required) {
       if (value === undefined || value === null || value === '') {
         ctx.addIssue({ code: z.ZodIssueCode.custom, message, path: [path] });
       }
+    }
+
+    if (v.race_date && v.race_date < todayIsoDate()) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'La fecha de la carrera no puede ser anterior a hoy',
+        path: ['race_date'],
+      });
+    }
+
+    if (!v.contact?.phone?.trim() && !v.contact?.email?.trim()) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Introduce un telefono o un email de contacto',
+        path: ['contact', 'phone'],
+      });
     }
   });
 export type PublishDorsalInput = z.infer<typeof PublishDorsalInput>;

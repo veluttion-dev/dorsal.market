@@ -19,6 +19,7 @@ function renderFeedbackHtml(payload: FeedbackPayload) {
     ['Email de contacto', payload.contactEmail ?? 'No indicado'],
     ['URL', payload.pageUrl ?? 'No indicada'],
     ['User-agent', payload.userAgent ?? 'No indicado'],
+    ['Imágenes adjuntas', payload.attachments?.map((a) => a.filename).join(', ') || 'Ninguna'],
     ['Fecha', payload.submittedAt],
     [
       'Usuario',
@@ -50,6 +51,10 @@ export class ResendFeedbackSink implements FeedbackSink {
           subject: '[dorsal.market] Nuevo feedback de usuario',
           html: renderFeedbackHtml(payload),
           reply_to: payload.contactEmail ? [payload.contactEmail] : undefined,
+          attachments: payload.attachments?.map((a) => ({
+            filename: a.filename,
+            content: a.content,
+          })),
         }),
       });
     } catch {

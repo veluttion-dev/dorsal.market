@@ -3,6 +3,9 @@ import createNextIntlPlugin from 'next-intl/plugin';
 
 const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
 const backendApiUrl = (process.env.BACKEND_API_URL ?? 'http://localhost:8000').replace(/\/$/, '');
+const backendUrl = new URL(backendApiUrl);
+const isLocalHttpBackend =
+  backendUrl.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(backendUrl.hostname);
 
 const config: NextConfig = {
   reactStrictMode: true,
@@ -14,7 +17,21 @@ const config: NextConfig = {
     '@dorsal/domain',
   ],
   images: {
-    remotePatterns: [{ protocol: 'https', hostname: '**' }],
+    remotePatterns: [
+      { protocol: 'https', hostname: '**' },
+      ...(isLocalHttpBackend
+        ? [
+            {
+              protocol: 'http' as const,
+              hostname: backendUrl.hostname,
+              port: backendUrl.port,
+              pathname: '/local-dev-photos/**',
+            },
+          ]
+        : []),
+    ],
+    // Local back only: its photos are served from a loopback address, which next/image refuses by default.
+    ...(isLocalHttpBackend ? { dangerouslyAllowLocalIP: true } : {}),
   },
   async headers() {
     return [

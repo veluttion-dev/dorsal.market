@@ -1,12 +1,20 @@
 import type {
+  AdminDisputePage,
   BuyerTransactionDetail,
   Dispute,
+  DisputeImageUpload,
+  DisputeListFilter,
+  DisputeMessage,
+  DisputeThread,
+  MyDisputePage,
+  PostDisputeMessageInput,
   ProofUploadUrlResponse,
   ReserveListingResponse,
+  ResolveDisputeInput,
   RunnerDataInput,
   SellerOnboardingResponse,
   SellerProblemCategory,
-  SellerProblemReport,
+  SellerProblemReportCreated,
   SellerTransactionDetail,
   TransactionListResponse,
 } from '@dorsal/schemas';
@@ -36,12 +44,35 @@ export interface TransactionsPort {
   confirmTransfer(id: string): Promise<{ processed: boolean }>;
   openDispute(id: string, input: { reason: string }): Promise<Dispute>;
 
+  getDisputeThread(transactionId: string): Promise<DisputeThread>;
+  postDisputeMessage(
+    transactionId: string,
+    input: PostDisputeMessageInput,
+  ): Promise<DisputeMessage>;
+  /** Sube una imagen para un mensaje del hilo (participante). Devuelve su clave. */
+  uploadDisputeImage(transactionId: string, file: File): Promise<DisputeImageUpload>;
+  listMyDisputes(query?: { page?: number; page_size?: number }): Promise<MyDisputePage>;
+
+  listAdminDisputes(query?: {
+    status?: DisputeListFilter;
+    page?: number;
+    page_size?: number;
+  }): Promise<AdminDisputePage>;
+  getAdminDispute(disputeId: string): Promise<DisputeThread>;
+  postAdminDisputeMessage(
+    disputeId: string,
+    input: PostDisputeMessageInput,
+  ): Promise<DisputeMessage>;
+  /** Sube una imagen para un mensaje del hilo (administración). Devuelve su clave. */
+  uploadAdminDisputeImage(disputeId: string, file: File): Promise<DisputeImageUpload>;
+  resolveDispute(disputeId: string, input: ResolveDisputeInput): Promise<void>;
+
   createSellerProblemReport(input: {
     transactionId: string;
     category: SellerProblemCategory;
     message: string;
     files?: File[];
-  }): Promise<SellerProblemReport>;
+  }): Promise<SellerProblemReportCreated>;
 
   listMyPurchases(query?: {
     status?: string;

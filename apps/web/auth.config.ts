@@ -87,11 +87,48 @@ export async function refreshCognitoAuthToken(token: JWT, options: RefreshOption
   };
 }
 
+/** Grupo de Cognito que el back exige en `/api/v1/admin/*` (`ADMIN_GROUP` del back). */
+export const ADMIN_GROUP = 'admin';
+
+function decodeBase64Url(value: string) {
+  const base64 = value.replace(/-/g, '+').replace(/_/g, '/');
+  const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), '=');
+  const bytes = Uint8Array.from(atob(padded), (char) => char.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+/**
+ * Grupos `cognito:groups` de un JWT de Cognito, sin verificar la firma: solo sirven para
+ * pintar la UI (el back valida el token y exige el grupo). Un token que no sea JWT
+ * (p. ej. los `mock:` de desarrollo) no tiene grupos.
+ */
+export function readCognitoGroups(token: string | null | undefined): string[] {
+  const payload = token?.split('.')[1];
+  if (!payload) return [];
+  try {
+    const claims = JSON.parse(decodeBase64Url(payload)) as Record<string, unknown>;
+    const groups = claims['cognito:groups'];
+    if (!Array.isArray(groups)) return [];
+    return groups.filter((group): group is string => typeof group === 'string');
+  } catch {
+    return [];
+  }
+}
+
+export function hasAdminGroup(...tokens: (string | null | undefined)[]) {
+  return tokens.some((token) => readCognitoGroups(token).includes(ADMIN_GROUP));
+}
+
+export function isAdminPath(pathname: string) {
+  return pathname === '/admin' || pathname.startsWith('/admin/');
+}
+
 export function isProtectedPath(pathname: string) {
   return (
     pathname.startsWith('/vender') ||
     pathname.startsWith('/perfil') ||
-    pathname.startsWith('/compra')
+    pathname.startsWith('/compra') ||
+    isAdminPath(pathname)
   );
 }
 
@@ -102,6 +139,10 @@ export const authConfig = {
       const isLoggedIn = !!auth?.user;
       const isProtected = isProtectedPath(nextUrl.pathname);
       if (isProtected && !isLoggedIn) return false;
+      // Sin el grupo admin, `/admin` no existe para el usuario: vuelve a la portada.
+      if (isAdminPath(nextUrl.pathname) && !auth?.user?.isAdmin) {
+        return Response.redirect(new URL('/', nextUrl));
+      }
       return true;
     },
     async jwt({ token, user, account }) {
@@ -116,6 +157,11 @@ export const authConfig = {
         token.authToken = accountToken;
         token.authTokenExpiresAt = getAccountTokenExpiresAt(account);
         if (account?.refresh_token) token.refreshToken = account.refresh_token;
+      }
+      // Cognito pone `cognito:groups` en el id token y en el access token. Se recalcula al
+      // entrar, al refrescar y en sesiones anteriores a este campo.
+      if (user || account || token.isAdmin === undefined) {
+        token.isAdmin = hasAdminGroup(account?.id_token, account?.access_token, token.authToken);
       }
       const clientId = optionalEnv(process.env.AUTH_COGNITO_ID);
       const issuer = optionalEnv(process.env.AUTH_COGNITO_ISSUER);
@@ -133,7 +179,11 @@ export const authConfig = {
         };
         const clientSecret = optionalEnv(process.env.AUTH_COGNITO_CLIENT_SECRET);
         if (clientSecret) refreshOptions.clientSecret = clientSecret;
-        return refreshCognitoAuthToken(token, refreshOptions);
+        const refreshed = await refreshCognitoAuthToken(token, refreshOptions);
+        if (refreshed.authToken !== token.authToken) {
+          refreshed.isAdmin = hasAdminGroup(refreshed.authToken);
+        }
+        return refreshed;
       }
       return token;
     },
@@ -143,6 +193,7 @@ export const authConfig = {
       if (token.authToken && !token.authTokenError) {
         session.user.token = token.authToken as string;
       }
+      session.user.isAdmin = token.isAdmin === true;
       return session;
     },
   },

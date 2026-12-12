@@ -17,7 +17,7 @@ export function BuyButton({
   status: DorsalStatus;
 }) {
   const t = useTranslations('buy_button');
-  const { data } = useSession();
+  const { data, status: sessionStatus } = useSession();
   const me = useMe();
   const userId = data?.user?.id ?? null;
   const localUserId = me.data?.id ?? userId;
@@ -25,7 +25,7 @@ export function BuyButton({
   const unavailableReason =
     status !== 'published'
       ? 'not_available'
-      : userId && me.isLoading
+      : sessionStatus === 'loading' || (userId && me.isLoading)
         ? 'checking_profile'
         : localUserId === sellerId
           ? 'own_dorsal'
