@@ -148,4 +148,65 @@ describe('FeedbackDialog', () => {
       ),
     );
   });
+
+  describe('imágenes adjuntas', () => {
+    beforeEach(() => {
+      vi.stubGlobal(
+        'URL',
+        Object.assign(URL, { createObjectURL: () => 'blob:x', revokeObjectURL: () => {} }),
+      );
+    });
+
+    it('envía las imágenes adjuntas en base64 junto al mensaje', async () => {
+      const fetchMock = vi
+        .spyOn(globalThis, 'fetch')
+        .mockResolvedValue(new Response(JSON.stringify({ ok: true }), { status: 200 }));
+      const user = userEvent.setup();
+      render(<FeedbackDialog open onOpenChange={() => {}} />);
+
+      await user.type(
+        screen.getByLabelText(/^mensaje/i),
+        'Mensaje con captura de pantalla adjunta',
+      );
+      const file = new File([new Uint8Array([1, 2, 3])], 'captura.png', { type: 'image/png' });
+      await user.upload(screen.getByLabelText(/imágenes/i), file);
+      expect(await screen.findByAltText('captura.png')).toBeInTheDocument();
+      await user.click(screen.getByRole('button', { name: /enviar feedback/i }));
+
+      await waitFor(() => expect(fetchMock).toHaveBeenCalled());
+      const body = JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body));
+      expect(body.attachments).toEqual([
+        { filename: 'captura.png', contentType: 'image/png', content: 'AQID' },
+      ]);
+    });
+
+    it('rechaza formatos no admitidos y archivos demasiado grandes', async () => {
+      const user = userEvent.setup({ applyAccept: false });
+      render(<FeedbackDialog open onOpenChange={() => {}} />);
+
+      await user.upload(
+        screen.getByLabelText(/imágenes/i),
+        new File(['x'], 'nota.pdf', { type: 'application/pdf' }),
+      );
+      expect(await screen.findByRole('alert')).toHaveTextContent(/formato no admitido/i);
+
+      const big = new File([new Uint8Array(3 * 1024 * 1024 + 1)], 'grande.png', {
+        type: 'image/png',
+      });
+      await user.upload(screen.getByLabelText(/imágenes/i), big);
+      expect(await screen.findByRole('alert')).toHaveTextContent(/supera los 3 MB/i);
+      expect(screen.queryByAltText('grande.png')).not.toBeInTheDocument();
+    });
+
+    it('permite quitar una imagen adjunta', async () => {
+      const user = userEvent.setup();
+      render(<FeedbackDialog open onOpenChange={() => {}} />);
+      await user.upload(
+        screen.getByLabelText(/imágenes/i),
+        new File([new Uint8Array([1])], 'a.png', { type: 'image/png' }),
+      );
+      await user.click(await screen.findByRole('button', { name: /quitar a\.png/i }));
+      expect(screen.queryByAltText('a.png')).not.toBeInTheDocument();
+    });
+  });
 });
