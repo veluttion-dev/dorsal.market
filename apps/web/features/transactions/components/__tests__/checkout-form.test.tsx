@@ -137,7 +137,7 @@ describe('CheckoutForm', () => {
       club: null,
       federation_license: null,
       medical_info: null,
-      emergency_contact: 'Pedro 600000001',
+      emergency_contact: '+34 600 000 001',
       additional_info: null,
       profile_complete: true,
       runner_data_complete: true,
@@ -199,7 +199,7 @@ describe('CheckoutForm', () => {
 
     expect(screen.getByLabelText('Tiempo estimado')).toBeVisible();
     expect(screen.queryByLabelText('Talla')).not.toBeInTheDocument();
-    expect(screen.getByLabelText('Contacto de emergencia')).toHaveValue('Pedro 600000001');
+    expect(screen.getByLabelText('Contacto de emergencia')).toHaveValue('+34 600 000 001');
   });
 
   it('explains when Stripe is not configured locally', () => {
@@ -312,7 +312,7 @@ describe('CheckoutForm', () => {
     expect(await screen.findByText('Reserva activa')).toBeVisible();
     await user.type(screen.getByLabelText('Tiempo estimado'), '01:45:00');
     await user.clear(screen.getByLabelText('Contacto de emergencia'));
-    await user.type(screen.getByLabelText('Contacto de emergencia'), 'Solo esta compra');
+    await user.type(screen.getByLabelText('Contacto de emergencia'), ' 612 345 678 ');
     await user.click(screen.getByRole('button', { name: 'Pagar' }));
 
     await waitFor(() =>
@@ -320,11 +320,79 @@ describe('CheckoutForm', () => {
         transactionId: '11111111-1111-4111-8111-111111111111',
         runnerData: {
           estimated_time: '01:45:00',
-          emergency_contact: 'Solo esta compra',
+          emergency_contact: '612 345 678',
         },
       }),
     );
-    expect(mocks.currentProfile?.emergency_contact).toBe('Pedro 600000001');
+    expect(mocks.currentProfile?.emergency_contact).toBe('+34 600 000 001');
+  });
+
+  it.each([
+    ['letters', 'Pedro 600000001'],
+    ['8 digits', '60000000'],
+    ['double space', '600  000 001'],
+    ['plus in the middle', '600+000001'],
+  ])('rejects an emergency contact with %s before payment', async (_label, value) => {
+    process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY = 'pk_test_123';
+    mocks.mutateAsync.mockResolvedValueOnce({
+      transaction_id: '11111111-1111-4111-8111-111111111111',
+      payment_client_secret: 'secret',
+      reservation_expires_at: new Date(Date.now() + 15 * 60 * 1000).toISOString(),
+    });
+    const user = userEvent.setup();
+    render(
+      <CheckoutForm
+        dorsal={makeDorsal({
+          purchase_requirements: {
+            requires_estimated_time: false,
+            requires_shirt_size: false,
+            requires_emergency_contact: true,
+            fixed_shirt_size: null,
+          },
+        })}
+      />,
+    );
+
+    expect(await screen.findByText('Reserva activa')).toBeVisible();
+    await user.clear(screen.getByLabelText('Contacto de emergencia'));
+    await user.type(screen.getByLabelText('Contacto de emergencia'), value);
+    await user.click(screen.getByRole('button', { name: 'Pagar' }));
+
+    expect(
+      await screen.findByText(
+        'Introduce un teléfono válido: de 9 a 15 dígitos, por ejemplo +34 600 123 456',
+      ),
+    ).toBeVisible();
+    expect(mocks.updateRunnerDataMutateAsync).not.toHaveBeenCalled();
+  });
+
+  it('asks for an emergency contact when it is left blank', async () => {
+    process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY = 'pk_test_123';
+    mocks.mutateAsync.mockResolvedValueOnce({
+      transaction_id: '11111111-1111-4111-8111-111111111111',
+      payment_client_secret: 'secret',
+      reservation_expires_at: new Date(Date.now() + 15 * 60 * 1000).toISOString(),
+    });
+    const user = userEvent.setup();
+    render(
+      <CheckoutForm
+        dorsal={makeDorsal({
+          purchase_requirements: {
+            requires_estimated_time: false,
+            requires_shirt_size: false,
+            requires_emergency_contact: true,
+            fixed_shirt_size: null,
+          },
+        })}
+      />,
+    );
+
+    expect(await screen.findByText('Reserva activa')).toBeVisible();
+    await user.clear(screen.getByLabelText('Contacto de emergencia'));
+    await user.click(screen.getByRole('button', { name: 'Pagar' }));
+
+    expect(await screen.findByText('Introduce un contacto de emergencia')).toBeVisible();
+    expect(mocks.updateRunnerDataMutateAsync).not.toHaveBeenCalled();
   });
 
   it('restores runner data after returning from a login redirect', async () => {

@@ -419,3 +419,219 @@ describe('TransactionsHttpAdapter seller problem reports and disputes (backend c
     },
   );
 });
+
+describe('TransactionsHttpAdapter dispute thread, messages and admin (backend contract)', () => {
+  const TX_ID = '11111111-1111-4111-8111-111111111111';
+  const DISPUTE_ID = '99999999-9999-4999-8999-999999999999';
+  const BUYER_ID = '22222222-2222-4222-8222-222222222222';
+  const SELLER_ID = '33333333-3333-4333-8333-333333333333';
+
+  const backendMessage = {
+    id: '66666666-6666-4666-8666-666666666666',
+    author_id: SELLER_ID,
+    author_role: 'seller',
+    author_name: 'Javier Gómez',
+    body: 'Hice el cambio de titular el lunes.',
+    created_at: '2026-12-04T12:00:00.123456',
+  };
+
+  const backendThread = {
+    dispute_id: DISPUTE_ID,
+    transaction_id: TX_ID,
+    opened_by: BUYER_ID,
+    reason: 'El vendedor no ha hecho el cambio de titular',
+    status: 'open',
+    resolution_notes: null,
+    resolved_at: null,
+    created_at: '2026-12-04T11:20:00.654321',
+    viewer_role: 'buyer',
+    can_post: true,
+    transaction: {
+      transaction_id: TX_ID,
+      status: 'IN_DISPUTE',
+      amount_eur: '45.00',
+      dorsal_id: '55555555-5555-4555-8555-555555555555',
+      race_name: 'Maratón de Valencia',
+      bib_number: '18234',
+      buyer_id: BUYER_ID,
+      buyer_name: 'Lucía Martín',
+      seller_id: SELLER_ID,
+      seller_name: 'Javier Gómez',
+      transfer_proof_url: null,
+      disputed_at: '2026-12-04T11:20:00.654321',
+    },
+    messages: [backendMessage, { ...backendMessage, created_at: '2026-12-04T13:00:00+01:00' }],
+  };
+
+  const myDispute = {
+    dispute_id: DISPUTE_ID,
+    transaction_id: TX_ID,
+    my_role: 'seller',
+    status: 'resolved_seller',
+    reason: 'El comprador dice que el dorsal no está a su nombre',
+    race_name: 'Maratón de Valencia',
+    transaction_status: 'RELEASED_TO_SELLER',
+    created_at: '2026-11-20T08:00:00',
+    resolved_at: '2026-11-22T10:30:00',
+  };
+
+  const page = { total: 1, page: 1, page_size: 20, total_pages: 1 };
+
+  it('gets the participant thread and normalizes timezone-less dates as UTC', async () => {
+    const get = vi.fn(async () => backendThread);
+    const adapter = new TransactionsHttpAdapter(createHttpStub({ get }));
+
+    const thread = await adapter.getDisputeThread(TX_ID);
+
+    expect(get).toHaveBeenCalledWith(`api/v1/transactions/${TX_ID}/dispute`);
+    expect(thread.created_at).toBe('2026-12-04T11:20:00.654321Z');
+    expect(thread.resolved_at).toBeNull();
+    expect(thread.transaction.disputed_at).toBe('2026-12-04T11:20:00.654321Z');
+    expect(thread.messages.map((m) => m.created_at)).toEqual([
+      '2026-12-04T12:00:00.123456Z',
+      '2026-12-04T13:00:00+01:00',
+    ]);
+  });
+
+  it('keeps a null disputed_at and normalizes resolved_at', async () => {
+    const get = vi.fn(async () => ({
+      ...backendThread,
+      status: 'resolved_buyer',
+      resolved_at: '2026-12-06T09:00:00',
+      transaction: { ...backendThread.transaction, disputed_at: null },
+    }));
+    const adapter = new TransactionsHttpAdapter(createHttpStub({ get }));
+
+    const thread = await adapter.getDisputeThread(TX_ID);
+
+    expect(thread.resolved_at).toBe('2026-12-06T09:00:00Z');
+    expect(thread.transaction.disputed_at).toBeNull();
+  });
+
+  it('posts a trimmed participant message and normalizes its date', async () => {
+    const post = vi.fn(async (_path: string, _opts?: HttpRequest) => backendMessage);
+    const adapter = new TransactionsHttpAdapter(createHttpStub({ post }));
+
+    const message = await adapter.postDisputeMessage(TX_ID, { body: '  Hice el cambio  ' });
+
+    expect(post).toHaveBeenCalledWith(`api/v1/transactions/${TX_ID}/dispute/messages`, {
+      body: { body: 'Hice el cambio' },
+    });
+    expect(message.created_at).toBe('2026-12-04T12:00:00.123456Z');
+  });
+
+  it('rejects an empty or too long message before calling the backend', async () => {
+    const post = vi.fn();
+    const adapter = new TransactionsHttpAdapter(createHttpStub({ post }));
+
+    await expect(adapter.postDisputeMessage(TX_ID, { body: '   ' })).rejects.toThrow();
+    await expect(adapter.postDisputeMessage(TX_ID, { body: 'a'.repeat(2001) })).rejects.toThrow();
+    expect(post).not.toHaveBeenCalled();
+  });
+
+  it('lists my disputes with pagination query and normalized dates', async () => {
+    const get = vi.fn(async (_path: string, _opts?: HttpRequest) => ({
+      ...page,
+      items: [myDispute],
+    }));
+    const adapter = new TransactionsHttpAdapter(createHttpStub({ get }));
+
+    const result = await adapter.listMyDisputes({ page: 2, page_size: 10 });
+
+    expect(get).toHaveBeenCalledWith('api/v1/me/disputes', { query: { page: 2, page_size: 10 } });
+    expect(result.items[0]).toMatchObject({
+      created_at: '2026-11-20T08:00:00Z',
+      resolved_at: '2026-11-22T10:30:00Z',
+      my_role: 'seller',
+    });
+    expect(result.total).toBe(1);
+  });
+
+  it('lists my disputes without query as an empty query object', async () => {
+    const get = vi.fn(async (_path: string, _opts?: HttpRequest) => ({ ...page, items: [] }));
+    const adapter = new TransactionsHttpAdapter(createHttpStub({ get }));
+
+    await adapter.listMyDisputes();
+
+    expect(get).toHaveBeenCalledWith('api/v1/me/disputes', { query: {} });
+  });
+
+  it('lists admin disputes with the status filter and normalized dates', async () => {
+    const get = vi.fn(async (_path: string, _opts?: HttpRequest) => ({
+      ...page,
+      items: [
+        {
+          dispute_id: DISPUTE_ID,
+          transaction_id: TX_ID,
+          opened_by: BUYER_ID,
+          reason: 'El vendedor no ha hecho el cambio de titular',
+          status: 'admin_reviewing',
+          created_at: '2026-12-04T11:20:00.654321',
+        },
+      ],
+    }));
+    const adapter = new TransactionsHttpAdapter(createHttpStub({ get }));
+
+    const result = await adapter.listAdminDisputes({ status: 'resolved', page: 1, page_size: 50 });
+
+    expect(get).toHaveBeenCalledWith('api/v1/admin/disputes', {
+      query: { status: 'resolved', page: 1, page_size: 50 },
+    });
+    expect(result.items[0]?.created_at).toBe('2026-12-04T11:20:00.654321Z');
+    expect(result.items[0]?.resolved_at).toBeNull();
+  });
+
+  it('gets the admin thread by dispute id', async () => {
+    const get = vi.fn(async () => ({ ...backendThread, viewer_role: 'admin', can_post: true }));
+    const adapter = new TransactionsHttpAdapter(createHttpStub({ get }));
+
+    const thread = await adapter.getAdminDispute(DISPUTE_ID);
+
+    expect(get).toHaveBeenCalledWith(`api/v1/admin/disputes/${DISPUTE_ID}`);
+    expect(thread.viewer_role).toBe('admin');
+    expect(thread.created_at.endsWith('Z')).toBe(true);
+  });
+
+  it('posts an admin message by dispute id', async () => {
+    const post = vi.fn(async (_path: string, _opts?: HttpRequest) => ({
+      ...backendMessage,
+      author_role: 'admin',
+      author_name: null,
+    }));
+    const adapter = new TransactionsHttpAdapter(createHttpStub({ post }));
+
+    const message = await adapter.postAdminDisputeMessage(DISPUTE_ID, {
+      body: 'Necesito la captura del email de la organización',
+    });
+
+    expect(post).toHaveBeenCalledWith(`api/v1/admin/disputes/${DISPUTE_ID}/messages`, {
+      body: { body: 'Necesito la captura del email de la organización' },
+    });
+    expect(message.author_role).toBe('admin');
+  });
+
+  it('resolves a dispute with a 204 and returns nothing', async () => {
+    const post = vi.fn(async (_path: string, _opts?: HttpRequest) => undefined);
+    const adapter = new TransactionsHttpAdapter(createHttpStub({ post }));
+
+    const result = await adapter.resolveDispute(DISPUTE_ID, {
+      resolution: 'seller',
+      notes: '  El cambio de titular está acreditado  ',
+    });
+
+    expect(post).toHaveBeenCalledWith(`api/v1/admin/disputes/${DISPUTE_ID}/resolve`, {
+      body: { resolution: 'seller', notes: 'El cambio de titular está acreditado' },
+    });
+    expect(result).toBeUndefined();
+  });
+
+  it('rejects a resolution without enough notes before calling the backend', async () => {
+    const post = vi.fn();
+    const adapter = new TransactionsHttpAdapter(createHttpStub({ post }));
+
+    await expect(
+      adapter.resolveDispute(DISPUTE_ID, { resolution: 'buyer', notes: 'corto' }),
+    ).rejects.toThrow();
+    expect(post).not.toHaveBeenCalled();
+  });
+});

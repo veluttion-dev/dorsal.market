@@ -53,6 +53,48 @@ describe('PatchUserProfileInput', () => {
       }),
     ).toEqual({ first_name: 'Ana' });
   });
+
+  it.each([
+    ['+34 600 123 456', '+34 600 123 456'],
+    ['612345678', '612345678'],
+    [' 612345678 ', '612345678'],
+  ])('accepts and trims phone_number and emergency_contact %j', (input, expected) => {
+    expect(PatchUserProfileInput.parse({ phone_number: input, emergency_contact: input })).toEqual({
+      phone_number: expected,
+      emergency_contact: expected,
+    });
+  });
+
+  it.each(['', '   '])('turns a blank phone %j into null to clear it', (input) => {
+    expect(PatchUserProfileInput.parse({ phone_number: input, emergency_contact: input })).toEqual({
+      phone_number: null,
+      emergency_contact: null,
+    });
+  });
+
+  it('keeps explicit nulls and omits absent phones', () => {
+    expect(PatchUserProfileInput.parse({ phone_number: null })).toEqual({ phone_number: null });
+    expect('emergency_contact' in PatchUserProfileInput.parse({ first_name: 'Ana' })).toBe(false);
+  });
+
+  it.each(['61234567', '1234567890123456', '600  123 456', '600abc456', '600+123456'])(
+    'rejects malformed phones %j on their own path',
+    (input) => {
+      const result = PatchUserProfileInput.safeParse({
+        phone_number: input,
+        emergency_contact: input,
+      });
+
+      expect(result.success).toBe(false);
+      if (!result.success) {
+        expect(result.error.issues.map((issue) => issue.path.join('.')).sort()).toEqual([
+          'emergency_contact',
+          'phone_number',
+        ]);
+        expect(result.error.issues[0]?.message).toMatch(/de 9 a 15 dígitos/);
+      }
+    },
+  );
 });
 
 describe('PublicUserProfile', () => {

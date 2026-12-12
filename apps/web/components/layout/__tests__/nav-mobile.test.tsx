@@ -46,4 +46,46 @@ describe('NavMobile', () => {
     expect(screen.getByRole('link', { name: 'Runner Demo' })).toHaveAttribute('href', '/perfil');
     expect(screen.getByRole('button', { name: /salir/i })).toBeInTheDocument();
   });
+
+  it('shows the avatar and the user menu links for a signed-in user', async () => {
+    const user = userEvent.setup();
+    render(<NavMobile session={{ user: { name: 'Lucía Martín' } }} />);
+
+    await user.click(screen.getByRole('button', { name: /abrir menú/i }));
+
+    const profile = screen.getByRole('link', { name: 'Lucía Martín' });
+    expect(profile).toHaveAttribute('href', '/perfil');
+    expect(profile).toHaveTextContent('LM');
+    expect(screen.getByRole('link', { name: 'Mis compras' })).toHaveAttribute(
+      'href',
+      '/perfil/historial',
+    );
+    expect(screen.getByRole('link', { name: 'Mis disputas' })).toHaveAttribute(
+      'href',
+      '/perfil/disputas',
+    );
+    expect(screen.queryByRole('link', { name: 'Perfil' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Admin' })).not.toBeInTheDocument();
+  });
+
+  it('shows the Admin link for admins', async () => {
+    const user = userEvent.setup();
+    render(<NavMobile session={{ user: { name: 'Admin Dorsal', isAdmin: true } }} />);
+
+    await user.click(screen.getByRole('button', { name: /abrir menú/i }));
+
+    expect(screen.getByRole('link', { name: 'Admin' })).toHaveAttribute('href', '/admin');
+  });
+
+  it('falls back to the profile label without a name', async () => {
+    const user = userEvent.setup();
+    render(<NavMobile session={{ user: { email: 'lucia@example.com' } }} />);
+
+    await user.click(screen.getByRole('button', { name: /abrir menú/i }));
+
+    // El avatar es decorativo (`aria-hidden`): el nombre accesible es «Perfil».
+    const profile = screen.getByRole('link', { name: 'Perfil' });
+    expect(profile).toHaveAttribute('href', '/perfil');
+    expect(profile).toHaveTextContent('LU');
+  });
 });

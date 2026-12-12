@@ -96,4 +96,25 @@ describe('ProfilePage', () => {
       '/perfil/historial',
     );
   });
+
+  it('links to «Mis compras» and «Mis disputas» from profile', () => {
+    mocks.profile = {
+      id: '11111111-1111-4111-8111-111111111111',
+      email: 'buyer@example.com',
+      first_name: 'Ana',
+      last_name: 'Buyer',
+      profile_complete: true,
+    };
+
+    render(<ProfilePage />);
+
+    expect(screen.getByRole('link', { name: 'Mis compras' })).toHaveAttribute(
+      'href',
+      '/perfil/historial',
+    );
+    expect(screen.getByRole('link', { name: 'Mis disputas' })).toHaveAttribute(
+      'href',
+      '/perfil/disputas',
+    );
+  });
 });

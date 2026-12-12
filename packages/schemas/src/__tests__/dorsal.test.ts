@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   Distance,
   DorsalDetail,
@@ -421,6 +421,119 @@ describe('PublishDorsalInput price and contact invariants', () => {
       bib_number: '18234',
       location: 'Valencia',
     });
+  });
+});
+
+describe('PublishDorsalInput bib number, race date and phone rules', () => {
+  // Fecha fija: 12 de diciembre de 2026 a mediodia (hora local).
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2026, 11, 12, 12, 0, 0));
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  const publishable = {
+    publish: true,
+    photo_url: 'http://localhost:8000/api/v1/dorsals/photos/abc.jpg',
+    race_name: 'Behobia-San Sebastián',
+    bib_number: '18234',
+    race_date: '2027-11-08',
+    location: 'San Sebastián, Gipuzkoa',
+    distance: '21k',
+    included_items: { chip: true, shirt: true, bag: false, medal: true, refreshments: true },
+    price_amount: 40,
+    contact: { phone: '+34 600 123 456', email: '', phone_visible: true, email_visible: false },
+  };
+
+  function issuesAt(input: unknown, path: string) {
+    const result = PublishDorsalInput.safeParse(input);
+    if (result.success) return [];
+    return result.error.issues
+      .filter((issue) => issue.path.join('.') === path)
+      .map((issue) => issue.message);
+  }
+
+  it.each(['1', '18234', '1234567890'])('accepts numeric bib %j', (bib_number) => {
+    expect(PublishDorsalInput.parse({ ...publishable, bib_number }).bib_number).toBe(bib_number);
+  });
+
+  it.each(['12345678901', 'A123', 'a1b2c3', '12 34', '-12', '1.5'])(
+    'rejects non numeric or too long bib %j',
+    (bib_number) => {
+      expect(issuesAt({ ...publishable, bib_number }, 'bib_number')).toEqual([
+        'El dorsal solo admite números (hasta 10 cifras)',
+      ]);
+    },
+  );
+
+  it('applies the bib rule to drafts too', () => {
+    expect(
+      issuesAt(
+        { publish: false, photo_url: publishable.photo_url, bib_number: 'A1' },
+        'bib_number',
+      ),
+    ).toHaveLength(1);
+  });
+
+  it('accepts today as race date', () => {
+    expect(PublishDorsalInput.safeParse({ ...publishable, race_date: '2026-12-12' }).success).toBe(
+      true,
+    );
+  });
+
+  it('rejects a past race date when publishing', () => {
+    expect(issuesAt({ ...publishable, race_date: '2026-12-11' }, 'race_date')).toEqual([
+      'La fecha de la carrera no puede ser anterior a hoy',
+    ]);
+  });
+
+  it('accepts a past race date in a draft', () => {
+    const draft = { ...publishable, publish: false, race_date: '2025-04-27' };
+
+    expect(PublishDorsalInput.parse(draft).race_date).toBe('2025-04-27');
+  });
+
+  it('rejects a malformed race date even in a draft', () => {
+    expect(
+      PublishDorsalInput.safeParse({
+        publish: false,
+        photo_url: publishable.photo_url,
+        race_date: '08/11/2027',
+      }).success,
+    ).toBe(false);
+  });
+
+  it.each(['+34 600 123 456', '612345678', ' 612345678 '])('accepts contact phone %j', (phone) => {
+    const parsed = PublishDorsalInput.parse({
+      ...publishable,
+      contact: { ...publishable.contact, phone },
+    });
+    expect(parsed.contact?.phone).toBe(phone.trim());
+  });
+
+  it.each(['61234567', '600  123 456', '600abc456', '600+123456'])(
+    'rejects contact phone %j with the phone message',
+    (phone) => {
+      expect(
+        issuesAt({ ...publishable, contact: { ...publishable.contact, phone } }, 'contact.phone'),
+      ).toEqual(['Introduce un teléfono válido: de 9 a 15 dígitos, por ejemplo +34 600 123 456']);
+    },
+  );
+
+  it('accepts an email contact with a blank phone', () => {
+    const parsed = PublishDorsalInput.parse({
+      ...publishable,
+      contact: {
+        phone: '   ',
+        email: 'vendedor@example.com',
+        phone_visible: false,
+        email_visible: true,
+      },
+    });
+
+    expect(parsed.contact?.phone).toBeNull();
   });
 });
 

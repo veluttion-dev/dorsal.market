@@ -166,7 +166,8 @@ function translateDetail(detail: string): string {
 
 function fieldName(loc: unknown): string | null {
   if (!Array.isArray(loc)) return null;
-  const parts = loc.filter((part) => part !== 'body' && part !== 'query' && part !== 'path');
+  const [first, ...rest] = loc;
+  const parts = first === 'body' || first === 'query' || first === 'path' ? rest : loc;
   const last = parts[parts.length - 1];
   if (typeof last !== 'string') return null;
   return FIELD_LABEL[last] ?? last;

@@ -1,5 +1,6 @@
+import { ApiError } from '@dorsal/api-client';
 import { TransactionStatus } from '@dorsal/schemas';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ReviewForm, isReviewableStatus } from '../review-form.client';
@@ -112,6 +113,49 @@ describe('ReviewForm', () => {
       expect(container).toBeEmptyDOMElement();
     },
   );
+
+  it('shows a x/500 counter and caps the comment at 500 characters', async () => {
+    const user = userEvent.setup();
+    render(
+      <ReviewForm
+        transactionId="11111111-1111-4111-8111-111111111111"
+        status="RELEASED_TO_SELLER"
+      />,
+    );
+    const comment = screen.getByLabelText(/comentario/i);
+
+    expect(screen.getByText('0/500')).toBeVisible();
+    expect(comment).toHaveAttribute('maxlength', '500');
+    expect(comment).toHaveAttribute('aria-describedby', 'review-comment-counter');
+
+    await user.type(comment, 'Muy bien');
+    expect(screen.getByText('8/500')).toBeVisible();
+
+    fireEvent.change(comment, { target: { value: 'a'.repeat(500) } });
+    expect(screen.getByText('500/500')).toBeVisible();
+  });
+
+  it('shows a translated backend error and keeps the form', async () => {
+    mocks.mutateAsync.mockRejectedValueOnce(
+      new ApiError('HTTP 400', 400, {
+        detail: 'Transaction 11111111-1111-4111-8111-111111111111 is not reviewable',
+      }),
+    );
+    const user = userEvent.setup();
+    render(
+      <ReviewForm
+        transactionId="11111111-1111-4111-8111-111111111111"
+        status="RELEASED_TO_SELLER"
+      />,
+    );
+
+    await user.click(screen.getByRole('button', { name: /guardar valoracion/i }));
+
+    await waitFor(() =>
+      expect(mocks.toastError).toHaveBeenCalledWith('Solo puedes valorar operaciones finalizadas.'),
+    );
+    expect(screen.getByRole('button', { name: /guardar valoracion/i })).toBeVisible();
+  });
 });
 
 describe('isReviewableStatus', () => {
