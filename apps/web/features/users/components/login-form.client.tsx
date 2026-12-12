@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
+import { NativeLogin } from './native-login.client';
 
 export function LoginForm({
   cognitoEnabled,
@@ -19,6 +20,8 @@ export function LoginForm({
   const callbackUrl = params.get('callbackUrl') ?? '/perfil';
   const [loadingProvider, setLoadingProvider] = useState<string | null>(null);
   const redirectOptions = { callbackUrl, redirectTo: callbackUrl };
+  // Login propio (sin salir a Cognito) cuando Cognito está configurado y los usuarios no son mock.
+  const native = cognitoEnabled && !mockEnabled;
 
   async function loginWithCognito() {
     setLoadingProvider('cognito');
@@ -39,36 +42,40 @@ export function LoginForm({
       <h1 className="text-2xl font-bold">{t('login_title')}</h1>
       <p className="mt-2 text-sm text-text-secondary">{t('login_subtitle')}</p>
 
-      <div className="mt-6 space-y-3">
-        {cognitoEnabled ? (
-          <Button
-            type="button"
-            className="w-full"
-            disabled={loadingProvider !== null}
-            onClick={loginWithCognito}
-          >
-            <LogIn />
-            {t('login_cognito')}
-          </Button>
-        ) : (
-          <div className="rounded-md border border-border bg-bg-elevated p-3 text-sm text-text-secondary">
-            {t('login_cognito_disabled')}
-          </div>
-        )}
+      {native ? (
+        <NativeLogin callbackUrl={callbackUrl} />
+      ) : (
+        <div className="mt-6 space-y-3">
+          {cognitoEnabled ? (
+            <Button
+              type="button"
+              className="w-full"
+              disabled={loadingProvider !== null}
+              onClick={loginWithCognito}
+            >
+              <LogIn />
+              {t('login_cognito')}
+            </Button>
+          ) : (
+            <div className="rounded-md border border-border bg-bg-elevated p-3 text-sm text-text-secondary">
+              {t('login_cognito_disabled')}
+            </div>
+          )}
 
-        {mockEnabled && (
-          <Button
-            type="button"
-            variant="outline"
-            className="w-full"
-            disabled={loadingProvider !== null}
-            onClick={loginAsDemo}
-          >
-            <UserRound />
-            {t('login_demo')}
-          </Button>
-        )}
-      </div>
+          {mockEnabled && (
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full"
+              disabled={loadingProvider !== null}
+              onClick={loginAsDemo}
+            >
+              <UserRound />
+              {t('login_demo')}
+            </Button>
+          )}
+        </div>
+      )}
       <p className="mt-6 text-center text-sm text-text-secondary">
         {t('no_account')}{' '}
         <Link

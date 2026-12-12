@@ -1,5 +1,6 @@
 import type { NextAuthConfig } from 'next-auth';
 import type { JWT } from 'next-auth/jwt';
+import { createCognitoApi, getCognitoConfig } from './lib/cognito/api';
 
 const TOKEN_REFRESH_WINDOW_SECONDS = 60;
 
@@ -151,6 +152,13 @@ export const authConfig = {
         if (userId) token.userId = userId;
         const authToken = (user as { token?: string }).token;
         if (authToken) token.authToken = authToken;
+        const nativeRefresh = (user as { refreshToken?: string }).refreshToken;
+        if (nativeRefresh) {
+          token.refreshToken = nativeRefresh;
+          token.authSource = 'native';
+          const expiresAt = (user as { tokenExpiresAt?: number }).tokenExpiresAt;
+          if (expiresAt) token.authTokenExpiresAt = expiresAt;
+        }
       }
       const accountToken = selectAccountAuthToken(account);
       if (accountToken) {
@@ -162,6 +170,28 @@ export const authConfig = {
       // entrar, al refrescar y en sesiones anteriores a este campo.
       if (user || account || token.isAdmin === undefined) {
         token.isAdmin = hasAdminGroup(account?.id_token, account?.access_token, token.authToken);
+      }
+      if (
+        !account &&
+        token.authSource === 'native' &&
+        token.authToken &&
+        token.refreshToken &&
+        isAuthTokenExpired(token.authTokenExpiresAt)
+      ) {
+        const config = getCognitoConfig();
+        if (!config) return { ...token, authTokenError: 'RefreshAccessTokenError' };
+        try {
+          const tokens = await createCognitoApi(config).refresh(token.refreshToken);
+          const { authTokenError: _authTokenError, ...validToken } = token;
+          return {
+            ...validToken,
+            authToken: tokens.idToken,
+            authTokenExpiresAt: Math.floor(Date.now() / 1000) + tokens.expiresIn,
+            isAdmin: hasAdminGroup(tokens.idToken),
+          };
+        } catch {
+          return { ...token, authTokenError: 'RefreshAccessTokenError' };
+        }
       }
       const clientId = optionalEnv(process.env.AUTH_COGNITO_ID);
       const issuer = optionalEnv(process.env.AUTH_COGNITO_ISSUER);

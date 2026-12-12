@@ -8,6 +8,9 @@ declare module 'next-auth' {
   interface User {
     id: string;
     token?: string;
+    /** Login propio (USER_PASSWORD_AUTH): refresh token y caducidad del id token. */
+    refreshToken?: string;
+    tokenExpiresAt?: number;
   }
 }
 
@@ -17,6 +20,8 @@ declare module 'next-auth/jwt' {
     authToken?: string;
     authTokenExpiresAt?: number | null;
     refreshToken?: string;
+    /** 'native' = sesión creada con el login propio; se refresca con la API de Cognito. */
+    authSource?: 'native';
     authTokenError?: 'RefreshAccessTokenError' | undefined;
     isAdmin?: boolean;
   }

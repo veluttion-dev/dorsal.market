@@ -1,5 +1,5 @@
 import { createApi } from '@dorsal/api-client';
-import NextAuth, { type NextAuthConfig } from 'next-auth';
+import NextAuth, { CredentialsSignin, type NextAuthConfig } from 'next-auth';
 import Cognito from 'next-auth/providers/cognito';
 import Credentials from 'next-auth/providers/credentials';
 import Facebook from 'next-auth/providers/facebook';
@@ -9,7 +9,52 @@ import { authConfig } from '../auth.config';
 import { isUsersMocked } from '../features/users/lib/auth-mode';
 import { buildMockAuthToken } from '../features/users/lib/mock-auth-token';
 import { buildCognitoProviderConfig } from './cognito-provider-config';
+import {
+  CognitoApiError,
+  type CognitoConfig,
+  createCognitoApi,
+  decodeJwtClaims,
+  getCognitoConfig,
+  normalizeEmail,
+} from './cognito/api';
 import { env } from './env';
+
+class NotConfirmedError extends CredentialsSignin {
+  code = 'not_confirmed';
+}
+
+class TooManyAttemptsError extends CredentialsSignin {
+  code = 'too_many_requests';
+}
+
+/** Login con correo y contraseña contra Cognito (USER_PASSWORD_AUTH). */
+async function authorizeWithCognito(config: CognitoConfig, email: string, password: string) {
+  try {
+    const tokens = await createCognitoApi(config).signIn(email, password);
+    const claims = decodeJwtClaims(tokens.idToken);
+    const id = typeof claims.sub === 'string' ? claims.sub : null;
+    if (!id) return null;
+    const fullName = [claims.given_name, claims.family_name]
+      .filter((part): part is string => typeof part === 'string' && part !== '')
+      .join(' ');
+    const name = typeof claims.name === 'string' && claims.name ? claims.name : fullName;
+    return {
+      id,
+      email: normalizeEmail(email),
+      name: name || normalizeEmail(email),
+      image: null,
+      token: tokens.idToken,
+      tokenExpiresAt: Math.floor(Date.now() / 1000) + tokens.expiresIn,
+      ...(tokens.refreshToken ? { refreshToken: tokens.refreshToken } : {}),
+    };
+  } catch (error) {
+    if (error instanceof CognitoApiError) {
+      if (error.code === 'not_confirmed') throw new NotConfirmedError();
+      if (error.code === 'too_many_requests') throw new TooManyAttemptsError();
+    }
+    return null;
+  }
+}
 
 const Creds = z.object({
   email: z.string().email(),
@@ -58,7 +103,11 @@ const providers: NextAuthConfig['providers'] = [
           ...(token ? { token } : {}),
         };
       }
-      if (!allowMock) return null;
+      if (!allowMock) {
+        const config = getCognitoConfig();
+        if (!config) return null;
+        return authorizeWithCognito(config, parsed.data.email, parsed.data.password);
+      }
       const api = createApi({ baseUrl: env.BACKEND_API_URL, getUserId: () => null });
       try {
         const u = await api.users.login(parsed.data.email, parsed.data.password);

@@ -5,6 +5,7 @@ import { LoginForm } from '../login-form.client';
 
 const mocks = vi.hoisted(() => ({
   signIn: vi.fn(),
+  push: vi.fn(),
 }));
 
 vi.mock('next-auth/react', () => ({
@@ -13,6 +14,11 @@ vi.mock('next-auth/react', () => ({
 
 vi.mock('next/navigation', () => ({
   useSearchParams: () => new URLSearchParams('callbackUrl=/perfil'),
+  useRouter: () => ({ push: mocks.push, refresh: vi.fn() }),
+}));
+
+vi.mock('@/features/users/lib/account-api', () => ({
+  postAccount: vi.fn().mockResolvedValue(undefined),
 }));
 
 describe('LoginForm', () => {
@@ -20,20 +26,27 @@ describe('LoginForm', () => {
     mocks.signIn.mockReset();
   });
 
-  it('starts Cognito sign in with the callback url', async () => {
-    mocks.signIn.mockResolvedValueOnce(undefined);
+  it('signs in with email and password and can reveal the password', async () => {
+    mocks.signIn.mockResolvedValueOnce({ error: null });
     const user = userEvent.setup();
 
     render(<LoginForm cognitoEnabled mockEnabled={false} />);
-    await user.click(screen.getByRole('button', { name: /entrar con cognito/i }));
+    await user.type(screen.getByLabelText(/^email$/i), 'ana@example.com');
+    const password = screen.getByLabelText(/^password$/i);
+    await user.type(password, 'Secreta1!');
+    expect(password).toHaveAttribute('type', 'password');
+    await user.click(screen.getByRole('button', { name: /mostrar contraseña/i }));
+    expect(password).toHaveAttribute('type', 'text');
+    await user.click(screen.getByRole('button', { name: /^entrar$/i }));
 
     await waitFor(() =>
-      expect(mocks.signIn).toHaveBeenCalledWith(
-        'cognito',
-        { callbackUrl: '/perfil', redirectTo: '/perfil' },
-        { lang: 'es' },
-      ),
+      expect(mocks.signIn).toHaveBeenCalledWith('credentials', {
+        email: 'ana@example.com',
+        password: 'Secreta1!',
+        redirect: false,
+      }),
     );
+    expect(mocks.push).toHaveBeenCalledWith('/perfil');
   });
 
   it('offers a local demo login only when users are mocked', async () => {

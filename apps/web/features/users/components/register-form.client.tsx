@@ -11,6 +11,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { toast } from 'sonner';
+import { NativeRegister } from './native-register.client';
 
 const DEFAULT_CALLBACK = '/perfil/completar';
 
@@ -61,6 +62,16 @@ export function RegisterForm({
       setSubmitting(false);
       toast.error(t('register_error'));
     }
+  }
+
+  if (cognitoEnabled && !mockEnabled) {
+    return (
+      <NativeRegister
+        callbackUrl={callbackUrl}
+        initialEmail={params.get('email') ?? ''}
+        initialStep={params.get('step') === 'code' ? 'code' : 'form'}
+      />
+    );
   }
 
   return (
