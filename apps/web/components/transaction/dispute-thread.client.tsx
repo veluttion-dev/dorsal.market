@@ -55,7 +55,7 @@ export function disputeStatusClass(status: DisputeStatus) {
 
 function bubbleClass(role: DisputeMessageAuthorRole, own: boolean) {
   if (own) return 'bg-coral/10';
-  if (role === 'admin') return 'border border-blue-200 bg-blue-50';
+  if (role === 'admin') return 'border border-blue-500/40 bg-blue-500/10';
   return 'bg-bg-elevated';
 }
 
