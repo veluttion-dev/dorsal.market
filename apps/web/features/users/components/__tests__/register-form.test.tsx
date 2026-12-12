@@ -37,7 +37,7 @@ describe('RegisterForm', () => {
       expect(mocks.signIn).toHaveBeenCalledWith(
         'cognito',
         { callbackUrl: '/perfil/completar' },
-        { screen_hint: 'signup' },
+        { screen_hint: 'signup', lang: 'es' },
       ),
     );
   });

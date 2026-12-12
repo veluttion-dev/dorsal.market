@@ -22,7 +22,7 @@ export function LoginForm({
 
   async function loginWithCognito() {
     setLoadingProvider('cognito');
-    await signIn('cognito', redirectOptions);
+    await signIn('cognito', redirectOptions, { lang: 'es' });
   }
 
   async function loginAsDemo() {

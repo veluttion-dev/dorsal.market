@@ -35,7 +35,7 @@ export function RegisterForm({
 
   async function createWithCognito() {
     setSubmitting(true);
-    await signIn('cognito', { callbackUrl }, { screen_hint: 'signup' });
+    await signIn('cognito', { callbackUrl }, { screen_hint: 'signup', lang: 'es' });
   }
 
   async function createMockUser(event: React.FormEvent<HTMLFormElement>) {

@@ -28,10 +28,11 @@ describe('LoginForm', () => {
     await user.click(screen.getByRole('button', { name: /entrar con cognito/i }));
 
     await waitFor(() =>
-      expect(mocks.signIn).toHaveBeenCalledWith('cognito', {
-        callbackUrl: '/perfil',
-        redirectTo: '/perfil',
-      }),
+      expect(mocks.signIn).toHaveBeenCalledWith(
+        'cognito',
+        { callbackUrl: '/perfil', redirectTo: '/perfil' },
+        { lang: 'es' },
+      ),
     );
   });
 
