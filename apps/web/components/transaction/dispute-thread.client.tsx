@@ -294,6 +294,26 @@ export function DisputeThread({
           {t(`status.${thread.status}`)}
         </span>
       </header>
+      {thread.status === 'admin_reviewing' ? (
+        <output
+          data-testid="dispute-admin-reviewing"
+          className="flex items-start gap-3 rounded-md border border-blue-500/40 bg-blue-500/10 p-3 text-sm"
+        >
+          <span aria-hidden="true" className="relative mt-1.5 flex h-2.5 w-2.5 shrink-0">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-400 opacity-75" />
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-blue-500" />
+          </span>
+          <span>
+            <strong className="block font-semibold">{t('admin_reviewing_title')}</strong>
+            <span className="text-text-secondary">{t('admin_reviewing_body')}</span>
+          </span>
+        </output>
+      ) : null}
+      {thread.status === 'open' ? (
+        <output className="block rounded-md border border-border bg-bg-elevated p-3 text-sm text-text-secondary">
+          {t('waiting_admin')}
+        </output>
+      ) : null}
 
       <ol className="space-y-3" aria-label={t('messages_label')}>
         {bubbles.map((bubble) => {

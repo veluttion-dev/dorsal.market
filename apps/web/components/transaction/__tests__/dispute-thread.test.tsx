@@ -266,6 +266,27 @@ describe('DisputeThread', () => {
   });
 });
 
+describe('aviso de revisión por un admin', () => {
+  it('muestra «Admin revisando la disputa» cuando está en revisión', () => {
+    render(<DisputeThread thread={makeThread({ status: 'admin_reviewing' })} />);
+    expect(screen.getByTestId('dispute-admin-reviewing')).toHaveTextContent(
+      'Admin revisando la disputa',
+    );
+  });
+
+  it('con la disputa abierta avisa de que un admin la revisará en breve', () => {
+    render(<DisputeThread thread={makeThread({ status: 'open' })} />);
+    expect(screen.queryByTestId('dispute-admin-reviewing')).not.toBeInTheDocument();
+    expect(screen.getByText(/un administrador la revisará en breve/i)).toBeInTheDocument();
+  });
+
+  it('no muestra ningún aviso si la disputa está resuelta', () => {
+    render(<DisputeThread thread={makeThread({ status: 'resolved_buyer', can_post: false })} />);
+    expect(screen.queryByTestId('dispute-admin-reviewing')).not.toBeInTheDocument();
+    expect(screen.queryByText(/revisará en breve/i)).not.toBeInTheDocument();
+  });
+});
+
 function png(name: string, size?: number) {
   const file = new File(['png-bytes'], name, { type: 'image/png' });
   if (size !== undefined) Object.defineProperty(file, 'size', { value: size });
