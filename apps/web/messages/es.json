@@ -14,7 +14,7 @@
   "footer": {
     "tagline": "Compra y vende dorsales de carreras populares con pago en custodia. Hecho para corredores.",
     "copyright": "© {year} dorsal.market · Desarrollado por",
-    "trust": "Pago en custodia · Cambios de titularidad verificados",
+    "trust": "Pagos con Stripe · Dinero en custodia",
     "col_platform": "Plataforma",
     "col_guides": "Guías",
     "col_account": "Cuenta",
@@ -153,7 +153,13 @@
     "preparing": "Estamos preparando el estado de tu compra.",
     "current_status": "Estado actual: {status}",
     "view_tracking": "Ver seguimiento",
-    "my_history": "Mi historial"
+    "my_history": "Mi historial",
+    "pending_title": "Pago pendiente",
+    "pending_body": "Todavía no nos ha llegado la confirmación del pago. Esta pantalla se actualiza sola.",
+    "cancelled_title": "Reserva cancelada",
+    "refunded_title": "Compra reembolsada",
+    "checking_title": "Comprobando tu pago",
+    "load_error": "No se pudo comprobar el pago. Revisa el estado en tu historial."
   },
   "buyer_data": {
     "title": "Datos para la transferencia",
@@ -167,7 +173,11 @@
   "buyer_actions": {
     "title": "Acciones del comprador",
     "confirm": "Confirmar cambio",
-    "confirmed_toast": "Cambio confirmado"
+    "confirmed_toast": "Cambio confirmado",
+    "dialog_title": "¿El dorsal ya está a tu nombre?",
+    "dialog_body": "Al confirmar se libera el pago al vendedor y no se puede deshacer. Compruébalo antes con la organización de la carrera.",
+    "dialog_cancel": "Todavía no",
+    "dialog_confirm": "Sí, liberar el pago"
   },
   "seller_proof": {
     "title": "Prueba del vendedor",
@@ -405,7 +415,7 @@
     "no_account": "¿No tienes cuenta?",
     "create_account_link": "Crear cuenta",
     "register_title": "Crear cuenta",
-    "register_subtitle": "Usa Cognito en entornos reales. El formulario demo solo aparece en modo mock local.",
+    "register_subtitle": "Crea tu cuenta para comprar y vender dorsales.",
     "register_cognito": "Crear cuenta con Cognito",
     "register_demo": "Crear cuenta demo",
     "register_error": "No se pudo crear la cuenta demo",
@@ -468,27 +478,27 @@
   "guide_sell": {
     "eyebrow": "Guía de venta",
     "title": "Cómo publicar un dorsal",
-    "intro": "Vende el dorsal que no vas a usar. El comprador paga por adelantado a una cuenta en custodia y tú cobras cuando confirma el cambio.",
+    "intro": "Vende el dorsal que no vas a usar. El comprador paga por adelantado, el dinero queda en custodia y cobras cuando confirma el cambio, o a los 5 días de enviar la prueba si no responde.",
     "cta_label": "Publicar un dorsal",
     "step1_title": "Crea tu cuenta",
-    "step1_body": "Regístrate y verifica tu identidad para poder vender en la plataforma.",
+    "step1_body": "Regístrate y completa tus datos de identidad.",
     "step2_title": "Activa los cobros",
     "step2_body": "Conecta tu método de cobro (onboarding de pagos) para poder recibir el dinero de forma segura cuando vendas.",
     "step3_title": "Publica el dorsal",
     "step3_body": "Sube una foto y completa los datos: carrera, fecha, distancia, precio y qué incluye (chip, camiseta, medalla…).",
     "step4_title": "Recibe una reserva",
-    "step4_body": "Cuando alguien compra, su pago queda retenido en custodia y recibes sus datos de corredor para el cambio.",
+    "step4_body": "Cuando alguien compra, su pago queda retenido en custodia y recibes sus datos para el cambio. Tienes 7 días para enviar la prueba; si no, se reembolsa al comprador.",
     "step5_title": "Realiza el cambio de titularidad",
     "step5_body": "Tramita el cambio con la organización de la carrera usando los datos del comprador.",
     "step6_title": "Sube la prueba",
     "step6_body": "Adjunta el justificante del cambio para que el comprador pueda verificar que el dorsal ya es suyo.",
     "step7_title": "Cobra",
-    "step7_body": "Cuando el comprador confirma el cambio, los fondos retenidos en custodia se liberan a tu cuenta."
+    "step7_body": "Cuando el comprador confirma el cambio, o si pasan 5 días sin respuesta, el dinero se libera a tu cuenta."
   },
   "guide_buy": {
     "eyebrow": "Guía de compra",
     "title": "Cómo comprar un dorsal",
-    "intro": "Comprar es seguro: tu dinero queda en custodia y no se libera hasta que confirmas que el dorsal está a tu nombre.",
+    "intro": "Tu dinero queda en custodia mientras el vendedor cambia la titularidad. Se libera cuando confirmas el cambio, o a los 5 días de recibir la prueba si no respondes.",
     "cta_label": "Explorar dorsales",
     "step1_title": "Crea tu cuenta y completa tus datos de corredor",
     "step1_body": "El cambio de titularidad requiere tus datos reales (nombre, DNI, talla, tiempo estimado…). Sin el perfil de corredor completo no podrás comprar.",
@@ -497,12 +507,30 @@
     "step3_title": "Reserva y paga",
     "step3_body": "Al comprar, el importe se retiene en custodia (escrow). El vendedor todavía no recibe el dinero.",
     "step4_title": "El vendedor realiza el cambio",
-    "step4_body": "Con tus datos, el vendedor tramita el cambio de titularidad con la organización de la carrera y sube la prueba.",
+    "step4_body": "Con tus datos, el vendedor tramita el cambio de titularidad con la organización de la carrera y sube la prueba. Tiene 7 días: si no la envía, se te devuelve el dinero.",
     "step5_title": "Confirma el cambio",
-    "step5_body": "Revisa que el dorsal ya está a tu nombre y confírmalo. Puedes seguir el estado de la operación en todo momento.",
+    "step5_body": "Revisa que el dorsal ya está a tu nombre y confírmalo. Tienes 5 días desde que se envía la prueba para confirmar o abrir una disputa.",
     "step6_title": "Se liberan los fondos y valoras",
-    "step6_body": "Al confirmar, el dinero se libera al vendedor y puedes dejar tu valoración de la operación.",
+    "step6_body": "Al confirmar, o si pasan los 5 días sin respuesta, el dinero se libera al vendedor. Después puedes dejar tu valoración.",
     "step7_title": "¿Algo no encaja? Abre una disputa",
-    "step7_body": "Si el cambio no se completa correctamente, abre una disputa y se gestiona el reembolso de tu dinero en custodia."
+    "step7_body": "Si el cambio no se ha hecho, abre una disputa antes de que pasen los 5 días. Nuestro equipo la revisa y decide si se te reembolsa o se paga al vendedor."
+  },
+  "deadlines": {
+    "seller_turn_seller": "Tienes hasta el {date} para subir la prueba del cambio. Si no la subes, se devuelve el dinero al comprador.",
+    "seller_turn_buyer": "El vendedor tiene hasta el {date} para enviar la prueba del cambio. Si no la envía, se te devuelve el dinero.",
+    "buyer_turn_buyer": "Tienes hasta el {date} para confirmar el cambio o abrir una disputa. Si no haces nada, el dinero se libera al vendedor.",
+    "buyer_turn_seller": "El comprador tiene hasta el {date} para confirmar o abrir una disputa. Si no hace nada, el dinero se libera a tu cuenta."
+  },
+  "seller_buyer_data": {
+    "title": "Datos para el cambio de titularidad",
+    "use_only": "Úsalos solo para cambiar el dorsal de nombre con la organización de la carrera.",
+    "full_name": "Nombre",
+    "dni": "DNI",
+    "email": "Correo",
+    "phone": "Teléfono",
+    "shirt_size": "Talla de camiseta",
+    "estimated_time": "Tiempo estimado",
+    "emergency_contact": "Contacto de emergencia",
+    "medical_info": "Información médica"
   }
 }

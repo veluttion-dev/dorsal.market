@@ -1,5 +1,7 @@
 'use client';
+import { BuyerDataCard } from '@/components/transaction/buyer-data-card';
 import { ConfirmAction } from '@/components/transaction/confirm-action.client';
+import { DeadlineNotice } from '@/components/transaction/deadline-notice';
 import { DisputeThread } from '@/components/transaction/dispute-thread.client';
 import { SellerProblemReport } from '@/components/transaction/seller-problem-report.client';
 import { SellerProofCard } from '@/components/transaction/seller-proof-card';
@@ -199,6 +201,15 @@ export default function TransactionTrackingPage({
       <Header tx={tx} role={role} />
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
         <section className="space-y-6">
+          <DeadlineNotice
+            role={role}
+            status={tx.status}
+            sellerDeadline={tx.seller_deadline_at}
+            buyerDeadline={tx.buyer_deadline_at}
+          />
+          {role === 'seller' && isSellerTransaction(tx) && tx.buyer_profile && (
+            <BuyerDataCard contact={tx.buyer_contact} profile={tx.buyer_profile} />
+          )}
           <TransactionDispute
             transactionId={tx.transaction_id}
             status={tx.status}

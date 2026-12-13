@@ -1,6 +1,15 @@
 'use client';
 import { DisputeDialog } from '@/components/transaction/dispute-dialog.client';
 import { Button } from '@/components/ui/button';
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
 import { useConfirmTransfer } from '@/features/transactions/hooks/use-confirm-transfer';
 import { getTransactionErrorMessage } from '@/features/transactions/lib/errors';
 import type { TransactionStatus } from '@dorsal/schemas';
@@ -37,10 +46,32 @@ export function ConfirmAction({
       <h2 className="font-semibold">{t('title')}</h2>
       <div className="flex flex-wrap gap-3">
         {canConfirm && (
-          <Button type="button" disabled={confirm.isPending} onClick={submit}>
-            <CheckCircle2 />
-            {t('confirm')}
-          </Button>
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button type="button" disabled={confirm.isPending}>
+                <CheckCircle2 />
+                {t('confirm')}
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>{t('dialog_title')}</DialogTitle>
+                <DialogDescription>{t('dialog_body')}</DialogDescription>
+              </DialogHeader>
+              <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+                <DialogClose asChild>
+                  <Button type="button" variant="outline">
+                    {t('dialog_cancel')}
+                  </Button>
+                </DialogClose>
+                <DialogClose asChild>
+                  <Button type="button" onClick={submit}>
+                    {t('dialog_confirm')}
+                  </Button>
+                </DialogClose>
+              </div>
+            </DialogContent>
+          </Dialog>
         )}
         {DISPUTABLE.includes(status) && <DisputeDialog transactionId={transactionId} />}
       </div>
