@@ -133,6 +133,7 @@ test.describe('compra contra el back real', () => {
     await page.goto(`/compra/${transactionId}`);
 
     await page.getByRole('button', { name: 'Confirmar cambio' }).click();
+    await page.getByRole('button', { name: 'Sí, liberar el pago' }).click();
     await expect(page.getByText('Cambio confirmado')).toBeVisible();
     await expect
       .poll(() => getTransactionStatus(request, BUYER_TOKEN, 'buyer', transactionId), {

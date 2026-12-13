@@ -47,6 +47,9 @@ type CheckoutReservationState = {
   reservationExpiresAt: string;
 };
 
+// Mientras el dorsal está reservado, el catálogo responde 404 incluso a quien lo reservó.
+type StoredReservation = CheckoutReservationState & { dorsal?: DorsalDetail };
+
 function getCheckoutRunnerDataStorageKey(dorsalId: string) {
   return `${CHECKOUT_RUNNER_DATA_STORAGE_PREFIX}.${dorsalId}`;
 }
@@ -118,7 +121,15 @@ function loadCheckoutReservation(dorsalId: string): CheckoutReservationState | n
   }
 }
 
-function saveCheckoutReservation(dorsalId: string, value: CheckoutReservationState) {
+/** Copia del dorsal de una reserva todavía viva en esta pestaña; `null` si no la hay. */
+export function loadReservedDorsal(dorsalId: string): DorsalDetail | null {
+  const reservation = loadCheckoutReservation(dorsalId);
+  if (!reservation || getReservationRemainingMs(reservation) <= 0) return null;
+  const raw = window.sessionStorage.getItem(getCheckoutReservationStorageKey(dorsalId));
+  return raw ? ((JSON.parse(raw) as StoredReservation).dorsal ?? null) : null;
+}
+
+function saveCheckoutReservation(dorsalId: string, value: StoredReservation) {
   if (typeof window === 'undefined') return;
   try {
     window.sessionStorage.setItem(
@@ -247,6 +258,7 @@ export function CheckoutForm({
   const activeReservationRef = useRef<CheckoutReservationState | null>(activeReservation);
   const expireReservationMutateRef = useRef(expireReservation.mutateAsync);
   const checkoutCompletedRef = useRef(false);
+  const mountedRef = useRef(false);
   const transactionId = activeReservation?.transactionId ?? null;
 
   useEffect(() => {
@@ -345,7 +357,7 @@ export function CheckoutForm({
         reservationExpiresAt: result.reservation_expires_at,
       };
       checkoutCompletedRef.current = false;
-      saveCheckoutReservation(dorsalId, reservation);
+      saveCheckoutReservation(dorsalId, { ...reservation, dorsal });
       setActiveReservation(reservation);
       return true;
     } catch (error) {
@@ -359,6 +371,7 @@ export function CheckoutForm({
     }
   }, [
     data?.user?.id,
+    dorsal,
     dorsalId,
     me.data,
     me.error,
@@ -381,16 +394,21 @@ export function CheckoutForm({
   }, [activeReservation, createReservation, me.isLoading, reserve.isPending, sessionStatus]);
 
   useEffect(() => {
+    mountedRef.current = true;
     return () => {
+      mountedRef.current = false;
       const reservation = activeReservationRef.current;
       if (!reservation || checkoutCompletedRef.current) return;
       if (expiringReservationRef.current === reservation.transactionId) return;
 
-      expiringReservationRef.current = reservation.transactionId;
-      clearCheckoutReservation(dorsalId);
-      void Promise.resolve(expireReservationMutateRef.current(reservation.transactionId)).catch(
-        () => undefined,
-      );
+      queueMicrotask(() => {
+        if (mountedRef.current) return;
+        expiringReservationRef.current = reservation.transactionId;
+        clearCheckoutReservation(dorsalId);
+        void Promise.resolve(expireReservationMutateRef.current(reservation.transactionId)).catch(
+          () => undefined,
+        );
+      });
     };
   }, [dorsalId]);
 
