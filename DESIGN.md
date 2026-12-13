@@ -1,0 +1,46 @@
+# Diseño de dorsal.market
+
+La web habla el idioma de una carrera: el **dorsal** de papel, los **cronos** y el **testigo**.
+Cada pieza tiene un trabajo; no se usan como adorno.
+
+| Pieza | Para qué | Dónde vive |
+|---|---|---|
+| Tarjeta-dorsal | Identifica un dorsal | `components/dorsal/bib.tsx`, `dorsal-card.tsx` |
+| Cifras de marcador | Cuentan plazos y días que faltan | `font-led` + `text-led` sobre `bg-ink` o `bg-led-bg` |
+| Parciales (SALIDA, KM 1…META) | Cuentan el recorrido del dinero | `features/home/components/escrow-guide.client.tsx` |
+
+## Color
+
+Tokens en `packages/ui-tokens`, repetidos en `apps/web/app/globals.css` (hay que cambiar los dos).
+Tema oscuro por defecto y claro opcional.
+
+- `coral` (#e8552d) es **fondo**. Encima va `text-on-coral` (oscuro): el blanco no llega a 4,5:1.
+- `text-accent` es el coral **como texto**; cambia con el tema para que se lea.
+- `paper`, `ink`, `led` y `led-bg` no cambian con el tema: el dorsal es de papel en los dos.
+
+## Tipografía
+
+- **Archivo** para todo. Los titulares usan la clase `display` (ancho condensado, peso 900, mayúsculas).
+- **Space Mono** para el nombre de marca y los datos (fechas, ayudas).
+- **Doto** (`font-led`) solo para cifras de marcador y siglas de parcial.
+
+## Forma
+
+Radios cortos (4–16 px). Las líneas discontinuas son perforaciones: separan el resguardo o marcan un
+aviso. Sin degradados, cristal, fotos de banco ni rejillas tipo «bento».
+
+## Movimiento
+
+- Sin librerías de animación: CSS basta para todo lo que hay.
+- Siempre con `motion-reduce` o `prefers-reduced-motion`.
+- Intro: solo al entrar por `/`, una vez por sesión, ≤3 s, no intercepta clics, sin JS no existe
+  (`features/home/lib/intro-gate.ts`).
+- Lo que se mueve solo más de 5 s tiene botón de pausa.
+- Nada de animación en pantallas de pago ni formularios.
+
+## Textos
+
+Español, de tú, frases cortas. No se promete nada que el back no haga; los plazos (30 min, 7 días,
+5 días) salen del código del back. Los datos inventados llevan «ejemplo ilustrativo».
+
+El listado del back no trae número de dorsal, talla ni cajón: en la tarjeta manda la **distancia**.

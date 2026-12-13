@@ -54,7 +54,7 @@ export default function SellerOnboardingPage() {
   return (
     <main className="container mx-auto max-w-2xl px-4 py-10">
       <header className="mb-8">
-        <p className="text-sm font-medium uppercase text-coral">{t('eyebrow')}</p>
+        <p className="text-sm font-medium uppercase text-accent">{t('eyebrow')}</p>
         <h1 className="mt-1 text-3xl font-bold">{t('title')}</h1>
       </header>
       {status === 'complete' && (

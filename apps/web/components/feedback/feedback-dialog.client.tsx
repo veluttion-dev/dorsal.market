@@ -232,7 +232,7 @@ export function FeedbackDialog({ open, onOpenChange }: FeedbackDialogProps) {
                     type="button"
                     aria-label={t('images_remove', { name: attachment.filename })}
                     disabled={submitting}
-                    className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-coral text-xs font-bold text-white"
+                    className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-coral text-xs font-bold text-on-coral"
                     onClick={() => removeAttachment(index)}
                   >
                     ×

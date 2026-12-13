@@ -159,7 +159,7 @@ describe('CheckoutForm', () => {
         'Este dorsal ya esta reservado por otra persona. Te devolvemos al catalogo.',
       ),
     );
-    expect(mocks.push).toHaveBeenCalledWith('/');
+    expect(mocks.push).toHaveBeenCalledWith('/dorsales');
   });
 
   it('redirects to profile completion before reserving when identity is incomplete', async () => {
@@ -476,7 +476,7 @@ describe('CheckoutForm', () => {
         ),
       { timeout: 2500 },
     );
-    expect(mocks.push).toHaveBeenCalledWith('/');
+    expect(mocks.push).toHaveBeenCalledWith('/dorsales');
   });
 
   it('releases the active reservation when the buyer leaves checkout before paying', async () => {
@@ -500,7 +500,7 @@ describe('CheckoutForm', () => {
         'dorsal.market.checkout-reservation.v1.55555555-5555-4555-8555-555555555555',
       ),
     ).toBeNull();
-    expect(mocks.push).not.toHaveBeenCalledWith('/');
+    expect(mocks.push).not.toHaveBeenCalledWith('/dorsales');
   });
 
   it('keeps the dorsal of a live reservation so the checkout survives a reload', async () => {

@@ -348,7 +348,7 @@ export default function AdminDisputePage({
         Volver a las disputas
       </Link>
       <header className="mb-8">
-        <p className="text-sm font-medium uppercase text-coral">Administración</p>
+        <p className="text-sm font-medium uppercase text-accent">Administración</p>
         <h1 className="mt-1 text-3xl font-bold">Revisar disputa</h1>
       </header>
       <AdminDisputeDetail disputeId={disputeId} viewerId={session.data?.user?.id} />

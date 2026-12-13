@@ -203,7 +203,7 @@ export function NativeRegister({
         {t('have_account')}{' '}
         <Link
           href={`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`}
-          className="font-medium text-coral hover:underline"
+          className="font-medium text-accent hover:underline"
         >
           {t('enter_link')}
         </Link>

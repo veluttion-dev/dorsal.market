@@ -1,12 +1,20 @@
 import { Providers } from '@/components/providers';
+import { INTRO_GATE } from '@/features/home/lib/intro-gate';
 import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
-import { Outfit, Space_Mono } from 'next/font/google';
+import { Archivo, Doto, Space_Mono } from 'next/font/google';
+import Script from 'next/script';
 import type { ReactNode } from 'react';
 import './globals.css';
 
-const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit', display: 'swap' });
+const archivo = Archivo({
+  subsets: ['latin'],
+  axes: ['wdth'],
+  variable: '--font-archivo',
+  display: 'swap',
+});
+const doto = Doto({ subsets: ['latin'], variable: '--font-doto', display: 'swap' });
 const spaceMono = Space_Mono({
   subsets: ['latin'],
   weight: ['400', '700'],
@@ -26,10 +34,13 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     <html
       lang="es"
       data-theme="dark"
-      className={`${outfit.variable} ${spaceMono.variable}`}
+      className={`${archivo.variable} ${spaceMono.variable} ${doto.variable}`}
       suppressHydrationWarning
     >
       <body>
+        <Script id="intro-gate" strategy="beforeInteractive">
+          {INTRO_GATE}
+        </Script>
         <NextIntlClientProvider messages={messages}>
           <Providers>{children}</Providers>
         </NextIntlClientProvider>

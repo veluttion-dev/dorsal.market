@@ -59,7 +59,7 @@ function Header({
   const t = useTranslations('tracking');
   return (
     <header className="mb-8">
-      <p className="text-sm font-medium uppercase text-coral">
+      <p className="text-sm font-medium uppercase text-accent">
         {role === 'buyer' ? t('role_buyer') : t('role_seller')}
       </p>
       <h1 className="mt-1 text-3xl font-bold">{t('heading')}</h1>

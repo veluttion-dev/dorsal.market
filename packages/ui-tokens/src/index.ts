@@ -5,6 +5,14 @@ export const colors = {
     glow: 'var(--coral-glow)',
     subtle: 'var(--coral-subtle)',
   },
+  /** Coral legible como texto sobre el fondo de cada tema. */
+  accent: 'var(--accent)',
+  /** Texto sobre coral: el blanco no llega a 4.5:1. */
+  'on-coral': '#141210',
+  /** Materiales fijos: el dorsal de papel y el marcador no cambian con el tema. */
+  paper: '#f4f2ec',
+  ink: '#141210',
+  led: { DEFAULT: '#ff7a4d', bg: '#0b0c0d' },
   olive: {
     DEFAULT: 'var(--olive)',
     dark: 'var(--olive-dark)',
@@ -28,15 +36,16 @@ export const colors = {
 } as const;
 
 export const radius = {
-  sm: '8px',
-  md: '14px',
-  lg: '20px',
-  xl: '28px',
+  sm: '4px',
+  md: '6px',
+  lg: '10px',
+  xl: '16px',
 } as const;
 
 export const fonts = {
-  sans: 'var(--font-outfit)',
+  sans: 'var(--font-archivo)',
   mono: 'var(--font-space-mono)',
+  led: 'var(--font-doto)',
 } as const;
 
 export const shadows = {

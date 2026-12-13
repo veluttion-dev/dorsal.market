@@ -164,7 +164,7 @@ export default function AdminPage() {
   return (
     <main className="container mx-auto max-w-4xl px-4 py-10">
       <header className="mb-8">
-        <p className="text-sm font-medium uppercase text-coral">Administración</p>
+        <p className="text-sm font-medium uppercase text-accent">Administración</p>
         <h1 className="mt-1 text-3xl font-bold">Disputas</h1>
         <p className="mt-2 text-sm text-text-secondary">
           Revisa las disputas, habla con comprador y vendedor y dicta la resolución.

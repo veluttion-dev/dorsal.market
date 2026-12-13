@@ -80,7 +80,7 @@ export function LoginForm({
         {t('no_account')}{' '}
         <Link
           href={`/registro?callbackUrl=${encodeURIComponent(callbackUrl)}`}
-          className="font-medium text-coral hover:underline"
+          className="font-medium text-accent hover:underline"
         >
           {t('create_account_link')}
         </Link>
