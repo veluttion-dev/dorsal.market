@@ -2,22 +2,25 @@ import { Button } from '@/components/ui/button';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { NotificationBell } from '../notifications/notification-bell.client';
+import { Wordmark } from './brand-mark';
 import { NavMobile } from './nav-mobile.client';
 import { ThemeToggle } from './theme-toggle';
 import { type UserAvatarUser, UserMenu } from './user-avatar';
 
 export function Brand() {
   return (
-    <Link href="/" className="inline-flex items-center" aria-label="dorsal.market — inicio">
-      <span className="rounded-md border-2 border-coral px-2 py-0.5 font-mono text-base font-bold tracking-tight">
-        dorsal<span className="text-coral">.</span>market
-      </span>
+    <Link
+      href="/"
+      className="inline-flex min-h-11 items-center"
+      aria-label="dorsal.market — inicio"
+    >
+      <Wordmark className="text-base" />
     </Link>
   );
 }
 
 const NAV_LINK =
-  'relative text-xs font-semibold uppercase tracking-wider text-text-secondary transition-colors hover:text-text-primary after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-0 after:bg-coral after:transition-all after:content-[""] hover:after:w-full';
+  'relative text-sm font-bold text-text-secondary transition-colors hover:text-text-primary after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-0 after:bg-coral after:transition-all after:content-[""] hover:after:w-full';
 
 export async function Nav({
   session,
@@ -27,13 +30,19 @@ export async function Nav({
   const t = await getTranslations('nav');
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-border bg-bg-secondary/90 shadow-card backdrop-blur">
+    <nav className="sticky top-0 z-50 border-b border-border bg-bg-primary">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <Brand />
 
         <div className="hidden items-center gap-7 md:flex">
+          <Link href="/dorsales" className={NAV_LINK}>
+            {t('dorsals')}
+          </Link>
           <Link href="/vender" className={NAV_LINK}>
             {t('sell')}
+          </Link>
+          <Link href="/#como-funciona" className={NAV_LINK}>
+            {t('how_it_works')}
           </Link>
           <ThemeToggle />
           {session?.user ? (

@@ -3,45 +3,47 @@
 @tailwind utilities;
 
 :root {
-  --bg-primary: #111113;
-  --bg-secondary: #1a1a1f;
-  --bg-card: #1f1f26;
-  --bg-elevated: #26262e;
-  --text-primary: #f0efec;
-  --text-secondary: #a0a0ac;
-  --text-muted: #6a6a78;
+  --bg-primary: #1b1a18;
+  --bg-secondary: #151412;
+  --bg-card: #242320;
+  --bg-elevated: #2e2c28;
+  --text-primary: #f4f2ec;
+  --text-secondary: #bcb7ac;
+  --text-muted: #9a958a;
   --coral: #e8552d;
   --coral-hover: #f06a3f;
   --coral-glow: rgba(232, 85, 45, 0.25);
-  --coral-subtle: rgba(232, 85, 45, 0.08);
-  --olive: #6dab5e;
+  --coral-subtle: rgba(232, 85, 45, 0.12);
+  --accent: #ff7a4d;
+  --olive: #7dbb6e;
   --olive-dark: #4a7c3f;
-  --olive-subtle: rgba(109, 171, 94, 0.1);
-  --border: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.16);
-  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.3);
-  --shadow-elevated: 0 12px 40px rgba(0, 0, 0, 0.4);
+  --olive-subtle: rgba(125, 187, 110, 0.12);
+  --border: rgba(244, 242, 236, 0.16);
+  --border-hover: rgba(244, 242, 236, 0.32);
+  --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.4);
+  --shadow-elevated: 0 12px 40px rgba(0, 0, 0, 0.45);
 }
 
 [data-theme="light"] {
-  --bg-primary: #fafaf8;
-  --bg-secondary: #f2f1ed;
+  --bg-primary: #e9e6de;
+  --bg-secondary: #f4f2ec;
   --bg-card: #ffffff;
-  --bg-elevated: #f7f6f3;
-  --text-primary: #1a1a1f;
-  --text-secondary: #5a5a68;
-  --text-muted: #8a8a96;
+  --bg-elevated: #dedad0;
+  --text-primary: #141210;
+  --text-secondary: #46413a;
+  --text-muted: #5c564c;
   --coral: #e8552d;
-  --coral-hover: #d44a24;
+  --coral-hover: #f06a3f;
   --coral-glow: rgba(232, 85, 45, 0.2);
-  --coral-subtle: rgba(232, 85, 45, 0.08);
-  --olive: #4a7c3f;
-  --olive-dark: #3d6834;
-  --olive-subtle: rgba(74, 124, 63, 0.1);
-  --border: rgba(0, 0, 0, 0.08);
-  --border-hover: rgba(0, 0, 0, 0.15);
-  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
-  --shadow-elevated: 0 12px 40px rgba(0, 0, 0, 0.1);
+  --coral-subtle: rgba(232, 85, 45, 0.1);
+  --accent: #9c300c;
+  --olive: #33572b;
+  --olive-dark: #2c4a25;
+  --olive-subtle: rgba(74, 124, 63, 0.14);
+  --border: rgba(20, 18, 16, 0.2);
+  --border-hover: rgba(20, 18, 16, 0.4);
+  --shadow-card: 0 1px 0 rgba(20, 18, 16, 0.12);
+  --shadow-elevated: 0 12px 40px rgba(20, 18, 16, 0.16);
 }
 
 @layer base {
@@ -53,5 +55,65 @@
   }
   * {
     @apply border-border;
+  }
+}
+
+@layer components {
+  /* Titulares de cartel: Archivo en su ancho condensado. */
+  .display {
+    @apply font-black uppercase;
+    font-stretch: 62%;
+    line-height: 0.95;
+  }
+}
+
+/* Intro de la portada: CSS puro, 2,4 s, sin interceptar clics. */
+.intro {
+  display: none;
+}
+html[data-intro] .intro {
+  @apply fixed inset-0 z-[60] flex flex-col items-center justify-center gap-6 p-5;
+  background: #1b1a18;
+  pointer-events: none;
+  animation: intro-out 0.45s 1.9s cubic-bezier(0.6, 0, 1, 1) forwards;
+}
+.intro-bib {
+  @apply relative w-full max-w-xs overflow-hidden rounded-lg bg-paper text-ink;
+  animation: intro-drop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.intro-pin {
+  @apply absolute size-3.5 rounded-full;
+  background: #1b1a18;
+  box-shadow: 0 0 0 3px #c9c5ba;
+  animation: intro-pin 0.2s 0.7s both;
+}
+.intro-pin:nth-of-type(2) {
+  animation-delay: 0.85s;
+}
+.intro-pin:nth-of-type(3) {
+  animation-delay: 1s;
+}
+.intro-pin:nth-of-type(4) {
+  animation-delay: 1.15s;
+}
+.intro-skip {
+  @apply min-h-11 rounded-md border-2 border-paper px-6 font-bold text-paper;
+  pointer-events: auto;
+}
+@keyframes intro-drop {
+  from {
+    transform: translateY(-100vh) rotate(-12deg);
+  }
+}
+@keyframes intro-pin {
+  from {
+    opacity: 0;
+    transform: scale(4);
+  }
+}
+@keyframes intro-out {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
   }
 }

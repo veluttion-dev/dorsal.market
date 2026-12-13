@@ -131,7 +131,7 @@ export function ForgotPasswordForm() {
       )}
 
       <p className="mt-6 text-center text-sm text-text-secondary">
-        <Link href="/login" className="font-medium text-coral hover:underline">
+        <Link href="/login" className="font-medium text-accent hover:underline">
           {t('back_to_login')}
         </Link>
       </p>

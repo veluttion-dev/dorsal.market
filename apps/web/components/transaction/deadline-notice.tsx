@@ -25,7 +25,7 @@ export function DeadlineNotice({
 
   return (
     <div className="flex gap-3 rounded-lg border border-coral/40 bg-coral/10 p-4">
-      <Clock aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-coral" />
+      <Clock aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent" />
       <p className="text-sm font-medium">{t(key, { date: formatEventDate(date) })}</p>
     </div>
   );

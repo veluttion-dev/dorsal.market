@@ -519,7 +519,7 @@ export function DisputeThread({
                         type="button"
                         aria-label={t('images_remove', { name: attachment.file.name })}
                         disabled={busy}
-                        className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-coral text-white disabled:opacity-50"
+                        className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-coral text-on-coral disabled:opacity-50"
                         onClick={() => removeAttachment(attachment.id)}
                       >
                         <X className="h-3.5 w-3.5" />

@@ -13,7 +13,7 @@ export default async function VenderPage() {
     <main className="container mx-auto max-w-3xl px-4 py-10">
       <header className="mb-8">
         <h1 className="text-3xl font-bold">
-          {t('heading')} <em className="not-italic text-coral">{t('heading_highlight')}</em>
+          {t('heading')} <em className="not-italic text-accent">{t('heading_highlight')}</em>
         </h1>
         <p className="mt-1 text-text-secondary">{t('subtitle')}</p>
         <p className="mt-2 text-sm text-text-secondary">{t('configure_hint')}</p>

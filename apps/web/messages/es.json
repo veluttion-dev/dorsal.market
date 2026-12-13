@@ -9,7 +9,9 @@
     "sign_out": "Salir",
     "how_to_buy": "Cómo comprar",
     "how_to_publish": "Cómo publicar",
-    "notifications": "Notificaciones"
+    "notifications": "Notificaciones",
+    "dorsals": "Dorsales",
+    "how_it_works": "Cómo funciona"
   },
   "footer": {
     "tagline": "Compra y vende dorsales de carreras populares con pago en custodia. Hecho para corredores.",
@@ -26,9 +28,23 @@
     "link_register": "Crear cuenta"
   },
   "home": {
-    "heading": "Encuentra tu",
-    "heading_highlight": "dorsal",
-    "found": "{total} dorsales encontrados"
+    "title_start": "Pásale el",
+    "title_highlight": "testigo",
+    "lead": "¿No vas a correr? Otra persona sí. El dinero queda en custodia mientras se hace el cambio de titular.",
+    "search_label": "Busca tu carrera",
+    "search": "Buscar",
+    "sell_mine": "Vender el mío",
+    "money_link": "¿Y mi dinero? Míralo",
+    "latest": "Buscan relevo",
+    "see_all": "Ver todos los dorsales",
+    "empty": "Todavía no hay ningún dorsal en venta. Publica el primero.",
+    "warning_strong": "No todas las carreras dejan ceder el dorsal.",
+    "warning": "Consulta el reglamento antes de publicar o comprar.",
+    "closing_title": "¿Te sobra un dorsal?",
+    "closing_fee": "Ahora mismo dorsal.market no cobra comisión.",
+    "closing_cta": "Publicar dorsal",
+    "intro_skip": "Saltar",
+    "intro_line": "Pásale el testigo"
   },
   "dorsals": {
     "status": {
@@ -37,7 +53,7 @@
       "draft": "Borrador",
       "cancelled": "Cancelada"
     },
-    "no_results": "No hay dorsales que coincidan con los filtros.",
+    "no_results": "No hay dorsales con esos filtros.",
     "updating": "Actualizando…",
     "sale_reason": "Motivo de venta",
     "includes": "¿Qué incluye?",
@@ -46,7 +62,14 @@
     "contact": "Contacto",
     "bib": "Dorsal #{number}",
     "corral": "Cajón {name}",
-    "not_found": "Dorsal no encontrado"
+    "not_found": "Dorsal no encontrado",
+    "heading": "Dorsales en venta",
+    "count": "{total} dorsales",
+    "count_one": "1 dorsal",
+    "days_before": "Faltan",
+    "days_after": "días",
+    "load_error": "No hemos podido cargar los dorsales.",
+    "retry": "Reintentar"
   },
   "included_items": {
     "chip": "Chip cronometraje",
@@ -68,15 +91,24 @@
   },
   "filters": {
     "title": "Filtros",
-    "clear": "Limpiar",
+    "clear": "Borrar filtros",
     "race_label": "Carrera",
     "race_placeholder": "Ej. Valencia",
     "distance_label": "Distancia",
     "price_label": "Precio",
     "location_label": "Ubicación",
     "location_placeholder": "Ciudad",
-    "mobile_description": "Filtra los dorsales por carrera, distancia, precio y ubicación.",
-    "see_results": "Ver resultados"
+    "mobile_description": "Filtra los dorsales por ciudad y precio.",
+    "see_results": "Ver resultados",
+    "search_label": "Busca tu carrera",
+    "all": "Todas",
+    "sort_label": "Ordenar por",
+    "sort_recent": "Recientes",
+    "sort_date": "Antes se corren",
+    "sort_price": "Más baratos",
+    "remove": "Quitar {name}",
+    "from": "desde {value} €",
+    "to": "hasta {value} €"
   },
   "pagination": {
     "previous": "Anterior",
@@ -532,5 +564,30 @@
     "estimated_time": "Tiempo estimado",
     "emergency_contact": "Contacto de emergencia",
     "medical_info": "Información médica"
+  },
+  "escrow": {
+    "title": "Tu dinero, parcial a parcial",
+    "play": "Reproducir",
+    "pause": "Pausar",
+    "hint": "Toca un parcial para verlo.",
+    "you": "Tú",
+    "vault": "Custodia",
+    "seller": "Vendedor",
+    "example": "Ejemplo ilustrativo",
+    "s0_km": "SALIDA",
+    "s0_title": "Pagas",
+    "s0_body": "Con tarjeta, a través de Stripe.",
+    "s1_km": "KM 1",
+    "s1_title": "Retenido",
+    "s1_body": "El vendedor todavía no cobra.",
+    "s2_km": "KM 2",
+    "s2_title": "Cambio de titular",
+    "s2_body": "7 días de plazo. Si no llega, reembolso.",
+    "s3_km": "KM 3",
+    "s3_title": "Confirmas",
+    "s3_body": "Compruebas que el dorsal está a tu nombre.",
+    "s4_km": "META",
+    "s4_title": "Liberado",
+    "s4_body": "Si no respondes ni abres disputa en 5 días, se libera solo."
   }
 }

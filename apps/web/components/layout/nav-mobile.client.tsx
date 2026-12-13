@@ -12,6 +12,7 @@ import { Menu } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useState } from 'react';
+import { Wordmark } from './brand-mark';
 import { SignOutButton } from './sign-out-button.client';
 import { UserAvatar, type UserAvatarUser, userMenuLinks } from './user-avatar';
 
@@ -24,7 +25,9 @@ export function NavMobile({
   const [open, setOpen] = useState(false);
 
   const LINKS = [
+    { href: '/dorsales', label: t('dorsals') },
     { href: '/vender', label: t('sell') },
+    { href: '/#como-funciona', label: t('how_it_works') },
     { href: '/guias/comprar', label: t('how_to_buy') },
     { href: '/guias/vender', label: t('how_to_publish') },
   ] as const;
@@ -37,8 +40,8 @@ export function NavMobile({
         </Button>
       </SheetTrigger>
       <SheetContent side="right" className="flex w-72 flex-col gap-0">
-        <SheetTitle className="font-mono text-base font-bold">
-          dorsal<span className="text-coral">.</span>market
+        <SheetTitle className="text-base">
+          <Wordmark />
         </SheetTitle>
         <SheetDescription className="sr-only">{t('main_nav')}</SheetDescription>
 

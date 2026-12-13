@@ -75,7 +75,7 @@ export function NativeLogin({ callbackUrl }: { callbackUrl: string }) {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
-        <Link href="/recuperar" className="inline-block text-xs text-coral hover:underline">
+        <Link href="/recuperar" className="inline-block text-xs text-accent hover:underline">
           {t('forgot_link')}
         </Link>
       </div>

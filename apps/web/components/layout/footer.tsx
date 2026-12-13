@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
+import { Wordmark } from './brand-mark';
 
 export async function Footer() {
   const t = await getTranslations('footer');
@@ -8,7 +9,7 @@ export async function Footer() {
     {
       title: t('col_platform'),
       links: [
-        { href: '/', label: t('link_explore') },
+        { href: '/dorsales', label: t('link_explore') },
         { href: '/vender', label: t('link_sell') },
       ],
     },
@@ -29,12 +30,10 @@ export async function Footer() {
   ];
 
   return (
-    <footer className="mt-16 border-t-2 border-coral/60 bg-bg-secondary">
+    <footer className="mt-16 border-t-2 border-dashed border-border bg-bg-secondary">
       <div className="container mx-auto grid gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_repeat(3,1fr)]">
         <div className="space-y-3">
-          <span className="inline-block rounded-md border-2 border-coral px-2 py-0.5 font-mono text-sm font-bold tracking-tight">
-            dorsal<span className="text-coral">.</span>market
-          </span>
+          <Wordmark className="text-sm" />
           <p className="max-w-xs text-sm text-text-secondary">{t('tagline')}</p>
         </div>
 
@@ -48,7 +47,7 @@ export async function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-text-secondary transition-colors hover:text-coral"
+                    className="text-sm text-text-secondary transition-colors hover:text-accent"
                   >
                     {link.label}
                   </Link>
@@ -67,7 +66,7 @@ export async function Footer() {
               href="https://veluttion.es"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-text-secondary transition-colors hover:text-coral"
+              className="font-medium text-text-secondary transition-colors hover:text-accent"
             >
               Veluttion
             </a>

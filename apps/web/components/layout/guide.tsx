@@ -24,7 +24,7 @@ export async function Guide({
 
   return (
     <main className="container mx-auto max-w-3xl px-4 py-12">
-      <p className="text-xs font-semibold uppercase tracking-wider text-coral">{eyebrow}</p>
+      <p className="text-xs font-semibold uppercase tracking-wider text-accent">{eyebrow}</p>
       <h1 className="mt-2 text-4xl font-bold">{title}</h1>
       <p className="mt-3 text-lg text-text-secondary">{intro}</p>
 
@@ -34,7 +34,7 @@ export async function Guide({
             key={step.title}
             className="flex gap-4 rounded-lg border border-border bg-bg-card p-5"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-coral-subtle font-mono text-sm font-bold text-coral">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-coral-subtle font-mono text-sm font-bold text-accent">
               {i + 1}
             </span>
             <div>

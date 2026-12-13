@@ -18,6 +18,7 @@ const config: Config = {
       fontFamily: {
         sans: [fonts.sans, 'sans-serif'],
         mono: [fonts.mono, 'monospace'],
+        led: [fonts.led, 'monospace'],
       },
       boxShadow: { card: shadows.card, elevated: shadows.elevated },
       transitionTimingFunction: { dorsal: 'cubic-bezier(0.4, 0, 0.2, 1)' },

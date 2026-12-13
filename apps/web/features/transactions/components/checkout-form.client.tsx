@@ -298,7 +298,7 @@ export function CheckoutForm({
       } finally {
         clearCheckoutReservation(dorsalId);
         setActiveReservation(null);
-        router.push('/');
+        router.push('/dorsales');
       }
     };
 
@@ -363,7 +363,7 @@ export function CheckoutForm({
     } catch (error) {
       if (isDorsalUnavailableError(error)) {
         toast.error('Este dorsal ya esta reservado por otra persona. Te devolvemos al catalogo.');
-        router.push('/');
+        router.push('/dorsales');
         return false;
       }
       toast.error(getTransactionErrorMessage(error));

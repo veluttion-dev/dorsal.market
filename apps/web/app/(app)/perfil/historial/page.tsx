@@ -30,7 +30,7 @@ function TransactionRow({
         <div className="border-t border-border px-4 py-2 text-right">
           <Link
             href={`/compra/${item.transaction_id}/recibo`}
-            className="text-sm font-medium text-coral hover:underline"
+            className="text-sm font-medium text-accent hover:underline"
           >
             Ver recibo
           </Link>

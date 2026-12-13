@@ -8,12 +8,12 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-coral text-white shadow hover:bg-coral-hover',
+        default: 'bg-coral font-bold text-on-coral shadow hover:bg-coral-hover',
         destructive: 'bg-red-600 text-white shadow hover:bg-red-700',
         outline: 'border border-border bg-transparent hover:bg-bg-elevated hover:text-text-primary',
         secondary: 'bg-bg-elevated text-text-primary hover:bg-bg-card',
         ghost: 'hover:bg-bg-elevated hover:text-text-primary',
-        link: 'text-coral underline-offset-4 hover:underline',
+        link: 'text-accent underline-offset-4 hover:underline',
       },
       size: {
         default: 'h-9 px-4 py-2',
