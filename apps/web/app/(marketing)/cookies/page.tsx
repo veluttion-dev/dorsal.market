@@ -1,45 +1,33 @@
 import { LegalPage } from '@/components/layout/legal-page';
 import type { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
 
-export const metadata: Metadata = { title: 'Cookies', alternates: { canonical: '/cookies' } };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('cookie_policy');
+  return { title: t('title'), alternates: { canonical: '/cookies' } };
+}
 
-export default function CookiesPage() {
+export default async function CookiesPage() {
+  const t = await getTranslations('cookie_policy');
   return (
     <LegalPage
-      title="Cookies"
+      title={t('title')}
       sections={[
-        {
-          id: 'propias',
-          title: 'Cookies propias',
-          body: <p>Las necesarias para mantener tu sesión iniciada.</p>,
-        },
-        {
-          id: 'terceros',
-          title: 'Cookies de terceros',
-          body: (
-            <p>
-              La pantalla de pago carga Stripe, que guarda sus propias cookies para prevenir el
-              fraude. El inicio de sesión con Amazon Cognito guarda las suyas en su dominio.
-            </p>
-          ),
-        },
+        { id: 'propias', title: t('own_title'), body: <p>{t('own')}</p> },
+        { id: 'terceros', title: t('third_title'), body: <p>{t('third')}</p> },
         {
           id: 'navegador',
-          title: 'Lo que se guarda en tu navegador',
+          title: t('browser_title'),
           body: (
             <ul className="list-disc space-y-1 pl-5">
-              <li>El tema claro u oscuro.</li>
-              <li>La reserva en curso y los datos que escribes al pagar.</li>
-              <li>El borrador de un dorsal que estás publicando.</li>
-              <li>Que ya has visto la animación de entrada.</li>
+              <li>{t('theme')}</li>
+              <li>{t('reservation')}</li>
+              <li>{t('draft')}</li>
+              <li>{t('intro')}</li>
             </ul>
           ),
         },
-        {
-          id: 'analitica',
-          title: 'Analítica y publicidad',
-          body: <p>No se usa ninguna.</p>,
-        },
+        { id: 'analitica', title: t('analytics_title'), body: <p>{t('analytics')}</p> },
       ]}
     />
   );

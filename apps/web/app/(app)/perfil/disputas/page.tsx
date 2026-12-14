@@ -2,11 +2,11 @@
 import { disputeStatusClass } from '@/components/transaction/dispute-thread.client';
 import { Button } from '@/components/ui/button';
 import { useMyDisputes } from '@/features/transactions/hooks/use-my-disputes';
-import { getTransactionErrorMessage } from '@/features/transactions/lib/errors';
-import { STATUS_LABEL, formatEventDate } from '@/features/transactions/lib/labels';
+import { useTransactionError } from '@/features/transactions/hooks/use-transaction-error';
+import { formatEventDate } from '@/features/transactions/lib/labels';
 import { cn } from '@/lib/utils';
 import type { MyDisputeItem } from '@dorsal/schemas';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useState } from 'react';
 
@@ -15,6 +15,8 @@ const PAGE_SIZE = 20;
 function DisputeRow({ item }: { item: MyDisputeItem }) {
   const t = useTranslations('my_disputes');
   const tStatus = useTranslations('dispute_thread');
+  const statusNames = useTranslations('status_label');
+  const locale = useLocale();
 
   return (
     <article className="rounded-lg border border-border bg-bg-card p-4">
@@ -34,13 +36,13 @@ function DisputeRow({ item }: { item: MyDisputeItem }) {
           <p className="text-sm text-text-secondary">
             {item.my_role === 'buyer' ? t('role_buyer') : t('role_seller')}
             {' · '}
-            {t('transaction_status', { status: STATUS_LABEL[item.transaction_status] })}
+            {t('transaction_status', { status: statusNames(item.transaction_status) })}
           </p>
           <p className="line-clamp-2 break-words text-sm text-text-secondary">{item.reason}</p>
           <p className="text-xs text-text-secondary">
-            {t('opened_at', { date: formatEventDate(item.created_at) })}
+            {t('opened_at', { date: formatEventDate(item.created_at, locale) })}
             {item.resolved_at
-              ? ` · ${t('resolved_at', { date: formatEventDate(item.resolved_at) })}`
+              ? ` · ${t('resolved_at', { date: formatEventDate(item.resolved_at, locale) })}`
               : null}
           </p>
         </div>
@@ -53,6 +55,7 @@ function DisputeRow({ item }: { item: MyDisputeItem }) {
 }
 
 export default function MyDisputesPage() {
+  const transactionError = useTransactionError();
   const t = useTranslations('my_disputes');
   const [page, setPage] = useState(1);
   const disputes = useMyDisputes({ page, page_size: PAGE_SIZE });
@@ -77,7 +80,7 @@ export default function MyDisputesPage() {
           role="alert"
           className="rounded-lg border border-red-300 bg-red-50 p-5 text-sm text-red-700"
         >
-          {t('load_error')} {getTransactionErrorMessage(disputes.error)}
+          {t('load_error')} {transactionError(disputes.error)}
         </div>
       ) : null}
 

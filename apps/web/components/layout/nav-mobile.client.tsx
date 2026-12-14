@@ -13,6 +13,7 @@ import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useState } from 'react';
 import { Wordmark } from './brand-mark';
+import { LanguageSelect } from './language-select.client';
 import { SignOutButton } from './sign-out-button.client';
 import { UserAvatar, type UserAvatarUser, userMenuLinks } from './user-avatar';
 
@@ -60,6 +61,7 @@ export function NavMobile({
         </nav>
 
         <div className="mt-auto flex flex-col gap-2 border-t border-border pt-6">
+          <LanguageSelect className="mb-2" />
           {session?.user ? (
             <>
               <SheetClose asChild>
@@ -84,7 +86,7 @@ export function NavMobile({
                   <SheetClose asChild key={link.href}>
                     <Link href={link.href}>
                       <Button variant="ghost" className="w-full justify-start">
-                        {link.label}
+                        {t(link.labelKey)}
                       </Button>
                     </Link>
                   </SheetClose>

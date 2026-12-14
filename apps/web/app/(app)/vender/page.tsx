@@ -4,7 +4,10 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 
-export const metadata: Metadata = { title: 'Vender dorsal' };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('meta');
+  return { title: t('sell_title') };
+}
 
 export default async function VenderPage() {
   const t = await getTranslations('sell');

@@ -2,8 +2,10 @@
 import { Button } from '@/components/ui/button';
 import { useMarkNotificationRead } from '@/features/notifications/hooks/use-mark-notification-read';
 import { useMyNotifications } from '@/features/notifications/hooks/use-my-notifications';
+import { formatEventDate } from '@/features/transactions/lib/labels';
+import { cn } from '@/lib/utils';
 import type { NotificationItem } from '@dorsal/schemas';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useState } from 'react';
 
@@ -17,10 +19,16 @@ function NotificationRow({
   marking: boolean;
 }) {
   const t = useTranslations('notifications');
+  const locale = useLocale();
   const unread = item.read_at === null;
 
   return (
-    <article className="rounded-lg border border-border bg-bg-card p-4">
+    <article
+      className={cn(
+        'rounded-lg border border-l-4 border-border bg-bg-card p-4',
+        unread ? 'border-l-coral' : null,
+      )}
+    >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
@@ -28,6 +36,9 @@ function NotificationRow({
             <h2 className="font-semibold">{item.title}</h2>
           </div>
           <p className="mt-2 text-sm text-text-secondary">{item.body}</p>
+          <time dateTime={item.created_at} className="mt-2 block font-mono text-xs text-text-muted">
+            {formatEventDate(item.created_at, locale)}
+          </time>
         </div>
         <div className="flex shrink-0 flex-wrap gap-2">
           <Button asChild size="sm">
@@ -80,10 +91,7 @@ export default function NotificationsPage() {
       ) : null}
 
       {notifications.isError ? (
-        <div
-          role="alert"
-          className="rounded-lg border border-red-300 bg-red-50 p-5 text-sm text-red-700"
-        >
+        <div role="alert" className="rounded-lg border border-red-500/40 bg-red-500/10 p-5 text-sm">
           {t('load_error')}
         </div>
       ) : null}
@@ -100,7 +108,7 @@ export default function NotificationsPage() {
               />
             ))
           ) : (
-            <div className="rounded-lg border border-border bg-bg-card p-5 text-sm text-text-secondary">
+            <div className="rounded-lg border-2 border-dashed border-border p-5 text-sm text-text-secondary">
               {t('empty')}
             </div>
           )}

@@ -56,3 +56,16 @@ El listado del back no trae número de dorsal, talla ni cajón: en la tarjeta ma
   lado.
 - **Legales**: borrador con huecos entre corchetes; sin revisión profesional no se publican.
 - La pestaña de sugerencias solo sale en pantallas medianas o más; en móvil está «Contacto».
+
+## Idiomas
+
+- Español (por defecto), inglés, catalán, euskera y gallego. La elección se guarda en la cookie `locale`; las direcciones no cambian.
+- Ningún texto de interfaz va escrito en el código: va en `apps/web/messages/*.json`. Un test comprueba que los cinco tienen las mismas claves y los mismos huecos.
+- Los mensajes de `@dorsal/schemas` se traducen al pintarlos (`lib/validation-message.ts`).
+- Las fechas pasan por `i18n/format-date.ts`: Chrome no trae los meses en euskera ni en gallego.
+- Los títulos muy grandes deben aguantar la palabra más larga de los cinco idiomas.
+- Lo que llega del back (avisos, descripciones de los dorsales) se muestra como llega.
+
+## Compra en móvil
+
+En la ficha, el precio y el botón van en una barra pegada abajo hasta que llegas a su sitio.

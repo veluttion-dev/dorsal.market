@@ -11,7 +11,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { useSellerProblemReport } from '@/features/transactions/hooks/use-seller-problem-report';
-import { getTransactionErrorMessage } from '@/features/transactions/lib/errors';
+import { useTransactionError } from '@/features/transactions/hooks/use-transaction-error';
 import {
   SELLER_PROBLEM_MESSAGE_MAX,
   SELLER_PROBLEM_MESSAGE_MIN,
@@ -23,6 +23,7 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 
 export function SellerProblemReport({ transactionId }: { transactionId: string }) {
+  const transactionError = useTransactionError();
   const t = useTranslations('seller_problem');
   const report = useSellerProblemReport(transactionId);
   const [category, setCategory] = useState<SellerProblemCategory>('buyer_data_issue');
@@ -66,7 +67,7 @@ export function SellerProblemReport({ transactionId }: { transactionId: string }
     try {
       await report.mutateAsync({ category, message: message.trim(), files });
     } catch (submitError) {
-      const errorMessage = getTransactionErrorMessage(submitError);
+      const errorMessage = transactionError(submitError);
       setError(errorMessage);
       toast.error(errorMessage);
       return;

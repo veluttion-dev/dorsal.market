@@ -11,7 +11,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { useConfirmTransfer } from '@/features/transactions/hooks/use-confirm-transfer';
-import { getTransactionErrorMessage } from '@/features/transactions/lib/errors';
+import { useTransactionError } from '@/features/transactions/hooks/use-transaction-error';
 import type { TransactionStatus } from '@dorsal/schemas';
 import { CheckCircle2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -27,6 +27,7 @@ export function ConfirmAction({
   transactionId: string;
   status: TransactionStatus;
 }) {
+  const transactionError = useTransactionError();
   const t = useTranslations('buyer_actions');
   const confirm = useConfirmTransfer(transactionId);
   const canConfirm = status === 'TRANSFER_SUBMITTED';
@@ -35,7 +36,7 @@ export function ConfirmAction({
     try {
       await confirm.mutateAsync();
     } catch (error) {
-      toast.error(getTransactionErrorMessage(error));
+      toast.error(transactionError(error));
       return;
     }
     toast.success(t('confirmed_toast'));

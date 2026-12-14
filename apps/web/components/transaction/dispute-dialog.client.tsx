@@ -11,7 +11,7 @@ import {
 } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { useOpenDispute } from '@/features/transactions/hooks/use-open-dispute';
-import { getTransactionErrorMessage } from '@/features/transactions/lib/errors';
+import { useTransactionError } from '@/features/transactions/hooks/use-transaction-error';
 import { DISPUTE_REASON_MAX, DISPUTE_REASON_MIN } from '@dorsal/schemas';
 import { AlertTriangle } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -19,6 +19,7 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 
 export function DisputeDialog({ transactionId }: { transactionId: string }) {
+  const transactionError = useTransactionError();
   const t = useTranslations('dispute');
   const dispute = useOpenDispute(transactionId);
   const [open, setOpen] = useState(false);
@@ -48,7 +49,7 @@ export function DisputeDialog({ transactionId }: { transactionId: string }) {
     try {
       await dispute.mutateAsync({ reason: reason.trim() });
     } catch (submitError) {
-      const message = getTransactionErrorMessage(submitError);
+      const message = transactionError(submitError);
       setError(message);
       toast.error(message);
       return;

@@ -4,7 +4,10 @@ import { ReservedCheckout } from '@/features/transactions/components/reserved-ch
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 
-export const metadata: Metadata = { title: 'Checkout' };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('meta');
+  return { title: t('checkout_title') };
+}
 
 export default async function CheckoutPage({
   params,

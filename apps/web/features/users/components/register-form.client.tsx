@@ -6,7 +6,7 @@ import { useApi } from '@/lib/api-client';
 import type { Gender } from '@dorsal/schemas';
 import { LogIn, UserPlus } from 'lucide-react';
 import { signIn } from 'next-auth/react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
@@ -23,6 +23,7 @@ export function RegisterForm({
   mockEnabled: boolean;
 }) {
   const t = useTranslations('auth');
+  const locale = useLocale();
   const api = useApi();
   const params = useSearchParams();
   const callbackUrl = params.get('callbackUrl') ?? DEFAULT_CALLBACK;
@@ -36,7 +37,11 @@ export function RegisterForm({
 
   async function createWithCognito() {
     setSubmitting(true);
-    await signIn('cognito', { callbackUrl }, { screen_hint: 'signup', lang: 'es' });
+    await signIn(
+      'cognito',
+      { callbackUrl },
+      { screen_hint: 'signup', lang: locale === 'en' ? 'en' : 'es' },
+    );
   }
 
   async function createMockUser(event: React.FormEvent<HTMLFormElement>) {

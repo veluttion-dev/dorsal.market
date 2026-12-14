@@ -4,6 +4,7 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { type VariantProps, cva } from 'class-variance-authority';
 import { X } from 'lucide-react';
 import * as React from 'react';
+import { CloseLabel } from './close-label';
 
 const Sheet = DialogPrimitive.Root;
 const SheetTrigger = DialogPrimitive.Trigger;
@@ -54,7 +55,9 @@ const SheetContent = React.forwardRef<
     >
       <DialogPrimitive.Close className="absolute right-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100">
         <X className="h-4 w-4" />
-        <span className="sr-only">Cerrar</span>
+        <span className="sr-only">
+          <CloseLabel />
+        </span>
       </DialogPrimitive.Close>
       {children}
     </DialogPrimitive.Content>

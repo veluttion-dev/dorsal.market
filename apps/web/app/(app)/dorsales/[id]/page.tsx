@@ -7,11 +7,12 @@ import { SellerCardSkeleton, SellerSection } from '@/components/dorsal/seller-se
 import { daysUntilRace } from '@/features/dorsals/lib/days-left';
 import { distanceLabel } from '@/features/dorsals/lib/distances';
 import { getDorsalDetail } from '@/features/dorsals/server/get-detail';
+import { formatRaceDate } from '@/i18n/format-date';
 import { cn } from '@/lib/utils';
-import { formatPrice, formatRaceDate } from '@dorsal/domain';
+import { formatPrice } from '@dorsal/domain';
 import { Mail, Phone } from 'lucide-react';
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -28,13 +29,19 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params;
   const d = await getDorsalDetail(id);
-  if (!d) return { title: 'Dorsal no encontrado' };
-  const title = `${d.race_name} ${distanceLabel(d.distance)}`;
+  const t = await getTranslations('meta');
+  if (!d) return { title: t('dorsal_not_found') };
+  const tDistance = await getTranslations('distance');
+  const locale = await getLocale();
+  const title = `${d.race_name} ${distanceLabel(d.distance, tDistance)}`;
   return {
     title,
-    description: `Dorsal en venta para ${d.race_name} (${d.location}, ${formatRaceDate(
-      d.race_date,
-    )}). ${formatPrice(d.price_amount)}.`,
+    description: t('dorsal_description', {
+      race: d.race_name,
+      location: d.location,
+      date: formatRaceDate(d.race_date, locale),
+      price: formatPrice(d.price_amount),
+    }),
     alternates: { canonical: `/dorsales/${d.id}` },
     openGraph: { title, images: [d.photo_url] },
     twitter: { card: 'summary_large_image', title: d.race_name, images: [d.photo_url] },
@@ -47,7 +54,9 @@ export default async function DorsalDetailPage({ params }: { params: Promise<Par
   if (!d) notFound();
 
   const t = await getTranslations('dorsals');
-  const distance = distanceLabel(d.distance);
+  const tDistance = await getTranslations('distance');
+  const locale = await getLocale();
+  const distance = distanceLabel(d.distance, tDistance);
   const days = daysUntilRace(d.race_date);
   const shirt = d.purchase_requirements.fixed_shirt_size;
   const bibDetails = [
@@ -57,7 +66,7 @@ export default async function DorsalDetailPage({ params }: { params: Promise<Par
   ].filter(Boolean);
   const facts = [
     [t('city'), d.location],
-    [t('date'), formatRaceDate(d.race_date)],
+    [t('date'), formatRaceDate(d.race_date, locale)],
     [t('distance'), distance],
     ...(d.bib_number ? [[t('bib_label'), d.bib_number]] : []),
   ];
@@ -69,8 +78,9 @@ export default async function DorsalDetailPage({ params }: { params: Promise<Par
           ← {t('back')}
         </Link>
       </p>
-      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
-        <div className="space-y-5">
+      {/* En móvil las columnas se disuelven para que la barra de compra pueda pegarse abajo. */}
+      <div className="flex flex-col gap-6 lg:grid lg:grid-cols-2 lg:items-start lg:gap-8">
+        <div className="contents lg:block lg:space-y-5">
           <BibTransition id={d.id}>
             <Bib band={d.race_name} bandAs="p">
               <p
@@ -114,7 +124,7 @@ export default async function DorsalDetailPage({ params }: { params: Promise<Par
           </div>
         </div>
 
-        <div className="space-y-6">
+        <div className="contents lg:block lg:space-y-6">
           <div>
             {d.status !== 'published' ? (
               <p
@@ -152,8 +162,13 @@ export default async function DorsalDetailPage({ params }: { params: Promise<Par
           <p className="rounded-md border-2 border-dashed border-coral px-4 py-3 text-sm">
             {t('transfer_warning')}
           </p>
-          <div>
-            <BuyButton dorsalId={d.id} sellerId={d.seller_id} status={d.status} />
+          <div className="max-lg:sticky max-lg:bottom-0 max-lg:z-30 max-lg:-mx-4 max-lg:border-t max-lg:border-border max-lg:bg-bg-primary max-lg:px-4 max-lg:pb-[max(0.75rem,env(safe-area-inset-bottom))] max-lg:pt-3">
+            <div className="flex items-center gap-4">
+              <span className="display text-3xl lg:hidden">{formatPrice(d.price_amount)}</span>
+              <div className="flex-1">
+                <BuyButton dorsalId={d.id} sellerId={d.seller_id} status={d.status} />
+              </div>
+            </div>
             <p className="mt-2 text-center font-mono text-xs text-text-muted">
               {t('custody_note')}
             </p>

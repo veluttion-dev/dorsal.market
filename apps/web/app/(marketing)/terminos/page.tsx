@@ -1,62 +1,34 @@
 import { LegalPage } from '@/components/layout/legal-page';
 import type { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
 
-export const metadata: Metadata = { title: 'Términos', alternates: { canonical: '/terminos' } };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('terms');
+  return { title: t('title'), alternates: { canonical: '/terminos' } };
+}
 
-export default function TerminosPage() {
+export default async function TerminosPage() {
+  const t = await getTranslations('terms');
   return (
     <LegalPage
-      title="Términos"
+      title={t('title')}
       sections={[
-        {
-          id: 'servicio',
-          title: 'Qué es el servicio',
-          body: (
-            <p>
-              dorsal.market, de [TITULAR], pone en contacto a quien vende un dorsal de carrera con
-              quien lo compra, y retiene el pago mientras se hace el cambio de titular.
-            </p>
-          ),
-        },
+        { id: 'servicio', title: t('service_title'), body: <p>{t('service')}</p> },
         {
           id: 'custodia',
-          title: 'Custodia y plazos',
+          title: t('escrow_title'),
           body: (
             <ul className="list-disc space-y-1 pl-5">
-              <li>La reserva para pagar dura 30 minutos.</li>
-              <li>
-                El vendedor tiene 7 días para enviar la prueba del cambio. Si no la envía, se
-                devuelve el dinero al comprador.
-              </li>
-              <li>
-                El comprador tiene 5 días desde la prueba para confirmar o abrir una disputa. Si no
-                hace ninguna de las dos cosas, el pago se libera al vendedor.
-              </li>
+              <li>{t('reservation')}</li>
+              <li>{t('seller_deadline')}</li>
+              <li>{t('buyer_deadline')}</li>
             </ul>
           ),
         },
-        {
-          id: 'disputas',
-          title: 'Disputas',
-          body: (
-            <p>
-              Con una disputa abierta el dinero sigue retenido hasta que el equipo de dorsal.market
-              la resuelve a favor del comprador o del vendedor. [CRITERIOS DE RESOLUCIÓN]
-            </p>
-          ),
-        },
-        {
-          id: 'cesion',
-          title: 'Cesión del dorsal',
-          body: (
-            <p>
-              No todas las carreras permiten ceder el dorsal. Antes de publicar o comprar, consulta
-              el reglamento de la carrera. [RESPONSABILIDAD SI LA CARRERA NO LO PERMITE]
-            </p>
-          ),
-        },
-        { id: 'condiciones', title: 'Precio del servicio', body: <p>[CONDICIONES ECONÓMICAS]</p> },
-        { id: 'ley', title: 'Ley y jurisdicción', body: <p>[JURISDICCIÓN]</p> },
+        { id: 'disputas', title: t('disputes_title'), body: <p>{t('disputes')}</p> },
+        { id: 'cesion', title: t('transfer_title'), body: <p>{t('transfer')}</p> },
+        { id: 'condiciones', title: t('price_title'), body: <p>{t('price')}</p> },
+        { id: 'ley', title: t('law_title'), body: <p>{t('law')}</p> },
       ]}
     />
   );

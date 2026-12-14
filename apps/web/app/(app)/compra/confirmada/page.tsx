@@ -1,7 +1,6 @@
 'use client';
 import { Button } from '@/components/ui/button';
 import { useBuyerTransaction } from '@/features/transactions/hooks/use-buyer-transaction';
-import { STATUS_LABEL } from '@/features/transactions/lib/labels';
 import { CheckCircle2, Clock, ListChecks, XCircle } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
@@ -9,6 +8,7 @@ import { useSearchParams } from 'next/navigation';
 
 export default function ConfirmationPage() {
   const t = useTranslations('confirmation');
+  const statusNames = useTranslations('status_label');
   const searchParams = useSearchParams();
   const transactionId = searchParams.get('tx');
   const tx = useBuyerTransaction(transactionId);
@@ -38,7 +38,7 @@ export default function ConfirmationPage() {
           <h1 className="display text-4xl">{title}</h1>
           <p className="mt-2 text-text-secondary">
             {status
-              ? t('current_status', { status: STATUS_LABEL[status] })
+              ? t('current_status', { status: statusNames(status) })
               : tx.isError
                 ? t('load_error')
                 : t('preparing')}

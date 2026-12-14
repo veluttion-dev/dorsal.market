@@ -2,12 +2,14 @@ import { Guide } from '@/components/layout/guide';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/guias/vender' },
-  title: 'Cómo publicar un dorsal',
-  description:
-    'Guía paso a paso para vender tu dorsal en dorsal.market: publica, gestiona el cambio de titularidad y cobra de forma segura.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('meta');
+  return {
+    alternates: { canonical: '/guias/vender' },
+    title: t('guide_sell_title'),
+    description: t('guide_sell_description'),
+  };
+}
 
 export default async function ComoVenderPage() {
   const t = await getTranslations('guide_sell');

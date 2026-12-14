@@ -36,7 +36,9 @@ export function BuyerDataNotice({
           {isAuthenticated && !isLoading && !isComplete && (
             <p className="mt-2 text-sm text-text-muted">
               {missingFields.length
-                ? t('complete_with_fields', { fields: missingFields.join(', ') })
+                ? t('complete_with_fields', {
+                    fields: missingFields.map((field) => t(field)).join(', '),
+                  })
                 : t('complete_pending')}
             </p>
           )}

@@ -2,7 +2,7 @@
 import { Button } from '@/components/ui/button';
 import { LogIn, UserRound } from 'lucide-react';
 import { signIn } from 'next-auth/react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
@@ -16,6 +16,7 @@ export function LoginForm({
   mockEnabled: boolean;
 }) {
   const t = useTranslations('auth');
+  const locale = useLocale();
   const params = useSearchParams();
   const callbackUrl = params.get('callbackUrl') ?? '/perfil';
   const [loadingProvider, setLoadingProvider] = useState<string | null>(null);
@@ -25,7 +26,7 @@ export function LoginForm({
 
   async function loginWithCognito() {
     setLoadingProvider('cognito');
-    await signIn('cognito', redirectOptions, { lang: 'es' });
+    await signIn('cognito', redirectOptions, { lang: locale === 'en' ? 'en' : 'es' });
   }
 
   async function loginAsDemo() {

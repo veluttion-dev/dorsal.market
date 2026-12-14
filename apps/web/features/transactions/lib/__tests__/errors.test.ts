@@ -7,6 +7,7 @@ import {
   UnauthorizedError,
   ValidationError,
 } from '@dorsal/api-client';
+import { useTranslations } from 'next-intl';
 import { describe, expect, it } from 'vitest';
 import {
   getTransactionErrorMessage,
@@ -14,19 +15,22 @@ import {
   isSellerOnboardingRequiredError,
 } from '../errors';
 
+const t = useTranslations();
+const message = (error: unknown) => getTransactionErrorMessage(error, t);
+
 const DORSAL_ID = '55555555-5555-4555-8555-555555555555';
 const TX_ID = '11111111-1111-4111-8111-111111111111';
 
 describe('getTransactionErrorMessage', () => {
   it('maps network failures to a retryable backend message', () => {
-    expect(getTransactionErrorMessage(new NetworkError())).toBe(
+    expect(message(new NetworkError())).toBe(
       'No se pudo conectar con el modulo de transacciones. Revisa que el backend este levantado o usa el modo mock.',
     );
   });
 
   it('translates the real unavailable dorsal detail of the backend', () => {
     expect(
-      getTransactionErrorMessage(
+      message(
         new ApiError('HTTP 400', 400, {
           detail: `Dorsal ${DORSAL_ID} is not available (status: reserved)`,
         }),
@@ -35,13 +39,13 @@ describe('getTransactionErrorMessage', () => {
   });
 
   it('keeps an unknown backend detail string as is', () => {
-    expect(
-      getTransactionErrorMessage(new ApiError('HTTP 400', 400, { detail: 'Algo raro pasó' })),
-    ).toBe('Algo raro pasó');
+    expect(message(new ApiError('HTTP 400', 400, { detail: 'Algo raro pasó' }))).toBe(
+      'Algo raro pasó',
+    );
   });
 
   it('falls back to a generic message for unknown errors', () => {
-    expect(getTransactionErrorMessage(new Error('boom'))).toBe(
+    expect(message(new Error('boom'))).toBe(
       'No se pudo completar la operacion. Intentalo de nuevo en unos minutos.',
     );
   });
@@ -103,7 +107,7 @@ describe('getTransactionErrorMessage', () => {
     ['At most 3 attachments are allowed', 'Puedes adjuntar como máximo 3 archivos.'],
     ['Internal server error', 'Error interno del servidor. Inténtalo de nuevo en unos minutos.'],
   ])('translates the backend detail %j', (detail, expected) => {
-    expect(getTransactionErrorMessage(new ApiError('HTTP 409', 409, { detail }))).toBe(expected);
+    expect(message(new ApiError('HTTP 409', 409, { detail }))).toBe(expected);
   });
 
   it('lists every field of a FastAPI 422 in Spanish', () => {
@@ -148,7 +152,7 @@ describe('getTransactionErrorMessage', () => {
       ],
     });
 
-    expect(getTransactionErrorMessage(error)).toBe(
+    expect(message(error)).toBe(
       'Revisa los datos: Motivo: debe tener al menos 10 caracteres; ' +
         'Contacto de emergencia: tiene un formato no válido; ' +
         'Número de dorsal: es obligatorio; ' +
@@ -174,7 +178,7 @@ describe('getTransactionErrorMessage', () => {
       ],
     });
 
-    expect(getTransactionErrorMessage(error)).toBe(
+    expect(message(error)).toBe(
       'Revisa los datos: Mensaje: debe tener como máximo 2000 caracteres.',
     );
   });
@@ -192,16 +196,14 @@ describe('getTransactionErrorMessage', () => {
       ],
     });
 
-    expect(getTransactionErrorMessage(error)).toBe(
+    expect(message(error)).toBe(
       'Revisa los datos: Fecha de la carrera: Error interno del servidor. Inténtalo de nuevo en unos minutos.; ' +
         'custom_field: no es válido; no es válido.',
     );
   });
 
   it('falls back to the status message for an empty 422 list', () => {
-    expect(getTransactionErrorMessage(new ValidationError({ detail: [] }))).toBe(
-      'Revisa los datos del formulario.',
-    );
+    expect(message(new ValidationError({ detail: [] }))).toBe('Revisa los datos del formulario.');
   });
 
   it.each([
@@ -221,13 +223,13 @@ describe('getTransactionErrorMessage', () => {
     ],
     ['418', new ApiError('HTTP 418', 418), 'No se pudo completar la operación (418).'],
   ])('uses a Spanish status message for %s without detail', (_status, error, expected) => {
-    expect(getTransactionErrorMessage(error)).toBe(expected);
+    expect(message(error)).toBe(expected);
   });
 
   it('accepts a raw string detail without the {detail} wrapper', () => {
-    expect(
-      getTransactionErrorMessage(new ApiError('HTTP 409', 409, 'Cannot confirm transfer')),
-    ).toBe('Solo puedes confirmar el cambio cuando el vendedor haya enviado la prueba.');
+    expect(message(new ApiError('HTTP 409', 409, 'Cannot confirm transfer'))).toBe(
+      'Solo puedes confirmar el cambio cuando el vendedor haya enviado la prueba.',
+    );
   });
 });
 

@@ -16,8 +16,7 @@ import {
   useUploadDisputeImage,
 } from '@/features/transactions/hooks/use-dispute-thread';
 import { useSellerTransaction } from '@/features/transactions/hooks/use-seller-transaction';
-import { getTransactionErrorMessage } from '@/features/transactions/lib/errors';
-import { STATUS_LABEL } from '@/features/transactions/lib/labels';
+import { useTransactionError } from '@/features/transactions/hooks/use-transaction-error';
 import { ReviewForm } from '@/features/users/components/review-form.client';
 import { NotFoundError } from '@dorsal/api-client';
 import { formatPrice } from '@dorsal/domain';
@@ -59,13 +58,14 @@ function Header({
   role: 'buyer' | 'seller';
 }) {
   const t = useTranslations('tracking');
+  const statusNames = useTranslations('status_label');
   return (
     <header className="mb-8">
       <p className="text-sm font-medium uppercase text-accent">
         {role === 'buyer' ? t('role_buyer') : t('role_seller')}
       </p>
       <h1 className="display mt-1 text-5xl">{t('heading')}</h1>
-      <p className="mt-2 text-text-secondary">{STATUS_LABEL[tx.status]}</p>
+      <p className="mt-2 text-text-secondary">{statusNames(tx.status)}</p>
     </header>
   );
 }
@@ -83,6 +83,7 @@ function TransactionDispute({
   status: TransactionStatus;
   viewerId: string | undefined;
 }) {
+  const transactionError = useTransactionError();
   const t = useTranslations('dispute_thread');
   const isAdmin = Boolean(useSession().data?.user?.isAdmin);
   const thread = useDisputeThread(transactionId, { enabled: DISPUTE_STATUSES.includes(status) });
@@ -107,7 +108,7 @@ function TransactionDispute({
         role="alert"
         className="rounded-lg border border-border bg-bg-card p-5 text-sm text-text-secondary"
       >
-        {getTransactionErrorMessage(thread.error)}
+        {transactionError(thread.error)}
       </div>
     );
   }

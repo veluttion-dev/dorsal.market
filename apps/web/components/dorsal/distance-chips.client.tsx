@@ -2,6 +2,7 @@
 import { distanceLabel } from '@/features/dorsals/lib/distances';
 import { cn } from '@/lib/utils';
 import { Distance } from '@dorsal/schemas';
+import { useTranslations } from 'next-intl';
 
 const ALL = Distance.options;
 
@@ -12,6 +13,7 @@ export function DistanceChips({
   value: Distance[];
   onChange: (next: Distance[]) => void;
 }) {
+  const tDistance = useTranslations('distance');
   function toggle(d: Distance) {
     onChange(value.includes(d) ? value.filter((x) => x !== d) : [...value, d]);
   }
@@ -32,7 +34,7 @@ export function DistanceChips({
                 : 'border-border text-text-secondary hover:border-border-hover',
             )}
           >
-            {distanceLabel(d)}
+            {distanceLabel(d, tDistance)}
           </button>
         );
       })}
