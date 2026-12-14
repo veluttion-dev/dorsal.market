@@ -31,6 +31,17 @@ vi.mock('@/components/form/photo-upload.client', () => ({
   ),
 }));
 
+type User = ReturnType<typeof userEvent.setup>;
+
+const openStep = (user: User, name: 'Foto' | 'Carrera' | 'Incluye' | 'Precio' | 'Contacto') =>
+  user.click(screen.getByRole('button', { name }));
+
+/** «Publicar dorsal» solo está en el último paso. */
+async function publish(user: User) {
+  await openStep(user, 'Contacto');
+  await user.click(screen.getByRole('button', { name: 'Publicar dorsal' }));
+}
+
 async function fillPublishForm() {
   const user = userEvent.setup();
 
@@ -64,7 +75,7 @@ describe('PublishWizard', () => {
     render(<PublishWizard />);
 
     await user.click(screen.getByRole('button', { name: 'Seleccionar foto test' }));
-    await user.click(screen.getByRole('button', { name: 'Publicar dorsal' }));
+    await publish(user);
 
     expect(await screen.findByText('Introduce el nombre de la carrera')).toBeInTheDocument();
     expect(mocks.mutate).not.toHaveBeenCalled();
@@ -73,7 +84,7 @@ describe('PublishWizard', () => {
   it('does not render seller-selected payment method controls', () => {
     render(<PublishWizard />);
 
-    expect(screen.getByText(/comprador pagara con stripe/i)).toBeInTheDocument();
+    expect(screen.getByText(/comprador paga con stripe/i)).toBeInTheDocument();
   });
 
   it('shows required publish field errors after touching fields without submitting', async () => {
@@ -93,7 +104,7 @@ describe('PublishWizard', () => {
 
     await user.click(screen.getByRole('button', { name: 'Guardar borrador' }));
     await fillPublishForm();
-    await user.click(screen.getByRole('button', { name: 'Publicar dorsal' }));
+    await publish(user);
 
     await waitFor(() =>
       expect(mocks.mutate).toHaveBeenCalledWith(
@@ -139,9 +150,10 @@ describe('PublishWizard', () => {
     render(<PublishWizard />);
     await fillPublishForm();
 
+    await openStep(user, 'Incluye');
     await user.click(screen.getByRole('checkbox', { name: 'Solicitar tiempo estimado' }));
     await user.click(screen.getByRole('checkbox', { name: 'Solicitar contacto de emergencia' }));
-    await user.click(screen.getByRole('button', { name: 'Publicar dorsal' }));
+    await publish(user);
 
     await waitFor(() =>
       expect(mocks.mutate).toHaveBeenCalledWith(
@@ -160,6 +172,7 @@ describe('PublishWizard', () => {
     const user = userEvent.setup();
     render(<PublishWizard />);
 
+    await openStep(user, 'Incluye');
     await user.click(screen.getByRole('checkbox', { name: 'Camiseta' }));
     await user.selectOptions(screen.getByLabelText('Talla incluida'), 'M');
 
@@ -178,7 +191,7 @@ describe('PublishWizard', () => {
     render(<PublishWizard />);
 
     await fillPublishForm();
-    await user.click(screen.getByRole('button', { name: 'Publicar dorsal' }));
+    await publish(user);
 
     await waitFor(() =>
       expect(toast.error).toHaveBeenCalledWith(
@@ -221,7 +234,7 @@ describe('PublishWizard', () => {
     expect(date).toHaveValue('2026-12-11');
 
     vi.setSystemTime(new Date(2026, 11, 12, 12, 0, 0));
-    await user.click(screen.getByRole('button', { name: 'Publicar dorsal' }));
+    await publish(user);
 
     expect(
       await screen.findByText('La fecha de la carrera no puede ser anterior a hoy'),
@@ -237,7 +250,7 @@ describe('PublishWizard', () => {
 
     await user.clear(date);
     await user.type(date, '2026-12-12');
-    await user.click(screen.getByRole('button', { name: 'Publicar dorsal' }));
+    await publish(user);
 
     await waitFor(() =>
       expect(mocks.mutate).toHaveBeenCalledWith(
@@ -268,6 +281,7 @@ describe('PublishWizard', () => {
   it('enables the city only after choosing a province and lists its cities', async () => {
     const user = userEvent.setup();
     render(<PublishWizard />);
+    await openStep(user, 'Carrera');
     const city = screen.getByLabelText('Ciudad');
 
     expect(city).toBeDisabled();
@@ -299,7 +313,7 @@ describe('PublishWizard', () => {
     await fillPublishForm();
     await user.selectOptions(screen.getByLabelText('Provincia'), 'Valencia');
 
-    await user.click(screen.getByRole('button', { name: 'Publicar dorsal' }));
+    await publish(user);
 
     expect(
       await screen.findByText('Selecciona la provincia y la ciudad de la carrera'),
@@ -341,13 +355,35 @@ describe('PublishWizard', () => {
 
     await user.clear(phone);
     await user.type(phone, '600 12');
-    await user.click(screen.getByRole('button', { name: 'Publicar dorsal' }));
+    await publish(user);
 
     expect(
       await screen.findByText(
         'Introduce un teléfono válido: de 9 a 15 dígitos, por ejemplo +34 600 123 456',
       ),
     ).toBeInTheDocument();
+    expect(mocks.mutate).not.toHaveBeenCalled();
+  });
+
+  it('does not leave a step with errors and says the photo is missing', async () => {
+    const user = userEvent.setup();
+    render(<PublishWizard />);
+
+    await user.click(screen.getByRole('button', { name: 'Siguiente' }));
+
+    expect(await screen.findByText('Sube una foto del dorsal para continuar.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Foto' })).toHaveAttribute('aria-current', 'step');
+  });
+
+  it('goes back to the step with the error when publishing', async () => {
+    const user = userEvent.setup();
+    render(<PublishWizard />);
+
+    await publish(user);
+
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Foto' })).toHaveAttribute('aria-current', 'step'),
+    );
     expect(mocks.mutate).not.toHaveBeenCalled();
   });
 });

@@ -47,3 +47,12 @@ Español, de tú, frases cortas. No se promete nada que el back no haga; los pla
 5 días) salen del código del back. Los datos inventados llevan «ejemplo ilustrativo».
 
 El listado del back no trae número de dorsal, talla ni cajón: en la tarjeta manda la **distancia**.
+
+## Pantallas
+
+- **Seguimiento** (`tracking-course.client.tsx`): los cinco parciales siempre; el actual lleva la
+  cuenta atrás y lo que toca hacer. La cuenta atrás adorna la frase con la fecha, no la sustituye.
+- **Publicar**: cinco pasos en un solo formulario (los ocultos siguen montados) con la tarjeta al
+  lado.
+- **Legales**: borrador con huecos entre corchetes; sin revisión profesional no se publican.
+- La pestaña de sugerencias solo sale en pantallas medianas o más; en móvil está «Contacto».

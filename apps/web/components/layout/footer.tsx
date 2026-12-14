@@ -21,6 +21,15 @@ export async function Footer() {
       ],
     },
     {
+      title: t('col_help'),
+      links: [
+        { href: '/contacto', label: t('link_contact') },
+        { href: '/privacidad', label: t('link_privacy') },
+        { href: '/cookies', label: t('link_cookies') },
+        { href: '/terminos', label: t('link_terms') },
+      ],
+    },
+    {
       title: t('col_account'),
       links: [
         { href: '/login', label: t('link_login') },
@@ -31,7 +40,7 @@ export async function Footer() {
 
   return (
     <footer className="mt-16 border-t-2 border-dashed border-border bg-bg-secondary">
-      <div className="container mx-auto grid gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_repeat(3,1fr)]">
+      <div className="container mx-auto grid gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_repeat(4,1fr)]">
         <div className="space-y-3">
           <Wordmark className="text-sm" />
           <p className="max-w-xs text-sm text-text-secondary">{t('tagline')}</p>

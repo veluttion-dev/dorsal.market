@@ -1,4 +1,5 @@
 'use client';
+import { DorsalCard } from '@/components/dorsal/dorsal-card';
 import { FormSection } from '@/components/form/form-section';
 import { PhotoUpload } from '@/components/form/photo-upload.client';
 import { Button } from '@/components/ui/button';
@@ -22,10 +23,12 @@ import {
   getTransactionErrorMessage,
   isSellerOnboardingRequiredError,
 } from '@/features/transactions/lib/errors';
+import { cn } from '@/lib/utils';
 import { Distance, PublishDorsalInput, ShirtSize, todayIsoDate } from '@dorsal/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Camera, CreditCard, MapPin, Phone, Trophy } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -34,6 +37,19 @@ import type { z } from 'zod';
 
 type FormInput = z.input<typeof PublishDorsalInput>;
 type FormValues = z.output<typeof PublishDorsalInput>;
+
+// Campos de cada paso, para validar al avanzar y para volver al paso que tiene un error.
+const STEPS = [
+  { key: 'photo', fields: ['photo_url'] },
+  {
+    key: 'race',
+    fields: ['race_name', 'bib_number', 'race_date', 'location', 'distance', 'start_corral'],
+  },
+  { key: 'items', fields: ['included_items', 'purchase_requirements'] },
+  { key: 'price', fields: ['price_amount'] },
+  { key: 'contact', fields: ['contact', 'sale_reason'] },
+] as const;
+const LAST_STEP = STEPS.length - 1;
 
 const distances: Distance[] = [...Distance.options];
 const shirtSizes: ShirtSize[] = [...ShirtSize.options];
@@ -85,6 +101,8 @@ export function PublishWizard({ draftOwnerId }: { draftOwnerId?: string | null }
     () => parseSpainLocation(draftLocation(persistedDraft?.location))?.province ?? '',
   );
   const provinceCities = getProvinceCities(province);
+  const [step, setStep] = useState(0);
+  const values = form.watch();
   const bibNumberField = form.register('bib_number');
 
   useEffect(() => {
@@ -117,14 +135,20 @@ export function PublishWizard({ draftOwnerId }: { draftOwnerId?: string | null }
     });
   }
 
-  function submitAsDraft() {
-    form.setValue('publish', false);
-    void form.handleSubmit((values) => publishValues(values, false))();
+  // Un error en un paso que no se ve no sirve de nada: se vuelve a él.
+  function showFirstError(errors: object) {
+    const index = STEPS.findIndex(({ fields }) => fields.some((field) => field in errors));
+    if (index >= 0) setStep(index);
   }
 
-  function submitAsPublished() {
-    form.setValue('publish', true);
-    void form.handleSubmit((values) => publishValues(values, true))();
+  function submit(publishMode: boolean) {
+    form.setValue('publish', publishMode);
+    void form.handleSubmit((values) => publishValues(values, publishMode), showFirstError)();
+  }
+
+  async function next() {
+    const fields = [...(STEPS[step]?.fields ?? [])];
+    if (await form.trigger(fields)) setStep((current) => Math.min(current + 1, LAST_STEP));
   }
 
   const itemLabels = {
@@ -136,333 +160,440 @@ export function PublishWizard({ draftOwnerId }: { draftOwnerId?: string | null }
   };
 
   return (
-    <form
-      noValidate
-      onSubmit={(event) => {
-        event.preventDefault();
-        submitAsPublished();
-      }}
-      className="space-y-5"
-    >
-      <FormSection
-        icon={<Camera className="h-4 w-4" />}
-        title={t('step1_title')}
-        badge={t('step1_badge')}
+    <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_280px]">
+      <form
+        noValidate
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (step < LAST_STEP) void next();
+          else submit(true);
+        }}
+        className="min-w-0 space-y-5"
       >
-        <PhotoUpload
-          value={form.watch('photo_url') || null}
-          onChange={(url) => form.setValue('photo_url', url ?? '', { shouldValidate: true })}
-        />
-        <FieldError message={form.formState.errors.photo_url?.message} />
-      </FormSection>
-
-      <FormSection
-        icon={<Trophy className="h-4 w-4" />}
-        title={t('step2_title')}
-        badge={t('step2_badge')}
-      >
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="space-y-1.5">
-            <Label htmlFor="race_name">{t('label_race_name')}</Label>
-            <Input id="race_name" {...form.register('race_name')} />
-            <FieldError message={form.formState.errors.race_name?.message} />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="bib_number">{t('label_bib_number')}</Label>
-            <Input
-              id="bib_number"
-              inputMode="numeric"
-              pattern="[0-9]*"
-              maxLength={10}
-              autoComplete="off"
-              {...bibNumberField}
-              onChange={(event) => {
-                event.target.value = event.target.value.replace(NON_DIGITS, '');
-                return bibNumberField.onChange(event);
-              }}
-            />
-            <FieldError message={form.formState.errors.bib_number?.message} />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="race_date">{t('label_race_date')}</Label>
-            <Input
-              id="race_date"
-              type="date"
-              min={todayIsoDate()}
-              {...form.register('race_date')}
-            />
-            <FieldError message={raceDateErrorMessage(form.formState.errors.race_date?.message)} />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="location_province">Provincia</Label>
-            <select
-              id="location_province"
-              value={province}
-              onChange={(event) => {
-                setProvince(event.target.value);
-                form.setValue('location', '', { shouldDirty: true });
-              }}
-              className="w-full rounded-md border border-border bg-bg-elevated px-3 py-2 text-sm"
-            >
-              <option value="">Selecciona una provincia</option>
-              {SPAIN_PROVINCES.map((p) => (
-                <option key={p.name} value={p.name}>
-                  {p.name}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="location">Ciudad</Label>
-            <select
-              id="location"
-              disabled={!province}
-              {...form.register('location')}
-              className="w-full rounded-md border border-border bg-bg-elevated px-3 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              <option value="">
-                {province ? 'Selecciona una ciudad' : 'Selecciona primero la provincia'}
-              </option>
-              {provinceCities.map((city) => (
-                <option key={city} value={formatSpainLocation(city, province)}>
-                  {city}
-                </option>
-              ))}
-            </select>
-            <FieldError
-              message={
-                form.formState.errors.location
-                  ? 'Selecciona la provincia y la ciudad de la carrera'
-                  : undefined
-              }
-            />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="distance">{t('label_distance')}</Label>
-            <select
-              id="distance"
-              {...form.register('distance')}
-              className="w-full rounded-md border border-border bg-bg-elevated px-3 py-2 text-sm"
-            >
-              <option value="">{t('label_distance_placeholder')}</option>
-              {distances.map((d) => (
-                <option key={d} value={d}>
-                  {distanceLabel(d)}
-                </option>
-              ))}
-            </select>
-            <FieldError message={form.formState.errors.distance?.message} />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="start_corral">{t('label_start_corral')}</Label>
-            <Input id="start_corral" {...form.register('start_corral')} />
-            <FieldError message={form.formState.errors.start_corral?.message} />
-          </div>
-        </div>
-        <FieldError message={form.formState.errors.included_items?.message} />
-      </FormSection>
-
-      <FormSection
-        icon={<MapPin className="h-4 w-4" />}
-        title={t('step3_title')}
-        badge={t('step3_badge')}
-      >
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {itemKeys.map((k) => (
-            <label
-              key={k}
-              htmlFor={`item-${k}`}
-              className="flex items-center gap-2 rounded-md border border-border bg-bg-elevated px-3 py-2.5 text-sm"
-            >
-              <Checkbox
-                id={`item-${k}`}
-                checked={form.watch(`included_items.${k}`)}
-                onCheckedChange={(c) => {
-                  const checked = c === true;
-                  form.setValue(`included_items.${k}`, checked, { shouldValidate: true });
-                  if (k === 'shirt' && !checked) {
-                    form.setValue('purchase_requirements.fixed_shirt_size', null, {
-                      shouldValidate: true,
-                    });
-                    form.setValue('purchase_requirements.requires_shirt_size', false, {
-                      shouldValidate: true,
-                    });
-                  }
-                }}
-              />
-              {itemLabels[k]}
-            </label>
-          ))}
-        </div>
-        <div className="space-y-4 border-t border-border pt-5">
-          <div>
-            <h3 className="text-sm font-semibold">Datos que debe aportar el comprador</h3>
-            <p className="mt-1 text-sm text-text-muted">
-              El checkout solo solicitará los datos que actives aquí.
-            </p>
-          </div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <label htmlFor="requires-estimated-time" className="flex items-center gap-2 text-sm">
-              <Checkbox
-                id="requires-estimated-time"
-                checked={form.watch('purchase_requirements.requires_estimated_time') ?? false}
-                onCheckedChange={(checked) =>
-                  form.setValue('purchase_requirements.requires_estimated_time', checked === true, {
-                    shouldValidate: true,
-                  })
-                }
-              />
-              Solicitar tiempo estimado
-            </label>
-            <label htmlFor="requires-emergency-contact" className="flex items-center gap-2 text-sm">
-              <Checkbox
-                id="requires-emergency-contact"
-                checked={form.watch('purchase_requirements.requires_emergency_contact') ?? false}
-                onCheckedChange={(checked) =>
-                  form.setValue(
-                    'purchase_requirements.requires_emergency_contact',
-                    checked === true,
-                    { shouldValidate: true },
-                  )
-                }
-              />
-              Solicitar contacto de emergencia
-            </label>
-          </div>
-          {form.watch('included_items.shirt') && (
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-1.5">
-                <Label htmlFor="fixed-shirt-size">Talla incluida</Label>
-                <select
-                  id="fixed-shirt-size"
-                  className="w-full rounded-md border border-border bg-bg-elevated px-3 py-2 text-sm"
-                  value={form.watch('purchase_requirements.fixed_shirt_size') ?? ''}
-                  onChange={(event) => {
-                    const fixedSize = event.target.value ? (event.target.value as ShirtSize) : null;
-                    form.setValue('purchase_requirements.fixed_shirt_size', fixedSize, {
-                      shouldValidate: true,
-                    });
-                    if (fixedSize) {
-                      form.setValue('purchase_requirements.requires_shirt_size', false);
-                    }
-                  }}
+        <ol className="grid grid-cols-5 gap-1.5">
+          {STEPS.map(({ key }, index) => (
+            <li key={key}>
+              <button
+                type="button"
+                aria-current={index === step ? 'step' : undefined}
+                onClick={() => setStep(index)}
+                className="flex min-h-11 w-full flex-col gap-1.5 text-left"
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn('h-1.5 w-full', index <= step ? 'bg-coral' : 'bg-border')}
+                />
+                <span
+                  className={cn(
+                    'truncate text-[11px] font-bold sm:text-sm',
+                    index === step ? 'text-text-primary' : 'text-text-muted',
+                  )}
                 >
-                  <option value="">Sin talla fija</option>
-                  {shirtSizes.map((size) => (
-                    <option key={size} value={size}>
-                      {size}
+                  {t(`nav_${key}`)}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ol>
+        <div hidden={step !== 0}>
+          <FormSection
+            icon={<Camera className="h-4 w-4" />}
+            title={t('step1_title')}
+            badge={t('step1_badge')}
+          >
+            <PhotoUpload
+              value={form.watch('photo_url') || null}
+              onChange={(url) => form.setValue('photo_url', url ?? '', { shouldValidate: true })}
+            />
+            <FieldError
+              message={form.formState.errors.photo_url ? t('photo_required') : undefined}
+            />
+          </FormSection>
+        </div>
+
+        <div hidden={step !== 1}>
+          <FormSection
+            icon={<Trophy className="h-4 w-4" />}
+            title={t('step2_title')}
+            badge={t('step2_badge')}
+          >
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="space-y-1.5">
+                <Label htmlFor="race_name">{t('label_race_name')}</Label>
+                <Input id="race_name" {...form.register('race_name')} />
+                <FieldError message={form.formState.errors.race_name?.message} />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="bib_number">{t('label_bib_number')}</Label>
+                <Input
+                  id="bib_number"
+                  inputMode="numeric"
+                  pattern="[0-9]*"
+                  maxLength={10}
+                  autoComplete="off"
+                  {...bibNumberField}
+                  onChange={(event) => {
+                    event.target.value = event.target.value.replace(NON_DIGITS, '');
+                    return bibNumberField.onChange(event);
+                  }}
+                />
+                <FieldError message={form.formState.errors.bib_number?.message} />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="race_date">{t('label_race_date')}</Label>
+                <Input
+                  id="race_date"
+                  type="date"
+                  min={todayIsoDate()}
+                  {...form.register('race_date')}
+                />
+                <FieldError
+                  message={raceDateErrorMessage(form.formState.errors.race_date?.message)}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="location_province">Provincia</Label>
+                <select
+                  id="location_province"
+                  value={province}
+                  onChange={(event) => {
+                    setProvince(event.target.value);
+                    form.setValue('location', '', { shouldDirty: true });
+                  }}
+                  className="w-full rounded-md border border-border bg-bg-elevated px-3 py-2 text-sm"
+                >
+                  <option value="">Selecciona una provincia</option>
+                  {SPAIN_PROVINCES.map((p) => (
+                    <option key={p.name} value={p.name}>
+                      {p.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="location">Ciudad</Label>
+                <select
+                  id="location"
+                  disabled={!province}
+                  {...form.register('location')}
+                  className="w-full rounded-md border border-border bg-bg-elevated px-3 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <option value="">
+                    {province ? 'Selecciona una ciudad' : 'Selecciona primero la provincia'}
+                  </option>
+                  {provinceCities.map((city) => (
+                    <option key={city} value={formatSpainLocation(city, province)}>
+                      {city}
                     </option>
                   ))}
                 </select>
                 <FieldError
-                  message={form.formState.errors.purchase_requirements?.fixed_shirt_size?.message}
-                />
-              </div>
-              <label
-                htmlFor="requires-shirt-size"
-                className="flex items-center gap-2 self-end pb-2 text-sm"
-              >
-                <Checkbox
-                  id="requires-shirt-size"
-                  disabled={Boolean(form.watch('purchase_requirements.fixed_shirt_size'))}
-                  checked={form.watch('purchase_requirements.requires_shirt_size') ?? false}
-                  onCheckedChange={(checked) =>
-                    form.setValue('purchase_requirements.requires_shirt_size', checked === true, {
-                      shouldValidate: true,
-                    })
+                  message={
+                    form.formState.errors.location
+                      ? 'Selecciona la provincia y la ciudad de la carrera'
+                      : undefined
                   }
                 />
-                Solicitar talla al comprador
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="distance">{t('label_distance')}</Label>
+                <select
+                  id="distance"
+                  {...form.register('distance')}
+                  className="w-full rounded-md border border-border bg-bg-elevated px-3 py-2 text-sm"
+                >
+                  <option value="">{t('label_distance_placeholder')}</option>
+                  {distances.map((d) => (
+                    <option key={d} value={d}>
+                      {distanceLabel(d)}
+                    </option>
+                  ))}
+                </select>
+                <FieldError message={form.formState.errors.distance?.message} />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="start_corral">{t('label_start_corral')}</Label>
+                <Input id="start_corral" {...form.register('start_corral')} />
+                <FieldError message={form.formState.errors.start_corral?.message} />
+              </div>
+            </div>
+            <FieldError message={form.formState.errors.included_items?.message} />
+          </FormSection>
+        </div>
+
+        <div hidden={step !== 2}>
+          <FormSection
+            icon={<MapPin className="h-4 w-4" />}
+            title={t('step3_title')}
+            badge={t('step3_badge')}
+          >
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {itemKeys.map((k) => (
+                <label
+                  key={k}
+                  htmlFor={`item-${k}`}
+                  className="flex items-center gap-2 rounded-md border border-border bg-bg-elevated px-3 py-2.5 text-sm"
+                >
+                  <Checkbox
+                    id={`item-${k}`}
+                    checked={form.watch(`included_items.${k}`)}
+                    onCheckedChange={(c) => {
+                      const checked = c === true;
+                      form.setValue(`included_items.${k}`, checked, { shouldValidate: true });
+                      if (k === 'shirt' && !checked) {
+                        form.setValue('purchase_requirements.fixed_shirt_size', null, {
+                          shouldValidate: true,
+                        });
+                        form.setValue('purchase_requirements.requires_shirt_size', false, {
+                          shouldValidate: true,
+                        });
+                      }
+                    }}
+                  />
+                  {itemLabels[k]}
+                </label>
+              ))}
+            </div>
+            <div className="space-y-4 border-t border-border pt-5">
+              <div>
+                <h3 className="text-sm font-semibold">Datos que debe aportar el comprador</h3>
+                <p className="mt-1 text-sm text-text-muted">
+                  El checkout solo solicitará los datos que actives aquí.
+                </p>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <label
+                  htmlFor="requires-estimated-time"
+                  className="flex items-center gap-2 text-sm"
+                >
+                  <Checkbox
+                    id="requires-estimated-time"
+                    checked={form.watch('purchase_requirements.requires_estimated_time') ?? false}
+                    onCheckedChange={(checked) =>
+                      form.setValue(
+                        'purchase_requirements.requires_estimated_time',
+                        checked === true,
+                        {
+                          shouldValidate: true,
+                        },
+                      )
+                    }
+                  />
+                  Solicitar tiempo estimado
+                </label>
+                <label
+                  htmlFor="requires-emergency-contact"
+                  className="flex items-center gap-2 text-sm"
+                >
+                  <Checkbox
+                    id="requires-emergency-contact"
+                    checked={
+                      form.watch('purchase_requirements.requires_emergency_contact') ?? false
+                    }
+                    onCheckedChange={(checked) =>
+                      form.setValue(
+                        'purchase_requirements.requires_emergency_contact',
+                        checked === true,
+                        { shouldValidate: true },
+                      )
+                    }
+                  />
+                  Solicitar contacto de emergencia
+                </label>
+              </div>
+              {form.watch('included_items.shirt') && (
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="fixed-shirt-size">Talla incluida</Label>
+                    <select
+                      id="fixed-shirt-size"
+                      className="w-full rounded-md border border-border bg-bg-elevated px-3 py-2 text-sm"
+                      value={form.watch('purchase_requirements.fixed_shirt_size') ?? ''}
+                      onChange={(event) => {
+                        const fixedSize = event.target.value
+                          ? (event.target.value as ShirtSize)
+                          : null;
+                        form.setValue('purchase_requirements.fixed_shirt_size', fixedSize, {
+                          shouldValidate: true,
+                        });
+                        if (fixedSize) {
+                          form.setValue('purchase_requirements.requires_shirt_size', false);
+                        }
+                      }}
+                    >
+                      <option value="">Sin talla fija</option>
+                      {shirtSizes.map((size) => (
+                        <option key={size} value={size}>
+                          {size}
+                        </option>
+                      ))}
+                    </select>
+                    <FieldError
+                      message={
+                        form.formState.errors.purchase_requirements?.fixed_shirt_size?.message
+                      }
+                    />
+                  </div>
+                  <label
+                    htmlFor="requires-shirt-size"
+                    className="flex items-center gap-2 self-end pb-2 text-sm"
+                  >
+                    <Checkbox
+                      id="requires-shirt-size"
+                      disabled={Boolean(form.watch('purchase_requirements.fixed_shirt_size'))}
+                      checked={form.watch('purchase_requirements.requires_shirt_size') ?? false}
+                      onCheckedChange={(checked) =>
+                        form.setValue(
+                          'purchase_requirements.requires_shirt_size',
+                          checked === true,
+                          {
+                            shouldValidate: true,
+                          },
+                        )
+                      }
+                    />
+                    Solicitar talla al comprador
+                  </label>
+                </div>
+              )}
+            </div>
+          </FormSection>
+        </div>
+
+        <div hidden={step !== 3}>
+          <FormSection
+            icon={<CreditCard className="h-4 w-4" />}
+            title={t('step4_title')}
+            badge={t('step4_badge')}
+          >
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="space-y-1.5">
+                <Label htmlFor="price_amount">{t('label_price')}</Label>
+                <Input
+                  id="price_amount"
+                  type="number"
+                  step="0.01"
+                  {...form.register('price_amount', { valueAsNumber: true })}
+                />
+                <FieldError message={form.formState.errors.price_amount?.message} />
+              </div>
+              <div className="space-y-3 rounded-md border border-border bg-bg-elevated px-3 py-3 text-sm text-text-secondary">
+                <p>{t('stripe_connect_notice')}</p>
+                <Link href="/vender/onboarding" className="font-bold underline underline-offset-4">
+                  {t('onboarding_required_action')}
+                </Link>
+              </div>
+            </div>
+          </FormSection>
+        </div>
+
+        <div hidden={step !== 4}>
+          <FormSection
+            icon={<Phone className="h-4 w-4" />}
+            title={t('step5_title')}
+            badge={t('step5_badge')}
+          >
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="space-y-1.5">
+                <Label htmlFor="contact_phone">{t('label_phone')}</Label>
+                <Input id="contact_phone" {...form.register('contact.phone')} />
+                <FieldError message={form.formState.errors.contact?.phone?.message} />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="contact_email">{t('label_email')}</Label>
+                <Input id="contact_email" type="email" {...form.register('contact.email')} />
+                <FieldError message={form.formState.errors.contact?.email?.message} />
+              </div>
+              <label htmlFor="phone_visible" className="flex items-center gap-2 text-sm">
+                <Checkbox
+                  id="phone_visible"
+                  checked={form.watch('contact.phone_visible')}
+                  onCheckedChange={(c) =>
+                    form.setValue('contact.phone_visible', c === true, { shouldValidate: true })
+                  }
+                />
+                {t('label_show_phone')}
+              </label>
+              <label htmlFor="email_visible" className="flex items-center gap-2 text-sm">
+                <Checkbox
+                  id="email_visible"
+                  checked={form.watch('contact.email_visible')}
+                  onCheckedChange={(c) =>
+                    form.setValue('contact.email_visible', c === true, { shouldValidate: true })
+                  }
+                />
+                {t('label_show_email')}
               </label>
             </div>
-          )}
+            <p className="text-sm text-text-secondary">{t('visibility_notice')}</p>
+            <div className="mt-3 space-y-1.5">
+              <Label htmlFor="sale_reason">{t('label_sale_reason')}</Label>
+              <textarea
+                id="sale_reason"
+                {...form.register('sale_reason')}
+                className="w-full rounded-md border border-border bg-bg-elevated px-3 py-2 text-sm"
+                rows={3}
+              />
+              <FieldError message={form.formState.errors.sale_reason?.message} />
+            </div>
+          </FormSection>
         </div>
-      </FormSection>
 
-      <FormSection
-        icon={<CreditCard className="h-4 w-4" />}
-        title={t('step4_title')}
-        badge={t('step4_badge')}
-      >
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="space-y-1.5">
-            <Label htmlFor="price_amount">{t('label_price')}</Label>
-            <Input
-              id="price_amount"
-              type="number"
-              step="0.01"
-              {...form.register('price_amount', { valueAsNumber: true })}
-            />
-            <FieldError message={form.formState.errors.price_amount?.message} />
-          </div>
-          <div className="rounded-md border border-border bg-bg-elevated px-3 py-2 text-sm text-text-secondary">
-            {t('stripe_connect_notice')}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Button
+            type="button"
+            variant="ghost"
+            className={cn(step === 0 && 'invisible')}
+            onClick={() => setStep((current) => Math.max(0, current - 1))}
+          >
+            {t('back')}
+          </Button>
+          <div className="flex flex-wrap gap-3">
+            <Button
+              type="button"
+              variant="outline"
+              disabled={publish.isPending}
+              onClick={() => submit(false)}
+            >
+              {t('save_draft')}
+            </Button>
+            {step < LAST_STEP ? (
+              <Button key="next" type="button" onClick={() => void next()}>
+                {t('next')}
+              </Button>
+            ) : (
+              <Button
+                key="publish"
+                type="button"
+                disabled={publish.isPending}
+                onClick={() => submit(true)}
+              >
+                {publish.isPending ? t('publishing') : t('publish')}
+              </Button>
+            )}
           </div>
         </div>
-      </FormSection>
+      </form>
 
-      <FormSection
-        icon={<Phone className="h-4 w-4" />}
-        title={t('step5_title')}
-        badge={t('step5_badge')}
-      >
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="space-y-1.5">
-            <Label htmlFor="contact_phone">{t('label_phone')}</Label>
-            <Input id="contact_phone" {...form.register('contact.phone')} />
-            <FieldError message={form.formState.errors.contact?.phone?.message} />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="contact_email">{t('label_email')}</Label>
-            <Input id="contact_email" type="email" {...form.register('contact.email')} />
-            <FieldError message={form.formState.errors.contact?.email?.message} />
-          </div>
-          <label htmlFor="phone_visible" className="flex items-center gap-2 text-sm">
-            <Checkbox
-              id="phone_visible"
-              checked={form.watch('contact.phone_visible')}
-              onCheckedChange={(c) =>
-                form.setValue('contact.phone_visible', c === true, { shouldValidate: true })
-              }
-            />
-            {t('label_show_phone')}
-          </label>
-          <label htmlFor="email_visible" className="flex items-center gap-2 text-sm">
-            <Checkbox
-              id="email_visible"
-              checked={form.watch('contact.email_visible')}
-              onCheckedChange={(c) =>
-                form.setValue('contact.email_visible', c === true, { shouldValidate: true })
-              }
-            />
-            {t('label_show_email')}
-          </label>
-        </div>
-        <div className="mt-3 space-y-1.5">
-          <Label htmlFor="sale_reason">{t('label_sale_reason')}</Label>
-          <textarea
-            id="sale_reason"
-            {...form.register('sale_reason')}
-            className="w-full rounded-md border border-border bg-bg-elevated px-3 py-2 text-sm"
-            rows={3}
+      {/* Vista previa de la tarjeta: no se puede pulsar ni la leen los lectores de pantalla. */}
+      <aside className="mx-auto w-full max-w-[280px] lg:sticky lg:top-24">
+        <p className="mb-2 font-mono text-xs text-text-muted">{t('preview_title')}</p>
+        <div inert aria-hidden="true">
+          <DorsalCard
+            transition={false}
+            dorsal={{
+              id: 'preview',
+              race_name: String(values.race_name || t('preview_race')),
+              distance: (values.distance || null) as Distance,
+              location: String(values.location || t('preview_city')),
+              race_date: values.race_date ? String(values.race_date) : null,
+              price_amount: Number(values.price_amount) || 0,
+              photo_url: String(values.photo_url || ''),
+              status: 'published',
+            }}
           />
-          <FieldError message={form.formState.errors.sale_reason?.message} />
         </div>
-      </FormSection>
-
-      <div className="flex items-center justify-end gap-3">
-        <Button
-          type="button"
-          variant="outline"
-          disabled={publish.isPending}
-          onClick={submitAsDraft}
-        >
-          {t('save_draft')}
-        </Button>
-        <Button type="button" disabled={publish.isPending} onClick={submitAsPublished}>
-          {publish.isPending ? t('publishing') : t('publish')}
-        </Button>
-      </div>
-    </form>
+      </aside>
+    </div>
   );
 }

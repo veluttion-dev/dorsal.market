@@ -39,7 +39,7 @@ export function LoginForm({
 
   return (
     <div className="w-full max-w-sm rounded-lg border border-border bg-bg-card p-8">
-      <h1 className="text-2xl font-bold">{t('login_title')}</h1>
+      <h1 className="display text-4xl">{t('login_title')}</h1>
       <p className="mt-2 text-sm text-text-secondary">{t('login_subtitle')}</p>
 
       {native ? (

@@ -7,7 +7,7 @@ export default function GlobalError({ error, reset }: { error: Error; reset: () 
   return (
     <div className="flex min-h-screen items-center justify-center p-8">
       <div className="max-w-md text-center space-y-4">
-        <h1 className="text-2xl font-bold">{t('title')}</h1>
+        <h1 className="display text-4xl">{t('title')}</h1>
         <p className="text-text-secondary">{error.message}</p>
         <button
           type="button"

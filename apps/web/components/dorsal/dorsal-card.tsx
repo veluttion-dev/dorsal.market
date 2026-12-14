@@ -26,7 +26,8 @@ export function DorsalCard({
   transition?: boolean;
 }) {
   const t = useTranslations('dorsals');
-  const distance = distanceLabel(dorsal.distance);
+  // La vista previa de «Publicar» llega sin distancia hasta que se elige.
+  const distance = distanceLabel(dorsal.distance) ?? '—';
   const days = daysUntilRace(dorsal.race_date);
 
   const bib = (

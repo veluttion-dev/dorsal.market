@@ -35,7 +35,7 @@ export default function ConfirmationPage() {
           className={paid ? 'h-10 w-10 text-olive' : 'h-10 w-10 text-text-secondary'}
         />
         <div>
-          <h1 className="text-3xl font-bold">{title}</h1>
+          <h1 className="display text-4xl">{title}</h1>
           <p className="mt-2 text-text-secondary">
             {status
               ? t('current_status', { status: STATUS_LABEL[status] })

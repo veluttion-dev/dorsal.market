@@ -76,7 +76,7 @@ export function RegisterForm({
 
   return (
     <div className="w-full max-w-md rounded-lg border border-border bg-bg-card p-8">
-      <h1 className="text-2xl font-bold">{t('register_title')}</h1>
+      <h1 className="display text-4xl">{t('register_title')}</h1>
       <p className="mt-2 text-sm text-text-secondary">{t('register_subtitle')}</p>
 
       {cognitoEnabled && (

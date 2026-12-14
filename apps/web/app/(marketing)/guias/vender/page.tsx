@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/guias/vender' },
   title: 'Cómo publicar un dorsal',
   description:
     'Guía paso a paso para vender tu dorsal en dorsal.market: publica, gestiona el cambio de titularidad y cobra de forma segura.',
@@ -17,6 +18,7 @@ export default async function ComoVenderPage() {
       intro={t('intro')}
       cta={{ href: '/vender', label: t('cta_label') }}
       steps={[
+        { title: t('step0_title'), body: t('step0_body') },
         { title: t('step1_title'), body: t('step1_body') },
         { title: t('step2_title'), body: t('step2_body') },
         { title: t('step3_title'), body: t('step3_body') },

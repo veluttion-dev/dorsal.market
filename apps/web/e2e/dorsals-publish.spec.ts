@@ -15,12 +15,18 @@ test('publishing a dorsal redirects to its detail page', async ({ page }) => {
   // Wait for the upload to resolve (preview replaces the dropzone).
   await expect(page.getByAltText('Vista previa del dorsal')).toBeVisible();
 
+  const next = page.getByRole('button', { name: 'Siguiente' });
+  await next.click();
   await page.fill('#race_name', 'E2E Race');
   await page.fill('#bib_number', '999');
   await page.fill('#race_date', '2027-06-01');
-  await page.fill('#location', 'Madrid');
+  await page.selectOption('#location_province', 'Madrid');
+  await page.selectOption('#location', 'Madrid, Madrid');
   await page.selectOption('#distance', '10k');
+  await next.click();
+  await next.click();
   await page.fill('#price_amount', '40');
+  await next.click();
   await page.fill('#contact_phone', '600000000');
 
   await page.getByRole('button', { name: 'Publicar dorsal' }).click();
