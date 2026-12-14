@@ -385,4 +385,45 @@ describe('TransactionTrackingPage', () => {
 
     expect(screen.getByText('Seller problem report')).toBeVisible();
   });
+
+  it('shows the seller the buyer data needed for the transfer, and never to the buyer', () => {
+    const profile = {
+      buyer_id: OTHER_ID,
+      full_name: 'Lucía Martín',
+      dni: '00000002W',
+      phone_number: null,
+      whatsapp_number: null,
+      t_shirt_size: 'M',
+      estimated_time: null,
+      medical_info: null,
+      emergency_contact: null,
+    };
+    mocks.buyer = failed;
+    mocks.seller = loaded({ ...sellerTx('PAYMENT_RECEIVED'), buyer_profile: profile });
+
+    renderPage();
+
+    expect(screen.getByText('00000002W')).toBeVisible();
+    expect(screen.getByText('lucia@example.com')).toBeVisible();
+    expect(screen.queryByText('Información médica')).not.toBeInTheDocument();
+    cleanup();
+
+    mocks.buyer = loaded(buyerTx('PAYMENT_RECEIVED'));
+    mocks.seller = failed;
+    renderPage();
+
+    expect(screen.queryByText('00000002W')).not.toBeInTheDocument();
+  });
+
+  it('tells the buyer that silence releases the money, with the deadline', () => {
+    mocks.buyer = loaded({
+      ...buyerTx('TRANSFER_SUBMITTED'),
+      buyer_deadline_at: '2026-12-18T12:00:00',
+    });
+    mocks.seller = failed;
+
+    renderPage();
+
+    expect(screen.getByText(/tienes hasta el 18 dic.*se libera al vendedor/i)).toBeVisible();
+  });
 });

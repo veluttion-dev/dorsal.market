@@ -6,7 +6,7 @@ import { useApi } from '@/lib/api-client';
 import type { Gender } from '@dorsal/schemas';
 import { LogIn, UserPlus } from 'lucide-react';
 import { signIn } from 'next-auth/react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
@@ -23,6 +23,7 @@ export function RegisterForm({
   mockEnabled: boolean;
 }) {
   const t = useTranslations('auth');
+  const locale = useLocale();
   const api = useApi();
   const params = useSearchParams();
   const callbackUrl = params.get('callbackUrl') ?? DEFAULT_CALLBACK;
@@ -36,7 +37,11 @@ export function RegisterForm({
 
   async function createWithCognito() {
     setSubmitting(true);
-    await signIn('cognito', { callbackUrl }, { screen_hint: 'signup', lang: 'es' });
+    await signIn(
+      'cognito',
+      { callbackUrl },
+      { screen_hint: 'signup', lang: locale === 'en' ? 'en' : 'es' },
+    );
   }
 
   async function createMockUser(event: React.FormEvent<HTMLFormElement>) {
@@ -76,7 +81,7 @@ export function RegisterForm({
 
   return (
     <div className="w-full max-w-md rounded-lg border border-border bg-bg-card p-8">
-      <h1 className="text-2xl font-bold">{t('register_title')}</h1>
+      <h1 className="display text-4xl">{t('register_title')}</h1>
       <p className="mt-2 text-sm text-text-secondary">{t('register_subtitle')}</p>
 
       {cognitoEnabled && (
@@ -152,7 +157,7 @@ export function RegisterForm({
         {t('have_account')}{' '}
         <Link
           href={`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`}
-          className="font-medium text-coral hover:underline"
+          className="font-medium text-accent hover:underline"
         >
           {t('enter_link')}
         </Link>

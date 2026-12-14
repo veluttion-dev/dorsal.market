@@ -51,6 +51,6 @@ describe('profile completion', () => {
         first_name: null,
         profile_complete: false,
       }),
-    ).toContain('Datos de identidad');
+    ).toContain('identity_data');
   });
 });

@@ -16,8 +16,8 @@ import {
   useResolveDispute,
   useUploadAdminDisputeImage,
 } from '@/features/transactions/hooks/use-admin-disputes';
-import { getTransactionErrorMessage } from '@/features/transactions/lib/errors';
-import { STATUS_LABEL, formatEventDate } from '@/features/transactions/lib/labels';
+import { useTransactionError } from '@/features/transactions/hooks/use-transaction-error';
+import { formatEventDate } from '@/features/transactions/lib/labels';
 import { NotFoundError } from '@dorsal/api-client';
 import { formatPrice } from '@dorsal/domain';
 import {
@@ -29,6 +29,7 @@ import {
 } from '@dorsal/schemas';
 import { ArrowLeft, FileCheck2 } from 'lucide-react';
 import { useSession } from 'next-auth/react';
+import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { type ReactNode, use, useId, useState } from 'react';
@@ -37,26 +38,6 @@ import { toast } from 'sonner';
 const RESOLVABLE_STATUSES: DisputeStatus[] = ['open', 'admin_reviewing'];
 
 const IMAGE_EXTENSION = /\.(png|jpe?g|webp|gif|avif)$/i;
-
-const RESOLUTION_COPY: Record<
-  DisputeResolution,
-  { action: string; title: string; description: string; success: string }
-> = {
-  buyer: {
-    action: 'Reembolsar al comprador',
-    title: '¿Reembolsar al comprador?',
-    description:
-      'Se devolverá el importe íntegro al comprador y la operación pasará a «Reembolsada». La disputa se cerrará y se avisará a las dos partes. Esta acción no se puede deshacer.',
-    success: 'Disputa resuelta: reembolso al comprador en curso.',
-  },
-  seller: {
-    action: 'Liberar pago al vendedor',
-    title: '¿Liberar el pago al vendedor?',
-    description:
-      'Se transferirá el pago al vendedor y la operación pasará a «Pago liberado». La disputa se cerrará y se avisará a las dos partes. Esta acción no se puede deshacer.',
-    success: 'Disputa resuelta: pago liberado al vendedor.',
-  },
-};
 
 function isImageUrl(url: string) {
   try {
@@ -68,35 +49,38 @@ function isImageUrl(url: string) {
 
 function SummaryRow({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="flex flex-wrap justify-between gap-2 py-2 text-sm">
+    <div className="flex flex-wrap justify-between gap-2 py-2.5 text-sm">
       <dt className="text-text-secondary">{label}</dt>
-      <dd className="font-medium">{children}</dd>
+      <dd className="text-right font-mono">{children}</dd>
     </div>
   );
 }
 
 function TransactionSummary({ tx }: { tx: DisputeThreadTransaction }) {
+  const t = useTranslations('admin');
+  const statusNames = useTranslations('status_label');
+  const locale = useLocale();
   return (
     <section
       aria-labelledby="admin-dispute-summary"
       className="rounded-lg border border-border bg-bg-card p-5"
     >
       <h2 id="admin-dispute-summary" className="font-semibold">
-        Resumen de la operación
+        {t('summary_title')}
       </h2>
-      <dl className="mt-3 divide-y divide-border">
-        <SummaryRow label="Carrera">{tx.race_name ?? 'Sin nombre'}</SummaryRow>
-        <SummaryRow label="Dorsal">{tx.bib_number ?? '—'}</SummaryRow>
-        <SummaryRow label="Importe">{formatPrice(Number(tx.amount_eur))}</SummaryRow>
-        <SummaryRow label="Estado">{STATUS_LABEL[tx.status]}</SummaryRow>
-        <SummaryRow label="Comprador">{tx.buyer_name ?? tx.buyer_id}</SummaryRow>
-        <SummaryRow label="Vendedor">{tx.seller_name ?? tx.seller_id}</SummaryRow>
+      <dl className="mt-3 divide-y-2 divide-dashed divide-border">
+        <SummaryRow label={t('race')}>{tx.race_name ?? t('unnamed')}</SummaryRow>
+        <SummaryRow label={t('bib')}>{tx.bib_number ?? '—'}</SummaryRow>
+        <SummaryRow label={t('amount')}>{formatPrice(Number(tx.amount_eur))}</SummaryRow>
+        <SummaryRow label={t('status')}>{statusNames(tx.status)}</SummaryRow>
+        <SummaryRow label={t('buyer')}>{tx.buyer_name ?? tx.buyer_id}</SummaryRow>
+        <SummaryRow label={t('seller')}>{tx.seller_name ?? tx.seller_id}</SummaryRow>
         {tx.disputed_at ? (
-          <SummaryRow label="Disputa abierta">
-            <time dateTime={tx.disputed_at}>{formatEventDate(tx.disputed_at)}</time>
+          <SummaryRow label={t('disputed')}>
+            <time dateTime={tx.disputed_at}>{formatEventDate(tx.disputed_at, locale)}</time>
           </SummaryRow>
         ) : null}
-        <SummaryRow label="Operación">
+        <SummaryRow label={t('transaction')}>
           <span className="font-mono text-xs">{tx.transaction_id}</span>
         </SummaryRow>
       </dl>
@@ -105,6 +89,7 @@ function TransactionSummary({ tx }: { tx: DisputeThreadTransaction }) {
 }
 
 function SellerProof({ proofUrl }: { proofUrl: string | null }) {
+  const t = useTranslations('admin');
   return (
     <section
       aria-labelledby="admin-dispute-proof"
@@ -113,7 +98,7 @@ function SellerProof({ proofUrl }: { proofUrl: string | null }) {
       <div className="flex items-start gap-3">
         <FileCheck2 className="mt-0.5 h-5 w-5 shrink-0 text-olive" aria-hidden="true" />
         <h2 id="admin-dispute-proof" className="font-semibold">
-          Prueba del vendedor
+          {t('proof_title')}
         </h2>
       </div>
       {proofUrl ? (
@@ -122,25 +107,27 @@ function SellerProof({ proofUrl }: { proofUrl: string | null }) {
             <a href={proofUrl} target="_blank" rel="noreferrer" className="block">
               <img
                 src={proofUrl}
-                alt="Prueba de transferencia enviada por el vendedor"
+                alt={t('proof_alt')}
                 className="max-h-96 w-auto rounded-md border border-border object-contain"
               />
             </a>
           ) : null}
           <Button asChild variant="outline">
             <a href={proofUrl} target="_blank" rel="noreferrer">
-              Abrir prueba en otra pestaña
+              {t('proof_open')}
             </a>
           </Button>
         </>
       ) : (
-        <p className="text-sm text-text-secondary">El vendedor no ha enviado ninguna prueba.</p>
+        <p className="text-sm text-text-secondary">{t('proof_none')}</p>
       )}
     </section>
   );
 }
 
 function ResolvePanel({ disputeId }: { disputeId: string }) {
+  const transactionError = useTransactionError();
+  const t = useTranslations('admin');
   const fieldId = useId();
   const resolve = useResolveDispute(disputeId);
   const [resolution, setResolution] = useState<DisputeResolution | null>(null);
@@ -149,7 +136,6 @@ function ResolvePanel({ disputeId }: { disputeId: string }) {
   const length = notes.trim().length;
   const notesValid =
     length >= DISPUTE_RESOLUTION_NOTES_MIN && length <= DISPUTE_RESOLUTION_NOTES_MAX;
-  const copy = resolution ? RESOLUTION_COPY[resolution] : null;
   const counterId = `${fieldId}-counter`;
   const hintId = `${fieldId}-hint`;
   const errorId = `${fieldId}-error`;
@@ -171,20 +157,20 @@ function ResolvePanel({ disputeId }: { disputeId: string }) {
     try {
       await resolve.mutateAsync({ resolution, notes: notes.trim() });
     } catch (resolveError) {
-      setError(getTransactionErrorMessage(resolveError));
+      setError(transactionError(resolveError));
       return;
     }
-    toast.success(RESOLUTION_COPY[resolution].success);
+    toast.success(t(`${resolution}_success`));
     setResolution(null);
     setNotes('');
   }
 
   function hint() {
     if (length < DISPUTE_RESOLUTION_NOTES_MIN) {
-      return `Explica la decisión con al menos ${DISPUTE_RESOLUTION_NOTES_MIN} caracteres.`;
+      return t('notes_min', { min: DISPUTE_RESOLUTION_NOTES_MIN });
     }
     if (length > DISPUTE_RESOLUTION_NOTES_MAX) {
-      return `Las notas admiten como máximo ${DISPUTE_RESOLUTION_NOTES_MAX} caracteres.`;
+      return t('notes_max', { max: DISPUTE_RESOLUTION_NOTES_MAX });
     }
     return null;
   }
@@ -200,33 +186,33 @@ function ResolvePanel({ disputeId }: { disputeId: string }) {
       className="space-y-3 rounded-lg border border-border bg-bg-card p-5"
     >
       <h2 id="admin-dispute-resolve" className="font-semibold">
-        Dictar resolución
+        {t('resolve_title')}
       </h2>
-      <p className="text-sm text-text-secondary">
-        Revisa la prueba y la conversación antes de decidir. Las notas se envían a las dos partes.
-      </p>
+      <p className="text-sm text-text-secondary">{t('resolve_body')}</p>
       <div className="flex flex-wrap gap-3">
         <Button type="button" variant="outline" onClick={() => open('buyer')}>
-          {RESOLUTION_COPY.buyer.action}
+          {t('buyer_action')}
         </Button>
         <Button type="button" onClick={() => open('seller')}>
-          {RESOLUTION_COPY.seller.action}
+          {t('seller_action')}
         </Button>
       </div>
 
       <Dialog open={resolution !== null} onOpenChange={close}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>{copy?.title}</DialogTitle>
-            <DialogDescription>{copy?.description}</DialogDescription>
+            <DialogTitle>{resolution ? t(`${resolution}_title`) : null}</DialogTitle>
+            <DialogDescription>
+              {resolution ? t(`${resolution}_description`) : null}
+            </DialogDescription>
           </DialogHeader>
           <div className="grid gap-2">
-            <Label htmlFor={fieldId}>Notas de la resolución</Label>
+            <Label htmlFor={fieldId}>{t('notes_label')}</Label>
             <textarea
               id={fieldId}
               className="min-h-28 rounded-md border border-border bg-bg-elevated p-3 text-sm outline-none placeholder:text-text-muted focus:ring-1 focus:ring-coral"
               value={notes}
-              placeholder="Explica a las partes por qué tomas esta decisión."
+              placeholder={t('notes_placeholder')}
               aria-invalid={length > DISPUTE_RESOLUTION_NOTES_MAX || Boolean(error)}
               aria-describedby={describedBy}
               onChange={(event) => {
@@ -258,7 +244,7 @@ function ResolvePanel({ disputeId }: { disputeId: string }) {
               disabled={resolve.isPending}
               onClick={() => close(false)}
             >
-              Cancelar
+              {t('cancel')}
             </Button>
             <Button
               type="button"
@@ -266,7 +252,7 @@ function ResolvePanel({ disputeId }: { disputeId: string }) {
               disabled={!notesValid || resolve.isPending}
               onClick={confirm}
             >
-              {resolve.isPending ? 'Resolviendo…' : copy?.action}
+              {resolve.isPending ? t('resolving') : resolution ? t(`${resolution}_action`) : null}
             </Button>
           </div>
         </DialogContent>
@@ -279,6 +265,8 @@ function AdminDisputeDetail({
   disputeId,
   viewerId,
 }: { disputeId: string; viewerId: string | undefined }) {
+  const t = useTranslations('admin');
+  const transactionError = useTransactionError();
   const dispute = useAdminDispute(disputeId);
   const postMessage = usePostAdminDisputeMessage(disputeId);
   const uploadImage = useUploadAdminDisputeImage(disputeId);
@@ -288,7 +276,7 @@ function AdminDisputeDetail({
   if (dispute.isPending) {
     return (
       <div className="rounded-lg border border-border bg-bg-card p-5 text-sm text-text-secondary">
-        Cargando disputa…
+        {t('loading')}
       </div>
     );
   }
@@ -296,13 +284,8 @@ function AdminDisputeDetail({
   if (dispute.isError || !thread) {
     const missing = dispute.error instanceof NotFoundError;
     return (
-      <div
-        role="alert"
-        className="rounded-lg border border-red-300 bg-red-50 p-5 text-sm text-red-700"
-      >
-        {missing
-          ? 'Esta disputa no existe.'
-          : `No se pudo cargar la disputa. ${getTransactionErrorMessage(dispute.error)}`}
+      <div role="alert" className="rounded-lg border border-red-500/40 bg-red-500/10 p-5 text-sm">
+        {missing ? t('missing') : `${t('load_error')} ${transactionError(dispute.error)}`}
       </div>
     );
   }
@@ -319,9 +302,9 @@ function AdminDisputeDetail({
         onUploadImage={(file) => uploadImage.mutateAsync(file)}
         isPosting={postMessage.isPending}
         {...(viewerId ? { viewerId } : {})}
-        title="Conversación con las partes"
-        emptyHint="Aún no hay mensajes. Pide a comprador o vendedor la información que necesites."
-        closedHint="La disputa está resuelta: el hilo queda cerrado."
+        title={t('thread_title')}
+        emptyHint={t('thread_empty')}
+        closedHint={t('thread_closed')}
       />
       {resolvable ? <ResolvePanel disputeId={disputeId} /> : null}
     </div>
@@ -334,6 +317,7 @@ export default function AdminDisputePage({
   params: Promise<{ disputeId: string }>;
 }) {
   const { disputeId } = use(params);
+  const t = useTranslations('admin');
   const session = useSession();
   // El proxy ya redirige sin el grupo admin; esto cubre sesiones que cambian en cliente.
   if (session.status === 'authenticated' && !session.data?.user?.isAdmin) notFound();
@@ -345,11 +329,11 @@ export default function AdminDisputePage({
         className="mb-6 inline-flex items-center gap-1 text-sm text-text-secondary hover:text-text-primary"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-        Volver a las disputas
+        {t('back')}
       </Link>
       <header className="mb-8">
-        <p className="text-sm font-medium uppercase text-coral">Administración</p>
-        <h1 className="mt-1 text-3xl font-bold">Revisar disputa</h1>
+        <p className="text-sm font-medium uppercase text-accent">{t('kicker')}</p>
+        <h1 className="display mt-1 text-5xl">{t('review_title')}</h1>
       </header>
       <AdminDisputeDetail disputeId={disputeId} viewerId={session.data?.user?.id} />
     </main>

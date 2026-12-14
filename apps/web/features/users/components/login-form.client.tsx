@@ -2,7 +2,7 @@
 import { Button } from '@/components/ui/button';
 import { LogIn, UserRound } from 'lucide-react';
 import { signIn } from 'next-auth/react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
@@ -16,6 +16,7 @@ export function LoginForm({
   mockEnabled: boolean;
 }) {
   const t = useTranslations('auth');
+  const locale = useLocale();
   const params = useSearchParams();
   const callbackUrl = params.get('callbackUrl') ?? '/perfil';
   const [loadingProvider, setLoadingProvider] = useState<string | null>(null);
@@ -25,7 +26,7 @@ export function LoginForm({
 
   async function loginWithCognito() {
     setLoadingProvider('cognito');
-    await signIn('cognito', redirectOptions, { lang: 'es' });
+    await signIn('cognito', redirectOptions, { lang: locale === 'en' ? 'en' : 'es' });
   }
 
   async function loginAsDemo() {
@@ -39,7 +40,7 @@ export function LoginForm({
 
   return (
     <div className="w-full max-w-sm rounded-lg border border-border bg-bg-card p-8">
-      <h1 className="text-2xl font-bold">{t('login_title')}</h1>
+      <h1 className="display text-4xl">{t('login_title')}</h1>
       <p className="mt-2 text-sm text-text-secondary">{t('login_subtitle')}</p>
 
       {native ? (
@@ -80,7 +81,7 @@ export function LoginForm({
         {t('no_account')}{' '}
         <Link
           href={`/registro?callbackUrl=${encodeURIComponent(callbackUrl)}`}
-          className="font-medium text-coral hover:underline"
+          className="font-medium text-accent hover:underline"
         >
           {t('create_account_link')}
         </Link>

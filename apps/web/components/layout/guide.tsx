@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 
@@ -24,22 +25,28 @@ export async function Guide({
 
   return (
     <main className="container mx-auto max-w-3xl px-4 py-12">
-      <p className="text-xs font-semibold uppercase tracking-wider text-coral">{eyebrow}</p>
-      <h1 className="mt-2 text-4xl font-bold">{title}</h1>
+      <p className="text-xs font-semibold uppercase tracking-wider text-accent">{eyebrow}</p>
+      <h1 className="display mt-2 text-5xl sm:text-6xl">{title}</h1>
       <p className="mt-3 text-lg text-text-secondary">{intro}</p>
 
-      <ol className="mt-10 space-y-4">
+      {/* El paso 0 va antes de empezar: no todas las carreras dejan ceder el dorsal. */}
+      <ol className="mt-10">
         {steps.map((step, i) => (
           <li
             key={step.title}
-            className="flex gap-4 rounded-lg border border-border bg-bg-card p-5"
+            className="relative flex gap-4 pb-6 last:pb-0 last:after:hidden after:absolute after:bottom-0 after:left-[18px] after:top-9 after:w-1 after:bg-border"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-coral-subtle font-mono text-sm font-bold text-coral">
-              {i + 1}
+            <span
+              className={cn(
+                'relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full font-led text-sm font-black',
+                i === 0 ? 'bg-coral text-on-coral' : 'border-[3px] border-coral bg-bg-primary',
+              )}
+            >
+              {i}
             </span>
-            <div>
-              <h2 className="font-semibold leading-tight">{step.title}</h2>
-              <p className="mt-1 text-sm text-text-secondary">{step.body}</p>
+            <div className="pt-1.5">
+              <h2 className="font-bold leading-tight">{step.title}</h2>
+              <p className="mt-1 text-text-secondary">{step.body}</p>
             </div>
           </li>
         ))}

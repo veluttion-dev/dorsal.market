@@ -23,7 +23,7 @@ export async function SellerCard({
           <p className="font-semibold">{displayName}</p>
           {seller && (
             <p className="flex items-center gap-1 text-sm text-text-secondary">
-              <Star className="h-3.5 w-3.5 fill-current text-coral" />
+              <Star className="h-3.5 w-3.5 fill-current text-accent" />
               {seller.avg_rating_seller?.toFixed(1) ?? '-'} -{' '}
               {t('sales', { count: seller.total_sales })}
             </p>

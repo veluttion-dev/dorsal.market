@@ -10,6 +10,7 @@ import { buildLocalCognitoLogoutPath } from '@/lib/cognito-logout';
 import { cn } from '@/lib/utils';
 import { LogOut } from 'lucide-react';
 import { signOut } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
 export type UserAvatarUser = {
@@ -23,13 +24,13 @@ export type UserAvatarUser = {
 export function userMenuLinks(isAdmin: boolean | undefined) {
   const links: {
     href: '/perfil' | '/perfil/historial' | '/perfil/disputas' | '/admin';
-    label: string;
+    labelKey: 'profile' | 'purchases' | 'disputes' | 'admin';
   }[] = [
-    { href: '/perfil', label: 'Perfil' },
-    { href: '/perfil/historial', label: 'Mis compras' },
-    { href: '/perfil/disputas', label: 'Mis disputas' },
+    { href: '/perfil', labelKey: 'profile' },
+    { href: '/perfil/historial', labelKey: 'purchases' },
+    { href: '/perfil/disputas', labelKey: 'disputes' },
   ];
-  if (isAdmin) links.push({ href: '/admin', label: 'Admin' });
+  if (isAdmin) links.push({ href: '/admin', labelKey: 'admin' });
   return links;
 }
 
@@ -59,7 +60,7 @@ export function UserAvatar({
     <span
       aria-hidden="true"
       className={cn(
-        'inline-flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-coral/15 text-xs font-semibold text-coral ring-1 ring-border',
+        'inline-flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-coral/15 text-xs font-semibold text-accent ring-1 ring-border',
         className,
       )}
     >
@@ -77,12 +78,13 @@ export function UserAvatar({
  * con teclado) con la misma salida que `SignOutButton`.
  */
 export function UserMenu({ user }: { user: UserAvatarUser }) {
-  const label = user.name ?? user.email ?? 'Perfil';
+  const t = useTranslations('nav');
+  const label = user.name ?? user.email ?? t('profile');
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        aria-label={`Menú de usuario: ${label}`}
+        aria-label={t('user_menu', { name: label })}
         className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2"
       >
         <UserAvatar user={user} className="h-9 w-9" />
@@ -92,7 +94,7 @@ export function UserMenu({ user }: { user: UserAvatarUser }) {
         <DropdownMenuSeparator />
         {userMenuLinks(user.isAdmin).map((link) => (
           <DropdownMenuItem key={link.href} asChild>
-            <Link href={link.href}>{link.label}</Link>
+            <Link href={link.href}>{t(link.labelKey)}</Link>
           </DropdownMenuItem>
         ))}
         <DropdownMenuSeparator />
@@ -102,7 +104,7 @@ export function UserMenu({ user }: { user: UserAvatarUser }) {
           }}
         >
           <LogOut className="h-4 w-4" aria-hidden="true" />
-          Salir
+          {t('sign_out')}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

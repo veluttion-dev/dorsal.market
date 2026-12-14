@@ -1,8 +1,35 @@
-import { permanentRedirect } from 'next/navigation';
+import { DorsalSearch } from '@/components/dorsal/dorsal-search.client';
+import { DorsalsListClient } from '@/features/dorsals/components/dorsals-list.client';
+import { parseFiltersFromSearchParams } from '@/features/dorsals/lib/filters-url';
+import { type RawSearchParams, toSearchParams } from '@/features/dorsals/lib/search-params';
+import { searchDorsals } from '@/features/dorsals/server/search';
+import type { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
 
-// El listado de dorsales vive ahora en la home ('/'). Mantenemos /dorsales como
-// redirección permanente para no romper enlaces antiguos ni SEO. El detalle
-// sigue en /dorsales/[id].
-export default function DorsalesPage() {
-  permanentRedirect('/');
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('meta');
+  return {
+    title: t('listing_title'),
+    description: t('listing_description'),
+    alternates: { canonical: '/dorsales' },
+  };
+}
+
+export default async function DorsalesPage({
+  searchParams,
+}: {
+  searchParams: Promise<RawSearchParams>;
+}) {
+  const t = await getTranslations('dorsals');
+  const filters = parseFiltersFromSearchParams(toSearchParams(await searchParams));
+  // Si el back falla, el cliente reintenta y enseña el error.
+  const initial = await searchDorsals(filters).catch(() => undefined);
+
+  return (
+    <main className="container mx-auto space-y-6 px-4 py-8">
+      <h1 className="display text-5xl sm:text-6xl">{t('heading')}</h1>
+      <DorsalSearch />
+      <DorsalsListClient initialData={initial} />
+    </main>
+  );
 }

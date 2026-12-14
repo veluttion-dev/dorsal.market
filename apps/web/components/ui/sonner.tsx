@@ -19,7 +19,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
           toast:
             'group toast group-[.toaster]:bg-bg-card group-[.toaster]:text-text-primary group-[.toaster]:border-border group-[.toaster]:shadow-elevated',
           description: 'group-[.toast]:text-text-secondary',
-          actionButton: 'group-[.toast]:bg-coral group-[.toast]:text-white',
+          actionButton: 'group-[.toast]:bg-coral group-[.toast]:text-on-coral',
           cancelButton: 'group-[.toast]:bg-bg-elevated group-[.toast]:text-text-secondary',
         },
       }}

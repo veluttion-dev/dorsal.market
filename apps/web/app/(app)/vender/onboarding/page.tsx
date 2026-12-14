@@ -1,8 +1,8 @@
 'use client';
 import { Button } from '@/components/ui/button';
 import { useOnboardSeller } from '@/features/transactions/hooks/use-onboard-seller';
+import { useTransactionError } from '@/features/transactions/hooks/use-transaction-error';
 import { isTransactionsMocked } from '@/features/transactions/lib/environment';
-import { getTransactionErrorMessage } from '@/features/transactions/lib/errors';
 import { useMe } from '@/features/users/hooks/use-me';
 import type { SellerOnboardingResponse } from '@dorsal/schemas';
 import { CheckCircle2, ExternalLink, Loader2 } from 'lucide-react';
@@ -13,6 +13,7 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 
 export default function SellerOnboardingPage() {
+  const transactionError = useTransactionError();
   const t = useTranslations('onboarding');
   const { data } = useSession();
   const me = useMe();
@@ -47,15 +48,15 @@ export default function SellerOnboardingPage() {
         toast.success(t('account_ready'));
       }
     } catch (error) {
-      toast.error(getTransactionErrorMessage(error));
+      toast.error(transactionError(error));
     }
   }
 
   return (
     <main className="container mx-auto max-w-2xl px-4 py-10">
       <header className="mb-8">
-        <p className="text-sm font-medium uppercase text-coral">{t('eyebrow')}</p>
-        <h1 className="mt-1 text-3xl font-bold">{t('title')}</h1>
+        <p className="text-sm font-medium uppercase text-accent">{t('eyebrow')}</p>
+        <h1 className="display mt-1 text-5xl">{t('title')}</h1>
       </header>
       {status === 'complete' && (
         <div className="mb-6 rounded-lg border border-olive/40 bg-olive/10 p-4 text-sm">

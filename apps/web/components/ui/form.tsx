@@ -1,5 +1,6 @@
 'use client';
 import { Label } from '@/components/ui/label';
+import { useValidationMessage } from '@/lib/use-validation-message';
 import { cn } from '@/lib/utils';
 import type * as LabelPrimitive from '@radix-ui/react-label';
 import { Slot } from '@radix-ui/react-slot';
@@ -105,7 +106,8 @@ const FormMessage = React.forwardRef<
   React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, children, ...props }, ref) => {
   const { error, formMessageId } = useFormField();
-  const body = error ? String(error?.message) : children;
+  const validation = useValidationMessage();
+  const body = error ? validation(String(error?.message)) : children;
   if (!body) return null;
   return (
     <p

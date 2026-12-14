@@ -656,8 +656,8 @@ describe('DisputeThread images in the bubbles', () => {
 
 describe('disputeStatusClass', () => {
   it('colours open, reviewing and closed disputes differently', () => {
-    expect(disputeStatusClass('open')).toContain('amber');
-    expect(disputeStatusClass('admin_reviewing')).toContain('blue');
+    expect(disputeStatusClass('open')).toContain('border-coral');
+    expect(disputeStatusClass('admin_reviewing')).toContain('olive');
     expect(disputeStatusClass('resolved_buyer')).toBe('bg-bg-elevated text-text-secondary');
     expect(disputeStatusClass('auto_resolved')).toBe('bg-bg-elevated text-text-secondary');
   });

@@ -10,6 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { useValidationMessage } from '@/lib/use-validation-message';
 import { ApiError } from '@dorsal/api-client';
 import {
   PHONE_NUMBER_MESSAGE,
@@ -19,21 +20,8 @@ import {
 } from '@dorsal/schemas';
 import { FileText, IdCard, Phone, Save } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import type { ComponentProps } from 'react';
 import { useState } from 'react';
-
-const PLACEHOLDERS: Partial<Record<keyof ProfileFormValues, string>> = {
-  first_name: 'Ej: Maria',
-  last_name: 'Ej: Garcia Lopez',
-  dni: 'Ej: 12345678A',
-  phone_number: '+34 600 123 456',
-  postal_code: 'Ej: 28001',
-  address: 'Ej: Calle Mayor 12, 3ºB',
-  club: 'Ej: Club Atletismo Madrid',
-  federation_license: 'Ej: RFEA-123456',
-  emergency_contact: '+34 600 123 456',
-  medical_info: 'Ej: alergias, medicacion habitual...',
-  additional_info: 'Cualquier informacion que quieras compartir...',
-};
 
 const MIN_AGE = 14;
 const MAX_AGE = 120;
@@ -75,34 +63,34 @@ type TextField = (typeof TEXT_FIELDS)[number];
 
 const PHONE_FIELDS = ['phone_number', 'emergency_contact'] as const;
 const DNI_PATTERN = /^\d{8}[A-Za-z]$/;
-const DNI_FORMAT_ERROR = 'El DNI debe tener 8 numeros y una letra';
+const DNI_FORMAT_ERROR = 'dni_format';
 const REQUIRED_ERROR: Partial<Record<keyof ProfileFormValues, string>> = {
-  first_name: 'El nombre es obligatorio',
-  last_name: 'Los apellidos son obligatorios',
-  dni: 'El DNI es obligatorio',
-  gender: 'Selecciona un genero',
-  age: 'La edad es obligatoria',
+  first_name: 'first_name_required',
+  last_name: 'last_name_required',
+  dni: 'dni_required',
+  gender: 'gender_required',
+  age: 'age_required',
 };
 
 const MAX_LENGTHS: Partial<Record<keyof ProfileFormValues, { max: number; message: string }>> = {
-  first_name: { max: 100, message: 'El nombre no puede superar 100 caracteres' },
-  last_name: { max: 100, message: 'Los apellidos no pueden superar 100 caracteres' },
-  phone_number: { max: 32, message: 'El telefono no puede superar 32 caracteres' },
-  postal_code: { max: 20, message: 'El codigo postal no puede superar 20 caracteres' },
-  address: { max: 255, message: 'La direccion no puede superar 255 caracteres' },
-  club: { max: 120, message: 'El club no puede superar 120 caracteres' },
+  first_name: { max: 100, message: 'first_name_max' },
+  last_name: { max: 100, message: 'last_name_max' },
+  phone_number: { max: 32, message: 'phone_number_max' },
+  postal_code: { max: 20, message: 'postal_code_max' },
+  address: { max: 255, message: 'address_max' },
+  club: { max: 120, message: 'club_max' },
   federation_license: {
     max: 120,
-    message: 'La licencia federativa no puede superar 120 caracteres',
+    message: 'federation_license_max',
   },
-  medical_info: { max: 500, message: 'La informacion medica no puede superar 500 caracteres' },
+  medical_info: { max: 500, message: 'medical_info_max' },
   emergency_contact: {
     max: 120,
-    message: 'El contacto de emergencia no puede superar 120 caracteres',
+    message: 'emergency_contact_max',
   },
   additional_info: {
     max: 500,
-    message: 'La informacion adicional no puede superar 500 caracteres',
+    message: 'additional_info_max',
   },
 };
 
@@ -146,11 +134,14 @@ function detailToMessage(detail: unknown): string | null {
   return null;
 }
 
-function profileSubmitErrorMessage(error: unknown) {
+function profileSubmitErrorMessage(
+  error: unknown,
+  t: (key: string, values?: Record<string, number>) => string,
+) {
   if (error instanceof ApiError) {
-    return detailToMessage(error.detail) ?? `El backend rechazo la operacion (${error.status}).`;
+    return detailToMessage(error.detail) ?? t('rejected', { status: error.status });
   }
-  return 'No se pudo guardar el perfil. Intentalo de nuevo.';
+  return t('save_failed');
 }
 
 function buildPatch(initial: ProfileFormValues, current: ProfileFormValues): PatchUserProfileInput {
@@ -178,7 +169,7 @@ function validate(values: ProfileFormValues): Partial<Record<keyof ProfileFormVa
   const errors: Partial<Record<keyof ProfileFormValues, string>> = {};
   for (const fieldName of REQUIRED_FIELDS) {
     if (!values[fieldName].trim()) {
-      errors[fieldName] = REQUIRED_ERROR[fieldName] ?? 'Campo obligatorio';
+      errors[fieldName] = REQUIRED_ERROR[fieldName] ?? 'required';
     }
   }
 
@@ -189,7 +180,7 @@ function validate(values: ProfileFormValues): Partial<Record<keyof ProfileFormVa
 
   const age = values.age.trim() ? Number(values.age) : null;
   if (!errors.age && (age === null || !Number.isInteger(age) || age < 14 || age > 120)) {
-    errors.age = 'La edad debe estar entre 14 y 120';
+    errors.age = 'age_range';
   }
 
   for (const [fieldName, limit] of Object.entries(MAX_LENGTHS) as [
@@ -211,6 +202,16 @@ function validate(values: ProfileFormValues): Partial<Record<keyof ProfileFormVa
   return errors;
 }
 
+function Optional() {
+  const t = useTranslations('profile');
+  return <> {t('optional')}</>;
+}
+
+function ProfileInput({ id, ...props }: ComponentProps<typeof Input> & { id: string }) {
+  const t = useTranslations('profile_placeholder');
+  return <Input id={id} placeholder={t(id)} {...props} />;
+}
+
 function field(
   id: keyof ProfileFormValues,
   label: string,
@@ -227,9 +228,9 @@ function field(
       <Label htmlFor={id}>
         {label}
         {requirement === 'required' && <span aria-hidden="true"> *</span>}
-        {requirement === 'optional' && ' (opcional)'}
+        {requirement === 'optional' && <Optional />}
       </Label>
-      <Input
+      <ProfileInput
         id={id}
         aria-label={label}
         type={type}
@@ -237,7 +238,6 @@ function field(
         value={values[id]}
         onChange={(event) => setFieldValue(id, event.target.value)}
         onBlur={() => validateField(id)}
-        placeholder={PLACEHOLDERS[id]}
         aria-invalid={error ? 'true' : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
       />
@@ -266,7 +266,7 @@ function selectField(
       <Label htmlFor={id}>
         {label}
         {requirement === 'required' && <span aria-hidden="true"> *</span>}
-        {requirement === 'optional' && ' (opcional)'}
+        {requirement === 'optional' && <Optional />}
       </Label>
       <Select value={values[id]} onValueChange={(value) => setFieldValue(id, value)}>
         <SelectTrigger
@@ -302,6 +302,8 @@ export function ProfileForm({
   onSubmit: (input: PatchUserProfileInput) => Promise<void> | void;
 }) {
   const t = useTranslations('profile');
+  const tErrors = useTranslations('profile_errors');
+  const validation = useValidationMessage();
   const initial = valuesFromUser(user);
   const [values, setValues] = useState(initial);
   const [saving, setSaving] = useState(false);
@@ -336,6 +338,14 @@ export function ProfileForm({
     setFieldErrors((currentErrors) => withFieldError(currentErrors, id, nextFieldErrors[id]));
   }
 
+  // Los errores se guardan como clave (o como mensaje del esquema) y se traducen al pintar.
+  const shownErrors = Object.fromEntries(
+    Object.entries(fieldErrors).map(([id, error]) => [
+      id,
+      error === PHONE_NUMBER_MESSAGE ? validation(error) : tErrors(error),
+    ]),
+  );
+
   const genderOptions = [
     { value: 'male', label: t('gender_male') },
     { value: 'female', label: t('gender_female') },
@@ -356,7 +366,7 @@ export function ProfileForm({
     try {
       await onSubmit(buildPatch(initial, values));
     } catch (error) {
-      setSubmitError(profileSubmitErrorMessage(error));
+      setSubmitError(profileSubmitErrorMessage(error, tErrors));
     } finally {
       setSaving(false);
     }
@@ -365,7 +375,7 @@ export function ProfileForm({
   return (
     <form className="space-y-6" onSubmit={submit}>
       <FormSection icon={<IdCard className="h-4 w-4" />} title={t('section_identity')}>
-        <p className="text-sm text-text-muted">* Campos obligatorios</p>
+        <p className="text-sm text-text-muted">{t('required_note')}</p>
         <div className="grid gap-5 md:grid-cols-2">
           {field(
             'first_name',
@@ -373,7 +383,7 @@ export function ProfileForm({
             values,
             setFieldValue,
             validateField,
-            fieldErrors,
+            shownErrors,
             'text',
             'required',
           )}
@@ -383,7 +393,7 @@ export function ProfileForm({
             values,
             setFieldValue,
             validateField,
-            fieldErrors,
+            shownErrors,
             'text',
             'required',
           )}
@@ -393,7 +403,7 @@ export function ProfileForm({
             values,
             setFieldValue,
             validateField,
-            fieldErrors,
+            shownErrors,
             'text',
             'required',
           )}
@@ -402,7 +412,7 @@ export function ProfileForm({
             t('label_gender'),
             values,
             setFieldValue,
-            fieldErrors,
+            shownErrors,
             t('label_gender_select'),
             genderOptions,
             'required',
@@ -412,7 +422,7 @@ export function ProfileForm({
             t('label_age'),
             values,
             setFieldValue,
-            fieldErrors,
+            shownErrors,
             t('label_gender_select'),
             AGE_OPTIONS.map((age) => ({ value: age, label: age })),
             'required',
@@ -432,7 +442,7 @@ export function ProfileForm({
             values,
             setFieldValue,
             validateField,
-            fieldErrors,
+            shownErrors,
             'tel',
             'optional',
           )}
@@ -442,7 +452,7 @@ export function ProfileForm({
             values,
             setFieldValue,
             validateField,
-            fieldErrors,
+            shownErrors,
             'text',
             'optional',
           )}
@@ -452,7 +462,7 @@ export function ProfileForm({
             values,
             setFieldValue,
             validateField,
-            fieldErrors,
+            shownErrors,
             'text',
             'optional',
           )}
@@ -462,7 +472,7 @@ export function ProfileForm({
             values,
             setFieldValue,
             validateField,
-            fieldErrors,
+            shownErrors,
             'tel',
             'optional',
           )}
@@ -477,7 +487,7 @@ export function ProfileForm({
             values,
             setFieldValue,
             validateField,
-            fieldErrors,
+            shownErrors,
             'text',
             'optional',
           )}
@@ -487,7 +497,7 @@ export function ProfileForm({
             values,
             setFieldValue,
             validateField,
-            fieldErrors,
+            shownErrors,
             'text',
             'optional',
           )}
@@ -497,7 +507,7 @@ export function ProfileForm({
             values,
             setFieldValue,
             validateField,
-            fieldErrors,
+            shownErrors,
             'text',
             'optional',
           )}
@@ -507,7 +517,7 @@ export function ProfileForm({
             values,
             setFieldValue,
             validateField,
-            fieldErrors,
+            shownErrors,
             'text',
             'optional',
           )}

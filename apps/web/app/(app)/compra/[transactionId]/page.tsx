@@ -1,8 +1,12 @@
 'use client';
+import { BuyerDataCard } from '@/components/transaction/buyer-data-card';
 import { ConfirmAction } from '@/components/transaction/confirm-action.client';
+import { Countdown } from '@/components/transaction/countdown.client';
+import { DeadlineNotice } from '@/components/transaction/deadline-notice';
 import { DisputeThread } from '@/components/transaction/dispute-thread.client';
 import { SellerProblemReport } from '@/components/transaction/seller-problem-report.client';
 import { SellerProofCard } from '@/components/transaction/seller-proof-card';
+import { TrackingCourse } from '@/components/transaction/tracking-course.client';
 import { TrackingTimeline } from '@/components/transaction/tracking-timeline.client';
 import { TransferActions } from '@/components/transaction/transfer-actions.client';
 import { useBuyerTransaction } from '@/features/transactions/hooks/use-buyer-transaction';
@@ -12,8 +16,7 @@ import {
   useUploadDisputeImage,
 } from '@/features/transactions/hooks/use-dispute-thread';
 import { useSellerTransaction } from '@/features/transactions/hooks/use-seller-transaction';
-import { getTransactionErrorMessage } from '@/features/transactions/lib/errors';
-import { STATUS_LABEL } from '@/features/transactions/lib/labels';
+import { useTransactionError } from '@/features/transactions/hooks/use-transaction-error';
 import { ReviewForm } from '@/features/users/components/review-form.client';
 import { NotFoundError } from '@dorsal/api-client';
 import { formatPrice } from '@dorsal/domain';
@@ -55,15 +58,14 @@ function Header({
   role: 'buyer' | 'seller';
 }) {
   const t = useTranslations('tracking');
+  const statusNames = useTranslations('status_label');
   return (
     <header className="mb-8">
-      <p className="text-sm font-medium uppercase text-coral">
+      <p className="text-sm font-medium uppercase text-accent">
         {role === 'buyer' ? t('role_buyer') : t('role_seller')}
       </p>
-      <h1 className="mt-1 text-3xl font-bold">{t('heading')}</h1>
-      <p className="mt-2 text-text-secondary">
-        {STATUS_LABEL[tx.status]} - {formatPrice(tx.order_summary.amount_eur)}
-      </p>
+      <h1 className="display mt-1 text-5xl">{t('heading')}</h1>
+      <p className="mt-2 text-text-secondary">{statusNames(tx.status)}</p>
     </header>
   );
 }
@@ -81,6 +83,7 @@ function TransactionDispute({
   status: TransactionStatus;
   viewerId: string | undefined;
 }) {
+  const transactionError = useTransactionError();
   const t = useTranslations('dispute_thread');
   const isAdmin = Boolean(useSession().data?.user?.isAdmin);
   const thread = useDisputeThread(transactionId, { enabled: DISPUTE_STATUSES.includes(status) });
@@ -105,7 +108,7 @@ function TransactionDispute({
         role="alert"
         className="rounded-lg border border-border bg-bg-card p-5 text-sm text-text-secondary"
       >
-        {getTransactionErrorMessage(thread.error)}
+        {transactionError(thread.error)}
       </div>
     );
   }
@@ -157,6 +160,7 @@ export default function TransactionTrackingPage({
   params: Promise<{ transactionId: string }>;
 }) {
   const t = useTranslations('tracking');
+  const course = useTranslations('course');
   const { transactionId } = use(params);
   const { data } = useSession();
   const buyer = useBuyerTransaction(transactionId);
@@ -194,40 +198,80 @@ export default function TransactionTrackingPage({
     );
   }
 
+  // Plazo que corre ahora, si lo hay: el del vendedor o el del comprador.
+  const deadline =
+    tx.status === 'PAYMENT_RECEIVED' || tx.status === 'TRANSFER_IN_PROGRESS'
+      ? tx.seller_deadline_at
+      : tx.status === 'TRANSFER_SUBMITTED'
+        ? tx.buyer_deadline_at
+        : null;
+
   return (
-    <main className="container mx-auto max-w-4xl px-4 py-10">
+    <main className="container mx-auto max-w-5xl px-4 py-10">
       <Header tx={tx} role={role} />
-      <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
-        <section className="space-y-6">
+      <div className="grid items-start gap-8 lg:grid-cols-[280px_1fr]">
+        <aside className="lg:sticky lg:top-24">
+          <div className="flex items-center justify-between gap-4 rounded-lg border-l-[14px] border-coral bg-paper px-4 py-3 text-ink lg:flex-col lg:items-start lg:gap-2">
+            <div className="min-w-0">
+              <p className="font-bold">{tx.order_summary.race_name ?? t('unknown_race')}</p>
+              <p className="font-mono text-sm">{formatPrice(tx.order_summary.amount_eur)}</p>
+            </div>
+            {tx.order_summary.bib_number ? (
+              <p className="display break-all text-5xl">{tx.order_summary.bib_number}</p>
+            ) : null}
+          </div>
+        </aside>
+
+        <div className="min-w-0 space-y-8">
+          <TrackingCourse status={tx.status}>
+            {deadline ? (
+              <>
+                <Countdown until={deadline} />
+                <DeadlineNotice
+                  role={role}
+                  status={tx.status}
+                  sellerDeadline={tx.seller_deadline_at}
+                  buyerDeadline={tx.buyer_deadline_at}
+                />
+              </>
+            ) : (
+              <p>{course(`message.${tx.status}.${role}`)}</p>
+            )}
+            <SellerProofCard proofUrl={tx.transfer_proof_url} />
+            {role === 'buyer' && (
+              <>
+                {/* Confirmar o abrir disputa solo es posible con la prueba enviada; en el resto
+                    de estados la tarjeta quedaría vacía. Con disputa, la sustituye el hilo. */}
+                {tx.status === 'TRANSFER_SUBMITTED' && (
+                  <ConfirmAction transactionId={tx.transaction_id} status={tx.status} />
+                )}
+                <ReviewForm transactionId={tx.transaction_id} status={tx.status} />
+              </>
+            )}
+            {role === 'seller' && isSellerTransaction(tx) && (
+              <>
+                <TransferActions transactionId={tx.transaction_id} status={tx.status} />
+                <ReviewForm transactionId={tx.transaction_id} status={tx.status} />
+              </>
+            )}
+          </TrackingCourse>
+
+          {role === 'seller' && isSellerTransaction(tx) && tx.buyer_profile && (
+            <BuyerDataCard contact={tx.buyer_contact} profile={tx.buyer_profile} />
+          )}
           <TransactionDispute
             transactionId={tx.transaction_id}
             status={tx.status}
             viewerId={userId}
           />
-          <TrackingTimeline events={tx.timeline} />
-        </section>
-        <aside className="space-y-5">
-          <SellerProofCard proofUrl={tx.transfer_proof_url} />
-          {role === 'buyer' && (
-            <>
-              {/* Confirmar o abrir disputa solo es posible con la prueba enviada; en el resto
-                  de estados la tarjeta quedaría vacía. Con disputa, la sustituye el hilo. */}
-              {tx.status === 'TRANSFER_SUBMITTED' && (
-                <ConfirmAction transactionId={tx.transaction_id} status={tx.status} />
-              )}
-              <ReviewForm transactionId={tx.transaction_id} status={tx.status} />
-            </>
+          {role === 'seller' && SELLER_PROBLEM_STATUSES.includes(tx.status) && (
+            <SellerProblemReport transactionId={tx.transaction_id} />
           )}
-          {role === 'seller' && isSellerTransaction(tx) && (
-            <>
-              <TransferActions transactionId={tx.transaction_id} status={tx.status} />
-              <ReviewForm transactionId={tx.transaction_id} status={tx.status} />
-              {SELLER_PROBLEM_STATUSES.includes(tx.status) && (
-                <SellerProblemReport transactionId={tx.transaction_id} />
-              )}
-            </>
-          )}
-        </aside>
+          <section>
+            <h2 className="mb-3 text-sm font-semibold text-text-secondary">{t('history')}</h2>
+            <TrackingTimeline events={tx.timeline} />
+          </section>
+        </div>
       </div>
     </main>
   );

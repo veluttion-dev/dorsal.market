@@ -12,6 +12,8 @@ import { Menu } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useState } from 'react';
+import { Wordmark } from './brand-mark';
+import { LanguageSelect } from './language-select.client';
 import { SignOutButton } from './sign-out-button.client';
 import { UserAvatar, type UserAvatarUser, userMenuLinks } from './user-avatar';
 
@@ -24,9 +26,12 @@ export function NavMobile({
   const [open, setOpen] = useState(false);
 
   const LINKS = [
+    { href: '/dorsales', label: t('dorsals') },
     { href: '/vender', label: t('sell') },
+    { href: '/#como-funciona', label: t('how_it_works') },
     { href: '/guias/comprar', label: t('how_to_buy') },
     { href: '/guias/vender', label: t('how_to_publish') },
+    { href: '/contacto', label: t('contact') },
   ] as const;
 
   return (
@@ -37,8 +42,8 @@ export function NavMobile({
         </Button>
       </SheetTrigger>
       <SheetContent side="right" className="flex w-72 flex-col gap-0">
-        <SheetTitle className="font-mono text-base font-bold">
-          dorsal<span className="text-coral">.</span>market
+        <SheetTitle className="text-base">
+          <Wordmark />
         </SheetTitle>
         <SheetDescription className="sr-only">{t('main_nav')}</SheetDescription>
 
@@ -56,6 +61,7 @@ export function NavMobile({
         </nav>
 
         <div className="mt-auto flex flex-col gap-2 border-t border-border pt-6">
+          <LanguageSelect className="mb-2" />
           {session?.user ? (
             <>
               <SheetClose asChild>
@@ -80,7 +86,7 @@ export function NavMobile({
                   <SheetClose asChild key={link.href}>
                     <Link href={link.href}>
                       <Button variant="ghost" className="w-full justify-start">
-                        {link.label}
+                        {t(link.labelKey)}
                       </Button>
                     </Link>
                   </SheetClose>

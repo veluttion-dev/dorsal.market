@@ -2,11 +2,14 @@ import { Guide } from '@/components/layout/guide';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 
-export const metadata: Metadata = {
-  title: 'Cómo comprar un dorsal',
-  description:
-    'Guía paso a paso para comprar un dorsal en dorsal.market con pago en custodia y cambio de titularidad verificado.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('meta');
+  return {
+    alternates: { canonical: '/guias/comprar' },
+    title: t('guide_buy_title'),
+    description: t('guide_buy_description'),
+  };
+}
 
 export default async function ComoComprarPage() {
   const t = await getTranslations('guide_buy');
@@ -15,8 +18,9 @@ export default async function ComoComprarPage() {
       eyebrow={t('eyebrow')}
       title={t('title')}
       intro={t('intro')}
-      cta={{ href: '/', label: t('cta_label') }}
+      cta={{ href: '/dorsales', label: t('cta_label') }}
       steps={[
+        { title: t('step0_title'), body: t('step0_body') },
         { title: t('step1_title'), body: t('step1_body') },
         { title: t('step2_title'), body: t('step2_body') },
         { title: t('step3_title'), body: t('step3_body') },

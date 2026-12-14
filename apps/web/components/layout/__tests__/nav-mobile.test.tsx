@@ -7,6 +7,10 @@ vi.mock('next-auth/react', () => ({
   signOut: vi.fn(),
 }));
 
+vi.mock('next/navigation', () => ({
+  useRouter: () => ({ refresh: vi.fn() }),
+}));
+
 describe('NavMobile', () => {
   it('exposes an accessible trigger and keeps the menu closed initially', () => {
     render(<NavMobile session={null} />);

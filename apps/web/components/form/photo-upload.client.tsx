@@ -102,7 +102,7 @@ export function PhotoUpload({
             role: 'button',
             className: cn(
               'flex aspect-video cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-border bg-bg-elevated text-text-secondary transition',
-              isDragActive && 'border-coral bg-coral-subtle text-coral',
+              isDragActive && 'border-coral bg-coral-subtle text-accent',
             ),
           })}
           type="button"

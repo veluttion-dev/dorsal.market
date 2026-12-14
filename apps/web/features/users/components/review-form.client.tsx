@@ -3,7 +3,7 @@ import { CharCounter } from '@/components/form/char-counter';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { getTransactionErrorMessage } from '@/features/transactions/lib/errors';
+import { useTransactionError } from '@/features/transactions/hooks/use-transaction-error';
 import { useCreateReview } from '@/features/users/hooks/use-create-review';
 import { REVIEW_COMMENT_MAX, type TransactionStatus } from '@dorsal/schemas';
 import { Star } from 'lucide-react';
@@ -33,6 +33,7 @@ export function ReviewForm({
   transactionId: string;
   status: TransactionStatus;
 }) {
+  const transactionError = useTransactionError();
   const t = useTranslations('review');
   const createReview = useCreateReview();
   const [rating, setRating] = useState(5);
@@ -57,7 +58,7 @@ export function ReviewForm({
         toast.error(t('already_reviewed_toast'));
         return;
       }
-      toast.error(getTransactionErrorMessage(error));
+      toast.error(transactionError(error));
     }
   }
 

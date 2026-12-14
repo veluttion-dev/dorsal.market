@@ -25,7 +25,7 @@ export function BuyerDataNotice({
   return (
     <section className="rounded-lg border border-border bg-bg-card p-5">
       <div className="flex items-start gap-3">
-        <IdCard className="mt-0.5 h-5 w-5 text-coral" />
+        <IdCard className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
         <div className="min-w-0">
           <h2 className="font-semibold">{t('title')}</h2>
           <p className="mt-1 text-sm text-text-secondary">{t('description')}</p>
@@ -36,7 +36,9 @@ export function BuyerDataNotice({
           {isAuthenticated && !isLoading && !isComplete && (
             <p className="mt-2 text-sm text-text-muted">
               {missingFields.length
-                ? t('complete_with_fields', { fields: missingFields.join(', ') })
+                ? t('complete_with_fields', {
+                    fields: missingFields.map((field) => t(field)).join(', '),
+                  })
                 : t('complete_pending')}
             </p>
           )}

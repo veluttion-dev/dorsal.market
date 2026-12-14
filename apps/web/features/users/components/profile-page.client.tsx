@@ -44,7 +44,7 @@ export function ProfilePage({ completeMode = false }: { completeMode?: boolean }
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold">{completeMode ? t('complete_title') : t('title')}</h1>
+        <h1 className="display text-5xl">{completeMode ? t('complete_title') : t('title')}</h1>
         <p className="mt-2 text-sm text-text-secondary">{t('subtitle')}</p>
       </div>
       <section className="rounded-lg border border-border bg-bg-card p-5">
@@ -59,13 +59,13 @@ export function ProfilePage({ completeMode = false }: { completeMode?: boolean }
         <p className="mt-2 text-sm text-text-secondary">{t('history_body')}</p>
         <div className="mt-4 flex flex-wrap gap-3">
           <Button asChild>
-            <Link href="/perfil/historial">Mis compras</Link>
+            <Link href="/perfil/historial">{t('my_purchases')}</Link>
           </Button>
           <Button asChild variant="outline">
             <Link href="/perfil/historial">{t('history_cta')}</Link>
           </Button>
           <Button asChild variant="outline">
-            <Link href="/perfil/disputas">Mis disputas</Link>
+            <Link href="/perfil/disputas">{t('my_disputes_link')}</Link>
           </Button>
         </div>
       </section>

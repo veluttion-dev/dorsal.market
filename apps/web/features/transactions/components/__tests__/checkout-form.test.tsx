@@ -2,8 +2,9 @@ import { ApiError, UnauthorizedError } from '@dorsal/api-client';
 import type { DorsalDetail, UserProfile } from '@dorsal/schemas';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { StrictMode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { CheckoutForm } from '../checkout-form.client';
+import { CheckoutForm, loadReservedDorsal } from '../checkout-form.client';
 
 const mocks = vi.hoisted(() => ({
   mutateAsync: vi.fn(),
@@ -158,7 +159,7 @@ describe('CheckoutForm', () => {
         'Este dorsal ya esta reservado por otra persona. Te devolvemos al catalogo.',
       ),
     );
-    expect(mocks.push).toHaveBeenCalledWith('/');
+    expect(mocks.push).toHaveBeenCalledWith('/dorsales');
   });
 
   it('redirects to profile completion before reserving when identity is incomplete', async () => {
@@ -475,7 +476,7 @@ describe('CheckoutForm', () => {
         ),
       { timeout: 2500 },
     );
-    expect(mocks.push).toHaveBeenCalledWith('/');
+    expect(mocks.push).toHaveBeenCalledWith('/dorsales');
   });
 
   it('releases the active reservation when the buyer leaves checkout before paying', async () => {
@@ -499,6 +500,43 @@ describe('CheckoutForm', () => {
         'dorsal.market.checkout-reservation.v1.55555555-5555-4555-8555-555555555555',
       ),
     ).toBeNull();
-    expect(mocks.push).not.toHaveBeenCalledWith('/');
+    expect(mocks.push).not.toHaveBeenCalledWith('/dorsales');
+  });
+
+  it('keeps the dorsal of a live reservation so the checkout survives a reload', async () => {
+    mocks.mutateAsync.mockResolvedValueOnce({
+      transaction_id: '11111111-1111-4111-8111-111111111111',
+      payment_client_secret: 'secret',
+      reservation_expires_at: new Date(Date.now() + 15 * 60 * 1000).toISOString(),
+    });
+    const dorsal = makeDorsal();
+
+    render(<CheckoutForm dorsal={dorsal} />);
+    await screen.findByText('Reserva activa');
+
+    expect(loadReservedDorsal(dorsal.id)?.race_name).toBe(dorsal.race_name);
+    expect(loadReservedDorsal('otro-dorsal')).toBeNull();
+  });
+
+  it('does not release a restored reservation under Strict Mode', async () => {
+    const dorsal = makeDorsal();
+    sessionStorage.setItem(
+      `dorsal.market.checkout-reservation.v1.${dorsal.id}`,
+      JSON.stringify({
+        transactionId: '11111111-1111-4111-8111-111111111111',
+        clientSecret: 'secret',
+        reservationExpiresAt: new Date(Date.now() + 15 * 60 * 1000).toISOString(),
+      }),
+    );
+
+    render(
+      <StrictMode>
+        <CheckoutForm dorsal={dorsal} />
+      </StrictMode>,
+    );
+
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(mocks.expireMutateAsync).not.toHaveBeenCalled();
+    expect(screen.getByText('Reserva activa')).toBeVisible();
   });
 });

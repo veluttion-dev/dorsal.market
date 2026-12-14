@@ -27,10 +27,10 @@ const completeProfile: UserProfile = {
 };
 
 describe('BuyerDataNotice', () => {
-  it('explains that profile data will be used by the transfer flow', () => {
+  it('says which buyer data the seller will see, medical data included', () => {
     render(<BuyerDataNotice isAuthenticated profile={completeProfile} />);
 
-    expect(screen.getByText(/datos de identidad/i)).toBeInTheDocument();
+    expect(screen.getByText(/qué verá el vendedor.*DNI.*datos médicos/i)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Revisar perfil/i })).toHaveAttribute(
       'href',
       '/perfil',
@@ -56,7 +56,7 @@ describe('BuyerDataNotice', () => {
       />,
     );
 
-    expect(screen.getByText(/datos especificos de la carrera/i)).toBeInTheDocument();
+    expect(screen.queryByText(/completa los datos pendientes/i)).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Revisar perfil/i })).toHaveAttribute(
       'href',
       '/perfil',

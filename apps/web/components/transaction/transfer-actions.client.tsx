@@ -19,6 +19,9 @@ export function TransferActions({
   const canStart = status === 'PAYMENT_RECEIVED';
   const canUpload = status === 'TRANSFER_IN_PROGRESS' || status === 'PAYMENT_RECEIVED';
 
+  // Sin nada que hacer (disputa, operación cerrada…) no se pinta una tarjeta vacía.
+  if (!canStart && !canUpload) return null;
+
   async function start() {
     await transfer.mutateAsync();
     toast.success(t('started_toast'));
