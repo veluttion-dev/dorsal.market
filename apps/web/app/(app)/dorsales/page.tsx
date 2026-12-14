@@ -6,12 +6,14 @@ import { searchDorsals } from '@/features/dorsals/server/search';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 
-export const metadata: Metadata = {
-  title: 'Dorsales en venta',
-  description:
-    'Dorsales de carreras populares en venta, con pago en custodia. Filtra por carrera, distancia, ciudad y precio.',
-  alternates: { canonical: '/dorsales' },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('meta');
+  return {
+    title: t('listing_title'),
+    description: t('listing_description'),
+    alternates: { canonical: '/dorsales' },
+  };
+}
 
 export default async function DorsalesPage({
   searchParams,

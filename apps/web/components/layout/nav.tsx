@@ -3,17 +3,15 @@ import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { NotificationBell } from '../notifications/notification-bell.client';
 import { Wordmark } from './brand-mark';
+import { LanguageSelect } from './language-select.client';
 import { NavMobile } from './nav-mobile.client';
 import { ThemeToggle } from './theme-toggle';
 import { type UserAvatarUser, UserMenu } from './user-avatar';
 
-export function Brand() {
+export async function Brand() {
+  const t = await getTranslations('nav');
   return (
-    <Link
-      href="/"
-      className="inline-flex min-h-11 items-center"
-      aria-label="dorsal.market — inicio"
-    >
+    <Link href="/" className="inline-flex min-h-11 items-center" aria-label={t('home_label')}>
       <Wordmark className="text-base" />
     </Link>
   );
@@ -44,6 +42,7 @@ export async function Nav({
           <Link href="/#como-funciona" className={NAV_LINK}>
             {t('how_it_works')}
           </Link>
+          <LanguageSelect />
           <ThemeToggle />
           {session?.user ? (
             <div className="flex items-center gap-2">

@@ -1,10 +1,11 @@
 'use client';
 import { daysUntilRace } from '@/features/dorsals/lib/days-left';
 import { distanceLabel } from '@/features/dorsals/lib/distances';
+import { formatRaceDate } from '@/i18n/format-date';
 import { cn } from '@/lib/utils';
-import { formatPrice, formatRaceDate } from '@dorsal/domain';
+import { formatPrice } from '@dorsal/domain';
 import type { DorsalStatus, DorsalSummary } from '@dorsal/schemas';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { Bib } from './bib';
 import { BibTransition } from './bib-transition.client';
@@ -26,8 +27,10 @@ export function DorsalCard({
   transition?: boolean;
 }) {
   const t = useTranslations('dorsals');
+  const tDistance = useTranslations('distance');
+  const locale = useLocale();
   // La vista previa de «Publicar» llega sin distancia hasta que se elige.
-  const distance = distanceLabel(dorsal.distance) ?? '—';
+  const distance = dorsal.distance ? distanceLabel(dorsal.distance, tDistance) : '—';
   const days = daysUntilRace(dorsal.race_date);
 
   const bib = (
@@ -42,7 +45,7 @@ export function DorsalCard({
         {distance}
       </p>
       <p className="truncate px-6 pb-3 pt-1 text-center font-mono text-xs">
-        {formatRaceDate(dorsal.race_date)} · {dorsal.location}
+        {formatRaceDate(dorsal.race_date, locale)} · {dorsal.location}
       </p>
       {dorsal.status !== 'published' ? (
         <p className="pb-2 text-center text-xs font-bold uppercase">

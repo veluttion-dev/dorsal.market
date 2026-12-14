@@ -64,15 +64,15 @@ describe('UserAvatar', () => {
 describe('userMenuLinks', () => {
   it('lists profile, purchases and disputes', () => {
     expect(userMenuLinks(false)).toEqual([
-      { href: '/perfil', label: 'Perfil' },
-      { href: '/perfil/historial', label: 'Mis compras' },
-      { href: '/perfil/disputas', label: 'Mis disputas' },
+      { href: '/perfil', labelKey: 'profile' },
+      { href: '/perfil/historial', labelKey: 'purchases' },
+      { href: '/perfil/disputas', labelKey: 'disputes' },
     ]);
     expect(userMenuLinks(undefined)).toHaveLength(3);
   });
 
   it('adds Admin for admins', () => {
-    expect(userMenuLinks(true).at(-1)).toEqual({ href: '/admin', label: 'Admin' });
+    expect(userMenuLinks(true).at(-1)).toEqual({ href: '/admin', labelKey: 'admin' });
   });
 });
 

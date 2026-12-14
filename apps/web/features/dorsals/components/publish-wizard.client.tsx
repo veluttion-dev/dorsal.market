@@ -19,10 +19,9 @@ import {
   getProvinceCities,
   parseSpainLocation,
 } from '@/features/dorsals/lib/spain-locations';
-import {
-  getTransactionErrorMessage,
-  isSellerOnboardingRequiredError,
-} from '@/features/transactions/lib/errors';
+import { useTransactionError } from '@/features/transactions/hooks/use-transaction-error';
+import { isSellerOnboardingRequiredError } from '@/features/transactions/lib/errors';
+import { useValidationMessage } from '@/lib/use-validation-message';
 import { cn } from '@/lib/utils';
 import { Distance, PublishDorsalInput, ShirtSize, todayIsoDate } from '@dorsal/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -56,24 +55,23 @@ const shirtSizes: ShirtSize[] = [...ShirtSize.options];
 const itemKeys = ['chip', 'shirt', 'bag', 'medal', 'refreshments'] as const;
 
 const NON_DIGITS = /\D/g;
-// Mensaje genérico de `IsoDate` (en inglés) que se sustituye por uno en español.
+// Mensaje genérico de `IsoDate` (en inglés) que se sustituye por uno traducido.
 const ISO_DATE_FORMAT_MESSAGE = 'must be YYYY-MM-DD';
 
 function FieldError({ message }: { message: string | undefined }) {
+  const validation = useValidationMessage();
   if (!message) return null;
-  return <p className="text-sm text-red-500">{message}</p>;
+  return <p className="text-sm text-red-500">{validation(message)}</p>;
 }
 
 function draftLocation(location: unknown): string {
   return typeof location === 'string' && parseSpainLocation(location) ? location : '';
 }
 
-function raceDateErrorMessage(message: string | undefined): string | undefined {
-  return message === ISO_DATE_FORMAT_MESSAGE ? 'Introduce una fecha válida' : message;
-}
-
 export function PublishWizard({ draftOwnerId }: { draftOwnerId?: string | null } = {}) {
+  const transactionError = useTransactionError();
   const t = useTranslations('publish_wizard');
+  const tDistance = useTranslations('distance');
   const router = useRouter();
   const publish = usePublishDorsal();
   const persistedDraft = loadPublishDraft(draftOwnerId);
@@ -130,7 +128,7 @@ export function PublishWizard({ draftOwnerId }: { draftOwnerId?: string | null }
           });
           return;
         }
-        toast.error(getTransactionErrorMessage(e));
+        toast.error(transactionError(e));
       },
     });
   }
@@ -248,11 +246,15 @@ export function PublishWizard({ draftOwnerId }: { draftOwnerId?: string | null }
                   {...form.register('race_date')}
                 />
                 <FieldError
-                  message={raceDateErrorMessage(form.formState.errors.race_date?.message)}
+                  message={
+                    form.formState.errors.race_date?.message === ISO_DATE_FORMAT_MESSAGE
+                      ? t('invalid_date')
+                      : form.formState.errors.race_date?.message
+                  }
                 />
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="location_province">Provincia</Label>
+                <Label htmlFor="location_province">{t('label_province')}</Label>
                 <select
                   id="location_province"
                   value={province}
@@ -262,7 +264,7 @@ export function PublishWizard({ draftOwnerId }: { draftOwnerId?: string | null }
                   }}
                   className="w-full rounded-md border border-border bg-bg-elevated px-3 py-2 text-sm"
                 >
-                  <option value="">Selecciona una provincia</option>
+                  <option value="">{t('province_placeholder')}</option>
                   {SPAIN_PROVINCES.map((p) => (
                     <option key={p.name} value={p.name}>
                       {p.name}
@@ -271,7 +273,7 @@ export function PublishWizard({ draftOwnerId }: { draftOwnerId?: string | null }
                 </select>
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="location">Ciudad</Label>
+                <Label htmlFor="location">{t('label_city')}</Label>
                 <select
                   id="location"
                   disabled={!province}
@@ -279,7 +281,7 @@ export function PublishWizard({ draftOwnerId }: { draftOwnerId?: string | null }
                   className="w-full rounded-md border border-border bg-bg-elevated px-3 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <option value="">
-                    {province ? 'Selecciona una ciudad' : 'Selecciona primero la provincia'}
+                    {province ? t('city_placeholder') : t('city_needs_province')}
                   </option>
                   {provinceCities.map((city) => (
                     <option key={city} value={formatSpainLocation(city, province)}>
@@ -288,11 +290,7 @@ export function PublishWizard({ draftOwnerId }: { draftOwnerId?: string | null }
                   ))}
                 </select>
                 <FieldError
-                  message={
-                    form.formState.errors.location
-                      ? 'Selecciona la provincia y la ciudad de la carrera'
-                      : undefined
-                  }
+                  message={form.formState.errors.location ? t('location_required') : undefined}
                 />
               </div>
               <div className="space-y-1.5">
@@ -305,7 +303,7 @@ export function PublishWizard({ draftOwnerId }: { draftOwnerId?: string | null }
                   <option value="">{t('label_distance_placeholder')}</option>
                   {distances.map((d) => (
                     <option key={d} value={d}>
-                      {distanceLabel(d)}
+                      {distanceLabel(d, tDistance)}
                     </option>
                   ))}
                 </select>
@@ -356,10 +354,8 @@ export function PublishWizard({ draftOwnerId }: { draftOwnerId?: string | null }
             </div>
             <div className="space-y-4 border-t border-border pt-5">
               <div>
-                <h3 className="text-sm font-semibold">Datos que debe aportar el comprador</h3>
-                <p className="mt-1 text-sm text-text-muted">
-                  El checkout solo solicitará los datos que actives aquí.
-                </p>
+                <h3 className="text-sm font-semibold">{t('buyer_data_title')}</h3>
+                <p className="mt-1 text-sm text-text-muted">{t('buyer_data_note')}</p>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 <label
@@ -379,7 +375,7 @@ export function PublishWizard({ draftOwnerId }: { draftOwnerId?: string | null }
                       )
                     }
                   />
-                  Solicitar tiempo estimado
+                  {t('ask_time')}
                 </label>
                 <label
                   htmlFor="requires-emergency-contact"
@@ -398,13 +394,13 @@ export function PublishWizard({ draftOwnerId }: { draftOwnerId?: string | null }
                       )
                     }
                   />
-                  Solicitar contacto de emergencia
+                  {t('ask_emergency')}
                 </label>
               </div>
               {form.watch('included_items.shirt') && (
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="space-y-1.5">
-                    <Label htmlFor="fixed-shirt-size">Talla incluida</Label>
+                    <Label htmlFor="fixed-shirt-size">{t('fixed_size')}</Label>
                     <select
                       id="fixed-shirt-size"
                       className="w-full rounded-md border border-border bg-bg-elevated px-3 py-2 text-sm"
@@ -421,7 +417,7 @@ export function PublishWizard({ draftOwnerId }: { draftOwnerId?: string | null }
                         }
                       }}
                     >
-                      <option value="">Sin talla fija</option>
+                      <option value="">{t('no_fixed_size')}</option>
                       {shirtSizes.map((size) => (
                         <option key={size} value={size}>
                           {size}
@@ -452,7 +448,7 @@ export function PublishWizard({ draftOwnerId }: { draftOwnerId?: string | null }
                         )
                       }
                     />
-                    Solicitar talla al comprador
+                    {t('ask_size')}
                   </label>
                 </div>
               )}

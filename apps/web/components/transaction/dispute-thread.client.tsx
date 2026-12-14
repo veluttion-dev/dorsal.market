@@ -2,7 +2,7 @@
 import { CharCounter } from '@/components/form/char-counter';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
-import { getTransactionErrorMessage } from '@/features/transactions/lib/errors';
+import { useTransactionError } from '@/features/transactions/hooks/use-transaction-error';
 import { formatEventDate } from '@/features/transactions/lib/labels';
 import { cn } from '@/lib/utils';
 import {
@@ -16,7 +16,7 @@ import {
   type DisputeThread as DisputeThreadData,
 } from '@dorsal/schemas';
 import { CircleCheck, CircleX, ImagePlus, Send, ShieldCheck, X } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { type ClipboardEvent, useEffect, useId, useRef, useState } from 'react';
 
 const IMAGE_MAX_MB = DISPUTE_IMAGE_MAX_BYTES / (1024 * 1024);
@@ -65,8 +65,8 @@ let attachmentSeq = 0;
 
 /** Colores de la etiqueta de estado de una disputa (también en «Mis disputas» y admin). */
 export function disputeStatusClass(status: DisputeStatus) {
-  if (status === 'open') return 'bg-amber-100 text-amber-800';
-  if (status === 'admin_reviewing') return 'bg-blue-100 text-blue-800';
+  if (status === 'open') return 'border border-coral text-accent';
+  if (status === 'admin_reviewing') return 'bg-olive-subtle text-olive';
   return 'bg-bg-elevated text-text-secondary';
 }
 
@@ -105,7 +105,9 @@ export function DisputeThread({
   id,
   className,
 }: DisputeThreadProps) {
+  const transactionError = useTransactionError();
   const t = useTranslations('dispute_thread');
+  const locale = useLocale();
   const fieldId = useId();
   const [body, setBody] = useState('');
   const [error, setError] = useState('');
@@ -254,7 +256,7 @@ export function DisputeThread({
       }),
     );
     if (failure !== null) {
-      setError(getTransactionErrorMessage(failure));
+      setError(transactionError(failure));
       return null;
     }
     return pending.map((attachment) => uploaded.get(attachment.id) ?? '');
@@ -273,7 +275,7 @@ export function DisputeThread({
     try {
       await onPost({ body: body.trim(), image_keys: imageKeys });
     } catch (postError) {
-      setError(getTransactionErrorMessage(postError));
+      setError(transactionError(postError));
       return;
     } finally {
       setPhase('idle');
@@ -389,7 +391,9 @@ export function DisputeThread({
                   {' · '}
                   {roleLabel(bubble.role)}
                   {' · '}
-                  <time dateTime={bubble.createdAt}>{formatEventDate(bubble.createdAt)}</time>
+                  <time dateTime={bubble.createdAt}>
+                    {formatEventDate(bubble.createdAt, locale)}
+                  </time>
                 </p>
                 {bubble.label ? (
                   <p className="mt-1 text-xs font-medium uppercase text-text-secondary">
@@ -441,7 +445,7 @@ export function DisputeThread({
               <>
                 {' · '}
                 <time dateTime={thread.resolved_at} className="font-normal text-text-secondary">
-                  {formatEventDate(thread.resolved_at)}
+                  {formatEventDate(thread.resolved_at, locale)}
                 </time>
               </>
             ) : null}

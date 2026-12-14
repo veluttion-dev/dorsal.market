@@ -7,7 +7,7 @@ export function canBuyWithProfile(user: UserProfile | null | undefined) {
 export function getMissingProfileFields(user: UserProfile | null | undefined) {
   if (!user) return [];
 
-  const missing: string[] = [];
-  if (!user.profile_complete) missing.unshift('Datos de identidad');
+  const missing: 'identity_data'[] = [];
+  if (!user.profile_complete) missing.unshift('identity_data');
   return missing;
 }

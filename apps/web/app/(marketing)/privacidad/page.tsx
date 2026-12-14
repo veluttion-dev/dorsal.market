@@ -1,52 +1,35 @@
 import { LegalPage } from '@/components/layout/legal-page';
 import type { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
 
-export const metadata: Metadata = { title: 'Privacidad', alternates: { canonical: '/privacidad' } };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('privacy');
+  return { title: t('title'), alternates: { canonical: '/privacidad' } };
+}
 
+// Los nombres de proveedor no se traducen; el resto son claves.
 const RECIPIENTS = [
-  ['DNI, teléfono, talla, tiempo estimado y contacto de emergencia', 'El vendedor, tras la compra'],
-  ['Datos médicos que hayas rellenado', 'El vendedor, tras la compra'],
-  ['Datos de la tarjeta', 'Stripe'],
-  ['Correo y contraseña', 'Amazon Cognito'],
-  ['Fotos que subes', 'Amazon S3'],
-  ['Mensajes de contacto y sugerencias', 'Resend (envío de correo)'],
-  ['Errores de la aplicación', 'Sentry'],
-];
+  ['runner_data', 'to_seller'],
+  ['medical', 'to_seller'],
+  ['card', 'Stripe'],
+  ['login', 'Amazon Cognito'],
+  ['photos', 'Amazon S3'],
+  ['messages', 'resend'],
+  ['errors', 'Sentry'],
+] as const;
 
-export default function PrivacidadPage() {
+export default async function PrivacidadPage() {
+  const t = await getTranslations('privacy');
   return (
     <LegalPage
-      title="Privacidad"
+      title={t('title')}
       sections={[
-        {
-          id: 'responsable',
-          title: 'Quién trata tus datos',
-          body: <p>[TITULAR], con NIF [NIF] y domicilio en [DOMICILIO]. Contacto: [CORREO].</p>,
-        },
-        {
-          id: 'datos',
-          title: 'Qué datos se piden',
-          body: (
-            <p>
-              Nombre, DNI, correo, teléfono, dirección, edad, género, talla, tiempo estimado,
-              contacto de emergencia y, si quieres rellenarlos, club, licencia federativa y datos
-              médicos.
-            </p>
-          ),
-        },
-        {
-          id: 'para-que',
-          title: 'Para qué',
-          body: (
-            <p>
-              Para crear tu cuenta, cobrar y pagar las compras y que el vendedor pueda poner el
-              dorsal a nombre del comprador. [BASE JURÍDICA]
-            </p>
-          ),
-        },
+        { id: 'responsable', title: t('owner_title'), body: <p>{t('owner')}</p> },
+        { id: 'datos', title: t('data_title'), body: <p>{t('data')}</p> },
+        { id: 'para-que', title: t('purpose_title'), body: <p>{t('purpose')}</p> },
         {
           id: 'destinatarios',
-          title: 'Quién los recibe',
+          title: t('recipients_title'),
           body: (
             <ul className="space-y-2">
               {RECIPIENTS.map(([data, recipient]) => (
@@ -54,25 +37,19 @@ export default function PrivacidadPage() {
                   key={data}
                   className="flex flex-wrap justify-between gap-x-4 border-b-2 border-dashed border-border pb-2"
                 >
-                  <span>{data}</span>
-                  <span className="font-bold text-text-primary">{recipient}</span>
+                  <span>{t(data)}</span>
+                  <span className="font-bold text-text-primary">
+                    {recipient.startsWith('to_') || recipient === 'resend'
+                      ? t(recipient)
+                      : recipient}
+                  </span>
                 </li>
               ))}
             </ul>
           ),
         },
-        { id: 'plazo', title: 'Cuánto se guardan', body: <p>[PLAZO DE CONSERVACIÓN]</p> },
-        {
-          id: 'derechos',
-          title: 'Tus derechos',
-          body: (
-            <p>
-              Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad de
-              tus datos escribiendo a [CORREO], y reclamar ante la Agencia Española de Protección de
-              Datos.
-            </p>
-          ),
-        },
+        { id: 'plazo', title: t('retention_title'), body: <p>{t('retention')}</p> },
+        { id: 'derechos', title: t('rights_title'), body: <p>{t('rights')}</p> },
       ]}
     />
   );

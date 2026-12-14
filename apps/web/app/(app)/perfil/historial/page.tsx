@@ -4,13 +4,17 @@ import { useMyPurchases } from '@/features/transactions/hooks/use-my-purchases';
 import { useMySales } from '@/features/transactions/hooks/use-my-sales';
 import { formatPrice } from '@dorsal/domain';
 import type { TransactionListItem } from '@dorsal/schemas';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 
 function TransactionRow({
   item,
   showReceipt,
 }: { item: TransactionListItem; showReceipt: boolean }) {
+  const t = useTranslations('history');
+  const statusNames = useTranslations('status_label');
+  // La etiqueta del back solo existe en español.
+  const status = useLocale() === 'es' ? item.ui_status_label : statusNames(item.technical_status);
   return (
     <div className="rounded-lg border border-border bg-bg-card hover:bg-bg-elevated">
       <Link
@@ -18,12 +22,12 @@ function TransactionRow({
         className="grid gap-1 p-4 sm:grid-cols-[1fr_auto]"
       >
         <div>
-          <p className="font-semibold">{item.race_name ?? 'Carrera sin nombre'}</p>
+          <p className="font-semibold">{item.race_name ?? t('unnamed_race')}</p>
           <p className="text-sm text-text-secondary">{item.location ?? item.payment_method}</p>
         </div>
         <div className="text-left sm:text-right">
           <p className="font-semibold">{formatPrice(item.price)}</p>
-          <p className="text-sm text-text-secondary">{item.ui_status_label}</p>
+          <p className="text-sm text-text-secondary">{status}</p>
         </div>
       </Link>
       {showReceipt && (
@@ -32,7 +36,7 @@ function TransactionRow({
             href={`/compra/${item.transaction_id}/recibo`}
             className="text-sm font-medium text-accent hover:underline"
           >
-            Ver recibo
+            {t('view_receipt')}
           </Link>
         </div>
       )}

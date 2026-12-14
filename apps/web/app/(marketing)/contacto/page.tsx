@@ -2,7 +2,10 @@ import { ContactForm } from '@/features/contact/components/contact-form.client';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 
-export const metadata: Metadata = { title: 'Contacto', alternates: { canonical: '/contacto' } };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('meta');
+  return { title: t('contact_title'), alternates: { canonical: '/contacto' } };
+}
 
 export default async function ContactoPage() {
   const t = await getTranslations('contact');

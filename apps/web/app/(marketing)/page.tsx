@@ -5,17 +5,20 @@ import { type RawSearchParams, toSearchParams } from '@/features/dorsals/lib/sea
 import { searchDorsals } from '@/features/dorsals/server/search';
 import { EscrowGuide } from '@/features/home/components/escrow-guide.client';
 import { Intro } from '@/features/home/components/intro.client';
+import { cn } from '@/lib/utils';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 
-export const metadata: Metadata = {
-  title: { absolute: 'dorsal.market — Compra y vende dorsales de carreras' },
-  description:
-    'Marketplace de dorsales de carreras populares en España con pago en custodia. Encuentra tu dorsal o vende el tuyo.',
-  alternates: { canonical: '/' },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('meta');
+  return {
+    title: { absolute: t('home_title') },
+    description: t('home_description'),
+    alternates: { canonical: '/' },
+  };
+}
 
 export default async function Home({
   searchParams,
@@ -38,7 +41,15 @@ export default async function Home({
 
       <header className="container mx-auto grid items-center gap-12 px-4 py-10 sm:py-14 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div className="space-y-6">
-          <h1 className="display text-7xl sm:text-9xl lg:text-[10rem]">
+          {/* «testimoni» o «testemuña» no caben al cuerpo de «testigo». */}
+          <h1
+            className={cn(
+              'display',
+              t('title_highlight').length > 7
+                ? 'text-6xl sm:text-8xl xl:text-9xl'
+                : 'text-7xl sm:text-9xl lg:text-[10rem]',
+            )}
+          >
             {t('title_start')}{' '}
             <em className="block not-italic text-accent">{t('title_highlight')}</em>
           </h1>

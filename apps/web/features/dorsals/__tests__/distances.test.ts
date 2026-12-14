@@ -1,4 +1,5 @@
 import type { Distance } from '@dorsal/schemas';
+import { useTranslations } from 'next-intl';
 import { describe, expect, it } from 'vitest';
 import { distanceLabel } from '../lib/distances';
 
@@ -16,6 +17,6 @@ describe('distanceLabel', () => {
     ['ciclismo', 'Ciclismo'],
     ['other', 'Otra'],
   ])('formats %s as %s', (input, expected) => {
-    expect(distanceLabel(input)).toBe(expected);
+    expect(distanceLabel(input, useTranslations('distance'))).toBe(expected);
   });
 });
