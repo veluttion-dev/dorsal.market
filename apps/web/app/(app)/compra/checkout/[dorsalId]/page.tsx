@@ -19,7 +19,7 @@ export default async function CheckoutPage({
     <main className="container mx-auto max-w-2xl px-4 py-10">
       <header className="mb-6">
         <p className="text-sm font-medium uppercase text-accent">{t('eyebrow')}</p>
-        <h1 className="mt-1 text-3xl font-bold">{t('heading')}</h1>
+        <h1 className="display mt-1 text-4xl sm:text-5xl">{t('heading')}</h1>
       </header>
       {dorsal ? <CheckoutForm dorsal={dorsal} /> : <ReservedCheckout dorsalId={dorsalId} />}
     </main>

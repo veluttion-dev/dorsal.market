@@ -33,7 +33,7 @@ export function BuyButton({
 
   if (unavailableReason) {
     return (
-      <Button type="button" className="mt-5 w-full" disabled>
+      <Button type="button" size="lg" className="w-full" disabled>
         <ShoppingCart />
         {t(unavailableReason)}
       </Button>
@@ -43,7 +43,7 @@ export function BuyButton({
   const href = userId ? checkoutHref : `/login?callbackUrl=${encodeURIComponent(checkoutHref)}`;
 
   return (
-    <Button asChild className="mt-5 w-full">
+    <Button asChild size="lg" className="w-full">
       <Link href={href}>
         <ShoppingCart />
         {t('buy')}

@@ -1,14 +1,19 @@
+import { Bib } from '@/components/dorsal/bib';
+import { BibTransition } from '@/components/dorsal/bib-transition.client';
 import { BuyButton } from '@/components/dorsal/buy-button.client';
 import { STATUS_BADGE } from '@/components/dorsal/dorsal-card';
-import { IncludedItemsList } from '@/components/dorsal/included-items-list';
+import { IncludedIcons } from '@/components/dorsal/included-icons';
 import { SellerCardSkeleton, SellerSection } from '@/components/dorsal/seller-section';
+import { daysUntilRace } from '@/features/dorsals/lib/days-left';
 import { distanceLabel } from '@/features/dorsals/lib/distances';
 import { getDorsalDetail } from '@/features/dorsals/server/get-detail';
 import { cn } from '@/lib/utils';
 import { formatPrice, formatRaceDate } from '@dorsal/domain';
+import { Mail, Phone } from 'lucide-react';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import Image from 'next/image';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 
@@ -30,6 +35,7 @@ export async function generateMetadata({
     description: `Dorsal en venta para ${d.race_name} (${d.location}, ${formatRaceDate(
       d.race_date,
     )}). ${formatPrice(d.price_amount)}.`,
+    alternates: { canonical: `/dorsales/${d.id}` },
     openGraph: { title, images: [d.photo_url] },
     twitter: { card: 'summary_large_image', title: d.race_name, images: [d.photo_url] },
   };
@@ -41,65 +47,138 @@ export default async function DorsalDetailPage({ params }: { params: Promise<Par
   if (!d) notFound();
 
   const t = await getTranslations('dorsals');
+  const distance = distanceLabel(d.distance);
+  const days = daysUntilRace(d.race_date);
+  const shirt = d.purchase_requirements.fixed_shirt_size;
+  const bibDetails = [
+    d.bib_number ? distance : null,
+    d.start_corral ? t('corral', { name: d.start_corral }) : null,
+    shirt ? t('shirt_size', { size: shirt }) : null,
+  ].filter(Boolean);
+  const facts = [
+    [t('city'), d.location],
+    [t('date'), formatRaceDate(d.race_date)],
+    [t('distance'), distance],
+    ...(d.bib_number ? [[t('bib_label'), d.bib_number]] : []),
+  ];
 
   return (
-    <main className="container mx-auto px-4 py-8">
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_360px]">
-        <div className="space-y-6">
-          <div className="relative aspect-video overflow-hidden rounded-lg bg-bg-elevated">
-            <Image src={d.photo_url} alt={d.race_name} fill className="object-cover" priority />
-          </div>
-          <div>
-            <div className="mb-2 flex flex-wrap gap-2">
-              <span className="rounded-md bg-bg-elevated px-2 py-1 text-xs font-bold">
-                {distanceLabel(d.distance)}
-              </span>
-              <span
+    <main className="container mx-auto px-4 py-6 sm:py-8">
+      <p className="mb-4">
+        <Link href="/dorsales" className="text-sm font-bold underline underline-offset-4">
+          ← {t('back')}
+        </Link>
+      </p>
+      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
+        <div className="space-y-5">
+          <BibTransition id={d.id}>
+            <Bib band={d.race_name} bandAs="p">
+              <p
                 className={cn(
-                  'rounded-md px-2 py-1 text-xs font-medium',
-                  STATUS_BADGE[d.status]?.className ?? 'bg-bg-elevated text-text-muted',
+                  'display px-3 pt-4 text-center',
+                  (d.bib_number ?? distance).length > 5 ? 'text-7xl' : 'text-9xl sm:text-[10rem]',
+                )}
+              >
+                {d.bib_number ?? distance}
+              </p>
+              {bibDetails.length > 0 ? (
+                <p className="px-6 pb-3 pt-1 text-center font-mono text-xs">
+                  {bibDetails.join(' · ')}
+                </p>
+              ) : null}
+              {days !== null ? (
+                <p className="mx-3 flex items-baseline justify-between rounded-sm bg-ink px-3 py-2 font-mono text-xs uppercase text-led">
+                  <span>{t('days_before')}</span>
+                  <span className="font-led text-4xl font-black">{days}</span>
+                  <span>{t('days_after')}</span>
+                </p>
+              ) : null}
+              <p className="mx-3 mt-3 flex items-center justify-between gap-2 border-t-2 border-dashed border-ink px-5 pb-8 pt-2">
+                <span className="font-mono text-xs">
+                  <span className="block font-bold uppercase">{t('price')}</span>
+                  <span className="block">{t('payment_escrow')}</span>
+                </span>
+                <span className="display text-5xl">{formatPrice(d.price_amount)}</span>
+              </p>
+            </Bib>
+          </BibTransition>
+          <div className="relative aspect-[4/3] overflow-hidden rounded-lg border-2 border-dashed border-border bg-bg-elevated">
+            <Image
+              src={d.photo_url}
+              alt={t('photo_alt', { race: d.race_name })}
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-contain"
+              priority
+            />
+          </div>
+        </div>
+
+        <div className="space-y-6">
+          <div>
+            {d.status !== 'published' ? (
+              <p
+                className={cn(
+                  'mb-2 inline-block rounded-md px-2 py-1 text-xs font-bold',
+                  STATUS_BADGE[d.status].className,
                 )}
               >
                 {t(`status.${d.status}`)}
-              </span>
-            </div>
-            <h1 className="text-3xl font-bold">{d.race_name}</h1>
-            <p className="mt-1 text-text-secondary">
-              {formatRaceDate(d.race_date)} · {d.location}
-              {d.bib_number ? ` · ${t('bib', { number: d.bib_number })}` : ''}
-              {d.start_corral ? ` · ${t('corral', { name: d.start_corral })}` : ''}
-            </p>
+              </p>
+            ) : null}
+            <h1 className="display text-4xl sm:text-5xl">{d.race_name}</h1>
           </div>
-          {d.sale_reason && (
-            <section className="rounded-lg border border-border bg-bg-card p-5">
-              <h2 className="mb-2 text-sm font-semibold text-text-secondary">{t('sale_reason')}</h2>
+          <dl>
+            {facts.map(([label, value]) => (
+              <div
+                key={label}
+                className="flex justify-between gap-4 border-b-2 border-dashed border-border py-2.5"
+              >
+                <dt className="text-text-secondary">{label}</dt>
+                <dd className="text-right font-mono">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <section>
+            <h2 className="mb-3 text-sm font-semibold text-text-secondary">{t('includes')}</h2>
+            <IncludedIcons items={d.included_items} />
+          </section>
+          {d.sale_reason ? (
+            <section>
+              <h2 className="mb-1 text-sm font-semibold text-text-secondary">{t('sale_reason')}</h2>
               <p>{d.sale_reason}</p>
             </section>
-          )}
-          <section className="rounded-lg border border-border bg-bg-card p-5">
-            <h2 className="mb-3 text-sm font-semibold text-text-secondary">{t('includes')}</h2>
-            <IncludedItemsList items={d.included_items} />
-          </section>
-        </div>
-
-        <aside className="space-y-4">
-          <div className="rounded-lg border border-border bg-bg-card p-5">
-            <p className="text-sm text-text-secondary">{t('price')}</p>
-            <p className="text-3xl font-bold">{formatPrice(d.price_amount)}</p>
+          ) : null}
+          <p className="rounded-md border-2 border-dashed border-coral px-4 py-3 text-sm">
+            {t('transfer_warning')}
+          </p>
+          <div>
             <BuyButton dorsalId={d.id} sellerId={d.seller_id} status={d.status} />
-            <p className="mt-2 text-center text-xs text-text-muted">{t('payment_escrow')}</p>
+            <p className="mt-2 text-center font-mono text-xs text-text-muted">
+              {t('custody_note')}
+            </p>
           </div>
           <Suspense fallback={<SellerCardSkeleton />}>
             <SellerSection sellerId={d.seller_id} sellerName={d.seller_name} />
           </Suspense>
-          {(d.contact_phone || d.contact_email) && (
-            <div className="rounded-lg border border-border bg-bg-card p-5 text-sm">
-              <h3 className="mb-2 font-semibold">{t('contact')}</h3>
-              {d.contact_phone && <p>📞 {d.contact_phone}</p>}
-              {d.contact_email && <p>✉️ {d.contact_email}</p>}
+          {d.contact_phone || d.contact_email ? (
+            <div className="space-y-2 rounded-lg border border-border bg-bg-card p-5 text-sm">
+              <h2 className="font-semibold">{t('contact')}</h2>
+              {d.contact_phone ? (
+                <p className="flex items-center gap-2">
+                  <Phone aria-hidden="true" className="size-4" />
+                  {d.contact_phone}
+                </p>
+              ) : null}
+              {d.contact_email ? (
+                <p className="flex items-center gap-2 break-all">
+                  <Mail aria-hidden="true" className="size-4 shrink-0" />
+                  {d.contact_email}
+                </p>
+              ) : null}
             </div>
-          )}
-        </aside>
+          ) : null}
+        </div>
       </div>
     </main>
   );
