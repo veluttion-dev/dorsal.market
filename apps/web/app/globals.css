@@ -67,8 +67,8 @@
   }
 }
 
-/* Intro de la portada: CSS puro, 3,9 s, sin interceptar clics. Un corredor llega con el
-   dorsal (0-1,5 s), sigue corriendo y lo deja; el dorsal crece, se sujeta y todo se retira. */
+/* Intro de la portada: CSS puro, 4 s, sin interceptar clics. Un corredor llega (0-1,2 s),
+   tiende el dorsal, sigue corriendo y lo deja; el dorsal crece, se sujeta y todo se retira. */
 .intro {
   display: none;
 }
@@ -76,7 +76,7 @@ html[data-intro] .intro {
   @apply fixed inset-0 z-[60] flex flex-col items-center justify-center gap-6 overflow-hidden p-5;
   background: #1b1a18;
   pointer-events: none;
-  animation: intro-out 0.45s 3.4s cubic-bezier(0.6, 0, 1, 1) forwards;
+  animation: intro-out 0.45s 3.5s cubic-bezier(0.6, 0, 1, 1) forwards;
 }
 .intro-stage {
   @apply grid w-full max-w-xs place-items-center;
@@ -85,48 +85,77 @@ html[data-intro] .intro {
   grid-area: 1 / 1;
 }
 .intro-runner {
-  @apply w-60 overflow-visible;
-  animation: intro-run-in 1.2s cubic-bezier(0.25, 0.6, 0.4, 1) both, intro-run-off 0.7s 1.5s
-    cubic-bezier(0.5, 0, 0.9, 0.6) forwards;
+  @apply w-72 overflow-visible;
+  animation: intro-run-in 1.2s cubic-bezier(0.3, 0.55, 0.45, 1) both, intro-run-off 0.8s 1.6s
+    cubic-bezier(0.45, 0, 0.85, 0.7) forwards;
 }
-.intro-leg-front,
-.intro-leg-back {
-  transform-origin: 94px 127px;
+.ir-far {
+  filter: brightness(0.62);
 }
-.intro-arm-back {
-  transform-origin: 106px 76px;
+.ir-body {
+  animation: ir-bob 0.3s ease-in-out 4, ir-bob 0.3s 1.6s ease-in-out 3;
 }
-/* Cuatro zancadas al llegar y otras al salir; entre medias, quieto para dar el dorsal. */
-.intro-leg-front {
-  animation: intro-stride-front 0.3s linear 4, intro-stride-front 0.3s 1.5s linear 3;
+.ir-hip-near {
+  transform: rotate(-12deg);
+  animation: ir-hip-a 0.6s linear 2, ir-stand-hip-near 0.2s 1.2s forwards, ir-hip-a 0.6s 1.6s linear
+    2;
 }
-.intro-leg-back {
-  animation: intro-stride-back 0.3s linear 4, intro-stride-back 0.3s 1.5s linear 3;
+.ir-knee-near {
+  transform: rotate(10deg);
+  animation: ir-knee-a 0.6s linear 2, ir-stand-knee-near 0.2s 1.2s forwards, ir-knee-a 0.6s 1.6s
+    linear 2;
 }
-.intro-arm-back {
-  animation: intro-swing 0.3s linear 4, intro-swing 0.3s 1.5s linear 3;
+.ir-hip-far {
+  transform: rotate(16deg);
+  animation: ir-hip-b 0.6s linear 2, ir-stand-hip-far 0.2s 1.2s forwards, ir-hip-b 0.6s 1.6s linear
+    2;
 }
-.intro-held {
-  animation: intro-given 0.01s 1.5s forwards;
+.ir-knee-far {
+  transform: rotate(18deg);
+  animation: ir-knee-b 0.6s linear 2, ir-stand-knee-far 0.2s 1.2s forwards, ir-knee-b 0.6s 1.6s
+    linear 2;
+}
+.ir-shoulder-far {
+  transform: rotate(20deg);
+  animation: ir-swing-a 0.6s linear 2, ir-stand-arm-far 0.2s 1.2s forwards, ir-swing-a 0.6s 1.6s
+    linear 2;
+}
+.ir-elbow-far {
+  transform: rotate(-80deg);
+}
+/* El brazo cercano lleva el dorsal por delante; al soltarlo vuelve a bracear. */
+.ir-shoulder-near {
+  transform: rotate(-30deg);
+  animation: ir-give-shoulder 0.25s 1.2s forwards, ir-swing-b 0.6s 1.6s linear 2;
+}
+.ir-elbow-near {
+  transform: rotate(-75deg);
+  animation: ir-give-elbow 0.25s 1.2s forwards, ir-stand-knee-near 0.01s 1.6s reverse forwards;
+}
+.ir-held {
+  animation: ir-give-bib 0.25s 1.2s forwards, intro-given 0.01s 1.6s forwards;
+}
+.ir-speed {
+  animation: ir-speed 1.2s linear, ir-speed 0.8s 1.6s linear;
 }
 .intro-bib {
   @apply relative w-full overflow-hidden rounded-lg bg-paper text-ink;
-  animation: intro-receive 1s 1.5s both;
+  animation: intro-receive 1s 1.6s both;
 }
 .intro-pin {
   @apply absolute size-3.5 rounded-full;
   background: #1b1a18;
   box-shadow: 0 0 0 3px #c9c5ba;
-  animation: intro-pin 0.2s 2.5s both;
+  animation: intro-pin 0.2s 2.6s both;
 }
 .intro-pin:nth-of-type(2) {
-  animation-delay: 2.65s;
+  animation-delay: 2.75s;
 }
 .intro-pin:nth-of-type(3) {
-  animation-delay: 2.8s;
+  animation-delay: 2.9s;
 }
 .intro-pin:nth-of-type(4) {
-  animation-delay: 2.95s;
+  animation-delay: 3.05s;
 }
 .intro-skip {
   @apply min-h-11 rounded-md border-2 border-paper px-6 font-bold text-paper;
@@ -139,22 +168,202 @@ html[data-intro] .intro {
 }
 @keyframes intro-run-off {
   to {
-    transform: translateX(calc(50vw + 12rem));
+    transform: translateX(calc(50vw + 14rem));
   }
 }
-@keyframes intro-stride-front {
-  50% {
-    transform: rotate(52deg);
+@keyframes ir-hip-a {
+  0% {
+    transform: rotate(-30deg);
   }
-}
-@keyframes intro-stride-back {
-  50% {
-    transform: rotate(-52deg);
+  20% {
+    transform: rotate(-5deg);
   }
-}
-@keyframes intro-swing {
-  50% {
+  40% {
+    transform: rotate(30deg);
+  }
+  60% {
+    transform: rotate(22deg);
+  }
+  80% {
     transform: rotate(-40deg);
+  }
+  100% {
+    transform: rotate(-30deg);
+  }
+}
+@keyframes ir-knee-a {
+  0% {
+    transform: rotate(20deg);
+  }
+  20% {
+    transform: rotate(40deg);
+  }
+  40% {
+    transform: rotate(25deg);
+  }
+  60% {
+    transform: rotate(105deg);
+  }
+  80% {
+    transform: rotate(95deg);
+  }
+  100% {
+    transform: rotate(20deg);
+  }
+}
+@keyframes ir-hip-b {
+  0% {
+    transform: rotate(26deg);
+  }
+  10% {
+    transform: rotate(22deg);
+  }
+  30% {
+    transform: rotate(-40deg);
+  }
+  50% {
+    transform: rotate(-30deg);
+  }
+  70% {
+    transform: rotate(-5deg);
+  }
+  90% {
+    transform: rotate(30deg);
+  }
+  100% {
+    transform: rotate(26deg);
+  }
+}
+@keyframes ir-knee-b {
+  0% {
+    transform: rotate(65deg);
+  }
+  10% {
+    transform: rotate(105deg);
+  }
+  30% {
+    transform: rotate(95deg);
+  }
+  50% {
+    transform: rotate(20deg);
+  }
+  70% {
+    transform: rotate(40deg);
+  }
+  90% {
+    transform: rotate(25deg);
+  }
+  100% {
+    transform: rotate(65deg);
+  }
+}
+@keyframes ir-swing-a {
+  0% {
+    transform: rotate(-45deg);
+  }
+  20% {
+    transform: rotate(-10deg);
+  }
+  40% {
+    transform: rotate(50deg);
+  }
+  60% {
+    transform: rotate(35deg);
+  }
+  80% {
+    transform: rotate(-60deg);
+  }
+  100% {
+    transform: rotate(-45deg);
+  }
+}
+@keyframes ir-swing-b {
+  0% {
+    transform: rotate(40deg);
+  }
+  30% {
+    transform: rotate(-60deg);
+  }
+  50% {
+    transform: rotate(-45deg);
+  }
+  90% {
+    transform: rotate(50deg);
+  }
+  100% {
+    transform: rotate(40deg);
+  }
+}
+@keyframes ir-bob {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes ir-stand-hip-near {
+  from {
+    transform: rotate(-30deg);
+  }
+  to {
+    transform: rotate(-12deg);
+  }
+}
+@keyframes ir-stand-knee-near {
+  from {
+    transform: rotate(20deg);
+  }
+  to {
+    transform: rotate(10deg);
+  }
+}
+@keyframes ir-stand-hip-far {
+  from {
+    transform: rotate(26deg);
+  }
+  to {
+    transform: rotate(16deg);
+  }
+}
+@keyframes ir-stand-knee-far {
+  from {
+    transform: rotate(65deg);
+  }
+  to {
+    transform: rotate(18deg);
+  }
+}
+@keyframes ir-stand-arm-far {
+  from {
+    transform: rotate(-45deg);
+  }
+  to {
+    transform: rotate(20deg);
+  }
+}
+@keyframes ir-give-shoulder {
+  from {
+    transform: rotate(-30deg);
+  }
+  to {
+    transform: rotate(-68deg);
+  }
+}
+@keyframes ir-give-elbow {
+  from {
+    transform: rotate(-75deg);
+  }
+  to {
+    transform: rotate(-28deg);
+  }
+}
+@keyframes ir-give-bib {
+  to {
+    transform: translate(16px, -12px);
+  }
+}
+@keyframes ir-speed {
+  10%,
+  80% {
+    opacity: 0.5;
   }
 }
 @keyframes intro-given {
@@ -166,13 +375,13 @@ html[data-intro] .intro {
 @keyframes intro-receive {
   0% {
     opacity: 0;
-    transform: translate(95px, -42px) scale(0.16);
+    transform: translate(100px, -47px) scale(0.19);
   }
   1% {
     opacity: 1;
   }
   45% {
-    transform: translate(95px, -42px) scale(0.16);
+    transform: translate(100px, -47px) scale(0.19);
     animation-timing-function: cubic-bezier(0.2, 1.2, 0.4, 1);
   }
 }
