@@ -577,9 +577,8 @@
   },
   "escrow": {
     "title": "Tu dinero, parcial a parcial",
-    "play": "Reproducir",
     "pause": "Pausar",
-    "hint": "Toca un parcial para verlo.",
+    "hint": "Toca un parcial para reproducir solo ese paso.",
     "you": "Tú",
     "vault": "Custodia",
     "seller": "Vendedor",
@@ -598,6 +597,15 @@
     "s3_body": "Compruebas que el dorsal está a tu nombre.",
     "s4_km": "META",
     "s4_title": "Liberado",
-    "s4_body": "Si no respondes ni abres disputa en 5 días, se libera solo."
+    "s4_body": "Si no respondes ni abres disputa en 5 días, se libera solo.",
+    "s0_detail": "Reservas el dorsal y pagas con tarjeta a través de Stripe. La reserva dura 30 minutos y, mientras tanto, nadie más puede comprarlo.",
+    "s1_detail": "El dinero no llega al vendedor: queda en custodia. El vendedor recibe tus datos, también los médicos si los has rellenado, para hacer el cambio de titular.",
+    "s2_detail": "El vendedor pone el dorsal a tu nombre con la organización de la carrera y sube una prueba. Tiene 7 días; si no llega, se te devuelve el dinero.",
+    "s3_detail": "Compruebas con la carrera que el dorsal está a tu nombre y lo confirmas. Si algo no cuadra, abres una disputa y el dinero sigue retenido.",
+    "s4_detail": "Al confirmar, el vendedor cobra. Si desde que envía la prueba pasan 5 días sin que confirmes ni abras disputa, el pago se libera solo.",
+    "resume": "Reanudar animación",
+    "replay": "Repetir paso",
+    "play_step": "Reproducir este paso",
+    "looping": "En bucle"
   }
 }
