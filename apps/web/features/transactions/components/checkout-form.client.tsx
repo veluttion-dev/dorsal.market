@@ -25,7 +25,7 @@ import {
   ShirtSize,
 } from '@dorsal/schemas';
 import { Elements, PaymentElement, useElements, useStripe } from '@stripe/react-stripe-js';
-import { Clock, CreditCard, Loader2 } from 'lucide-react';
+import { CreditCard, Loader2 } from 'lucide-react';
 import { signOut, useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
@@ -160,9 +160,9 @@ function formatCountdown(ms: number) {
 
 function DetailItem({ label, value }: { label: string; value: string | null | undefined }) {
   return (
-    <div className="rounded-md border border-border bg-bg-elevated px-3 py-2">
-      <dt className="text-xs font-medium uppercase text-text-muted">{label}</dt>
-      <dd className="mt-1 text-sm font-medium text-text-primary">{value || '-'}</dd>
+    <div className="flex justify-between gap-4 border-b-2 border-dashed border-border py-2">
+      <dt className="text-sm text-text-secondary">{label}</dt>
+      <dd className="text-right font-mono text-sm text-text-primary">{value || '-'}</dd>
     </div>
   );
 }
@@ -484,25 +484,35 @@ export function CheckoutForm({
 
   return (
     <div className="space-y-5">
+      {activeReservation && (
+        <section className="flex items-center justify-between gap-4 rounded-lg bg-led-bg p-5 text-paper">
+          <div>
+            <h2 className="font-semibold">Reserva activa</h2>
+            <p className="mt-1 text-sm opacity-80">
+              Paga antes de que llegue a cero o el dorsal vuelve a estar en venta.
+            </p>
+          </div>
+          <p className="shrink-0 font-led text-4xl font-black text-led">
+            {formatCountdown(reservationRemainingMs)}
+          </p>
+        </section>
+      )}
+
       <div className="rounded-lg border border-border bg-bg-card p-5">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="text-sm text-text-secondary">{t('buying')}</p>
-            <h2 className="mt-1 text-2xl font-semibold">{dorsal.race_name}</h2>
-            <p className="mt-1 text-sm text-text-secondary">
-              {formatRaceDate(dorsal.race_date)} - {dorsal.location}
-            </p>
+            <h2 className="display mt-1 text-3xl">{dorsal.race_name}</h2>
           </div>
-          <p className="text-3xl font-bold">{formatPrice(dorsal.price_amount)}</p>
+          <p className="display text-5xl">{formatPrice(dorsal.price_amount)}</p>
         </div>
 
-        <dl className="mt-5 grid gap-3 sm:grid-cols-2">
+        <dl className="mt-4 border-t-2 border-dashed border-border">
           <DetailItem label="Fecha" value={formatRaceDate(dorsal.race_date)} />
-          <DetailItem label="Ubicacion" value={dorsal.location} />
+          <DetailItem label="Ubicación" value={dorsal.location} />
           <DetailItem label="Distancia" value={distanceLabel(dorsal.distance)} />
-          <DetailItem label="Numero de dorsal" value={dorsal.bib_number} />
-          <DetailItem label="Cajon" value={dorsal.start_corral} />
-          <DetailItem label="Estado" value={dorsal.status} />
+          <DetailItem label="Número de dorsal" value={dorsal.bib_number} />
+          <DetailItem label="Cajón" value={dorsal.start_corral} />
         </dl>
 
         <div className="mt-5 grid gap-5 border-t border-border pt-5 sm:grid-cols-2">
@@ -662,23 +672,6 @@ export function CheckoutForm({
           </p>
         )}
       </section>
-
-      {activeReservation && (
-        <section className="flex items-center justify-between gap-4 rounded-lg border border-border bg-bg-card p-5">
-          <div className="flex items-center gap-3">
-            <Clock className="size-5 text-accent" />
-            <div>
-              <h2 className="font-semibold">Reserva activa</h2>
-              <p className="mt-1 text-sm text-text-secondary">
-                Completa el pago antes de que el dorsal vuelva al catalogo.
-              </p>
-            </div>
-          </div>
-          <p className="shrink-0 font-mono text-2xl font-semibold">
-            {formatCountdown(reservationRemainingMs)}
-          </p>
-        </section>
-      )}
 
       {!activeReservation ? (
         <Button

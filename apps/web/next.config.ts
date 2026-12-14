@@ -10,6 +10,7 @@ const isLocalHttpBackend =
 const config: NextConfig = {
   reactStrictMode: true,
   typedRoutes: true,
+  experimental: { viewTransition: true },
   transpilePackages: [
     '@dorsal/ui-tokens',
     '@dorsal/schemas',

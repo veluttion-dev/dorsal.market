@@ -32,6 +32,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const messages = await getMessages();
   return (
     <html
+      data-scroll-behavior="smooth"
       lang="es"
       data-theme="dark"
       className={`${archivo.variable} ${spaceMono.variable} ${doto.variable}`}

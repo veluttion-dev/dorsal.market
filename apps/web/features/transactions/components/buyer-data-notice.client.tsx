@@ -25,7 +25,7 @@ export function BuyerDataNotice({
   return (
     <section className="rounded-lg border border-border bg-bg-card p-5">
       <div className="flex items-start gap-3">
-        <IdCard className="mt-0.5 h-5 w-5 text-accent" />
+        <IdCard className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
         <div className="min-w-0">
           <h2 className="font-semibold">{t('title')}</h2>
           <p className="mt-1 text-sm text-text-secondary">{t('description')}</p>

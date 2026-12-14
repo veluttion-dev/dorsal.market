@@ -69,14 +69,24 @@
     "days_before": "Faltan",
     "days_after": "días",
     "load_error": "No hemos podido cargar los dorsales.",
-    "retry": "Reintentar"
+    "retry": "Reintentar",
+    "back": "Dorsales",
+    "city": "Ciudad",
+    "date": "Fecha",
+    "distance": "Distancia",
+    "bib_label": "Número de dorsal",
+    "shirt_size": "Talla {size}",
+    "photo_alt": "Foto del dorsal de {race}",
+    "transfer_warning": "Antes de pagar, comprueba que la carrera permite ceder el dorsal.",
+    "custody_note": "El dinero queda en custodia. El vendedor no cobra todavía."
   },
   "included_items": {
     "chip": "Chip cronometraje",
     "shirt": "Camiseta",
     "bag": "Bolsa corredor",
     "medal": "Medalla finisher",
-    "refreshments": "Avituallamientos"
+    "refreshments": "Avituallamientos",
+    "not_included": "no incluido"
   },
   "seller_card": {
     "label": "Vendedor",
@@ -195,7 +205,7 @@
   },
   "buyer_data": {
     "title": "Datos para la transferencia",
-    "description": "La compra usara tus datos de identidad. Los datos especificos de la carrera se solicitaran aqui solo cuando el vendedor los necesite.",
+    "description": "Qué verá el vendedor: nombre, DNI, correo, teléfono, talla, tiempo estimado, contacto de emergencia y datos médicos que hayas rellenado. Los necesita para el cambio de titular.",
     "need_login": "Inicia sesion para validar tu perfil antes del pago.",
     "checking": "Comprobando tu perfil...",
     "complete_pending": "Completa los datos pendientes antes de reservar.",

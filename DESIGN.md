@@ -37,6 +37,9 @@ aviso. Sin degradados, cristal, fotos de banco ni rejillas tipo «bento».
   (`features/home/lib/intro-gate.ts`).
 - Lo que se mueve solo más de 5 s tiene botón de pausa.
 - Nada de animación en pantallas de pago ni formularios.
+- Iconos de «¿Qué incluye?» (`included-icons.tsx`): se mueven unos segundos y paran.
+- De la tarjeta a la ficha, el dorsal viaja con View Transitions (`bib-transition.client.tsx`,
+  `experimental.viewTransition` en `next.config.ts`). Donde no hay soporte, se navega sin más.
 
 ## Textos
 

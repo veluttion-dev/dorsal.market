@@ -71,7 +71,7 @@ export default async function Home({
         </div>
         {featured ? (
           <div className="hidden w-full max-w-sm justify-self-end lg:block">
-            <DorsalCard dorsal={featured} />
+            <DorsalCard dorsal={featured} transition={false} />
           </div>
         ) : null}
       </header>

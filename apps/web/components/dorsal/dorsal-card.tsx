@@ -7,6 +7,7 @@ import type { DorsalStatus, DorsalSummary } from '@dorsal/schemas';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { Bib } from './bib';
+import { BibTransition } from './bib-transition.client';
 
 export const STATUS_BADGE: Record<DorsalStatus, { className: string }> = {
   published: { className: 'bg-olive-subtle text-olive' },
@@ -16,46 +17,57 @@ export const STATUS_BADGE: Record<DorsalStatus, { className: string }> = {
 };
 
 // El listado del back no trae número, talla ni cajón: el protagonista es la distancia.
-export function DorsalCard({ dorsal }: { dorsal: DorsalSummary }) {
+export function DorsalCard({
+  dorsal,
+  transition = true,
+}: {
+  dorsal: DorsalSummary;
+  /** Falso si el mismo dorsal puede salir dos veces en la página. */
+  transition?: boolean;
+}) {
   const t = useTranslations('dorsals');
   const distance = distanceLabel(dorsal.distance);
   const days = daysUntilRace(dorsal.race_date);
+
+  const bib = (
+    <Bib band={dorsal.race_name}>
+      <p
+        className={cn(
+          'display px-3 pt-3 text-center',
+          // «Triatlón» o «Caminata» no caben al cuerpo de «21K».
+          distance.length > 5 ? 'py-3 text-6xl' : 'text-8xl',
+        )}
+      >
+        {distance}
+      </p>
+      <p className="truncate px-6 pb-3 pt-1 text-center font-mono text-xs">
+        {formatRaceDate(dorsal.race_date)} · {dorsal.location}
+      </p>
+      {dorsal.status !== 'published' ? (
+        <p className="pb-2 text-center text-xs font-bold uppercase">
+          {t(`status.${dorsal.status}`)}
+        </p>
+      ) : null}
+      {days !== null ? (
+        <p className="mx-3 flex items-baseline justify-between rounded-sm bg-ink px-3 py-2 font-mono text-xs uppercase text-led">
+          <span>{t('days_before')}</span>
+          <span className="font-led text-3xl font-black">{days}</span>
+          <span>{t('days_after')}</span>
+        </p>
+      ) : null}
+      <p className="mx-3 mt-3 flex items-center justify-between gap-2 border-t-2 border-dashed border-ink px-5 pb-8 pt-2">
+        <span className="font-mono text-xs">{t('payment_escrow')}</span>
+        <span className="display text-4xl">{formatPrice(dorsal.price_amount)}</span>
+      </p>
+    </Bib>
+  );
 
   return (
     <Link
       href={`/dorsales/${dorsal.id}`}
       className="block rounded-lg transition-transform duration-200 hover:-translate-y-1.5 hover:-rotate-1 motion-reduce:transform-none"
     >
-      <Bib band={dorsal.race_name}>
-        <p
-          className={cn(
-            'display px-3 pt-3 text-center',
-            // «Triatlón» o «Caminata» no caben al cuerpo de «21K».
-            distance.length > 5 ? 'py-3 text-6xl' : 'text-8xl',
-          )}
-        >
-          {distance}
-        </p>
-        <p className="truncate px-6 pb-3 pt-1 text-center font-mono text-xs">
-          {formatRaceDate(dorsal.race_date)} · {dorsal.location}
-        </p>
-        {dorsal.status !== 'published' ? (
-          <p className="pb-2 text-center text-xs font-bold uppercase">
-            {t(`status.${dorsal.status}`)}
-          </p>
-        ) : null}
-        {days !== null ? (
-          <p className="mx-3 flex items-baseline justify-between rounded-sm bg-ink px-3 py-2 font-mono text-xs uppercase text-led">
-            <span>{t('days_before')}</span>
-            <span className="font-led text-3xl font-black">{days}</span>
-            <span>{t('days_after')}</span>
-          </p>
-        ) : null}
-        <p className="mx-3 mt-3 flex items-center justify-between gap-2 border-t-2 border-dashed border-ink px-5 pb-8 pt-2">
-          <span className="font-mono text-xs">{t('payment_escrow')}</span>
-          <span className="display text-4xl">{formatPrice(dorsal.price_amount)}</span>
-        </p>
-      </Bib>
+      {transition ? <BibTransition id={dorsal.id}>{bib}</BibTransition> : bib}
     </Link>
   );
 }

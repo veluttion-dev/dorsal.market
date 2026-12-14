@@ -8,8 +8,9 @@ export function Bib({
   band,
   children,
   className,
+  bandAs: Band = 'h3',
   ...props
-}: HTMLAttributes<HTMLElement> & { band: ReactNode }) {
+}: HTMLAttributes<HTMLElement> & { band: ReactNode; bandAs?: 'h3' | 'p' }) {
   return (
     <article
       className={cn('relative overflow-hidden rounded-lg bg-paper text-ink shadow-card', className)}
@@ -25,9 +26,9 @@ export function Bib({
           )}
         />
       ))}
-      <h3 className="flex min-h-16 items-center justify-center bg-coral px-9 py-2 text-center font-mono text-sm font-bold leading-tight">
+      <Band className="flex min-h-16 items-center justify-center bg-coral px-9 py-2 text-center font-mono text-sm font-bold leading-tight">
         <span className="line-clamp-2">{band}</span>
-      </h3>
+      </Band>
       {children}
     </article>
   );
