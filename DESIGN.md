@@ -33,7 +33,7 @@ aviso. Sin degradados, cristal, fotos de banco ni rejillas tipo «bento».
 
 - Sin librerías de animación: CSS basta para todo lo que hay.
 - Siempre con `motion-reduce` o `prefers-reduced-motion`.
-- Intro: solo al entrar por `/`, una vez por sesión, ≤3 s, no intercepta clics, sin JS no existe
+- Intro: solo al entrar por `/`, una vez por sesión, ≤4 s (un corredor entrega el dorsal y el dorsal se sujeta), no intercepta clics, sin JS no existe
   (`features/home/lib/intro-gate.ts`).
 - Lo que se mueve solo más de 5 s tiene botón de pausa.
 - Nada de animación en pantallas de pago ni formularios.

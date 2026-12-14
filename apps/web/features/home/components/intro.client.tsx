@@ -1,6 +1,7 @@
 'use client';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
+import { IntroRunner } from './intro-runner';
 
 const finish = () => {
   delete document.documentElement.dataset.intro;
@@ -37,16 +38,19 @@ export function Intro() {
         if (e.target === e.currentTarget) finish();
       }}
     >
-      <div className="intro-bib" aria-hidden="true">
-        <span className="intro-pin left-3 top-3" />
-        <span className="intro-pin right-3 top-3" />
-        <span className="intro-pin bottom-3 left-3" />
-        <span className="intro-pin bottom-3 right-3" />
-        <p className="bg-coral py-3 text-center font-mono text-sm font-bold">dorsal.market</p>
-        <p className="display py-4 text-center text-8xl">42K</p>
-        <p className="mx-4 border-t-2 border-dashed border-ink pb-9 pt-3 text-center font-mono text-xs font-bold uppercase">
-          {t('intro_line')}
-        </p>
+      <div className="intro-stage">
+        <IntroRunner />
+        <div className="intro-bib" aria-hidden="true">
+          <span className="intro-pin left-3 top-3" />
+          <span className="intro-pin right-3 top-3" />
+          <span className="intro-pin bottom-3 left-3" />
+          <span className="intro-pin bottom-3 right-3" />
+          <p className="bg-coral py-3 text-center font-mono text-sm font-bold">dorsal.market</p>
+          <p className="display py-4 text-center text-8xl">42K</p>
+          <p className="mx-4 border-t-2 border-dashed border-ink pb-9 pt-3 text-center font-mono text-xs font-bold uppercase">
+            {t('intro_line')}
+          </p>
+        </div>
       </div>
       <button type="button" className="intro-skip">
         {t('intro_skip')}
