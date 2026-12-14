@@ -67,42 +67,113 @@
   }
 }
 
-/* Intro de la portada: CSS puro, 2,4 s, sin interceptar clics. */
+/* Intro de la portada: CSS puro, 3,9 s, sin interceptar clics. Un corredor llega con el
+   dorsal (0-1,5 s), sigue corriendo y lo deja; el dorsal crece, se sujeta y todo se retira. */
 .intro {
   display: none;
 }
 html[data-intro] .intro {
-  @apply fixed inset-0 z-[60] flex flex-col items-center justify-center gap-6 p-5;
+  @apply fixed inset-0 z-[60] flex flex-col items-center justify-center gap-6 overflow-hidden p-5;
   background: #1b1a18;
   pointer-events: none;
-  animation: intro-out 0.45s 1.9s cubic-bezier(0.6, 0, 1, 1) forwards;
+  animation: intro-out 0.45s 3.4s cubic-bezier(0.6, 0, 1, 1) forwards;
+}
+.intro-stage {
+  @apply grid w-full max-w-xs place-items-center;
+}
+.intro-stage > * {
+  grid-area: 1 / 1;
+}
+.intro-runner {
+  @apply w-60 overflow-visible;
+  animation: intro-run-in 1.2s cubic-bezier(0.25, 0.6, 0.4, 1) both, intro-run-off 0.7s 1.5s
+    cubic-bezier(0.5, 0, 0.9, 0.6) forwards;
+}
+.intro-leg-front,
+.intro-leg-back {
+  transform-origin: 94px 127px;
+}
+.intro-arm-back {
+  transform-origin: 106px 76px;
+}
+/* Cuatro zancadas al llegar y otras al salir; entre medias, quieto para dar el dorsal. */
+.intro-leg-front {
+  animation: intro-stride-front 0.3s linear 4, intro-stride-front 0.3s 1.5s linear 3;
+}
+.intro-leg-back {
+  animation: intro-stride-back 0.3s linear 4, intro-stride-back 0.3s 1.5s linear 3;
+}
+.intro-arm-back {
+  animation: intro-swing 0.3s linear 4, intro-swing 0.3s 1.5s linear 3;
+}
+.intro-held {
+  animation: intro-given 0.01s 1.5s forwards;
 }
 .intro-bib {
-  @apply relative w-full max-w-xs overflow-hidden rounded-lg bg-paper text-ink;
-  animation: intro-drop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  @apply relative w-full overflow-hidden rounded-lg bg-paper text-ink;
+  animation: intro-receive 1s 1.5s both;
 }
 .intro-pin {
   @apply absolute size-3.5 rounded-full;
   background: #1b1a18;
   box-shadow: 0 0 0 3px #c9c5ba;
-  animation: intro-pin 0.2s 0.7s both;
+  animation: intro-pin 0.2s 2.5s both;
 }
 .intro-pin:nth-of-type(2) {
-  animation-delay: 0.85s;
+  animation-delay: 2.65s;
 }
 .intro-pin:nth-of-type(3) {
-  animation-delay: 1s;
+  animation-delay: 2.8s;
 }
 .intro-pin:nth-of-type(4) {
-  animation-delay: 1.15s;
+  animation-delay: 2.95s;
 }
 .intro-skip {
   @apply min-h-11 rounded-md border-2 border-paper px-6 font-bold text-paper;
   pointer-events: auto;
 }
-@keyframes intro-drop {
+@keyframes intro-run-in {
   from {
-    transform: translateY(-100vh) rotate(-12deg);
+    transform: translateX(calc(-50vw - 12rem));
+  }
+}
+@keyframes intro-run-off {
+  to {
+    transform: translateX(calc(50vw + 12rem));
+  }
+}
+@keyframes intro-stride-front {
+  50% {
+    transform: rotate(52deg);
+  }
+}
+@keyframes intro-stride-back {
+  50% {
+    transform: rotate(-52deg);
+  }
+}
+@keyframes intro-swing {
+  50% {
+    transform: rotate(-40deg);
+  }
+}
+@keyframes intro-given {
+  to {
+    opacity: 0;
+  }
+}
+/* Se queda donde estaba la mano mientras el corredor se va, y luego crece. */
+@keyframes intro-receive {
+  0% {
+    opacity: 0;
+    transform: translate(95px, -42px) scale(0.16);
+  }
+  1% {
+    opacity: 1;
+  }
+  45% {
+    transform: translate(95px, -42px) scale(0.16);
+    animation-timing-function: cubic-bezier(0.2, 1.2, 0.4, 1);
   }
 }
 @keyframes intro-pin {
