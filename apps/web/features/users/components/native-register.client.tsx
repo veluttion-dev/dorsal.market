@@ -104,7 +104,7 @@ export function NativeRegister({
   if (step === 'code') {
     return (
       <div className="w-full max-w-md rounded-lg border border-border bg-bg-card p-8">
-        <h1 className="text-2xl font-bold">{t('code_title')}</h1>
+        <h1 className="display text-4xl">{t('code_title')}</h1>
         <p className="mt-2 text-sm text-text-secondary">{t('code_subtitle', { email })}</p>
         <form className="mt-6 space-y-4" onSubmit={confirm}>
           {!initialEmail && email === '' && (
@@ -155,7 +155,7 @@ export function NativeRegister({
 
   return (
     <div className="w-full max-w-md rounded-lg border border-border bg-bg-card p-8">
-      <h1 className="text-2xl font-bold">{t('register_title')}</h1>
+      <h1 className="display text-4xl">{t('register_title')}</h1>
       <p className="mt-2 text-sm text-text-secondary">{t('register_subtitle')}</p>
       <form className="mt-6 space-y-4" onSubmit={register}>
         <div className="space-y-1.5">

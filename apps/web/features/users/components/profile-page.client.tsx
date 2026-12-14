@@ -44,7 +44,7 @@ export function ProfilePage({ completeMode = false }: { completeMode?: boolean }
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold">{completeMode ? t('complete_title') : t('title')}</h1>
+        <h1 className="display text-5xl">{completeMode ? t('complete_title') : t('title')}</h1>
         <p className="mt-2 text-sm text-text-secondary">{t('subtitle')}</p>
       </div>
       <section className="rounded-lg border border-border bg-bg-card p-5">

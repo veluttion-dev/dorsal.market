@@ -30,6 +30,7 @@ export function NavMobile({
     { href: '/#como-funciona', label: t('how_it_works') },
     { href: '/guias/comprar', label: t('how_to_buy') },
     { href: '/guias/vender', label: t('how_to_publish') },
+    { href: '/contacto', label: t('contact') },
   ] as const;
 
   return (

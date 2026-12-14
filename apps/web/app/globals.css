@@ -166,3 +166,16 @@ html[data-intro] .intro {
     animation: none !important;
   }
 }
+
+/* La copa de «En meta» entra una sola vez. */
+@media (prefers-reduced-motion: no-preference) {
+  .item-pop {
+    animation: item-pop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  }
+}
+@keyframes item-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.3) rotate(-20deg);
+  }
+}

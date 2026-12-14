@@ -99,7 +99,7 @@ export default function HistoryPage() {
   return (
     <main className="container mx-auto max-w-4xl px-4 py-10">
       <header className="mb-8">
-        <h1 className="text-3xl font-bold">{t('title')}</h1>
+        <h1 className="display text-5xl">{t('title')}</h1>
       </header>
       <Tabs defaultValue="purchases">
         <TabsList>
