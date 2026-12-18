@@ -1,0 +1,13 @@
+{
+  "id": "P034",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Yo esto lo resuelvo en el WhatsApp del club: aviso, alguien lo quiere, me hace un Bizum y cobro al momento. No me pongo a hacer una cuenta con Stripe, verificar identidad y esperar días para cobrar lo que ya cobro en un día.",
+  "objection": "Tener que montar la cuenta de cobro con Stripe y esperar hasta 7 días más 5 para cobrar, cuando con el club cobro al momento y sin comisiones. Además, si hay disputa decide un equipo que no conozco.",
+  "would_change_my_mind": "Que me trajera compradores que yo no encuentro en el club (una carrera fuera de mi zona, o dorsales con poca demanda) y que no me costara nada a mí.",
+  "price_too_cheap": 0,
+  "price_cheap": 1,
+  "price_expensive": 3,
+  "price_too_expensive": 5
+}

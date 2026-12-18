@@ -1,0 +1,13 @@
+{
+  "id": "P054",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "trust",
+  "reason": "Ahora mismo busco dorsal en foros y grupos y es un lío: mando el dinero a un desconocido y rezo. Que el dinero quede retenido hasta que el dorsal esté a mi nombre y me lo devuelvan si no cuela me quita justo el miedo que tengo.",
+  "objection": "¿Y si la carrera no permite el cambio de titular? Me dicen que lo compruebe antes de pagar, pero eso me lo tengo que mirar yo, y si luego la organización no lo acepta me quedo sin carrera aunque me devuelvan el dinero.",
+  "would_change_my_mind": "Que la plataforma me muestre en cada carrera si permite el cambio de titular, o que no me deje reservar si no lo permite. Y ver carreras grandes de maratón ya listadas, no solo una web vacía.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 4,
+  "price_too_expensive": 8
+}

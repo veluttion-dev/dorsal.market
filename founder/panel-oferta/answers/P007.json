@@ -1,0 +1,13 @@
+{
+  "id": "P007",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Me he quedado sin dorsal en una carrera que se agotó en horas y quiero mi marca. Que el vendedor no pueda cobrar más que el oficial y que no cobre hasta que el dorsal esté a mi nombre me quita el miedo a que me timen; 1,50 € es poco por eso.",
+  "objection": "Es nueva y no tiene ninguna valoración. Y si el perfil me pide un montón de datos desde el móvil, lo dejo a medias.",
+  "would_change_my_mind": "Que el perfil se pueda rellenar en un par de minutos desde el móvil, solo con los datos que pide esa carrera. Y ver algún comprador real que haya recibido su dorsal.",
+  "price_too_cheap": 0.3,
+  "price_cheap": 1,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

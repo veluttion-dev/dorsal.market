@@ -1,0 +1,13 @@
+{
+  "id": "P040",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "No conozco esta web y para cobrar me piden verificar identidad y dar mi cuenta bancaria, y encima recibir los datos de un desconocido. Con lo recelo que soy con mi DNI y mi IBAN, prefiero intentar vender el dorsal por mi cuenta o a un conocido del club.",
+  "objection": "Me da reparo darle mi DNI y mi IBAN a una web que no conozco y recibir los datos personales de un desconocido; no sé quién hay detrás ni qué hacen con esos datos.",
+  "would_change_my_mind": "Que la organización de mi carrera avale o recomiende oficialmente la plataforma, o que me la recomiende alguien del club que ya haya cobrado sin problemas.",
+  "price_too_cheap": 0.5,
+  "price_cheap": 1.5,
+  "price_expensive": 4,
+  "price_too_expensive": 8
+}

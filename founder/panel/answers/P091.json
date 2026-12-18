@@ -1,0 +1,13 @@
+{
+  "id": "P091",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "No uso una web nueva sin ver opiniones de otros corredores, y aquí no veo ninguna valoración ni gente que ya haya comprado. El escrow suena bien, pero es una promesa de la propia web.",
+  "objection": "¿Y si la carrera no permite el cambio de titular? Me dicen que lo compruebe yo antes de pagar, y si la organización lo rechaza me quedo sin dorsal y con el objetivo del año en el aire.",
+  "would_change_my_mind": "Ver opiniones reales de corredores que ya han comprado aquí y cambiado el titular con éxito, y una lista de carreras donde el cambio está confirmado como permitido.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

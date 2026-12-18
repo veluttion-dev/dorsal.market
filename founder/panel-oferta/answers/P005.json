@@ -1,0 +1,13 @@
+{
+  "id": "P005",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Si me hace falta un dorsal pregunto en el WhatsApp del club y pago por Bizum a alguien que conozco, y así llevo años. No voy a meter la tarjeta en una web nueva sin valoraciones para ahorrarme eso.",
+  "objection": "Hasta 12 días para tener el dorsal a mi nombre es mucho si la carrera está cerca, y encima la web es nueva y no tiene opiniones de nadie.",
+  "would_change_my_mind": "Que me lo recomendara alguien del club que ya haya comprado ahí, o ver varias compras reales con su valoración y que el cambio llegara en 2 o 3 días.",
+  "price_too_cheap": 0.3,
+  "price_cheap": 1,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

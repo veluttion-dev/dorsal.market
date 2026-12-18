@@ -1,0 +1,13 @@
+{
+  "id": "P061",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Ya cedí un dorsal una vez y el cambio de titular fue un lío, y ahora me piden perfil con mis datos para dárselos a un desconocido. Yo busco el dorsal más barato a última hora y con 7 días de plazo para el cambio me puede pillar sin tiempo.",
+  "objection": "No quiero dar mi DNI y mis datos a un desconocido, y encima el cambio de titular lo conozco y es un follón; si falla cerca de la carrera me quedo sin dorsal.",
+  "would_change_my_mind": "Que me explicaran claro qué datos se comparten y con quién, y que el cambio de titular se hiciera rápido y sin líos, aunque sea a pocos días de la carrera.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 1.5,
+  "price_too_expensive": 3
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P047",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Cuando me falta un dorsal lo pido en el WhatsApp del club o en los grupos de Telegram y lo pago por Bizum a alguien que conozco, rápido y sin comisión. No veo por qué meterme en una app nueva que no conozco ni nadie del club usa.",
+  "objection": "Que el vendedor tenga hasta 7 días para hacer el cambio y luego encima tenga que comprobarlo yo con la carrera: si la carrera es en una semana, me quedo colgada y sin dorsal aunque me devuelvan el dinero.",
+  "would_change_my_mind": "Que alguien del club lo haya usado y le haya ido bien, o que no encuentre dorsal en mis grupos para una carrera que de verdad quiero correr.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.3,
+  "price_expensive": 1.5,
+  "price_too_expensive": 3
+}

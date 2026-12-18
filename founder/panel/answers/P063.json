@@ -1,0 +1,13 @@
+{
+  "id": "P063",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Me he quedado sin dorsal y la idea del dinero retenido me suena bien, pero no conozco KMBIO y aquí no veo ni una opinión de otros corredores. Yo no le doy mi tarjeta a una web nueva sin ver que otros ya han comprado y les ha ido bien.",
+  "objection": "No conozco KMBIO: ¿es de fiar? No hay valoraciones de corredores que hayan comprado y recibido el dorsal, y además no sé si la organización de mi carrera aceptará el cambio de titular.",
+  "would_change_my_mind": "Ver opiniones reales de otros corredores que hayan comprado el dorsal y lo hayan recibido a su nombre, o que un corredor de mi club me diga que lo ha usado.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 3,
+  "price_too_expensive": 7
+}

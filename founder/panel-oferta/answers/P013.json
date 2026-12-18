@@ -1,0 +1,13 @@
+{
+  "id": "P013",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Yo me inscribo con meses de antelación por la web oficial y solo compraría un dorsal ajeno si no hubiera otra salida. Y a una plataforma que no conozco, sin ninguna valoración, no le confío el dinero.",
+  "objection": "No conozco KMBIO y no tiene ni una valoración de compradores: no sé si es de fiar ni si de verdad me devolverían el dinero si algo sale mal.",
+  "would_change_my_mind": "Que la carrera que me interesa estuviera agotada de verdad y que KMBIO tuviera reseñas reales de compradores o el respaldo de alguna organización o carrera conocida.",
+  "price_too_cheap": 0.3,
+  "price_cheap": 1,
+  "price_expensive": 3.5,
+  "price_too_expensive": 7
+}

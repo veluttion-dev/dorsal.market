@@ -1,0 +1,13 @@
+{
+  "id": "P027",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Yo esto ya lo resuelvo en el WhatsApp del club: lo vendo en un día y me pagan por Bizum al momento. Con esto tendría que montar una cuenta de Stripe con verificación de identidad y esperar días para cobrar, y no me aporta nada que ya no tenga.",
+  "objection": "Cobrar no es al momento: el dinero queda retenido, tengo 7 días para hacer el cambio de titular, y si el comprador no confirma tengo que esperar 5 días más. Además el cambio de titular ya me pareció un lío la otra vez, y aquí el lío sigue siendo mío. Y a un conocido del club no le tengo miedo de impago.",
+  "would_change_my_mind": "Que me cobrara el mismo día de la venta y que el cambio de titular con la organización me lo hicieran ellos, o que me trajera compradores que no encuentro en el club (una carrera sin gente conocida).",
+  "price_too_cheap": 0.3,
+  "price_cheap": 1,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

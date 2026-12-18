@@ -1,0 +1,13 @@
+{
+  "id": "P008",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Me piden verificar identidad y cuenta bancaria en Stripe en una web que no conozco, y encima recibo los datos personales de un desconocido. Yo vendo el dorsal en el foro o en Telegram, donde ya conozco a la gente, sin dar mi DNI ni mi IBAN a nadie nuevo.",
+  "objection": "Dar DNI e IBAN a una web que no conozco, y que me pasen los datos personales de un desconocido. Me da reparo las dos cosas.",
+  "would_change_my_mind": "Que fuera una marca que ya conozco o con gente del foro que haya vendido ahí y lo cuente, y poder cobrar sin subir el DNI a una web nueva.",
+  "price_too_cheap": 0.5,
+  "price_cheap": 1.5,
+  "price_expensive": 4,
+  "price_too_expensive": 8
+}

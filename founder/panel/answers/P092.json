@@ -1,0 +1,13 @@
+{
+  "id": "P092",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "timing",
+  "reason": "Yo espero a última hora para pillar el dorsal barato, y aquí el cambio de titular puede tardar hasta 12 días y el dinero queda retenido. Si la carrera está cerca no me da tiempo, y además ya viví un cambio de titular que fue un lío.",
+  "objection": "Hasta 12 días para tener el dorsal a mi nombre es mucho si la carrera está cerca. Mi estrategia es comprar tarde y barato, y con este plazo no me cuadra. Y encima pagas 0,50 € de gestión sobre un precio que ya es el que pone el vendedor.",
+  "would_change_my_mind": "Que me garantizaran el cambio de titular en 48 horas o menos y me dijeran de antemano qué carreras lo permiten, para no pagar y descubrir luego que no se puede.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.3,
+  "price_expensive": 1.0,
+  "price_too_expensive": 2.0
+}

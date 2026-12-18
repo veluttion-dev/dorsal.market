@@ -1,0 +1,13 @@
+{
+  "id": "P017",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Yo ya pongo un hilo en el foro de atletismo o en Telegram y me entiendo con quien escribe, que muchas veces es gente del club. No me apetece abrirme una cuenta de cobro con verificación de identidad solo para vender un dorsal.",
+  "objection": "Me da reparo recibir los datos personales de un desconocido, y encima tengo que dar mi identidad y mi cuenta bancaria a Stripe para cobrar. Para un dorsal de 30 o 40 euros me parece mucho lío.",
+  "would_change_my_mind": "Que no tuviera que hacer la verificación de Stripe antes de publicar, o que me dijeran claro qué hacen con los datos del comprador y que no me pasa nada si el comprador no responde.",
+  "price_too_cheap": 0.5,
+  "price_cheap": 1,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

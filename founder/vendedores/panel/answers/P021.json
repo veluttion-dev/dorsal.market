@@ -1,0 +1,13 @@
+{
+  "id": "P021",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "No conozco KMBIO y me piden verificación de identidad y mi cuenta bancaria para cobrar. Yo no doy mi DNI ni mi IBAN a una web que no conozco, y encima puedo tardar hasta 12 días en cobrar.",
+  "objection": "Tener que dar DNI e IBAN a una web desconocida, y esperar hasta 12 días para ver el dinero.",
+  "would_change_my_mind": "Que fuera una marca que ya conozco o que la propia organización de la carrera la recomendara, y que me pagaran en un par de días sin tener que dar mi DNI ni mi cuenta a una web que no conozco.",
+  "price_too_cheap": 0.5,
+  "price_cheap": 2,
+  "price_expensive": 5,
+  "price_too_expensive": 10
+}

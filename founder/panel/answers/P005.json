@@ -1,0 +1,13 @@
+{
+  "id": "P005",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Cuando necesito un dorsal lo pido en el WhatsApp del club y pago por Bizum a alguien que conozco, gratis y sin perfiles ni esperas de 7 días. Los 0,50 € no me molestan, pero no tengo motivo para salir del grupo mientras funcione.",
+  "objection": "Que el vendedor ponga el dorsal por encima del precio oficial y tú solo cobres la gestión: el dinero protegido no me sirve de nada si me están revendiendo caro.",
+  "would_change_my_mind": "Que el precio del dorsal tenga un tope en el precio oficial de inscripción y que KMBIO se encargue o me guíe en el cambio de titular, porque cuando lo hice yo fue un lío; y que en el club no haya nadie que venda esa carrera.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.3,
+  "price_expensive": 1.5,
+  "price_too_expensive": 3
+}

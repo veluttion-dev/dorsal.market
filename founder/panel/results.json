@@ -1,0 +1,244 @@
+{
+ "business": "KMBIO, marketplace de dorsales de carrera entre corredores con el pago retenido hasta el cambio de titular",
+ "seed": 718566,
+ "dealt": 100,
+ "answered": 100,
+ "skipped": [],
+ "buys": 34,
+ "passes": 66,
+ "buy_rate": 0.34,
+ "by_segment": [
+  [
+   "Viaja a las carreras grandes (Valencia, Behobia, Sevilla)",
+   10,
+   0.5
+  ],
+  [
+   "Trail o triatlón",
+   15,
+   0.3333333333333333
+  ],
+  [
+   "Maratoniano con objetivo de marca",
+   30,
+   0.3333333333333333
+  ],
+  [
+   "Corredor popular de asfalto (10K a media maratón)",
+   45,
+   0.3111111111111111
+  ]
+ ],
+ "by_behaviour": [
+  [
+   "Se queda fuera de las agotadas",
+   20,
+   0.75
+  ],
+  [
+   "Desconfiado tras una estafa",
+   10,
+   0.5
+  ],
+  [
+   "Todo desde el móvil",
+   10,
+   0.4
+  ],
+  [
+   "Cazador de gangas",
+   15,
+   0.26666666666666666
+  ],
+  [
+   "Planificador",
+   15,
+   0.2
+  ],
+  [
+   "Compra por el grupo del club",
+   20,
+   0.15
+  ],
+  [
+   "Lee las opiniones",
+   10,
+   0.0
+  ]
+ ],
+ "by_income": [
+  [
+   "under $30,000",
+   33,
+   0.45454545454545453
+  ],
+  [
+   "$44,000 and up",
+   34,
+   0.3235294117647059
+  ],
+  [
+   "$30,000 to $44,000",
+   33,
+   0.24242424242424243
+  ]
+ ],
+ "why_not": [
+  [
+   "trust",
+   32,
+   [
+    "Lo del dinero retenido es justo lo que busco, y 0,50 € no es nada, pero «tu dinero está protegido» también me lo dijeron la vez que me timaron, y KMBIO no lo conozco de nada. Además, para Valencia o Behobia busco el dorsal a última hora, y 7 días para el cambio más mi comprobación es demasiado margen con la carrera encima.",
+    "No conozco KMBIO y no veo ninguna opinión de otros corredores; no meto la tarjeta en una web nueva sin eso. Además ya sé lo lío que es el cambio de titular, y 7 días más la comprobación con la carrera es mucho si la prueba está cerca."
+   ],
+   [
+    "P004",
+    "P008"
+   ]
+  ],
+  [
+   "habit",
+   21,
+   [
+    "Cuando necesito un dorsal lo pido en el WhatsApp del club y pago por Bizum a alguien que conozco, gratis y sin perfiles ni esperas de 7 días. Los 0,50 € no me molestan, pero no tengo motivo para salir del grupo mientras funcione.",
+    "Cuando necesito un dorsal lo pido en el WhatsApp del club y pago por Bizum a alguien que conozco, al precio oficial y sin líos. Este mes no tengo ninguna carrera agotada sin cubrir, así que no tengo motivo para meterme en una web que no conozco."
+   ],
+   [
+    "P005",
+    "P007"
+   ]
+  ],
+  [
+   "need",
+   8,
+   [
+    "Yo me inscribo con meses de antelación por la vía oficial, así que casi nunca me quedo sin dorsal; esta semana no tengo ninguna carrera agotada que necesite. Y la vez que cedí uno, el cambio de titular fue un lío, así que no me apetece meterme en otro.",
+    "Yo me inscribo con meses de antelación por la vía oficial, así que este mes no tengo ninguna carrera agotada que necesite. Lo guardaría como plan B, pero no lo usaría ahora."
+   ],
+   [
+    "P003",
+    "P011"
+   ]
+  ],
+  [
+   "timing",
+   3,
+   [
+    "Yo compro a última hora, cuando los vendedores bajan el precio, y si el vendedor tiene hasta 7 días para hacer el cambio me puedo quedar sin dorsal a mi nombre a pocos días de la carrera, con el hotel y el viaje ya pagados. Los 0,50 € me dan igual; lo que no me cuadra es el plazo.",
+    "Yo compro el dorsal a última hora, cuando la gente lo regala casi, y lo pillo en el grupo del club o con el cambio oficial de la carrera sin pagar nada extra. Si el vendedor tiene hasta 7 días para el cambio, a mí a tres días de la carrera no me sirve."
+   ],
+   [
+    "P029",
+    "P039"
+   ]
+  ],
+  [
+   "price",
+   2,
+   [
+    "Los 0,50 € de gestión no me asustan, pero yo busco el dorsal más barato y espero a última hora, y aquí el vendedor pone el precio y puede pedir más que el oficial. En el foro y en Telegram ya me muevo sin pagar comisión, así que no tengo un motivo claro para cambiar.",
+    "Yo el dorsal lo busco en el foro y en los grupos de Telegram, y ahí no pago gestión a nadie. Pagar 0,50 € por compra no es mucho, pero tampoco veo por qué lo voy a pagar si ya encuentro dorsales gratis."
+   ],
+   [
+    "P052",
+    "P099"
+   ]
+  ]
+ ],
+ "why_yes": [
+  [
+   "trust",
+   18,
+   [
+    "Para Valencia o Behobia, 0,50 € es nada si mi dinero no le llega al vendedor hasta que el dorsal está a mi nombre; en el foro he visto demasiados Bizums a ciegas. Eso sí, seguiría comparando y esperaría a última hora para pillar el dorsal más barato.",
+    "Si me quedo fuera de una media agotada, prefiero pagar 0,50 € y que el dinero quede retenido que mandar un Bizum a un desconocido del grupo del club. Lo usaría para una carrera concreta, no para curiosear."
+   ],
+   [
+    "P020",
+    "P023"
+   ]
+  ],
+  [
+   "need",
+   16,
+   [
+    "Me quedo fuera de las agotadas casi siempre y ya ando buscando dorsal en foros y grupos, donde me la juego a que me timen; 0,50 € para que el dinero quede retenido hasta que el dorsal esté a mi nombre me compensa, si encuentro ahí la carrera que quiero.",
+    "Esta temporada me he quedado fuera de una carrera que se agotó en horas y en el foro ya me la han intentado colar con Bizum por adelantado. Por 0,50 € que el dinero quede retenido hasta que el dorsal esté a mi nombre me compensa, si encuentro mi carrera ahí."
+   ],
+   [
+    "P001",
+    "P002"
+   ]
+  ]
+ ],
+ "flip": [
+  "Que se me escape una carrera que de verdad quiero hacer (un trail o triatlón agotado) y que la organización confirme que acepta el cambio, con mis datos tratados solo por KMBIO y la carrera, no por el vendedor.",
+  "Ver opiniones reales de otros corredores que hayan comprado para Valencia o Behobia por KMBIO, y que la carrera aparezca confirmada como que permite el cambio de titular con un plazo claro antes de que yo pague.",
+  "Que el precio del dorsal tenga un tope en el precio oficial de inscripción y que KMBIO se encargue o me guíe en el cambio de titular, porque cuando lo hice yo fue un lío; y que en el club no haya nadie que venda esa carrera.",
+  "Que el precio quede limitado al de la inscripción oficial y que se vea claramente en el anuncio, y que me pase lo de quedarme sin dorsal para un maratón objetivo y nadie del club lo tenga.",
+  "Ver valoraciones reales de corredores de trail que hayan comprado con KMBIO y que el cambio se hiciera en uno o dos días.",
+  "Que el precio esté limitado al oficial de la inscripción y que alguna carrera conocida lo anuncie como vía de cambio de dorsal.",
+  "Que una carrera que quiero correr esté agotada, que nadie del club tenga dorsal y que me garanticen el cambio de titular en pocos días.",
+  "Quedarme fuera de una carrera que de verdad quiero correr y que KMBIO limite el precio al oficial de inscripción.",
+  "Que KMBIO no deje vender por encima del precio oficial y que se vea claro que funciona con compras de última hora, a pocos días de la carrera.",
+  "Quedarme fuera de un maratón objetivo agotado sin nadie del club que venda dorsal, y que KMBIO me demuestre que el cambio se hace por la vía oficial de la organización.",
+  "Que en mi club no saliera nadie con dorsal para una carrera que de verdad quiero hacer, y que KMBIO me garantizara el cambio de titular en 48 horas o me devolviera el dinero al momento.",
+  "Que me lo recomiende alguien de mi club que ya haya comprado y recuperado su dinero o recibido el dorsal sin problemas, o que la propia organización de la carrera aparezca avalando KMBIO para el cambio de titular.",
+  "Que el precio del dorsal esté limitado al precio oficial de inscripción y ver opiniones reales de corredores o que alguna carrera conocida la recomiende como vía de cambio.",
+  "Ver en KMBIO dorsales de la maratón que quiero más baratos que en el grupo del club, con cambio garantizado antes de que cierre el plazo de la organización.",
+  "Que una carrera agotada que quiero de verdad no tenga dorsales en mis grupos ni lista de espera y en KMBIO sí haya uno publicado; ahí 0,50 € por tener el dinero protegido me daría igual.",
+  "Quedarme fuera de un maratón objetivo agotado y que en el foro solo encuentre gente sin garantías; ahí pagaría los 0,50 € sin pensarlo por tener el dinero retenido.",
+  "Quedarme fuera de una carrera que me importa de verdad y que el cambio de titular lo gestione directamente la organización sin que el vendedor vea mis datos.",
+  "Ver opiniones reales de corredores (o que alguien de mi club lo haya usado) y que el cambio de titular sea mucho más rápido cuando la carrera está a pocas semanas.",
+  "Que quede claro y por escrito que mis datos solo van a la organización de la carrera y no al vendedor, y ver opiniones reales de corredores que ya hayan comprado así un dorsal para una maratón.",
+  "Que el cambio de titular tuviera que hacerse en 24-48 horas, o que la ficha del dorsal me dijera claramente la fecha límite de cambio de la organización antes de pagar.",
+  "Que alguien de mi club me diga que lo ha usado y le salió bien, o que la propia carrera lo recomiende como vía de cambio de titular.",
+  "Quedarme fuera de una carrera que me importa mucho y que en Telegram solo aparezcan dorsales de gente que no conozco y que pide Bizum por adelantado.",
+  "Que el precio del dorsal no pueda superar el precio oficial de la inscripción, y que eso se vea claro en el anuncio.",
+  "Que el precio del dorsal esté topado al precio oficial de inscripción y que sea para una carrera agotada donde en el club nadie tiene dorsal que soltar.",
+  "Que un compañero del club me diga que lo ha usado y le fue bien, o que solo pidan mis datos en el momento del cambio y se borren después.",
+  "Que se agote una carrera concreta que quiero correr y que KMBIO me diga claramente que esa carrera admite el cambio de titular.",
+  "Que me quede fuera de un maratón clave para mi marca y que la propia organización de la carrera tenga a KMBIO como vía reconocida para el cambio de titular.",
+  "Ver valoraciones reales de otros corredores de trail y que alguna carrera que sigo en Instagram la recomiende o trabaje con ella para el cambio de dorsal.",
+  "Que en KMBIO salgan dorsales más baratos que en el grupo del club en la última semana y que el cambio se haga en 24-48 horas, a tiempo para la carrera.",
+  "Que una carrera que sigo en Instagram o mi club lo recomiende como forma oficial o segura de cambiar el dorsal, con opiniones reales de corredores que ya lo han usado.",
+  "Ver opiniones reales de corredores que hayan comprado por KMBIO para esa misma carrera, y que la web me diga claramente si esa carrera permite el cambio de titular antes de pagar.",
+  "Que una carrera que sigo en Instagram anunciara KMBIO como su vía oficial de cambio de dorsal, con el DNI pedido solo en el último paso y explicado quién lo ve.",
+  "Que un compañero de carreras me diga que le ha funcionado, o ver opiniones reales y que la propia organización de la maratón reconozca KMBIO como forma de cambio de titular.",
+  "Que alguien de mi club o del foro lo haya usado para un maratón y me cuente que el dinero llegó a devolverse cuando hubo problema; si no sale nadie en el grupo y la carrera es la mía, igual lo probaría.",
+  "Que alguien del club lo haya usado y le haya ido bien, o que no encuentre dorsal en mis grupos para una carrera que de verdad quiero correr.",
+  "Que mi club o gente que conozco ya la use y me la recomiende, o que una carrera que me interesa se agote y nadie del grupo tenga dorsal. Ahí sí la probaría una vez.",
+  "Ver dorsales de mi carrera a precio igual o por debajo del oficial y que el precio baje cerca de la fecha, o una carrera que ya sé que permite el cambio de titular y está agotada en la web oficial.",
+  "Que me enseñaran de antemano qué carreras sí permiten el cambio de titular y cómo se hace en cada una, o que KMBIO se encargara de los trámites con la organización.",
+  "Que el cambio de titular lo gestionen ellos de forma automática, con un perfil de dos minutos desde el móvil, y que ya tuvieran dorsales de la carrera que quiero.",
+  "Que me aseguraran el cambio de titular en 48 horas, o que hubiera dorsales de carreras que mi club no consigue, para no depender del WhatsApp.",
+  "Que alguien de mi club ya lo hubiera usado y me dijera que le funcionó, o verlo recomendado por una carrera o federación conocida.",
+  "Que la organización de la carrera confirme por escrito que acepta el cambio de titular a través de KMBIO y que no existe cambio oficial ni lista de espera.",
+  "Que me explicaran claro qué datos se comparten y con quién, y que el cambio de titular se hiciera rápido y sin líos, aunque sea a pocos días de la carrera.",
+  "Ver opiniones reales de otros corredores que hayan comprado el dorsal y lo hayan recibido a su nombre, o que un corredor de mi club me diga que lo ha usado.",
+  "Ver valoraciones reales de otros corredores que hayan comprado un dorsal aquí y lo hayan recibido a tiempo, y que me dijeran cuánto tarda de verdad el cambio de titular.",
+  "Que me aseguraran un cambio de titular en 48 horas, o que me saliera un dorsal de una carrera agotada que de verdad quiero y nadie del club tenga.",
+  "Que me saliera una carrera agotada que de verdad quiero y no apareciera ningún dorsal en mi club ni en el foro; ahí sí probaría, por la devolución del dinero.",
+  "Que me aseguraran que el dorsal queda a mi nombre en 48 horas, o que viera que mi club o gente que conozco ya lo usa.",
+  "Ver opiniones y valoraciones de otros corredores que hayan comprado con éxito, o que me lo recomiende alguien de mi club.",
+  "Que la plataforma hiciera el cambio de titular con la organización por mí, en pocas horas, y que hubiera dorsales verificados de la carrera que quiero cuando no encuentro a nadie en el club.",
+  "Ver valoraciones reales de otros corredores que ya compraron, o que alguna carrera que sigo en Instagram la recomiende o la mencione.",
+  "Que alguien de mi club me dijera que ya lo ha usado y le ha ido bien, o ver una carrera concreta que yo quiero con dorsales disponibles y la confirmación de que esa organización permite el cambio.",
+  "Que una carrera que me importa se agotara de verdad y que la propia organización recomendara o aceptara esta web para el cambio de titular.",
+  "Que el precio del dorsal estuviera limitado al oficial (o poco más) y que el perfil se rellenara en un par de pasos desde el móvil, con la carrera que me interesa ya disponible.",
+  "Que hubiera dorsales de carreras agotadas que yo no encuentro en el foro ni en Dorsal Pro, y que los vendedores aquí bajaran el precio de verdad cerca de la fecha.",
+  "Ver que las carreras que me interesan aceptan los cambios que hace KMBIO, con gente real que ya ha completado compras, y que el perfil se rellena en un minuto desde el móvil.",
+  "Que fuese una carrera que quiero de verdad, estuviera agotada y no tuviera ningún cambio de titular oficial, y que aquí pudiera ver que la organización permite la cesión antes de pagar.",
+  "Que se pudiera ver el precio bajar a última hora y que KMBIO se encargara del cambio de titular con la organización, para no tener que liarme yo.",
+  "Entrar y ver publicados dorsales reales de una carrera agotada que me interese, a precio de inscripción, y que la propia organización acepte el cambio de titular.",
+  "Ver opiniones reales de corredores que ya han comprado aquí y cambiado el titular con éxito, y una lista de carreras donde el cambio está confirmado como permitido.",
+  "Que me garantizaran el cambio de titular en 48 horas o menos y me dijeran de antemano qué carreras lo permiten, para no pagar y descubrir luego que no se puede.",
+  "Que me saliera una carrera concreta que quiero hacer, agotada y sin cambio oficial, y que en mi club nadie tuviera dorsal; entonces probaría una vez si de verdad la organización acepta la cesión.",
+  "Que mi objetivo de marca estuviera en una carrera agotada sin cambio de titular oficial y que KMBIO me garantizara que la organización acepta la cesión antes de pagar.",
+  "Ver opiniones reales de otros corredores que hayan comprado y recibido el dorsal, y que la carrera que quiero tenga dorsales disponibles ahí con cesión permitida.",
+  "Ver que tienen dorsales de carreras agotadas que yo quiero y que no encuentro en el foro, con cesión permitida. Y que la protección del dinero sea real, porque en los grupos me han intentado timar alguna vez.",
+  "Ver aquí dorsales de carreras agotadas que no encuentre en el foro ni en Dorsal Pro, o una primera compra sin tarifa de gestión."
+ ],
+ "purchases_first_month_per_buyer": 1.0,
+ "price_answers": 100
+}

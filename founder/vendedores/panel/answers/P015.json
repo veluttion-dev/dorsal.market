@@ -1,0 +1,13 @@
+{
+  "id": "P015",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "timing",
+  "reason": "Esperar hasta 12 días para cobrar y encima verificar mi identidad y abrir una cuenta de cobro con Stripe es demasiado lío para recuperar lo que vale un dorsal. En los grupos de Telegram lo ofrezco gratis y listo, y si se complica prefiero darlo por perdido.",
+  "objection": "Tanto papeleo (Stripe, identidad, banco, cambio de titular, subir prueba) y casi dos semanas para cobrar, para un dinero que ya doy por perdido.",
+  "would_change_my_mind": "Poder vender sin verificación de identidad ni cuenta de cobro y cobrar en un par de días.",
+  "price_too_cheap": 0.2,
+  "price_cheap": 0.5,
+  "price_expensive": 2,
+  "price_too_expensive": 3.5
+}

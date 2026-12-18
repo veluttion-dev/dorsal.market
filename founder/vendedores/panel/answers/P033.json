@@ -1,0 +1,13 @@
+{
+  "id": "P033",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Ya lo di por perdido, y esto me pide Stripe con verificación de identidad, cuenta bancaria, recibir los datos de un desconocido y hacer yo el cambio de titular con la organización en 7 días. Es justo el papeleo que me hace preferir olvidarme del dinero.",
+  "objection": "Me da reparo recibir los datos personales de un desconocido, y encima me toca a mí pelearme con la organización para el cambio de titular, que ni siquiera me devuelve la inscripción. Si no lo consigo en 7 días, ni cobro ni nada.",
+  "would_change_my_mind": "Que KMBIO se encargara del cambio de titular con la organización y yo no tuviera que manejar datos del comprador ni hacer trámites; solo publicar y cobrar.",
+  "price_too_cheap": 1,
+  "price_cheap": 3,
+  "price_expensive": 9,
+  "price_too_expensive": 15
+}

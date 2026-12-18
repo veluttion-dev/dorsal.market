@@ -1,0 +1,13 @@
+{
+  "id": "P022",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Yo uso el cambio oficial de la carrera y, si la organización tiene su cesión o reventa, uso esa y nada más. Si no, lo vendo en el club o en el foro en un día y cobro al momento, sin esperar 7 días ni 5 más.",
+  "objection": "Me retienen el dinero y encima cobro días después, y si hay lío lo decide el equipo de KMBIO. En el club cobro en el acto y conozco a quien me compra.",
+  "would_change_my_mind": "Que la organización de la carrera lo aceptara como vía oficial de cambio y que cobrara al momento, sin esperas.",
+  "price_too_cheap": 0.3,
+  "price_cheap": 1,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

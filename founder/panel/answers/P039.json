@@ -1,0 +1,13 @@
+{
+  "id": "P039",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "timing",
+  "reason": "Yo compro el dorsal a última hora, cuando la gente lo regala casi, y lo pillo en el grupo del club o con el cambio oficial de la carrera sin pagar nada extra. Si el vendedor tiene hasta 7 días para el cambio, a mí a tres días de la carrera no me sirve.",
+  "objection": "La carrera ya tiene su propio cambio de titular oficial y en el grupo del club los dorsales vuelan por Bizum; no veo para qué meter a un intermediario que no conozco.",
+  "would_change_my_mind": "Que en KMBIO salgan dorsales más baratos que en el grupo del club en la última semana y que el cambio se haga en 24-48 horas, a tiempo para la carrera.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.3,
+  "price_expensive": 1,
+  "price_too_expensive": 2
+}

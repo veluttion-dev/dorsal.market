@@ -1,0 +1,13 @@
+{
+  "id": "P033",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Los 0,50 € me dan igual, pero nada me dice que el vendedor no vaya a pedirme 20 € más de lo que costó la inscripción, y no pienso pagar sobreprecio a un desconocido por una carrera de 10K. Además ahora mismo no tengo ninguna agotada en mente; me apunto con tiempo a las mías.",
+  "objection": "Que el vendedor ponga el precio que quiera, por encima del oficial, y que encima tenga que rellenar un perfil con un montón de datos desde el móvil.",
+  "would_change_my_mind": "Que el precio del dorsal no pueda superar el precio oficial de la inscripción, y que eso se vea claro en el anuncio.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.3,
+  "price_expensive": 1.5,
+  "price_too_expensive": 3
+}

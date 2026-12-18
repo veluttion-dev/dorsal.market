@@ -1,0 +1,13 @@
+{
+  "id": "P071",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "trust",
+  "reason": "Por 0,50 € de gestión me da igual probarlo si veo una carrera que me interesa; lo que me gusta es que el dinero no llega al vendedor hasta que el dorsal está a mi nombre, que en Telegram es todo fiarse de un desconocido. Pero solo compro si el dorsal sale igual o más barato que en el foro.",
+  "objection": "Si en el foro o en Dorsal Pro lo consigo gratis, pagar algo me escuece, aunque sean 50 céntimos. Y no sé si habrá dorsales de mi carrera ni a qué precio los ponen los vendedores, que yo espero a última hora para que bajen.",
+  "would_change_my_mind": "Ver que hay dorsales de carreras que me interesan a precio igual o menor que en el foro, y que la gestión no sube más allá de 1 €.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 2,
+  "price_too_expensive": 4
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P028",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "convenience",
+  "reason": "Ya vendo estos dorsales en el WhatsApp del club y me pagan por Bizum, sin más lío. Verificar identidad y poner el IBAN en Stripe para recuperar 30 o 40 euros me parece demasiado papeleo.",
+  "objection": "Para cobrar me piden verificar identidad e IBAN en Stripe: mucho lío para 30 o 40 euros, cuando en el club lo resuelvo en un día con un conocido y Bizum.",
+  "would_change_my_mind": "Que no tuviera que dar identidad e IBAN hasta tener ya un comprador real, o que fuera tan rápido como un Bizum. También que me aseguraran compradores si en el club no aparece nadie.",
+  "price_too_cheap": 0.2,
+  "price_cheap": 0.5,
+  "price_expensive": 2,
+  "price_too_expensive": 4
+}

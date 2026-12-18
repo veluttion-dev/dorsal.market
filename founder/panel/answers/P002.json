@@ -1,0 +1,13 @@
+{
+  "id": "P002",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Esta temporada me he quedado fuera de una carrera que se agotó en horas y en el foro ya me la han intentado colar con Bizum por adelantado. Por 0,50 € que el dinero quede retenido hasta que el dorsal esté a mi nombre me compensa, si encuentro mi carrera ahí.",
+  "objection": "Que no haya dorsales de mi carrera cuando los necesito y que el vendedor pida más del precio oficial; además, si en el foro lo consigo gratis, me cuesta pagar aunque sea poco a una web que no conozco de nada.",
+  "would_change_my_mind": "Si busco mi carrera y no hay ningún dorsal, o si veo que la carrera no permite el cambio de titular, ni me registro.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 2,
+  "price_too_expensive": 4
+}

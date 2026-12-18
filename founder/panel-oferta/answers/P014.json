@@ -1,0 +1,13 @@
+{
+  "id": "P014",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Si ya voy a pagar el precio oficial, no me apetece sumar nada encima cuando en el foro o en Dorsal Pro lo consigo gratis y suelo esperar a última hora a que bajen. Es una web nueva sin ninguna valoración y yo no la conozco.",
+  "objection": "¿Por qué pagar 1,50 € por algo que en el foro es gratis? Y si el vendedor no puede pedir más que el precio oficial, tampoco voy a cazar ninguna ganga.",
+  "would_change_my_mind": "Que tuviera dorsales de carreras agotadas que no encuentro en ningún otro sitio, o ver compras ya hechas de gente real que haya salido bien. Con la protección gratis para el comprador me lo pensaría.",
+  "price_too_cheap": 0.2,
+  "price_cheap": 0.5,
+  "price_expensive": 2.0,
+  "price_too_expensive": 3.5
+}

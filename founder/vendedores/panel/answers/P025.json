@@ -1,0 +1,13 @@
+{
+  "id": "P025",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Yo uso el cambio oficial de la carrera, y si la organización tiene su propia cesión o reventa, uso esa y nada más. Para 30 o 40 euros no me meto en verificar identidad e IBAN en Stripe.",
+  "objection": "Para cobrar me piden verificar identidad e IBAN en Stripe: mucho lío para 30 o 40 euros, y además mi carrera ya tiene su propio canal de cambio.",
+  "would_change_my_mind": "Que la organización de mi carrera lo aceptara como canal oficial de cesión, y que cobrar fuera sin verificar identidad ni IBAN (un Bizum o similar).",
+  "price_too_cheap": 0.2,
+  "price_cheap": 1,
+  "price_expensive": 3,
+  "price_too_expensive": 5
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P020",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Yo ya vendo el dorsal en el grupo del club, aviso por WhatsApp y me pagan por Bizum, y me sale gratis. Para dos o tres dorsales al año que no corro no me voy a montar una cuenta de Stripe con verificación de identidad.",
+  "objection": "Me da reparo recibir los datos personales de un desconocido, y encima tener que subir mi identidad y mi cuenta bancaria a una plataforma que no conozco. Con la gente del club al menos sé quién es.",
+  "would_change_my_mind": "Que no tuviera que dar yo los datos del comprador ni montar Stripe aparte (que la plataforma hiciera el cambio de titular con la organización), o que me quedara sin comprador en el club y necesitara llegar a gente de fuera.",
+  "price_too_cheap": 0.5,
+  "price_cheap": 1.5,
+  "price_expensive": 4,
+  "price_too_expensive": 8
+}

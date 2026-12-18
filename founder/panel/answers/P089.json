@@ -1,0 +1,13 @@
+{
+  "id": "P089",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "trust",
+  "reason": "Siempre llego tarde y acabo buscando dorsal en foros fiándome de un desconocido, así que que el dinero quede retenido hasta que el cambio esté hecho me quita el miedo a que me timen. Por 0,50 € de gestión lo probaría para una carrera que me interese de verdad.",
+  "objection": "No quiero dar mi DNI y mis datos a un desconocido, y encima el cambio de titular ya me pareció un lío cuando cedí yo un dorsal: si el vendedor tarda o la organización no lo acepta, me quedo sin carrera y esperando siete días.",
+  "would_change_my_mind": "Que me dijeran claramente quién ve mis datos (que el vendedor no los ve, solo KMBIO y la organización) y que el cambio de titular lo guían paso a paso con cada carrera.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 2,
+  "price_too_expensive": 4
+}

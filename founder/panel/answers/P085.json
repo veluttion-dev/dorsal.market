@@ -1,0 +1,13 @@
+{
+  "id": "P085",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Esta temporada me quedé sin dorsal en una carrera que se agotó en horas y ahora lo busco en foros y grupos, donde te la juegas con desconocidos. Que el dinero quede retenido hasta que el dorsal esté a mi nombre y que me lo devuelvan si el vendedor no cumple me quita el miedo principal, y 0,50 € de gestión es poca cosa.",
+  "objection": "Que el vendedor me pida bastante más que el precio oficial y que haya poco donde elegir justo en la carrera que me interesa. Y que la organización no permita ceder el dorsal y me entere tarde, después de haber buscado y reservado.",
+  "would_change_my_mind": "Ver que hay dorsales reales y a precio razonable (cerca del oficial) en carreras que me importan, y que la plataforma me diga claramente antes de reservar si esa carrera admite el cambio de titular.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 3,
+  "price_too_expensive": 7
+}

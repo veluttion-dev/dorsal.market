@@ -1,0 +1,13 @@
+{
+  "id": "P068",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "trust",
+  "reason": "Me timaron una vez comprando de segunda mano, y esto es justo lo que pido: el dinero retenido hasta que el dorsal está a mi nombre y devolución si el vendedor no cumple. Si hay una carrera agotada que quiero correr, lo probaría con una sola compra.",
+  "objection": "¿Y si la carrera no permite el cambio de titular? Me dicen que lo compruebe yo antes de pagar, y no sé quién es KMBIO ni si de verdad retienen el dinero hasta que el dorsal está a mi nombre.",
+  "would_change_my_mind": "Que me enseñaran qué carreras permiten el cambio de titular, o que me garantizaran la devolución si la organización no lo acepta.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P041",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Me interesa porque me quedé fuera de mi maratón, pero no meto mi tarjeta ni mis datos en una web que nadie de mi club conoce y que no tiene ni una opinión de otros corredores. El 0,50 € me da igual; lo que me frena es no saber si funciona.",
+  "objection": "Si la carrera no permite el cambio de titular o la organización tarda, me veo con el dinero retenido una semana y sin dorsal justo cuando tengo que cerrar mi plan de entrenamiento para la marca.",
+  "would_change_my_mind": "Ver opiniones reales de corredores que hayan comprado por KMBIO para esa misma carrera, y que la web me diga claramente si esa carrera permite el cambio de titular antes de pagar.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 2,
+  "price_too_expensive": 5
+}

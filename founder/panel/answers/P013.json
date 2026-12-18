@@ -1,0 +1,13 @@
+{
+  "id": "P013",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Me inscribo con meses de antelación por la web oficial y, si algún año me quedo fuera, la propia carrera tiene su cambio de titular o la gente del club me pasa uno. Este mes no tengo ninguna carrera objetivo agotada, así que no lo necesito.",
+  "objection": "Si la carrera ya tiene su propio cambio de titular oficial y en el club siempre hay alguien que vende el suyo por Bizum, no veo qué me aporta pagar a un intermediario que no conozco, y encima tengo que dar mis datos a otra web más.",
+  "would_change_my_mind": "Quedarme fuera de un maratón objetivo agotado sin nadie del club que venda dorsal, y que KMBIO me demuestre que el cambio se hace por la vía oficial de la organización.",
+  "price_too_cheap": 0,
+  "price_cheap": 0.5,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

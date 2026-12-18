@@ -1,0 +1,13 @@
+{
+  "id": "P080",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Yo me apunto con meses de antelación por la web oficial y solo miraría un dorsal de otro si no me quedara otra. Y para eso tendría que darle mi DNI y mis datos a una web que no conozco.",
+  "objection": "No quiero dar mi DNI y mis datos a un desconocido. Encima tengo que comprobar si la carrera deja ceder el dorsal, y si no la deja me quedo sin dorsal.",
+  "would_change_my_mind": "Que una carrera que me importa se agotara de verdad y que la propia organización recomendara o aceptara esta web para el cambio de titular.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 2.5,
+  "price_too_expensive": 5
+}

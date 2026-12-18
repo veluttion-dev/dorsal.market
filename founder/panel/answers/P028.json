@@ -1,0 +1,13 @@
+{
+  "id": "P028",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Lo de que el dinero quede retenido me gusta, pero para el cambio de titular tengo que dejar mi DNI y mis datos en una web que no conozco de nada. Si este mes no se me escapa ninguna carrera, no voy a registrarme solo por probar.",
+  "objection": "No sé quién guarda mi DNI ni quién lo ve. Si el vendedor es un desconocido y KMBIO también, ¿qué me asegura que mis datos no acaban donde no deben?",
+  "would_change_my_mind": "Que quede claro y por escrito que mis datos solo van a la organización de la carrera y no al vendedor, y ver opiniones reales de corredores que ya hayan comprado así un dorsal para una maratón.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 2.5,
+  "price_too_expensive": 5
+}

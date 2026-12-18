@@ -1,0 +1,13 @@
+{
+  "id": "P029",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Estoy lesionado a pocas semanas de la carrera y quiero recuperar lo que pagué; si publicar es gratis y el dinero queda retenido, no pierdo nada por probar. Pero lo haría con reservas y solo si el trámite no se me complica.",
+  "objection": "Me da reparo recibir los datos personales de un desconocido, y ya cedí un dorsal una vez y el cambio de titular fue un lío; ahora tengo 7 días para hacerlo y subir la prueba, con la carrera encima, y encima me piden verificar identidad y cuenta en Stripe.",
+  "would_change_my_mind": "Que me expliquen claro qué datos del comprador recibo, que solo se usen para el cambio de titular, y que el proceso con la organización sea guiado paso a paso.",
+  "price_too_cheap": 0.3,
+  "price_cheap": 1.5,
+  "price_expensive": 4,
+  "price_too_expensive": 8
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P018",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "No uso una web nueva sin ver opiniones de otros corredores, y aquí no hay ninguna. Además tendría que darle mi DNI y mis datos a un desconocido.",
+  "objection": "Es nueva, sin valoraciones, y me piden mis datos personales para el cambio de titular. Si algo sale mal, dependo de que una persona del equipo resuelva la disputa.",
+  "would_change_my_mind": "Ver opiniones de otros corredores que ya hayan comprado y recibido el dorsal a su nombre, o que un club o una carrera conocida la recomiende.",
+  "price_too_cheap": 0.3,
+  "price_cheap": 1,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

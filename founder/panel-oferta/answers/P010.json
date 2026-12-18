@@ -1,0 +1,13 @@
+{
+  "id": "P010",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Yo me inscribo con meses de antelación por la web oficial y para un maratón en el que busco marca no voy a depender del dorsal de otro. Solo lo miraría si se me agota una carrera que de verdad quiero y no hay otra salida.",
+  "objection": "Es nueva, sin valoraciones, y no tengo claro que la organización me acepte el cambio de titular a tiempo. Para una carrera donde busco marca, un fallo en la cesión me estropea toda la preparación, aunque me devuelvan el dinero.",
+  "would_change_my_mind": "Que me avisaran de una carrera concreta que quiero, agotada, con cambio de titular confirmado por la organización y con valoraciones de otros compradores.",
+  "price_too_cheap": 0.3,
+  "price_cheap": 0.8,
+  "price_expensive": 2.5,
+  "price_too_expensive": 4
+}

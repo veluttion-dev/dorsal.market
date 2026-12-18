@@ -1,0 +1,13 @@
+{
+  "id": "P098",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "trust",
+  "reason": "Me timaron una vez comprando de segunda mano, y esto es justo lo que me faltaba: el dinero retenido hasta que el dorsal esté a mi nombre y devolución si no cumple. Por 0,50 € de gestión me compensa frente a fiarme de un desconocido en un foro, pero solo si es una carrera que de verdad quiero y está agotada.",
+  "objection": "Ya cedí un dorsal una vez y el cambio de titular fue un lío. Si la organización lo complica o tarda, me quedo sin carrera aunque me devuelvan el dinero. Y no conozco KMBIO: no sé si hay dorsales de las carreras que me interesan.",
+  "would_change_my_mind": "Ver que la carrera concreta que quiero tiene dorsales publicados y que acepta el cambio de titular, y que el dinero lo retiene un tercero conocido (Stripe) y no solo 'KMBIO'.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

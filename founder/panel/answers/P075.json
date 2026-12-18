@@ -1,0 +1,13 @@
+{
+  "id": "P075",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Me he quedado sin dorsal en una carrera que se agotó en horas y quiero correrla con objetivo de marca, así que no me queda otra que comprarle uno a alguien. Que el dinero quede retenido hasta que el dorsal esté a mi nombre me da la seguridad que no tendría en un grupo de Facebook, y 0,50 € de gestión no me frena.",
+  "objection": "Que el vendedor pida bastante más que el precio oficial, y que la organización no deje cambiar el titular y me quede con el dinero bloqueado y sin carrera. Yo me inscribo siempre por la vía oficial y esto lo veo como último recurso.",
+  "would_change_my_mind": "Ver el precio oficial de la carrera junto al que pide el vendedor, y que el dorsal solo se pueda publicar si la organización permite oficialmente el cambio de titular.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 3,
+  "price_too_expensive": 7
+}

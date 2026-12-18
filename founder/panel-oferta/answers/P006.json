@@ -1,0 +1,13 @@
+{
+  "id": "P006",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Si me falta un dorsal pregunto en el WhatsApp del club y pago por Bizum a alguien que conozco, sin comisión. Y muchas carreras ya tienen su cambio de titular oficial, así que no veo para qué meter a una web nueva en medio.",
+  "objection": "No conozco a KMBIO, no tiene ni una valoración, y yo ya tengo a gente de confianza en el club y el cambio oficial de la organización. Pagar 1,50 € a una web desconocida por algo que ya resuelvo gratis no me compensa.",
+  "would_change_my_mind": "Que tuviera dorsales de carreras grandes que se agotan de verdad (Valencia, Behobia) que no encuentro en mi club, y algunas valoraciones reales de gente que ya haya comprado.",
+  "price_too_cheap": 0.3,
+  "price_cheap": 0.75,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

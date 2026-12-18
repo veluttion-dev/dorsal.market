@@ -1,0 +1,13 @@
+{
+  "id": "P053",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Ya cedí un dorsal una vez y el cambio de titular fue un lío. Que el dinero quede retenido me tranquiliza, pero el problema no es el pago: es que la carrera me deje cambiar el nombre, y eso no lo controlan ellos.",
+  "objection": "¿Y si la carrera no permite el cambio de titular? Me dicen que lo compruebe yo antes de pagar, o sea que el trabajo gordo me lo dejan a mí. Y aunque me devuelvan el dinero, me quedo sin dorsal y sin carrera, que es lo que buscaba.",
+  "would_change_my_mind": "Que me enseñaran de antemano qué carreras sí permiten el cambio de titular y cómo se hace en cada una, o que KMBIO se encargara de los trámites con la organización.",
+  "price_too_cheap": 0.2,
+  "price_cheap": 0.5,
+  "price_expensive": 2,
+  "price_too_expensive": 4
+}

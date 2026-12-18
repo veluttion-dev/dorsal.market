@@ -1,0 +1,13 @@
+{
+  "id": "P016",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Yo uso el cambio oficial de la carrera y, si la organización tiene su propia cesión o reventa, uso esa y nada más. No me voy a meter en otra plataforma con Stripe y verificación de identidad para un dorsal que la carrera ya me deja ceder.",
+  "objection": "La carrera ya tiene su propio sistema de cesión. Además aquí tengo que hacer el cambio de titular yo, subir una prueba y esperar días a cobrar, y si hay disputa decide el equipo de KMBIO, que no conozco.",
+  "would_change_my_mind": "Que la carrera en la que estoy apuntada no tenga cesión ni reventa oficial y que me asegurasen que el cambio de titular se acepta con ellos.",
+  "price_too_cheap": 0,
+  "price_cheap": 1,
+  "price_expensive": 4,
+  "price_too_expensive": 8
+}

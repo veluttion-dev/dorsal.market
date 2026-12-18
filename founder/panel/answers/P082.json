@@ -1,0 +1,13 @@
+{
+  "id": "P082",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Los dorsales de segunda mano los consigo gratis en el foro o en Dorsal Pro, y espero a última hora a que el vendedor baje el precio. Pagar un extra por comprar aquí, aunque sean 50 céntimos, me parece pagar por algo que ya hago sola.",
+  "objection": "¿Por qué pagar nada si en el foro o en Dorsal Pro es gratis? Además, yo espero al último momento para regatear, y con reserva de 30 minutos y pago con tarjeta no sé si puedo bajar el precio.",
+  "would_change_my_mind": "Que hubiera dorsales de carreras agotadas que yo no encuentro en el foro ni en Dorsal Pro, y que los vendedores aquí bajaran el precio de verdad cerca de la fecha.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.3,
+  "price_expensive": 1,
+  "price_too_expensive": 2
+}

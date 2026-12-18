@@ -1,0 +1,13 @@
+{
+  "id": "P070",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Si necesito un dorsal lo pregunto en el WhatsApp del club y pago por Bizum a alguien que conozco, y casi siempre sale. Con una app de desconocidos y tarjeta no tengo ninguna prisa por cambiar.",
+  "objection": "¿Por qué pagar nada si en el foro o en Dorsal Pro es gratis? Y a mí me da más confianza una persona del club que una plataforma, aunque retenga el dinero.",
+  "would_change_my_mind": "Que me saliera una carrera agotada que de verdad quiero y no apareciera ningún dorsal en mi club ni en el foro; ahí sí probaría, por la devolución del dinero.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 2.5,
+  "price_too_expensive": 5
+}

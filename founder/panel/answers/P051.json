@@ -1,0 +1,13 @@
+{
+  "id": "P051",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Cuando necesito un dorsal pregunto en el WhatsApp del club y pago por Bizum a alguien que conozco. No me apetece darle mis datos a una web que no conozco para comprarle a un desconocido, aunque el dinero quede retenido.",
+  "objection": "No quiero dar mi DNI y mis datos a un desconocido. Y no sé si la organización de mi carrera va a aceptar el cambio de titular, que es lo que más me preocupa.",
+  "would_change_my_mind": "Que mi club o gente que conozco ya la use y me la recomiende, o que una carrera que me interesa se agote y nadie del grupo tenga dorsal. Ahí sí la probaría una vez.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

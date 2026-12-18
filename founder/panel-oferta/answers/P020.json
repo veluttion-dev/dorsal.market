@@ -1,0 +1,13 @@
+{
+  "id": "P020",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Me he quedado sin dorsal en una carrera que se agotó en horas y esta es la única vía que veo para entrar, y el pago retenido con devolución completa me da algo de cobertura. 1,50 € de protección es poco si me devuelven todo.",
+  "objection": "Que el cambio tarde hasta 7 días y, si la carrera está cerca, me quede sin dorsal y sin tiempo para buscar otro. Además KMBIO es nueva y no tiene ni una valoración, y si el perfil me pide muchos datos desde el móvil, lo dejo.",
+  "would_change_my_mind": "Ver en el anuncio que la organización ya permite el cambio y que el perfil se rellena rápido desde el móvil, o ver algunas valoraciones de otros compradores.",
+  "price_too_cheap": 0.3,
+  "price_cheap": 1,
+  "price_expensive": 3,
+  "price_too_expensive": 5
+}

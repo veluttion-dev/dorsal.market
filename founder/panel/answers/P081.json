@@ -1,0 +1,13 @@
+{
+  "id": "P081",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Una carrera agotada que me interese de verdad me pasa un par de veces al año, no en una semana normal. Y si me pasara, lo primero que miraría es cuánto pide el vendedor, que es justo lo que esto no controla.",
+  "objection": "El vendedor puede pedir más que el precio oficial y la protección del dinero no arregla eso; además, si me piden muchos datos de perfil desde el móvil, lo dejo a medias.",
+  "would_change_my_mind": "Que el precio del dorsal estuviera limitado al oficial (o poco más) y que el perfil se rellenara en un par de pasos desde el móvil, con la carrera que me interesa ya disponible.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 2.5,
+  "price_too_expensive": 5
+}

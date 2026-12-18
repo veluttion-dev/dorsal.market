@@ -1,0 +1,13 @@
+{
+  "id": "P066",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Si me hace falta un dorsal lo pregunto en el WhatsApp del club y pago por Bizum a alguien que conozco, y siempre me ha bastado. Una web que no conozco para esto no la necesito ahora mismo.",
+  "objection": "Hasta 7 días para que el vendedor haga el cambio, y si falla ya voy justa para la carrera. Prefiero fiarme de alguien del club que de un desconocido, aunque me retengan el dinero.",
+  "would_change_my_mind": "Que me aseguraran un cambio de titular en 48 horas, o que me saliera un dorsal de una carrera agotada que de verdad quiero y nadie del club tenga.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 2,
+  "price_too_expensive": 4
+}

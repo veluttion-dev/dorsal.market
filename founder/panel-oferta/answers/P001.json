@@ -1,0 +1,13 @@
+{
+  "id": "P001",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "trust",
+  "reason": "En los grupos de Telegram ya he visto a gente a la que le cobran de más o que desaparece con el dinero, y aquí el vendedor no puede pasar del precio oficial y no cobra hasta que el dorsal está a mi nombre. Por 1,50 € de más, para una maratón con objetivo de marca, me compensa probarlo una vez.",
+  "objection": "Que no tienen ninguna valoración y es nuevo: si la organización tarda o el vendedor no hace el cambio, me quedo esperando días y se me pasa el plazo para otro dorsal. Y yo espero a última hora a que bajen el precio, no sé si aquí se puede bajar tanto como en Telegram.",
+  "would_change_my_mind": "Ver anuncios reales de la carrera que quiero, ya publicados, con el cambio de titular confirmado y la fecha límite clara.",
+  "price_too_cheap": 0.3,
+  "price_cheap": 0.8,
+  "price_expensive": 2.5,
+  "price_too_expensive": 4
+}

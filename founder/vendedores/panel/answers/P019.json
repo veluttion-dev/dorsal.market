@@ -1,0 +1,13 @@
+{
+  "id": "P019",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "trust",
+  "reason": "Tengo un dorsal pagado que no voy a correr y en el foro siempre acabas negociando con desconocidos y rezando para que no haya líos. Que el dinero quede retenido y que cobre solo a los 5 días si el comprador no dice nada me quita parte del miedo; lo probaría una vez con ese dorsal.",
+  "objection": "¿Y si el comprador no confirma o abre una disputa sin motivo? Me dices que el equipo decide, pero no sé con qué criterio, y yo ya habría hecho el cambio de titular con la organización.",
+  "would_change_my_mind": "Que me expliquen claro cómo se resuelve una disputa (qué pruebas valen y en cuánto tiempo) y que haya compradores reales ya en la plataforma; si no entra nadie, me quedo con mi hilo en el foro.",
+  "price_too_cheap": 0.5,
+  "price_cheap": 1.5,
+  "price_expensive": 4,
+  "price_too_expensive": 7
+}

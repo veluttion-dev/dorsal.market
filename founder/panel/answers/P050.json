@@ -1,0 +1,13 @@
+{
+  "id": "P050",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Primero pregunto en el grupo del club, pero para Valencia o Sevilla nadie del club suele soltar dorsal y a un desconocido del foro no le hago un Bizum de 80 € a ciegas. Por 0,50 € que el dinero quede retenido hasta que el dorsal esté a mi nombre me compensa.",
+  "objection": "No conozco KMBIO de nada y lo de la disputa 'la resuelve el equipo' me suena vago; además 7 días esperando el cambio con la carrera encima me da miedo, y si la carrera no deja ceder el dorsal no me sirve.",
+  "would_change_my_mind": "Que alguien del club me consiga el dorsal por Bizum antes; entonces no lo uso.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 2,
+  "price_too_expensive": 5
+}

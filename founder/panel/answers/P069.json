@@ -1,0 +1,13 @@
+{
+  "id": "P069",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "trust",
+  "reason": "Me quedo fuera de las agotadas cada año y acabo buscando dorsal en foros y grupos, jugándomela con un desconocido. Que el dinero quede retenido hasta que el dorsal esté a mi nombre me quita el miedo a que me timen, y 0,50 € no es nada.",
+  "objection": "Me da reparo dar mi DNI y mis datos a una web que no conozco, y la vez que cedí un dorsal el cambio de titular fue un lío. Además, muchas carreras no dejan ceder el dorsal, y si la organización lo rechaza a última hora me quedo sin carrera.",
+  "would_change_my_mind": "Que me enseñen claramente qué datos guardan y para qué, y que solo salgan carreras donde el cambio de titular está confirmado como permitido por la organización.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 4,
+  "price_too_expensive": 9
+}

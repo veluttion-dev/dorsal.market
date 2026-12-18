@@ -1,0 +1,13 @@
+{
+  "id": "P007",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "convenience",
+  "reason": "Para recuperar 30 o 40 euros me piden verificar identidad, dar el IBAN en Stripe, hacer el cambio de titular con la organización y subir una prueba en 7 días. Eso es mucho papeleo y yo, con un dorsal que no voy a correr, prefiero dar el dinero por perdido y olvidarme.",
+  "objection": "Demasiado lío para tan poco dinero: identidad, IBAN, cambio de titular y plazo de 7 días, y encima si no lo hago a tiempo el dinero se devuelve al comprador y yo me quedo sin nada.",
+  "would_change_my_mind": "Que cobrar fuera tan simple como dar un correo o un Bizum, sin verificar identidad ni IBAN, y que el cambio de titular lo gestionaran ellos.",
+  "price_too_cheap": 0.3,
+  "price_cheap": 1,
+  "price_expensive": 3,
+  "price_too_expensive": 5
+}

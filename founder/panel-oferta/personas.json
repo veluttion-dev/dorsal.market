@@ -1,0 +1,222 @@
+[
+ {
+  "id": "P001",
+  "name": "Selin",
+  "age": 47,
+  "segment": "Maratoniano con objetivo de marca",
+  "income": 37000,
+  "behaviour": "Cazador de gangas",
+  "behaviour_how": "Busca el dorsal más barato y espera a última hora, cuando los vendedores bajan el precio.",
+  "objection": "El vendedor puede pedir más que el precio oficial",
+  "habit": "estás en el foro de atletismo y en un par de grupos de Telegram de dorsales"
+ },
+ {
+  "id": "P002",
+  "name": "Ben",
+  "age": 37,
+  "segment": "Corredor popular de asfalto (10K a media maratón)",
+  "income": 38000,
+  "behaviour": "Planificador",
+  "behaviour_how": "Se inscribe con meses de antelación por la vía oficial; solo compraría un dorsal si no queda otra.",
+  "objection": "No quiero dar mi DNI y mis datos a un desconocido",
+  "habit": "entrenas con un club dos tardes por semana"
+ },
+ {
+  "id": "P003",
+  "name": "Diego",
+  "age": 43,
+  "segment": "Corredor popular de asfalto (10K a media maratón)",
+  "income": 17000,
+  "behaviour": "Se queda fuera de las agotadas",
+  "behaviour_how": "Llega tarde a las inscripciones de las carreras que se agotan y busca dorsal en foros y grupos.",
+  "objection": "La carrera ya tiene su propio cambio de titular oficial",
+  "habit": "sigues a varias carreras en Instagram y te enteras de todo por stories"
+ },
+ {
+  "id": "P004",
+  "name": "Sana",
+  "age": 38,
+  "segment": "Corredor popular de asfalto (10K a media maratón)",
+  "income": 40000,
+  "behaviour": "Se queda fuera de las agotadas",
+  "behaviour_how": "Llega tarde a las inscripciones de las carreras que se agotan y busca dorsal en foros y grupos.",
+  "objection": "No conozco KMBIO: ¿es de fiar?",
+  "habit": "ya cediste un dorsal una vez y el cambio de titular te pareció un lío"
+ },
+ {
+  "id": "P005",
+  "name": "Ravi",
+  "age": 47,
+  "segment": "Corredor popular de asfalto (10K a media maratón)",
+  "income": 27000,
+  "behaviour": "Compra por el grupo del club",
+  "behaviour_how": "Si necesita un dorsal pregunta en el WhatsApp de su club y paga por Bizum a alguien conocido.",
+  "objection": "Hasta 12 días para tener el dorsal a mi nombre es mucho si la carrera está cerca",
+  "habit": "sigues a varias carreras en Instagram y te enteras de todo por stories"
+ },
+ {
+  "id": "P006",
+  "name": "Malik",
+  "age": 29,
+  "segment": "Viaja a las carreras grandes (Valencia, Behobia, Sevilla)",
+  "income": 42000,
+  "behaviour": "Compra por el grupo del club",
+  "behaviour_how": "Si necesita un dorsal pregunta en el WhatsApp de su club y paga por Bizum a alguien conocido.",
+  "objection": "La carrera ya tiene su propio cambio de titular oficial",
+  "habit": "corres solo, con una app de entrenamiento, y te apuntas a 4 o 5 carreras al año"
+ },
+ {
+  "id": "P007",
+  "name": "Tess",
+  "age": 48,
+  "segment": "Maratoniano con objetivo de marca",
+  "income": 37000,
+  "behaviour": "Todo desde el móvil",
+  "behaviour_how": "Lo hace todo desde el móvil y abandona si un formulario pide demasiados datos.",
+  "objection": "El vendedor puede pedir más que el precio oficial",
+  "habit": "esta temporada te has quedado sin dorsal en una carrera que se agotó en horas"
+ },
+ {
+  "id": "P008",
+  "name": "Ines",
+  "age": 49,
+  "segment": "Trail o triatlón",
+  "income": 53000,
+  "behaviour": "Lee las opiniones",
+  "behaviour_how": "No usa una web nueva sin ver valoraciones u opiniones de otros corredores.",
+  "objection": "¿Y si la carrera no permite el cambio de titular?",
+  "habit": "sigues a varias carreras en Instagram y te enteras de todo por stories"
+ },
+ {
+  "id": "P009",
+  "name": "Jonah",
+  "age": 24,
+  "segment": "Maratoniano con objetivo de marca",
+  "income": 32000,
+  "behaviour": "Cazador de gangas",
+  "behaviour_how": "Busca el dorsal más barato y espera a última hora, cuando los vendedores bajan el precio.",
+  "objection": "El vendedor puede pedir más que el precio oficial",
+  "habit": "estás en el foro de atletismo y en un par de grupos de Telegram de dorsales"
+ },
+ {
+  "id": "P010",
+  "name": "Zara",
+  "age": 31,
+  "segment": "Maratoniano con objetivo de marca",
+  "income": 51000,
+  "behaviour": "Planificador",
+  "behaviour_how": "Se inscribe con meses de antelación por la vía oficial; solo compraría un dorsal si no queda otra.",
+  "objection": "El vendedor puede pedir más que el precio oficial",
+  "habit": "sigues a varias carreras en Instagram y te enteras de todo por stories"
+ },
+ {
+  "id": "P011",
+  "name": "Freya",
+  "age": 54,
+  "segment": "Corredor popular de asfalto (10K a media maratón)",
+  "income": 38000,
+  "behaviour": "Desconfiado tras una estafa",
+  "behaviour_how": "Le timaron, o vio timar a alguien, comprando de segunda mano; ahora solo paga con garantías.",
+  "objection": "¿Y si la carrera no permite el cambio de titular?",
+  "habit": "ya cediste un dorsal una vez y el cambio de titular te pareció un lío"
+ },
+ {
+  "id": "P012",
+  "name": "Ada",
+  "age": 47,
+  "segment": "Trail o triatlón",
+  "income": 58000,
+  "behaviour": "Se queda fuera de las agotadas",
+  "behaviour_how": "Llega tarde a las inscripciones de las carreras que se agotan y busca dorsal en foros y grupos.",
+  "objection": "No conozco KMBIO: ¿es de fiar?",
+  "habit": "sigues a varias carreras en Instagram y te enteras de todo por stories"
+ },
+ {
+  "id": "P013",
+  "name": "Hana",
+  "age": 47,
+  "segment": "Viaja a las carreras grandes (Valencia, Behobia, Sevilla)",
+  "income": 73000,
+  "behaviour": "Planificador",
+  "behaviour_how": "Se inscribe con meses de antelación por la vía oficial; solo compraría un dorsal si no queda otra.",
+  "objection": "No conozco KMBIO: ¿es de fiar?",
+  "habit": "sigues a varias carreras en Instagram y te enteras de todo por stories"
+ },
+ {
+  "id": "P014",
+  "name": "Esme",
+  "age": 43,
+  "segment": "Corredor popular de asfalto (10K a media maratón)",
+  "income": 27000,
+  "behaviour": "Cazador de gangas",
+  "behaviour_how": "Busca el dorsal más barato y espera a última hora, cuando los vendedores bajan el precio.",
+  "objection": "¿Por qué pagar nada si en el foro o en Dorsal Pro es gratis?",
+  "habit": "sigues a varias carreras en Instagram y te enteras de todo por stories"
+ },
+ {
+  "id": "P015",
+  "name": "Grace",
+  "age": 49,
+  "segment": "Corredor popular de asfalto (10K a media maratón)",
+  "income": 39000,
+  "behaviour": "Se queda fuera de las agotadas",
+  "behaviour_how": "Llega tarde a las inscripciones de las carreras que se agotan y busca dorsal en foros y grupos.",
+  "objection": "No conozco KMBIO: ¿es de fiar?",
+  "habit": "estás en el foro de atletismo y en un par de grupos de Telegram de dorsales"
+ },
+ {
+  "id": "P016",
+  "name": "Daniel",
+  "age": 43,
+  "segment": "Trail o triatlón",
+  "income": 59000,
+  "behaviour": "Compra por el grupo del club",
+  "behaviour_how": "Si necesita un dorsal pregunta en el WhatsApp de su club y paga por Bizum a alguien conocido.",
+  "objection": "No quiero dar mi DNI y mis datos a un desconocido",
+  "habit": "entrenas con un club dos tardes por semana"
+ },
+ {
+  "id": "P017",
+  "name": "Darius",
+  "age": 36,
+  "segment": "Maratoniano con objetivo de marca",
+  "income": 56000,
+  "behaviour": "Desconfiado tras una estafa",
+  "behaviour_how": "Le timaron, o vio timar a alguien, comprando de segunda mano; ahora solo paga con garantías.",
+  "objection": "¿Por qué pagar nada si en el foro o en Dorsal Pro es gratis?",
+  "habit": "corres solo, con una app de entrenamiento, y te apuntas a 4 o 5 carreras al año"
+ },
+ {
+  "id": "P018",
+  "name": "Levi",
+  "age": 37,
+  "segment": "Maratoniano con objetivo de marca",
+  "income": 25000,
+  "behaviour": "Lee las opiniones",
+  "behaviour_how": "No usa una web nueva sin ver valoraciones u opiniones de otros corredores.",
+  "objection": "No quiero dar mi DNI y mis datos a un desconocido",
+  "habit": "corres solo, con una app de entrenamiento, y te apuntas a 4 o 5 carreras al año"
+ },
+ {
+  "id": "P019",
+  "name": "Andre",
+  "age": 25,
+  "segment": "Corredor popular de asfalto (10K a media maratón)",
+  "income": 30000,
+  "behaviour": "Compra por el grupo del club",
+  "behaviour_how": "Si necesita un dorsal pregunta en el WhatsApp de su club y paga por Bizum a alguien conocido.",
+  "objection": "¿Y si la carrera no permite el cambio de titular?",
+  "habit": "ya cediste un dorsal una vez y el cambio de titular te pareció un lío"
+ },
+ {
+  "id": "P020",
+  "name": "Sienna",
+  "age": 36,
+  "segment": "Corredor popular de asfalto (10K a media maratón)",
+  "income": 33000,
+  "behaviour": "Todo desde el móvil",
+  "behaviour_how": "Lo hace todo desde el móvil y abandona si un formulario pide demasiados datos.",
+  "objection": "Hasta 12 días para tener el dorsal a mi nombre es mucho si la carrera está cerca",
+  "habit": "esta temporada te has quedado sin dorsal en una carrera que se agotó en horas"
+ }
+]
