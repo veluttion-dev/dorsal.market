@@ -1,0 +1,13 @@
+{
+  "id": "P018",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "convenience",
+  "reason": "Sigo teniendo que hacer yo el cambio con la organización y subir pruebas, que es justo lo que me pareció un lío la otra vez, y encima me piden verificar identidad y cuenta en Stripe. Pongo un hilo en el foro, me escribe alguien y listo, sin papeleos extra.",
+  "objection": "Me quitan el riesgo de impago pero no el trabajo: el cambio de titular lo hago yo, con plazo de 7 días, y si no lo consigo a tiempo se le devuelve el dinero al comprador y me quedo sin nada. Además cobro tarde y con Stripe de por medio.",
+  "would_change_my_mind": "Que ellos se encargaran del cambio de titular con la organización, o que me guiaran paso a paso por cada carrera y me dieran un comprador ya asegurado.",
+  "price_too_cheap": 0.5,
+  "price_cheap": 1.5,
+  "price_expensive": 4,
+  "price_too_expensive": 8
+}

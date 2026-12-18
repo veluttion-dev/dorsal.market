@@ -1,0 +1,13 @@
+{
+  "id": "P078",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Me quedo fuera de las carreras que se agotan y ahora mismo busco dorsal en foros y grupos, donde te la juegas con un desconocido. Que el dinero quede retenido hasta que el dorsal esté a mi nombre me quita el miedo a que me timen, y 0,50 € es poco.",
+  "objection": "¿Y si la carrera no permite el cambio de titular? Si la organización no deja ceder el dorsal, me quedo sin carrera y con la gestión de por medio, y yo necesito esa plaza para mi marca.",
+  "would_change_my_mind": "Ver, antes de pagar, que la carrera concreta permite el cambio de titular y que hay dorsales reales de las pruebas que me interesan.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

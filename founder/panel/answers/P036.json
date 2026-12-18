@@ -1,0 +1,13 @@
+{
+  "id": "P036",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Yo me apunto con meses de antelación por la vía oficial, así que casi nunca me quedo fuera de una carrera; esto no lo necesito ahora. Lo guardaría por si algún día se agota una que me interese de verdad.",
+  "objection": "¿Y si la carrera no permite el cambio de titular? Me lo dejáis a mí comprobarlo antes de pagar, y si luego la organización no lo acepta no tengo claro cuánto tardo en recuperar mi dinero.",
+  "would_change_my_mind": "Que se agote una carrera concreta que quiero correr y que KMBIO me diga claramente que esa carrera admite el cambio de titular.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

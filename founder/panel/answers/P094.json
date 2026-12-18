@@ -1,0 +1,13 @@
+{
+  "id": "P094",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Si me hace falta un dorsal pregunto en el WhatsApp del club y pago por Bizum a alguien que conozco, sin comisión. Además casi todas las carreras ya tienen su cambio de titular oficial, así que no veo para qué meter una plataforma por medio.",
+  "objection": "Que la carrera ya tiene su propio cambio de titular oficial y yo ya tengo mi canal de confianza en el club. No necesito a un desconocido ni a una app para esto.",
+  "would_change_my_mind": "Que me saliera una carrera concreta que quiero hacer, agotada y sin cambio oficial, y que en mi club nadie tuviera dorsal; entonces probaría una vez si de verdad la organización acepta la cesión.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 3,
+  "price_too_expensive": 5
+}

@@ -1,0 +1,37 @@
+{
+  "business": "KMBIO, marketplace de dorsales de carrera entre corredores con el pago retenido hasta el cambio de titular (lado vendedor)",
+  "target": "Corredores populares en España, de 22 a 55 años, con un dorsal ya pagado de una carrera que no van a poder correr y que quieren recuperar el dinero (ingresos en euros/año)",
+  "where": "Toda España, online",
+  "age": [22, 55],
+  "segments": [
+    {"name": "Lesionado a pocas semanas de la carrera", "share": 0.40, "income": [16000, 50000]},
+    {"name": "Cambio de planes (trabajo, familia, viaje)", "share": 0.35, "income": [20000, 60000]},
+    {"name": "Se apuntó a varias y le sobra una", "share": 0.15, "income": [24000, 70000]},
+    {"name": "Dorsal caro de carrera grande (maratón, triatlón, trail largo)", "share": 0.10, "income": [30000, 90000]}
+  ],
+  "behaviours": [
+    {"name": "Vende en el grupo del club", "share": 0.25, "how": "Avisa en el WhatsApp del club y se lo pasa a un conocido, que le paga por Bizum."},
+    {"name": "Anuncia en el foro", "share": 0.15, "how": "Pone un hilo en el foro de atletismo o en Telegram y negocia con quien escriba."},
+    {"name": "Lo da por perdido", "share": 0.20, "how": "Si vender exige papeleo, prefiere no correr y olvidarse del dinero."},
+    {"name": "Usa el cambio oficial de la carrera", "share": 0.15, "how": "Si la organización tiene su propia cesión o reventa, usa esa y nada más."},
+    {"name": "Recelo con sus datos bancarios", "share": 0.15, "how": "No da su DNI ni su IBAN a webs que no conoce."},
+    {"name": "Quiere sacar algo más", "share": 0.10, "how": "Si el dorsal está muy buscado, intenta venderlo por encima de lo que pagó."}
+  ],
+  "objections": [
+    "Para cobrar me piden verificar identidad e IBAN en Stripe: mucho lío para 30 o 40 euros",
+    "En el club o en el foro lo vendo en un día y cobro al momento",
+    "No quiero esperar hasta 12 días para cobrar",
+    "¿Y si el comprador no confirma o abre una disputa sin motivo?",
+    "Tengo que hacer yo el cambio con la organización y subir pruebas",
+    "Me da reparo recibir los datos personales de un desconocido",
+    "La carrera ya tiene su propio sistema de cesión"
+  ],
+  "habits": [
+    "entrenas con un club dos tardes por semana",
+    "sigues a varias carreras en Instagram y te enteras de todo por stories",
+    "estás en el foro de atletismo y en un par de grupos de Telegram de dorsales",
+    "corres solo, con una app de entrenamiento, y te apuntas a 4 o 5 carreras al año",
+    "ya cediste un dorsal una vez y el cambio de titular te pareció un lío",
+    "pagaste el dorsal hace meses y la organización no devuelve la inscripción"
+  ]
+}

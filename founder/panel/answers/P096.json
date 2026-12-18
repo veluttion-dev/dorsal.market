@@ -1,0 +1,13 @@
+{
+  "id": "P096",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "trust",
+  "reason": "Cuando una carrera se agota acabo en foros y grupos pagando a desconocidos, y lo del dinero retenido hasta que el dorsal esté a mi nombre me quita el miedo a la estafa. Por 0,50 € de gestión no pierdo nada por probarlo si sale una carrera que quiero.",
+  "objection": "Que el vendedor pida mucho más que el precio oficial, y que el cambio de titular me vuelva a parecer un lío: la vez que cedí un dorsal fue un follón, y si la organización no deja ceder o tarda, me quedo sin carrera aunque me devuelvan el dinero.",
+  "would_change_my_mind": "Ver anunciados dorsales de carreras que de verdad permiten el cambio de titular y con precios cercanos al oficial; si todo son anuncios inflados, no compro.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

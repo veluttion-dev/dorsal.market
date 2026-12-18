@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Yo ya vendo el dorsal en el WhatsApp del club y me pagan por Bizum, sin comisiones ni papeleos. Para qué me voy a hacer una cuenta con Stripe, verificar mi identidad y esperar días si a quien se lo paso ya lo conozco.",
+  "objection": "¿Y si el comprador no confirma o abre una disputa sin motivo? Me quedo con el dinero retenido, haciendo el cambio de titular en 7 días y esperando 5 más, y al final decide un equipo que no conozco.",
+  "would_change_my_mind": "Que no me saliera nadie en el club y necesitara llegar a desconocidos; ahí sí usaría algo con dinero retenido, siempre que el cobro fuera rápido y no tuviera que montar cuentas ni verificaciones largas.",
+  "price_too_cheap": 0.2,
+  "price_cheap": 0.5,
+  "price_expensive": 2,
+  "price_too_expensive": 4
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P017",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "La idea de que el dinero quede retenido es justo lo que pediría después de que me timaran, pero no conozco KMBIO de nada y no le doy mi tarjeta y mis datos a una web desconocida solo porque diga que me protege. Además, ya sé lo lío que es el cambio de titular y 7 días de espera con una carrera objetivo encima me ponen nervioso.",
+  "objection": "Que el vendedor pida bastante más que el precio oficial y que la plataforma lo permita, y que si hay disputa quien decide sea un equipo que no sé quién es ni si va a estar ahí.",
+  "would_change_my_mind": "Que el precio del dorsal esté limitado al precio oficial de inscripción y ver opiniones reales de corredores o que alguna carrera conocida la recomiende como vía de cambio.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 2,
+  "price_too_expensive": 5
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P016",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Lo del dinero retenido suena justo a lo que yo pediría, pero cualquiera puede escribir 'tu dinero protegido' en una web; no conozco KMBIO de nada y no voy a ser su primera clienta con un maratón en el que me juego la marca. Además ya sé lo lío que es el cambio de titular y no quiero pagar y quedarme esperando a ver si el vendedor lo hace.",
+  "objection": "¿Quién es KMBIO y quién me garantiza que en una disputa me dan la razón a mí y me devuelven el dinero de verdad? Prefiero comprarle a alguien de mi club al que conozco.",
+  "would_change_my_mind": "Que me lo recomiende alguien de mi club que ya haya comprado y recuperado su dinero o recibido el dorsal sin problemas, o que la propia organización de la carrera aparezca avalando KMBIO para el cambio de titular.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

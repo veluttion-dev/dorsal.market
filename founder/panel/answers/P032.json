@@ -1,0 +1,13 @@
+{
+  "id": "P032",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Me he quedado fuera de una carrera que preparaba para hacer marca y no hay otra vía; si aparece mi dorsal, 0,50 € por no jugármela con un desconocido del foro me parece nada. Pero lo usaría una vez, para esa carrera, no como costumbre.",
+  "objection": "Lo que me frena no es el 0,50 €, es si la organización acepta el cambio de titular a tiempo: 7 días de espera para el cambio me pone nervioso con la carrera encima, y en el foro lo hago gratis si el vendedor parece de fiar.",
+  "would_change_my_mind": "Que en la ficha de la carrera me digan claramente si la organización permite el cambio y hasta qué fecha; si no lo sé seguro, no pago.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P055",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "trust",
+  "reason": "Si quiero una carrera agotada y el dorsal es de un desconocido, 0,50 € por no jugármela con un Bizum a alguien del foro me parece una tontería de precio. Pero solo lo uso si encuentro mi carrera ahí; si no, me voy al foro como siempre.",
+  "objection": "Que no haya dorsales de las carreras que me interesan, o que sean más caros que en el foro. Y lo de esperar a última hora para que bajen el precio no me encaja con reservar 30 minutos y un plazo de 7 días para el cambio.",
+  "would_change_my_mind": "Ver dorsales reales de mi carrera a un precio igual o menor que en el foro y que la organización confirme que permite el cambio de titular.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.3,
+  "price_expensive": 1.5,
+  "price_too_expensive": 3
+}

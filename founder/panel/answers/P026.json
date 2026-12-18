@@ -1,0 +1,13 @@
+{
+  "id": "P026",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Yo me apunto con meses de antelación por la vía oficial, así que casi nunca me quedo fuera de una carrera. Además no me hace gracia que un desconocido tenga mi DNI y mis datos para hacer el cambio.",
+  "objection": "Tener que dar mi DNI y mis datos personales a alguien que no conozco, y que la carrera al final no permita el cambio de titular.",
+  "would_change_my_mind": "Quedarme fuera de una carrera que me importa de verdad y que el cambio de titular lo gestione directamente la organización sin que el vendedor vea mis datos.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 2,
+  "price_too_expensive": 4
+}

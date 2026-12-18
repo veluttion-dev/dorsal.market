@@ -1,0 +1,13 @@
+{
+  "id": "P014",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "No conozco KMBIO y para cobrar me piden verificar mi identidad y dar mi cuenta bancaria, y yo eso no se lo doy a una web que no conozco. Además me da reparo recibir los datos personales de un desconocido, y la vez que cedí un dorsal el cambio de titular ya fue un lío.",
+  "objection": "Tener que dar mi DNI y mi IBAN a una web desconocida, y encima encargarme yo del cambio de titular con la organización con los datos de un extraño.",
+  "would_change_my_mind": "Que fuera una plataforma que ya conozca o que me recomiende alguien de confianza, y que ellos gestionaran el cambio de titular con la organización sin que yo tuviera que manejar los datos del comprador.",
+  "price_too_cheap": 0.2,
+  "price_cheap": 1,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

@@ -1,0 +1,102 @@
+{
+ "n": 100,
+ "seed": 718566,
+ "customer": {
+  "business": "KMBIO, marketplace de dorsales de carrera entre corredores con el pago retenido hasta el cambio de titular",
+  "target": "Corredores populares en España, de 22 a 55 años, que quieren correr una carrera agotada o con inscripción cerrada y buscan comprar el dorsal de otro corredor (ingresos en euros/año)",
+  "where": "Toda España, online",
+  "age": [
+   22,
+   55
+  ],
+  "segments": [
+   {
+    "name": "Corredor popular de asfalto (10K a media maratón)",
+    "share": 0.45,
+    "income": [
+     16000,
+     40000
+    ]
+   },
+   {
+    "name": "Maratoniano con objetivo de marca",
+    "share": 0.3,
+    "income": [
+     24000,
+     60000
+    ]
+   },
+   {
+    "name": "Trail o triatlón",
+    "share": 0.15,
+    "income": [
+     24000,
+     70000
+    ]
+   },
+   {
+    "name": "Viaja a las carreras grandes (Valencia, Behobia, Sevilla)",
+    "share": 0.1,
+    "income": [
+     35000,
+     90000
+    ]
+   }
+  ],
+  "behaviours": [
+   {
+    "name": "Se queda fuera de las agotadas",
+    "share": 0.2,
+    "how": "Llega tarde a las inscripciones de las carreras que se agotan y busca dorsal en foros y grupos."
+   },
+   {
+    "name": "Compra por el grupo del club",
+    "share": 0.2,
+    "how": "Si necesita un dorsal pregunta en el WhatsApp de su club y paga por Bizum a alguien conocido."
+   },
+   {
+    "name": "Cazador de gangas",
+    "share": 0.15,
+    "how": "Busca el dorsal más barato y espera a última hora, cuando los vendedores bajan el precio."
+   },
+   {
+    "name": "Planificador",
+    "share": 0.15,
+    "how": "Se inscribe con meses de antelación por la vía oficial; solo compraría un dorsal si no queda otra."
+   },
+   {
+    "name": "Desconfiado tras una estafa",
+    "share": 0.1,
+    "how": "Le timaron, o vio timar a alguien, comprando de segunda mano; ahora solo paga con garantías."
+   },
+   {
+    "name": "Lee las opiniones",
+    "share": 0.1,
+    "how": "No usa una web nueva sin ver valoraciones u opiniones de otros corredores."
+   },
+   {
+    "name": "Todo desde el móvil",
+    "share": 0.1,
+    "how": "Lo hace todo desde el móvil y abandona si un formulario pide demasiados datos."
+   }
+  ],
+  "objections": [
+   "¿Por qué pagar nada si en el foro o en Dorsal Pro es gratis?",
+   "¿Y si la carrera no permite el cambio de titular?",
+   "No quiero dar mi DNI y mis datos a un desconocido",
+   "Hasta 12 días para tener el dorsal a mi nombre es mucho si la carrera está cerca",
+   "No conozco KMBIO: ¿es de fiar?",
+   "La carrera ya tiene su propio cambio de titular oficial",
+   "El vendedor puede pedir más que el precio oficial"
+  ],
+  "habits": [
+   "entrenas con un club dos tardes por semana",
+   "sigues a varias carreras en Instagram y te enteras de todo por stories",
+   "estás en el foro de atletismo y en un par de grupos de Telegram de dorsales",
+   "corres solo, con una app de entrenamiento, y te apuntas a 4 o 5 carreras al año",
+   "esta temporada te has quedado sin dorsal en una carrera que se agotó en horas",
+   "ya cediste un dorsal una vez y el cambio de titular te pareció un lío"
+  ]
+ },
+ "pitch": "KMBIO: compra el dorsal de otro corredor para una carrera agotada en España, con tu dinero protegido.\nBuscas tu carrera, reservas el dorsal 30 minutos y pagas con tarjeta: el precio que pone el vendedor más 0,50 € de gestión de KMBIO por compra.\nEl dinero queda retenido: el vendedor no cobra hasta que el dorsal está a tu nombre con la organización. Tiene 7 días para hacer el cambio y subir la prueba; si no lo hace, te devolvemos el dinero.\nCompruebas con la carrera que el dorsal es tuyo y confirmas. Si algo falla, abres una disputa y el equipo de KMBIO lo resuelve.\nNecesitas un perfil con los datos que pide la organización para el cambio de titular. Antes de pagar, comprueba que la carrera permite ceder el dorsal.\n(Las preguntas de precio se refieren a la tarifa de gestión de KMBIO por compra, no al precio del dorsal.)"
+}

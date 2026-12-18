@@ -1,0 +1,13 @@
+{
+  "id": "P037",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Me inscribo con meses de antelación por la vía oficial en mis 4 o 5 carreras del año, así que en una semana normal no necesito comprarle el dorsal a nadie. Y aunque algún día me quedara fuera, no conozco KMBIO y no me fiaría a la primera.",
+  "objection": "No conozco KMBIO: ¿quién está detrás y quién decide de verdad en una disputa? Si la carrera de mi objetivo de marca no me reconoce el cambio, me quedo sin carrera y sin meses de preparación, aunque me devuelvan el dinero.",
+  "would_change_my_mind": "Que me quede fuera de un maratón clave para mi marca y que la propia organización de la carrera tenga a KMBIO como vía reconocida para el cambio de titular.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 2.5,
+  "price_too_expensive": 6
+}

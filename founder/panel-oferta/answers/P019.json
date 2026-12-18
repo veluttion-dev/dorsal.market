@@ -1,0 +1,13 @@
+{
+  "id": "P019",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Si necesito un dorsal pregunto en el WhatsApp del club y pago por Bizum a alguien que conozco, y eso me funciona. No voy a cambiarlo por una web nueva sin valoraciones, aunque lo del pago retenido está bien pensado.",
+  "objection": "El cambio de titular ya me pareció un lío la vez que cedí un dorsal. Que el anuncio diga si la organización lo permite ayuda, pero KMBIO es nueva y no tiene opiniones de nadie, y si algo sale mal dependo de que una persona del equipo lo resuelva.",
+  "would_change_my_mind": "Que una carrera que quiero correr esté agotada, que nadie del club tenga dorsal, y que vea compras ya cerradas con éxito o a alguien del club que lo haya usado.",
+  "price_too_cheap": 0.3,
+  "price_cheap": 1,
+  "price_expensive": 3,
+  "price_too_expensive": 5
+}

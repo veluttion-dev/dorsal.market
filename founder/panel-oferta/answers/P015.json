@@ -1,0 +1,13 @@
+{
+  "id": "P015",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "trust",
+  "reason": "En los foros y en Telegram siempre me da miedo que me timen, así que que el vendedor no cobre hasta que el dorsal esté a mi nombre y me devuelvan todo si falla me parece bien por 1,50 €. Lo probaría con una carrera agotada que me interese, una vez y sin hacerme ilusiones.",
+  "objection": "No conozco KMBIO, es nueva y no tiene ninguna valoración. Si algo sale mal no sé si de verdad responden, y tampoco sé si habrá dorsales de las carreras que yo busco.",
+  "would_change_my_mind": "Ver anuncios reales de carreras que me interesen, con el precio oficial y la fecha límite de cambio de titular, y alguna opinión de un comprador de verdad.",
+  "price_too_cheap": 0.3,
+  "price_cheap": 1,
+  "price_expensive": 3,
+  "price_too_expensive": 5
+}

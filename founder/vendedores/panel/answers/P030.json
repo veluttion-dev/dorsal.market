@@ -1,0 +1,13 @@
+{
+  "id": "P030",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Yo ya vendo el dorsal en el grupo del club y me lo pagan por Bizum sin comisión ni líos. Para sacar 30 euros no me voy a poner a verificar mi identidad con Stripe y dar mi cuenta del banco.",
+  "objection": "Me da reparo recibir los datos personales de un desconocido, y encima tener que dar yo los míos a Stripe para cobrar. Con alguien del club me fío y listo.",
+  "would_change_my_mind": "Que no tuviera que hacer la verificación de identidad para cobrar y que me llegaran buenos compradores cuando en el club nadie quiere el dorsal.",
+  "price_too_cheap": 0.2,
+  "price_cheap": 0.5,
+  "price_expensive": 2,
+  "price_too_expensive": 4
+}

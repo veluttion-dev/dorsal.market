@@ -1,0 +1,13 @@
+{
+  "id": "P012",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Si la carrera tiene cesión oficial uso esa y punto; si no, lo vendo en el club o en el foro en un día y cobro al momento. Montar una cuenta con Stripe y esperar días para cobrar es más lío que lo que ya hago.",
+  "objection": "Ya cedí un dorsal una vez y el cambio de titular fue un lío; aquí encima me toca hacerlo yo, subir la prueba y esperar hasta 5 días tras subirla para cobrar, sin saber qué decide el equipo si el comprador protesta.",
+  "would_change_my_mind": "Que fuera la propia organización de la carrera quien tuviera esto integrado como su cesión oficial, y que cobrara al instante sin tener que hacer yo el cambio de titular.",
+  "price_too_cheap": 0.3,
+  "price_cheap": 1,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P067",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Me he quedado sin dorsal en una carrera que se agotó en horas y primero preguntaría en el WhatsApp del club. Si ahí no aparece, con desconocidos me fío más de que el dinero quede retenido y me lo devuelvan si el cambio no sale que de pagar por Bizum a ciegas.",
+  "objection": "Que el vendedor pida bastante más que el precio oficial, y que la organización no deje ceder el dorsal y me quede con el cambio de titular a medias cerca de la fecha.",
+  "would_change_my_mind": "Ver mi carrera concreta con dorsales a precio razonable y que se indique claramente si permite el cambio de titular.",
+  "price_too_cheap": 0.2,
+  "price_cheap": 0.5,
+  "price_expensive": 3,
+  "price_too_expensive": 8
+}

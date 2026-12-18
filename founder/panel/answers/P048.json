@@ -1,0 +1,13 @@
+{
+  "id": "P048",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "trust",
+  "reason": "Después de lo que vi en los grupos de Telegram, solo pago un dorsal si el dinero queda retenido hasta que esté a mi nombre, y 0,50 € por eso no es nada. Si encuentro el dorsal del maratón que tengo marcado, lo pruebo, pero solo una vez y mirando todo con lupa.",
+  "objection": "Que la carrera no permita el cambio de titular o lo haga tarde, y yo me quede con el dinero bloqueado o corriendo con el nombre de otro. Además no conozco KMBIO: ¿quién está detrás y quién decide de verdad la disputa?",
+  "would_change_my_mind": "Que me pidan subir una foto del DNI o datos sensibles sin explicar quién los ve, o no encontrar opiniones de otros corredores que hayan pasado una disputa y recuperado su dinero.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

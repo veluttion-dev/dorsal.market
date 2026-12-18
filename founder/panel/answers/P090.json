@@ -1,0 +1,13 @@
+{
+  "id": "P090",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Las carreras que se agotan ya tienen su cambio de titular oficial y yo sigo buscando en el foro y en Telegram, donde ya sé cómo moverme. Una plataforma nueva no me sirve de nada si no veo el dorsal que me interesa publicado.",
+  "objection": "No sé si va a haber dorsales de las carreras que yo quiero, y muchas organizaciones ya gestionan el cambio ellas mismas. Para qué voy a meterme en otra web si el dorsal no está.",
+  "would_change_my_mind": "Entrar y ver publicados dorsales reales de una carrera agotada que me interese, a precio de inscripción, y que la propia organización acepte el cambio de titular.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 2,
+  "price_too_expensive": 4
+}

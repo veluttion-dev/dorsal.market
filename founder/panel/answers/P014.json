@@ -1,0 +1,13 @@
+{
+  "id": "P014",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Cuando necesito un dorsal de trail o de triatlón lo pido en el WhatsApp del club y en un par de días lo tengo, pagado por Bizum a alguien que conozco. No veo por qué meter una app y un desconocido en medio si mi grupo ya me lo resuelve.",
+  "objection": "Que el vendedor tenga hasta 7 días para hacer el cambio, más lo que tarde yo en comprobarlo: si la carrera es en dos semanas y la organización cierra los cambios de titular antes, me quedo sin dorsal y con el dinero retenido. Y en trail muchas carreras no dejan ceder el dorsal o piden certificado y licencia.",
+  "would_change_my_mind": "Que en mi club no saliera nadie con dorsal para una carrera que de verdad quiero hacer, y que KMBIO me garantizara el cambio de titular en 48 horas o me devolviera el dinero al momento.",
+  "price_too_cheap": 0.2,
+  "price_cheap": 0.5,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

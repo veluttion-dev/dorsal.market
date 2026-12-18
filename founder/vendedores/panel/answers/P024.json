@@ -1,0 +1,13 @@
+{
+  "id": "P024",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Ya vendo los dorsales que me sobran en el grupo del club y me pagan por Bizum al momento, sin pasar por nadie. Para mi caso no me hace falta una plataforma que me pida verificar identidad con Stripe y esperar a cobrar.",
+  "objection": "Me suena a más curro: abrir cuenta de cobro, hacer yo el cambio con la organización, subir pruebas y encima cobrar días después, cuando por Bizum me llega ya.",
+  "would_change_my_mind": "Que me trajera compradores que no consigo en mi club (por ejemplo, una carrera grande y agotada) y que el cobro fuera casi inmediato y sin tanto papeleo.",
+  "price_too_cheap": 0.5,
+  "price_cheap": 1,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

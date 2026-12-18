@@ -1,0 +1,13 @@
+{
+  "id": "P011",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Estoy lesionado, la carrera es en pocas semanas y el dorsal ya está pagado, así que prefiero intentar recuperar el dinero a perderlo. Publicar es gratis y pongo yo el precio, no pierdo nada por probar.",
+  "objection": "Me da reparo recibir los datos personales de un desconocido, y encima tener que liquidar el cambio de titular con la organización en 7 días y pasar la verificación de Stripe con mi identidad y mi cuenta.",
+  "would_change_my_mind": "Que me explicaran claramente qué datos del comprador recibo y cómo se protegen, y que el cambio de titular fuera algo sencillo de hacer.",
+  "price_too_cheap": 0.5,
+  "price_cheap": 1.5,
+  "price_expensive": 4,
+  "price_too_expensive": 8
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P001",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Me quedo fuera de las agotadas casi siempre y ya ando buscando dorsal en foros y grupos, donde me la juego a que me timen; 0,50 € para que el dinero quede retenido hasta que el dorsal esté a mi nombre me compensa, si encuentro ahí la carrera que quiero.",
+  "objection": "Que me toque a mí averiguar si la carrera permite el cambio de titular: si no lo permite o la organización tarda, no sé si me quedo sin correr aunque me devuelvan el dinero, y encima no conozco KMBIO de nada.",
+  "would_change_my_mind": "Que la ficha de cada carrera diga ya si permite el cambio de titular y cómo se hace; si no, y la primera vez sale mal, no vuelvo.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

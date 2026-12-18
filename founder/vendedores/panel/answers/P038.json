@@ -1,0 +1,13 @@
+{
+  "id": "P038",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "convenience",
+  "reason": "Para recuperar 30 o 40 euros no me voy a poner a verificar identidad y banco en Stripe, y luego hacer el cambio de titular con la organización en 7 días. Si me da pereza, lo doy por perdido y ya está.",
+  "objection": "Demasiado lío (Stripe, identidad, IBAN, cambio de titular y subir prueba) para tan poco dinero.",
+  "would_change_my_mind": "Que cobrar no pidiera verificar identidad ni IBAN, o que fuera algo de un par de clics desde el móvil, sin papeleo.",
+  "price_too_cheap": 0.3,
+  "price_cheap": 1,
+  "price_expensive": 3,
+  "price_too_expensive": 5
+}

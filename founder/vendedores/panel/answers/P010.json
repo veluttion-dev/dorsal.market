@@ -1,0 +1,13 @@
+{
+  "id": "P010",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Tengo un dorsal pagado que no voy a poder usar y la organización no devuelve nada, así que si publicar es gratis y no pago comisión, lo pruebo antes que perder todo el dinero. Y si hay demanda, intento subirlo un poco.",
+  "objection": "Verificar identidad y poner el IBAN en Stripe es mucho lío para 30 o 40 euros, y encima no sé si alguien me lo va a comprar a tiempo con la carrera a pocas semanas y 7 días para el cambio de titular.",
+  "would_change_my_mind": "Ver que ya hay compradores reales para mi carrera, y que la verificación de Stripe se hace en cinco minutos sin pedirme cosas raras.",
+  "price_too_cheap": 0.5,
+  "price_cheap": 1.5,
+  "price_expensive": 4,
+  "price_too_expensive": 7
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P008",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "No conozco KMBIO y no veo ninguna opinión de otros corredores; no meto la tarjeta en una web nueva sin eso. Además ya sé lo lío que es el cambio de titular, y 7 días más la comprobación con la carrera es mucho si la prueba está cerca.",
+  "objection": "Que el cambio no llegue a tiempo antes de la carrera o que la organización ponga pegas, y quedarme sin correr esperando a que me devuelvan el dinero con una disputa de por medio.",
+  "would_change_my_mind": "Ver valoraciones reales de corredores de trail que hayan comprado con KMBIO y que el cambio se hiciera en uno o dos días.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

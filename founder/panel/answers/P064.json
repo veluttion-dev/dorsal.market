@@ -1,0 +1,13 @@
+{
+  "id": "P064",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "trust",
+  "reason": "Me quedo fuera de las agotadas todo el tiempo y que el dinero quede retenido hasta que el dorsal esté a mi nombre me quita el miedo a que me timen en un grupo. Por 0,50 € de gestión lo probaría para una carrera que de verdad quiera correr.",
+  "objection": "No quiero dar mi DNI y mis datos a un desconocido, y la última vez que cedí un dorsal el cambio de titular fue un lío. No sé cuánto curro me va a tocar a mí ni qué pasa si la organización no acepta el cambio.",
+  "would_change_my_mind": "Que me dijeran claramente qué datos ve el vendedor y cuáles solo la organización, y que la web me avisara antes de pagar de si esa carrera permite el cambio de titular.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P015",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Siempre llego tarde a Valencia o a la Behobia y acabo mendigando dorsal en grupos de Telegram, donde no tengo ninguna garantía. Si el dinero queda retenido hasta que el dorsal está a mi nombre, 0,50 € me parece nada; lo probaría con la próxima carrera que se me escape.",
+  "objection": "¿Y si la carrera no permite el cambio de titular o el plazo de cambio ya cerró? Pagar, esperar hasta 7 días con el dinero bloqueado y que al final no se pueda hacer, con el viaje y el hotel ya reservados, me da miedo.",
+  "would_change_my_mind": "Que la ficha de cada carrera me dijera claramente si permite el cambio de titular y hasta qué fecha, antes de pagar; si tengo que comprobarlo yo sola, me lo pienso dos veces.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 3,
+  "price_too_expensive": 8
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P077",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "trust",
+  "reason": "Me timaron una vez comprando de segunda mano, y que el dinero quede retenido hasta que el dorsal esté a mi nombre con la organización es justo lo que me haría falta. Solo lo usaría si hay una carrera agotada que de verdad quiero correr.",
+  "objection": "¿Y si la carrera no permite el cambio de titular? Que me avisen de comprobarlo yo antes de pagar me da poca tranquilidad, porque no conozco KMBIO y no sé si de verdad devuelven el dinero.",
+  "would_change_my_mind": "Ver en la ficha de cada carrera si permite el cambio de titular, confirmado por la organización, y opiniones de compradores reales que ya hayan recibido su dorsal o su reembolso.",
+  "price_too_cheap": 0.2,
+  "price_cheap": 0.5,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P052",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Los 0,50 € de gestión no me asustan, pero yo busco el dorsal más barato y espero a última hora, y aquí el vendedor pone el precio y puede pedir más que el oficial. En el foro y en Telegram ya me muevo sin pagar comisión, así que no tengo un motivo claro para cambiar.",
+  "objection": "Que el vendedor pida más que el precio oficial y que aquí no baje a última hora como en los grupos; además tengo que comprobar yo antes si la carrera deja ceder el dorsal, y si no lo deja pierdo el tiempo.",
+  "would_change_my_mind": "Ver dorsales de mi carrera a precio igual o por debajo del oficial y que el precio baje cerca de la fecha, o una carrera que ya sé que permite el cambio de titular y está agotada en la web oficial.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 1.5,
+  "price_too_expensive": 3
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P087",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Yo me inscribo con meses de antelación por la web oficial y, si algo se me escapa, la propia carrera ya tiene su cambio de titular. Solo miraría esto si no hubiera otra vía, y eso me pasa casi nunca.",
+  "objection": "Si la carrera ya ofrece su cambio de titular oficial, no necesito a un intermediario. Y comprar el dorsal de un desconocido, aunque el dinero quede retenido, me da más trabajo y más riesgo que apuntarme yo directamente.",
+  "would_change_my_mind": "Que fuese una carrera que quiero de verdad, estuviera agotada y no tuviera ningún cambio de titular oficial, y que aquí pudiera ver que la organización permite la cesión antes de pagar.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 2.5,
+  "price_too_expensive": 6
+}

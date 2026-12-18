@@ -1,0 +1,13 @@
+{
+  "id": "P006",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "convenience",
+  "reason": "Entre verificar mi identidad en Stripe, hacer el cambio de titular con la organización y subir pruebas en 7 días, me da pereza. Con lo lesionada que estoy, prefiero dar el dorsal por perdido y olvidarme.",
+  "objection": "Me da reparo recibir los datos personales de un desconocido y encima tener que hacer yo el papeleo del cambio de titular. Para recuperar unos euros no me compensa.",
+  "would_change_my_mind": "Que el cambio de titular lo hicieran ellos o fuera de un clic, sin que yo viera datos del comprador ni subiera pruebas, y sin pedirme verificación de identidad.",
+  "price_too_cheap": 0.5,
+  "price_cheap": 1,
+  "price_expensive": 3,
+  "price_too_expensive": 5
+}

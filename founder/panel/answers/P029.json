@@ -1,0 +1,13 @@
+{
+  "id": "P029",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "timing",
+  "reason": "Yo compro a última hora, cuando los vendedores bajan el precio, y si el vendedor tiene hasta 7 días para hacer el cambio me puedo quedar sin dorsal a mi nombre a pocos días de la carrera, con el hotel y el viaje ya pagados. Los 0,50 € me dan igual; lo que no me cuadra es el plazo.",
+  "objection": "Si compro la semana de la carrera y el vendedor apura los 7 días, o la organización ya cerró los cambios, me devolvéis el dinero pero me quedo sin correr Valencia o Behobia después de haber reservado el viaje.",
+  "would_change_my_mind": "Que el cambio de titular tuviera que hacerse en 24-48 horas, o que la ficha del dorsal me dijera claramente la fecha límite de cambio de la organización antes de pagar.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 2,
+  "price_too_expensive": 4
+}

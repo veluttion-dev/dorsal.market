@@ -1,0 +1,13 @@
+{
+  "id": "P019",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Las carreras de trail que me interesan ya tienen lista de espera o cambio de titular oficial, y el dorsal lo acabo pillando por el grupo del club o el foro. No veo por qué meter a un intermediario que no conozco, y encima esperar días a que el vendedor haga el cambio.",
+  "objection": "Si la propia organización ya gestiona el cambio de titular, KMBIO solo me aporta encontrar vendedor, y eso ya lo hago en los grupos. Y muchas de trail directamente no permiten ceder el dorsal, así que ni me sirve.",
+  "would_change_my_mind": "Que una carrera agotada que quiero de verdad no tenga dorsales en mis grupos ni lista de espera y en KMBIO sí haya uno publicado; ahí 0,50 € por tener el dinero protegido me daría igual.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 2,
+  "price_too_expensive": 4
+}

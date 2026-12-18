@@ -1,0 +1,13 @@
+{
+  "id": "P001",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "convenience",
+  "reason": "Yo ya lo vendo en el grupo del club: aviso en el WhatsApp, se lo paso a un conocido y me paga por Bizum, sin comisiones ni papeles. Montar una cuenta de Stripe con identidad e IBAN me parece mucho lío para recuperar 30 o 40 euros.",
+  "objection": "Verificar identidad y cuenta bancaria en Stripe y encima esperar a que el comprador confirme o pasen 5 días, cuando con Bizum cobro al momento de alguien que conozco.",
+  "would_change_my_mind": "Que el cobro fuera sin verificación pesada (o que ya la tuviera hecha) y que me trajera compradores que no encuentro en el club, para un dorsal que no consigo colocar entre conocidos.",
+  "price_too_cheap": 0.5,
+  "price_cheap": 1,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

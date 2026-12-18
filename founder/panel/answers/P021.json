@@ -1,0 +1,13 @@
+{
+  "id": "P021",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Me he quedado fuera de una carrera que se agotó en horas y en los foros siempre me da miedo pagar por Bizum a alguien que no conozco; por 0,50 € con el dinero retenido hasta que el dorsal esté a mi nombre, lo probaría una vez, pero solo si la carrera permite el cambio.",
+  "objection": "Tener que subir mi DNI y mis datos a una web que no conozco de nada, y que en trail muchas organizaciones no dejan ceder el dorsal y acabe esperando días para nada.",
+  "would_change_my_mind": "Que KMBIO me dijera claramente qué datos ve el vendedor (ninguno de mi DNI) y que me confirmara antes de pagar que esa carrera concreta admite cambio de titular.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 2,
+  "price_too_expensive": 5
+}

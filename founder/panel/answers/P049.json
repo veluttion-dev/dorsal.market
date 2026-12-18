@@ -1,0 +1,13 @@
+{
+  "id": "P049",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Este año me he quedado fuera de un maratón que se agotó en horas y tengo la temporada planificada para hacer marca ahí; si encuentro el dorsal con el dinero retenido hasta que esté a mi nombre, 0,50 € no es lo que me frena. Pero solo lo haría para esa carrera concreta, porque normalmente me inscribo por la vía oficial.",
+  "objection": "Que el vendedor tarde los 7 días en hacer el cambio y luego yo tenga que comprobar y confirmar: si la carrera está a dos o tres semanas, me paso la recta final del plan sin saber si corro, y que me devuelvan el dinero no me arregla la temporada.",
+  "would_change_my_mind": "Ver antes de pagar la fecha límite de cambio de titular de la carrera y un plazo más corto para el vendedor cuando la carrera está cerca; si no, compro solo con mucha antelación o no compro.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

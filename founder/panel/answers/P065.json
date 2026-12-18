@@ -1,0 +1,13 @@
+{
+  "id": "P065",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Me he quedado sin dorsal y la idea del dinero retenido me gusta, pero es una web que no conozco y no veo opiniones de otros corredores. Yo no pago en una web nueva sin ver valoraciones de gente que ya la ha usado.",
+  "objection": "Que no veo ninguna opinión de corredores que hayan comprado aquí. Y encima el vendedor tiene hasta 7 días para el cambio, que es mucho si la carrera está cerca; me quedaría con el dinero bloqueado y sin dorsal.",
+  "would_change_my_mind": "Ver valoraciones reales de otros corredores que hayan comprado un dorsal aquí y lo hayan recibido a tiempo, y que me dijeran cuánto tarda de verdad el cambio de titular.",
+  "price_too_cheap": 0.2,
+  "price_cheap": 0.5,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

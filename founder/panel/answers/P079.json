@@ -1,0 +1,13 @@
+{
+  "id": "P079",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "No conozco KMBIO y yo esto lo resuelvo preguntando en el WhatsApp del club y pagando por Bizum a alguien que conozco. Aunque lo del dinero retenido suena bien, no voy a meter la tarjeta en una web que no me suena por un dorsal.",
+  "objection": "No conozco KMBIO: ¿es de fiar? Y aunque lo fuera, no sé si la organización me va a aceptar el cambio de titular; si no me lo aceptan me quedo sin dorsal y con el lío de reclamar.",
+  "would_change_my_mind": "Que alguien de mi club me dijera que ya lo ha usado y le ha ido bien, o ver una carrera concreta que yo quiero con dorsales disponibles y la confirmación de que esa organización permite el cambio.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 3,
+  "price_too_expensive": 7
+}

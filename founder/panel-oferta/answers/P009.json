@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Ya consigo dorsales en el foro y en Telegram al precio oficial y sin pagar comisión, y espero a última hora para que bajen. Que el vendedor no pueda pedir más que el oficial está bien, pero no me cambia lo que hago hoy.",
+  "objection": "Es nueva y no tiene ni una valoración. No sé si habrá dorsales publicados de la carrera que yo quiero, y con plazo de 7 días no me sirve para esperar a que bajen el precio a última hora.",
+  "would_change_my_mind": "Ver anuncios reales de una carrera que me interese a precio oficial o menos, y algún comprador que ya haya recibido su dorsal.",
+  "price_too_cheap": 0.3,
+  "price_cheap": 1,
+  "price_expensive": 2.5,
+  "price_too_expensive": 4
+}

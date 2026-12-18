@@ -1,0 +1,13 @@
+{
+  "id": "P007",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Cuando necesito un dorsal lo pido en el WhatsApp del club y pago por Bizum a alguien que conozco, al precio oficial y sin líos. Este mes no tengo ninguna carrera agotada sin cubrir, así que no tengo motivo para meterme en una web que no conozco.",
+  "objection": "Nada de lo que leo dice que el vendedor no pueda pedir más que el precio oficial. Si un desconocido me pide 80 € por un dorsal de 45 €, me da igual que el dinero esté protegido: me están revendiendo.",
+  "would_change_my_mind": "Que el precio quede limitado al de la inscripción oficial y que se vea claramente en el anuncio, y que me pase lo de quedarme sin dorsal para un maratón objetivo y nadie del club lo tenga.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 2,
+  "price_too_expensive": 4
+}

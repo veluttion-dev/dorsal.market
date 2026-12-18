@@ -1,0 +1,13 @@
+{
+  "id": "P012",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Yo los dorsales los pillo a última hora en los grupos de Telegram o en el foro, cuando la gente ya malvende porque no puede correr; ahí no pago gestión y encima me lo dejan por debajo del oficial. Los 0,50 € me dan igual, pero no veo por qué pasarme a una web nueva si lo de siempre me sale más barato.",
+  "objection": "Que en una web así el vendedor ponga el dorsal por encima del precio oficial y yo acabe pagando más que inscribiéndome; además, si espero a la última semana, no sé si da tiempo a hacer el cambio de titular con la organización.",
+  "would_change_my_mind": "Que KMBIO no deje vender por encima del precio oficial y que se vea claro que funciona con compras de última hora, a pocos días de la carrera.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.3,
+  "price_expensive": 1.5,
+  "price_too_expensive": 3
+}

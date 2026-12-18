@@ -1,0 +1,13 @@
+{
+  "id": "P043",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Mi maratón objetivo la planifico con meses y me inscribo en cuanto abren, así que no suelo necesitar un dorsal ajeno; y si lo necesitara, no me fío de meter la tarjeta en una web que no conozco de nada solo porque diga que retiene el dinero. Los 0,50 € me dan igual, lo que me frena es no saber quién está detrás.",
+  "objection": "No conozco KMBIO: ¿quién me garantiza que si hay disputa me devuelven el dinero de verdad y no me tiran 12 días esperando para luego quedarme sin dorsal y sin la carrera que llevo meses preparando?",
+  "would_change_my_mind": "Que un compañero de carreras me diga que le ha funcionado, o ver opiniones reales y que la propia organización de la maratón reconozca KMBIO como forma de cambio de titular.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

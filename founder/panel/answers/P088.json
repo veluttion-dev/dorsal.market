@@ -1,0 +1,13 @@
+{
+  "id": "P088",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Si la carrera ya tiene su propio cambio de titular oficial, no necesito a un intermediario. Yo busco el dorsal más barato y esperar a última hora, y aquí tendría que reservar y pagar en 30 minutos, con el precio que pone el vendedor.",
+  "objection": "El cambio de titular ya me pareció un lío la vez que cedí mi dorsal, y aquí sigue habiendo que hacerlo con la organización, con 7 días de plazo y mi dinero retenido hasta entonces. Si la carrera no deja ceder el dorsal, me quedo sin nada.",
+  "would_change_my_mind": "Que se pudiera ver el precio bajar a última hora y que KMBIO se encargara del cambio de titular con la organización, para no tener que liarme yo.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.3,
+  "price_expensive": 1.0,
+  "price_too_expensive": 2.0
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Lo del dinero retenido me gusta, justo es lo que me faltó cuando me timaron, pero KMBIO no me suena de nada y no veo a ninguna carrera que siga en Instagram recomendándolo. Hasta que no vea opiniones de gente real o que una organización lo respalde, prefiero quedarme sin correr antes que volver a arriesgarme.",
+  "objection": "Nada impide que el vendedor me pida 60 € por un dorsal que oficialmente costó 25 €; la garantía protege mi dinero pero no me protege de la reventa, y encima no sé quién decide la disputa ni con qué criterio.",
+  "would_change_my_mind": "Que el precio esté limitado al oficial de la inscripción y que alguna carrera conocida lo anuncie como vía de cambio de dorsal.",
+  "price_too_cheap": 0.2,
+  "price_cheap": 0.5,
+  "price_expensive": 2,
+  "price_too_expensive": 4
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P073",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "No conozco KMBIO y no veo ninguna opinión de otros corredores que lo hayan usado, así que no meto mi dinero en una web nueva a la primera. La idea de retener el pago me gusta, pero me lo tienen que demostrar alguien que ya lo haya probado.",
+  "objection": "No sé si KMBIO es de fiar: no hay valoraciones de corredores reales y me da miedo pagar un dorsal que luego la organización no me deje cambiar a mi nombre.",
+  "would_change_my_mind": "Ver opiniones y valoraciones de otros corredores que hayan comprado con éxito, o que me lo recomiende alguien de mi club.",
+  "price_too_cheap": 0.2,
+  "price_cheap": 0.5,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P011",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Me gusta que el dinero quede retenido y que el anuncio diga antes si la organización deja cambiar el titular, pero es una empresa nueva sin una sola valoración y a mí ya me timaron una vez. No voy a ser la conejilla de indias; en una semana normal no tengo prisa por ningún dorsal.",
+  "objection": "Que sea nueva y no tenga valoraciones. El cambio de titular ya me pareció un lío una vez, y si algo falla me quedo dependiendo de que alguien de su equipo me dé la razón en una disputa.",
+  "would_change_my_mind": "Ver valoraciones de compradores reales que hayan completado el cambio de titular, o una confirmación por escrito de la organización de una carrera concreta que me interese.",
+  "price_too_cheap": 0.5,
+  "price_cheap": 1.5,
+  "price_expensive": 4,
+  "price_too_expensive": 8
+}

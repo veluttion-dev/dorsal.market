@@ -1,0 +1,13 @@
+{
+  "id": "P057",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "trust",
+  "reason": "Me quedé sin dorsal y a mí me timaron comprando de segunda mano, así que que el dinero quede retenido hasta que el dorsal esté a mi nombre es justo lo que pido. Pero solo compraría si compruebo antes que la carrera permite ceder el dorsal, y una sola vez para probar.",
+  "objection": "No conozco KMBIO: ¿es de fiar? Si ellos retienen mi dinero, ¿quién me asegura que no desaparecen con él o que de verdad me lo devuelven a los 7 días?",
+  "would_change_my_mind": "Ver que es una empresa real con nombre y datos, opiniones de corredores que ya hayan comprado, y que la propia carrera confirme que acepta el cambio de titular.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 2.5,
+  "price_too_expensive": 6
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P004",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "trust",
+  "reason": "Me quedo fuera de las carreras agotadas y en los foros siempre me da miedo pagar a un desconocido; que el dinero quede retenido hasta que el dorsal esté a mi nombre y me devuelvan todo si no llega, me lo quita. 1,50 € es poco por esa tranquilidad.",
+  "objection": "No conozco KMBIO y no tiene ni una valoración. Si algo sale mal, ¿de verdad me devuelven el dinero? Y el cambio de titular ya me pareció un lío la otra vez, no sé si aquí es más fácil o solo me lo cuentan mejor.",
+  "would_change_my_mind": "Que no hubiera anuncios de la carrera que quiero, o ver que el cambio de titular me lo tengo que pelear yo con la organización. Y si hubiera alguna reseña o aviso de gente real que ya lo haya usado, me lo creería mucho más.",
+  "price_too_cheap": 0.3,
+  "price_cheap": 1,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

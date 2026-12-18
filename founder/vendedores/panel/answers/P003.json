@@ -1,0 +1,13 @@
+{
+  "id": "P003",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "trust",
+  "reason": "Tengo un dorsal pagado que no voy a usar y publicar no me cuesta nada, así que lo probaría una vez. Que el dinero quede retenido y se cobre solo a los 5 días me da más seguridad que negociar en el foro con un desconocido.",
+  "objection": "¿Y si el comprador no confirma o abre una disputa sin motivo? Aunque haya cobro automático, si hay disputa decide el equipo de KMBIO y no sé con qué criterio, y yo ya habré hecho el cambio de titular. Además me da pereza lo de Stripe con verificación de identidad.",
+  "would_change_my_mind": "Que me explicaran con claridad cómo se resuelve una disputa y que se vea que no me quedo sin dinero ni sin dorsal si el comprador miente. También que el alta en Stripe fuera rápida.",
+  "price_too_cheap": 0.3,
+  "price_cheap": 1,
+  "price_expensive": 4,
+  "price_too_expensive": 8
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P002",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Yo me apunto con meses de antelación por la web oficial y ya está; un dorsal de otro solo lo miraría si no hubiera otra manera. Y que me pidan mis datos y el DNI para pasarlos a un desconocido por una web nueva sin una sola valoración, no me convence.",
+  "objection": "No quiero dar mi DNI y mis datos a un desconocido, y encima en una plataforma nueva que nadie ha probado todavía.",
+  "would_change_my_mind": "Que la organización de la carrera avale o enlace el cambio de titular desde su propia web, y que haya valoraciones reales de otros corredores que hayan completado compras.",
+  "price_too_cheap": 0.3,
+  "price_cheap": 0.8,
+  "price_expensive": 3,
+  "price_too_expensive": 5
+}

@@ -1,0 +1,60 @@
+{
+  "business": "KMBIO escenario B con garantia de devolucion de la tarifa, reembolsos al 15 %",
+  "unit": "compra (una transaccion con dorsal de 45 EUR de media)",
+  "price": 0.5,
+  "variable": [
+    {
+      "label": "Disputas 3 % x 3 EUR de admin (0,09) + reembolsos 15 % x 0,93 EUR de comision Stripe no devuelta (0,14) [estimacion]",
+      "cost": 0.23
+    }
+  ],
+  "fixed_monthly": [
+    {
+      "label": "Infraestructura AWS (base de datos, servidor, S3, Cognito) [estimacion, pendiente de la factura real del equipo]",
+      "cost": 120
+    },
+    {
+      "label": "Dominio, correo transaccional, monitorizacion de errores [estimacion]",
+      "cost": 40
+    },
+    {
+      "label": "Gestoria / asesoria [estimacion]",
+      "cost": 80
+    }
+  ],
+  "startup": [
+    {
+      "label": "Revision legal de terminos, privacidad y escrow [estimacion]",
+      "cost": 600
+    },
+    {
+      "label": "Marca KMBIO (OEPM, una clase) y comprobaciones previas [estimacion]",
+      "cost": 250
+    },
+    {
+      "label": "Alta de actividad / sociedad [estimacion]",
+      "cost": 400
+    },
+    {
+      "label": "Lanzamiento: contenido, carteles en carreras, anuncios locales [estimacion]",
+      "cost": 1500
+    }
+  ],
+  "days_per_month": 30,
+  "capacity_per_day": 200,
+  "plan_per_day": 5,
+  "ramp_per_day": [
+    0.3,
+    0.5,
+    0.8,
+    1.2,
+    1.6,
+    2.2,
+    3.0,
+    3.5,
+    3.5,
+    4.0,
+    4.5,
+    5.0
+  ]
+}

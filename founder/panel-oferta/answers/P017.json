@@ -1,0 +1,13 @@
+{
+  "id": "P017",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "trust",
+  "reason": "Me timaron una vez comprando de segunda mano y ahora solo pago si hay garantía; que el dinero quede retenido hasta que el dorsal esté a mi nombre y me devuelvan todo si falla es justo lo que me faltaba en el foro. 1,50 € es calderilla por eso, pero solo lo usaría si de verdad me quedo sin dorsal para una carrera que quiero.",
+  "objection": "Son nuevos y no tienen ni una valoración: me estás pidiendo fiarme de una empresa que nadie ha probado, y encima las primeras compras las vigilan a mano. Y en el foro o en Dorsal Pro es gratis.",
+  "would_change_my_mind": "Ver reseñas o casos reales de compradores que recibieron el dorsal, o que me confirmaran por escrito que el dinero no sale de la retención hasta el cambio de titular.",
+  "price_too_cheap": 0.3,
+  "price_cheap": 1,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

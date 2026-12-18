@@ -1,0 +1,13 @@
+{
+  "id": "P074",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Si necesito un dorsal lo pregunto en el WhatsApp del club y pago por Bizum a alguien que conozco, y la carrera ya tiene su cambio de titular oficial. No voy a meter a un desconocido y una plataforma de por medio.",
+  "objection": "El lío del cambio de titular lo tiene la organización, no se arregla con una app. Si el vendedor tiene 7 días para hacerlo y yo tengo la carrera encima, me puedo quedar sin dorsal y con el dinero retenido. Y no me fío de un desconocido con un dorsal de una carrera agotada.",
+  "would_change_my_mind": "Que la plataforma hiciera el cambio de titular con la organización por mí, en pocas horas, y que hubiera dorsales verificados de la carrera que quiero cuando no encuentro a nadie en el club.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 2,
+  "price_too_expensive": 4
+}

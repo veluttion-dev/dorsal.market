@@ -1,0 +1,13 @@
+{
+  "id": "P002",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Mi carrera ya tiene su propio sistema de cesión y, si no, pongo un hilo en el foro o en Telegram y lo arreglo con alguien en un par de días. No voy a abrir una cuenta con Stripe y verificar mi identidad para vender un dorsal una vez.",
+  "objection": "No sé si habrá compradores de mi carrera aquí, y el cambio de titular lo tengo que hacer yo igualmente con la organización. Además cobrar puede tardar hasta 5 días después de subir la prueba y encima tengo que montar la cuenta de cobro.",
+  "would_change_my_mind": "Que la organización de mi carrera lo aceptara como vía oficial de cesión, o que viera ya compradores reales esperando dorsales de mi carrera.",
+  "price_too_cheap": 0.2,
+  "price_cheap": 1,
+  "price_expensive": 4,
+  "price_too_expensive": 7
+}

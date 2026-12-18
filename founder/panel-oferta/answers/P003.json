@@ -1,0 +1,13 @@
+{
+  "id": "P003",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "trust",
+  "reason": "Cuando una carrera se agota acabo en grupos de Facebook y foros pagando por Bizum a un desconocido y rezando. Que el dinero se quede retenido hasta que el dorsal esté a mi nombre me quita ese miedo, y 1,50 € es poco. Si hay un dorsal de una carrera que quiero, pruebo una vez.",
+  "objection": "Son nuevos y no tienen ni una valoración. Y no sé si habrá anuncios de las carreras que me interesan; si no hay dorsales, me da igual lo bien que esté montado.",
+  "would_change_my_mind": "Que no hubiera anuncios de las carreras que sigo, o que la carrera ya tenga su cambio de titular oficial y gratis, entonces iría por ahí y no por KMBIO.",
+  "price_too_cheap": 0.3,
+  "price_cheap": 1,
+  "price_expensive": 3,
+  "price_too_expensive": 6
+}

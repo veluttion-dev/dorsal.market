@@ -1,0 +1,13 @@
+{
+  "id": "P035",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Yo uso el cambio oficial de la carrera, y si la organización tiene su cesión o reventa, uso esa y nada más. Si no, lo coloco en el club o en el foro en un día y cobro al momento, sin abrir cuentas.",
+  "objection": "Tener que hacer verificación de identidad y cuenta con Stripe, y esperar hasta 7 días de plazo más 5 de espera para cobrar, cuando por mi cuenta cobro hoy. Además la organización no me devuelve nada y no sé si esto vale como cambio válido para ellos.",
+  "would_change_my_mind": "Que la propia organización de mi carrera lo aceptara como vía oficial de cambio de titular, o que en una carrera sin cesión oficial no me saliera nadie del club ni del foro.",
+  "price_too_cheap": 0.5,
+  "price_cheap": 1,
+  "price_expensive": 3,
+  "price_too_expensive": 5
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P018",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Los 0,50 € me dan igual, pero yo los dorsales los pillo en el grupo del club o en el foro a última hora, cuando alguien se lesiona y lo suelta barato, y luego hago el cambio oficial de la carrera. No veo para qué meter a un intermediario en eso este mes.",
+  "objection": "La carrera ya tiene su propio cambio de titular oficial, y yo compro a última hora: si el vendedor tiene 7 días para hacer el cambio, el plazo de la organización puede cerrarse antes y me quedo sin dorsal y con el dinero bloqueado.",
+  "would_change_my_mind": "Ver en KMBIO dorsales de la maratón que quiero más baratos que en el grupo del club, con cambio garantizado antes de que cierre el plazo de la organización.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.3,
+  "price_expensive": 1.5,
+  "price_too_expensive": 3
+}

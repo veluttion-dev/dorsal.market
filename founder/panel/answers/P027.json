@@ -1,0 +1,13 @@
+{
+  "id": "P027",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Me quedé sin dorsal y la necesidad la tengo, pero no meto dinero en una web que no conozco sin leer antes opiniones de otros corredores que la hayan usado. Además, para una maratón con objetivo de marca no me puedo permitir que el cambio de titular se alargue días y días con la carrera encima.",
+  "objection": "Nadie que yo conozca ha usado KMBIO y no veo valoraciones; encima el vendedor tiene 7 días para el cambio más lo que tarde yo en confirmar, y si la carrera está cerca me quedo colgado aunque me devuelvan el dinero.",
+  "would_change_my_mind": "Ver opiniones reales de corredores (o que alguien de mi club lo haya usado) y que el cambio de titular sea mucho más rápido cuando la carrera está a pocas semanas.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 3,
+  "price_too_expensive": 7
+}

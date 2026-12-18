@@ -1,0 +1,13 @@
+{
+  "id": "P024",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "trust",
+  "reason": "En los grupos de Telegram ya he visto a gente pagar por Bizum y quedarse sin dorsal; si el dinero queda retenido hasta que el dorsal está a mi nombre, 0,50 € me parece un seguro barato. Solo lo usaría si la carrera que quiero aparece ahí y el perfil no me pide media vida desde el móvil.",
+  "objection": "¿Y si la carrera no permite el cambio de titular? Me dices que lo compruebe yo antes de pagar, así que ese riesgo sigue siendo mío, y en trail y triatlón a veces hay licencia o seguro de por medio que complica el cambio.",
+  "would_change_my_mind": "Que KMBIO me dijera en la propia ficha si esa carrera permite el cambio de titular y cómo, en vez de mandarme a averiguarlo; si encima el formulario me pide demasiados datos, me vuelvo al Telegram.",
+  "price_too_cheap": 0.1,
+  "price_cheap": 0.5,
+  "price_expensive": 2,
+  "price_too_expensive": 4
+}
