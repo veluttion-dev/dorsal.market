@@ -1,6 +1,6 @@
 'use client';
 import { cn } from '@/lib/utils';
-import { Check, Lock, Play, Repeat } from 'lucide-react';
+import { Check, ChevronRight, Lock, Repeat } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 
@@ -154,6 +154,7 @@ export function EscrowGuide() {
               <button
                 type="button"
                 aria-current={index === step ? 'step' : undefined}
+                aria-controls="escrow-detail"
                 onClick={() => goTo(index, true)}
                 className={cn(
                   'group flex h-full min-h-11 w-full cursor-pointer flex-col gap-1 rounded-md text-left transition hover:bg-paper/10 sm:-mx-1.5 sm:w-[calc(100%+0.75rem)] sm:px-1.5 sm:pb-1.5',
@@ -171,23 +172,20 @@ export function EscrowGuide() {
                 </span>
                 <span className="hidden font-bold sm:block">{t(`s${index}_title`)}</span>
                 <span className="hidden text-sm text-paper/75 sm:block">{t(`s${index}_body`)}</span>
-                {/* Sitio reservado siempre: al aparecer no empuja nada. */}
-                <span
-                  className={cn(
-                    'mt-auto hidden items-center gap-1.5 pt-2 text-xs font-bold text-led sm:flex',
-                    !(looping && index === step) &&
-                      'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100',
-                  )}
-                >
+                {/* Siempre a la vista, también en móvil: deja claro que cada parcial se abre. */}
+                <span className="mt-auto flex items-center gap-1 pt-1 text-[10px] font-bold leading-tight text-led underline-offset-2 group-hover:underline sm:pt-2 sm:text-xs">
                   {looping && index === step ? (
                     <>
-                      <Repeat aria-hidden="true" className="size-4 shrink-0" />
+                      <Repeat aria-hidden="true" className="hidden size-4 shrink-0 sm:block" />
                       {t('looping')}
                     </>
                   ) : (
                     <>
-                      <Play aria-hidden="true" className="size-4 shrink-0" />
-                      {t('play_step')}
+                      {t('more_details')}
+                      <ChevronRight
+                        aria-hidden="true"
+                        className="hidden size-4 shrink-0 sm:block"
+                      />
                     </>
                   )}
                 </span>
@@ -197,6 +195,7 @@ export function EscrowGuide() {
         </ol>
         {/* Solo se anuncia cuando la persona ha elegido el paso, no en el pase automático. */}
         <p
+          id="escrow-detail"
           aria-live={looping ? 'polite' : 'off'}
           className="min-h-32 border-t-2 border-dashed border-paper/20 pt-4 sm:min-h-20"
         >

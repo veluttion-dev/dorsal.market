@@ -4,6 +4,7 @@ import { BuyButton } from '@/components/dorsal/buy-button.client';
 import { STATUS_BADGE } from '@/components/dorsal/dorsal-card';
 import { IncludedIcons } from '@/components/dorsal/included-icons';
 import { SellerCardSkeleton, SellerSection } from '@/components/dorsal/seller-section';
+import { ShareDorsal } from '@/components/dorsal/share-dorsal.client';
 import { daysUntilRace } from '@/features/dorsals/lib/days-left';
 import { distanceLabel } from '@/features/dorsals/lib/distances';
 import { getDorsalDetail } from '@/features/dorsals/server/get-detail';
@@ -136,7 +137,15 @@ export default async function DorsalDetailPage({ params }: { params: Promise<Par
                 {t(`status.${d.status}`)}
               </p>
             ) : null}
-            <h1 className="display text-4xl sm:text-5xl">{d.race_name}</h1>
+            <div className="flex items-start justify-between gap-3">
+              <h1 className="display text-4xl sm:text-5xl">{d.race_name}</h1>
+              <ShareDorsal
+                dorsalId={d.id}
+                race={d.race_name}
+                distance={distance}
+                price={formatPrice(d.price_amount)}
+              />
+            </div>
           </div>
           <dl>
             {facts.map(([label, value]) => (

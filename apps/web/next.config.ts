@@ -11,6 +11,8 @@ const config: NextConfig = {
   reactStrictMode: true,
   typedRoutes: true,
   experimental: { viewTransition: true },
+  // La imagen para historias lee la fuente del logo desde disco.
+  outputFileTracingIncludes: { '/dorsales/[id]/historia': ['./assets/fonts/**'] },
   transpilePackages: [
     '@dorsal/ui-tokens',
     '@dorsal/schemas',

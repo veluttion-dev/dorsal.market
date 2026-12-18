@@ -78,7 +78,7 @@ describe('ResendFeedbackSink', () => {
     expect(body).toMatchObject({
       from: 'Dorsal Feedback <feedback@dorsal.market>',
       to: ['feedback@dorsal.market'],
-      subject: '[dorsal.market] Nuevo feedback de usuario',
+      subject: '[KMBIO] Nuevo feedback de usuario',
       reply_to: ['runner@example.com'],
     });
     expect(body.html).toContain('&lt;script&gt;alert(&quot;pago&quot;)&lt;/script&gt;');

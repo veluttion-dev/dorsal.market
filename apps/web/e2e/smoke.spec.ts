@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-test('home renders the dorsal.market wordmark', async ({ page }) => {
+test('home renders the KMBIO wordmark', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByText(/dorsal/i).first()).toBeVisible();
+  await expect(page.getByText('KMBIO').first()).toBeVisible();
 });
 
 test('home does not render script tags from client components', async ({ page }) => {
@@ -18,16 +18,13 @@ test('home does not render script tags from client components', async ({ page })
   expect(scriptTagErrors).toEqual([]);
 });
 
-test('theme toggle switches data-theme attribute', async ({ page }) => {
+test('theme is always light, even when the system asks for dark', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
-  const html = page.locator('html');
-  const before = await html.getAttribute('data-theme');
-  // The toggle's aria-label is theme-agnostic ("Cambiar tema") until mounted,
-  // then becomes "Cambiar a {light|dark}" — match both. The page renders the
-  // toggle in the nav and in the body, so target the first.
-  await page
-    .getByRole('button', { name: /cambiar/i })
-    .first()
-    .click();
-  await expect(html).not.toHaveAttribute('data-theme', before ?? '');
+  await expect(page.getByRole('button', { name: /tema/i })).toHaveCount(0);
+  const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  expect(await background()).toBe('rgb(244, 244, 242)');
+
+  await page.emulateMedia({ colorScheme: 'dark' });
+  expect(await background()).toBe('rgb(244, 244, 242)');
 });

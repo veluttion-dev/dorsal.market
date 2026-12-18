@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button';
 import { type RawSearchParams, toSearchParams } from '@/features/dorsals/lib/search-params';
 import { searchDorsals } from '@/features/dorsals/server/search';
 import { EscrowGuide } from '@/features/home/components/escrow-guide.client';
-import { Intro } from '@/features/home/components/intro.client';
 import { cn } from '@/lib/utils';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
@@ -37,8 +36,6 @@ export default async function Home({
 
   return (
     <main>
-      <Intro />
-
       <header className="container mx-auto grid items-center gap-12 px-4 py-10 sm:py-14 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div className="space-y-6">
           {/* «testimoni» o «testemuña» no caben al cuerpo de «testigo». */}

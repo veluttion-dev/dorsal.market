@@ -78,8 +78,8 @@ Contrato real (ver `postman/transaction_bounded_context.postman_collection.json`
 ### Web app
 - Server Components por defecto; `'use client'` solo para interactividad. SSR/SSG es crítico (SEO de marketplace).
 - Route groups: `(marketing)` público SEO, `(app)` navegable/protegido, `(auth)` login/registro.
-- Estilos: Tailwind + shadcn/ui (`components/ui/`), tokens vía CSS vars, theming con next-themes (`data-theme`).
-- Nav responsive: el cluster de enlaces vive en `components/layout/nav.tsx` (`hidden md:flex`); en móvil (`md:hidden`) hay un menú hamburguesa en `nav-mobile.client.tsx` que abre el `Sheet` (`components/ui/sheet.tsx`, ahora con `SheetTitle`/`SheetDescription` para a11y). `ThemeToggle` queda visible en ambos.
+- Estilos: Tailwind + shadcn/ui (`components/ui/`), tokens vía CSS vars. Marca KMBIO (rojo `#E63B2E`, negro `#111111`, Barlow Condensed ExtraBold en el logo). Solo modo claro, siempre: no hay modo oscuro ni por `prefers-color-scheme` ni por interruptor (`color-scheme: light`, Tailwind `darkMode: 'class'` sin que nada active la clase `dark`).
+- Nav responsive: el cluster de enlaces vive en `components/layout/nav.tsx` (`hidden md:flex`); en móvil (`md:hidden`) hay un menú hamburguesa en `nav-mobile.client.tsx` que abre el `Sheet` (`components/ui/sheet.tsx`, ahora con `SheetTitle`/`SheetDescription` para a11y).
 - Forms: react-hook-form + zodResolver con los schemas de `packages/schemas`.
 - `features/<dominio>/` agrupa hooks/componentes/server-fetchers por slice funcional.
 

@@ -1,18 +1,13 @@
 'use client';
-import { useTheme } from '@/components/layout/theme-provider';
 import { Toaster as Sonner } from 'sonner';
 
 type ToasterProps = React.ComponentProps<typeof Sonner>;
 
 const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme } = useTheme();
-  const resolved = (theme === 'light' || theme === 'dark' ? theme : 'system') as
-    | 'light'
-    | 'dark'
-    | 'system';
+  // Sigue al sistema, igual que el resto de la web.
   return (
     <Sonner
-      theme={resolved}
+      theme="system"
       className="toaster group"
       toastOptions={{
         classNames: {
