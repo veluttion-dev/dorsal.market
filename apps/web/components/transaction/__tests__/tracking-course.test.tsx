@@ -15,10 +15,10 @@ const current = () => document.querySelector('[aria-current="step"]');
 describe('TrackingCourse', () => {
   it.each([
     ['PENDING_PAYMENT', 'SALIDA'],
-    ['PAYMENT_RECEIVED', 'KM 2'],
-    ['TRANSFER_IN_PROGRESS', 'KM 2'],
-    ['TRANSFER_SUBMITTED', 'KM 3'],
-    ['IN_DISPUTE', 'KM 3'],
+    ['PAYMENT_RECEIVED', '10K'],
+    ['TRANSFER_IN_PROGRESS', '10K'],
+    ['TRANSFER_SUBMITTED', '21K'],
+    ['IN_DISPUTE', '21K'],
     ['RELEASED_TO_SELLER', 'META'],
   ] as const)('puts what to do next inside the current split (%s)', (status, km) => {
     show(status);

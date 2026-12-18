@@ -48,7 +48,7 @@ export class ResendFeedbackSink implements FeedbackSink {
         body: JSON.stringify({
           from: config.fromEmail,
           to: [config.toEmail],
-          subject: '[dorsal.market] Nuevo feedback de usuario',
+          subject: '[KMBIO] Nuevo feedback de usuario',
           html: renderFeedbackHtml(payload),
           reply_to: payload.contactEmail ? [payload.contactEmail] : undefined,
           attachments: payload.attachments?.map((a) => ({

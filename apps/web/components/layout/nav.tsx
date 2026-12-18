@@ -5,14 +5,13 @@ import { NotificationBell } from '../notifications/notification-bell.client';
 import { Wordmark } from './brand-mark';
 import { LanguageSelect } from './language-select.client';
 import { NavMobile } from './nav-mobile.client';
-import { ThemeToggle } from './theme-toggle';
 import { type UserAvatarUser, UserMenu } from './user-avatar';
 
 export async function Brand() {
   const t = await getTranslations('nav');
   return (
     <Link href="/" className="inline-flex min-h-11 items-center" aria-label={t('home_label')}>
-      <Wordmark className="text-base" />
+      <Wordmark />
     </Link>
   );
 }
@@ -43,7 +42,6 @@ export async function Nav({
             {t('how_it_works')}
           </Link>
           <LanguageSelect />
-          <ThemeToggle />
           {session?.user ? (
             <div className="flex items-center gap-2">
               <NotificationBell />
@@ -62,7 +60,6 @@ export async function Nav({
         </div>
 
         <div className="flex items-center gap-1 md:hidden">
-          <ThemeToggle />
           <NavMobile session={session} />
         </div>
       </div>

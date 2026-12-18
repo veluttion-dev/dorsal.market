@@ -59,7 +59,7 @@ function Receipt({ tx }: { tx: BuyerTransactionDetail }) {
     >
       <header className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-sm font-medium uppercase text-accent">dorsal.market</p>
+          <p className="text-sm font-medium uppercase text-accent">KMBIO</p>
           <h1 className="display mt-1 text-5xl">{t('title')}</h1>
           <p className="mt-2 text-sm text-text-secondary print:text-gray-600">
             {t('operation', { id: tx.transaction_id })}

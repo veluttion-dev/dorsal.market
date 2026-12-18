@@ -34,21 +34,35 @@ describe('EscrowGuide', () => {
     render(<EscrowGuide />);
     expect(currentStep()).toHaveTextContent('SALIDA');
     wait(2800);
-    expect(currentStep()).toHaveTextContent('KM 1');
+    expect(currentStep()).toHaveTextContent('5K');
     expect(screen.queryByRole('button', { name: 'Reanudar animación' })).not.toBeInTheDocument();
   });
 
   it('stays on the chosen step with its explanation until the animation is resumed', () => {
     render(<EscrowGuide />);
-    fireEvent.click(screen.getByRole('button', { name: /KM 2/ }));
+    fireEvent.click(screen.getByRole('button', { name: /10K/ }));
     wait(12000);
-    expect(currentStep()).toHaveTextContent('KM 2');
+    expect(currentStep()).toHaveTextContent('10K');
     expect(screen.getByText(/sube una prueba/)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Reanudar animación' }));
-    expect(currentStep()).toHaveTextContent('KM 3');
+    expect(currentStep()).toHaveTextContent('21K');
     wait(2800);
     expect(currentStep()).toHaveTextContent('META');
+  });
+
+  it('invites to open every split with a visible «Más detalles» label', () => {
+    render(<EscrowGuide />);
+    const steps = screen.getAllByRole('button', { name: /Más detalles/ });
+    expect(steps).toHaveLength(5);
+    expect(steps.map((step) => step.getAttribute('aria-controls'))).toEqual(
+      Array(5).fill('escrow-detail'),
+    );
+    expect(screen.getByRole('button', { name: /^SALIDA/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^5K/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^10K/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^21K/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^META/ })).toBeInTheDocument();
   });
 
   it('pauses and resumes the chain from the same button', () => {
@@ -59,6 +73,6 @@ describe('EscrowGuide', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Reanudar animación' }));
     wait(2800);
-    expect(currentStep()).toHaveTextContent('KM 1');
+    expect(currentStep()).toHaveTextContent('5K');
   });
 });

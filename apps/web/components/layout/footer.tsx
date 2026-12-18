@@ -42,7 +42,7 @@ export async function Footer() {
     <footer className="mt-16 border-t-2 border-dashed border-border bg-bg-secondary">
       <div className="container mx-auto grid gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_repeat(4,1fr)]">
         <div className="space-y-3">
-          <Wordmark className="text-sm" />
+          <Wordmark className="text-2xl" />
           <p className="max-w-xs text-sm text-text-secondary">{t('tagline')}</p>
         </div>
 

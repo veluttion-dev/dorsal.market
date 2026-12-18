@@ -8,11 +8,11 @@ export const colors = {
   /** Coral legible como texto sobre el fondo de cada tema. */
   accent: 'var(--accent)',
   /** Texto sobre coral: el blanco no llega a 4.5:1. */
-  'on-coral': '#141210',
+  'on-coral': '#111111',
   /** Materiales fijos: el dorsal de papel y el marcador no cambian con el tema. */
-  paper: '#f4f2ec',
-  ink: '#141210',
-  led: { DEFAULT: '#ff7a4d', bg: '#0b0c0d' },
+  paper: '#ffffff',
+  ink: '#111111',
+  led: { DEFAULT: '#ff6b5f', bg: '#0b0c0d' },
   olive: {
     DEFAULT: 'var(--olive)',
     dark: 'var(--olive-dark)',
@@ -46,6 +46,8 @@ export const fonts = {
   sans: 'var(--font-archivo)',
   mono: 'var(--font-space-mono)',
   led: 'var(--font-doto)',
+  /** Logotipo KMBIO: Barlow Condensed ExtraBold. */
+  brand: 'var(--font-barlow-condensed)',
 } as const;
 
 export const shadows = {

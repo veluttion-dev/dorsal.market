@@ -3,7 +3,7 @@ import type { HTMLAttributes, ReactNode } from 'react';
 
 const PINS = ['left-3 top-3', 'right-3 top-3', 'left-3 bottom-3', 'right-3 bottom-3'];
 
-/** El dorsal de papel: banda coral arriba, agujeros en las esquinas. */
+/** El dorsal de papel: banda roja arriba y contorno negro, como el logo, agujeros en las esquinas. */
 export function Bib({
   band,
   children,
@@ -13,7 +13,10 @@ export function Bib({
 }: HTMLAttributes<HTMLElement> & { band: ReactNode; bandAs?: 'h3' | 'p' }) {
   return (
     <article
-      className={cn('relative overflow-hidden rounded-lg bg-paper text-ink shadow-card', className)}
+      className={cn(
+        'relative overflow-hidden rounded-lg border-2 border-ink bg-paper text-ink shadow-card',
+        className,
+      )}
       {...props}
     >
       {PINS.map((position) => (
@@ -21,7 +24,7 @@ export function Bib({
           key={position}
           aria-hidden="true"
           className={cn(
-            'absolute size-3 rounded-full bg-bg-primary ring-[3px] ring-[#c9c5ba]',
+            'absolute size-3 rounded-full bg-bg-primary ring-[3px] ring-[#cfcfcb]',
             position,
           )}
         />

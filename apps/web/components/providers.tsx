@@ -1,6 +1,5 @@
 'use client';
 import { FeedbackTab } from '@/components/feedback/feedback-tab.client';
-import { ThemeProvider } from '@/components/layout/theme-provider';
 import { Toaster } from '@/components/ui/sonner';
 import { QueryProvider } from '@dorsal/api-client';
 import { installSpanishErrorMap } from '@dorsal/schemas';
@@ -19,17 +18,15 @@ const MswBootstrap = dynamic(
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
-    <ThemeProvider>
-      <SessionProvider>
-        <NuqsAdapter>
-          <QueryProvider>
-            {process.env.NODE_ENV === 'development' && <MswBootstrap />}
-            {children}
-            <FeedbackTab />
-            <Toaster richColors position="bottom-right" />
-          </QueryProvider>
-        </NuqsAdapter>
-      </SessionProvider>
-    </ThemeProvider>
+    <SessionProvider>
+      <NuqsAdapter>
+        <QueryProvider>
+          {process.env.NODE_ENV === 'development' && <MswBootstrap />}
+          {children}
+          <FeedbackTab />
+          <Toaster richColors position="bottom-right" />
+        </QueryProvider>
+      </NuqsAdapter>
+    </SessionProvider>
   );
 }

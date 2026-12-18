@@ -4,7 +4,8 @@ import type { Config } from 'tailwindcss';
 import animate from 'tailwindcss-animate';
 
 const config: Config = {
-  darkMode: ['class', '[data-theme="dark"]'],
+  // Sin interruptor: el modo oscuro solo sigue la preferencia del sistema o del navegador.
+  darkMode: 'class',
   content: [
     './app/**/*.{ts,tsx}',
     './components/**/*.{ts,tsx}',
@@ -19,6 +20,7 @@ const config: Config = {
         sans: [fonts.sans, 'sans-serif'],
         mono: [fonts.mono, 'monospace'],
         led: [fonts.led, 'monospace'],
+        brand: [fonts.brand, 'sans-serif'],
       },
       boxShadow: { card: shadows.card, elevated: shadows.elevated },
       transitionTimingFunction: { dorsal: 'cubic-bezier(0.4, 0, 0.2, 1)' },
