@@ -11,8 +11,9 @@ const config: NextConfig = {
   reactStrictMode: true,
   typedRoutes: true,
   experimental: { viewTransition: true },
-  // La imagen para historias lee la fuente del logo desde disco.
-  outputFileTracingIncludes: { '/dorsales/[id]/historia': ['./assets/fonts/**'] },
+  // Solo dev: permite abrir `pnpm dev` desde el móvil por un túnel de Cloudflare. Sin esto Next bloquea
+  // el websocket de HMR y los recursos de dev del otro origen, la hidratación falla y los botones no responden.
+  allowedDevOrigins: ['*.trycloudflare.com'],
   transpilePackages: [
     '@dorsal/ui-tokens',
     '@dorsal/schemas',

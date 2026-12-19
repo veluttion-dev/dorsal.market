@@ -46,10 +46,11 @@ describe('SellerCard', () => {
 
     expect(sellerName()).toBe('Lucia Martin');
     expect(screen.getByText('L')).toBeInTheDocument();
-    expect(screen.getByText(/4\.8 -\s*12 ventas/)).toBeInTheDocument();
+    expect(screen.getByText(/4,8\s*·\s*12 ventas/)).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: '4,8 de 5 medallas' })).toBeInTheDocument();
   });
 
-  it('shows a dash when the seller has no rating yet', async () => {
+  it('says there are no ratings yet when the seller has none', async () => {
     render(
       await SellerCard({
         seller: makeProfile({ avg_rating_seller: null, total_sales: 0 }),
@@ -57,7 +58,7 @@ describe('SellerCard', () => {
       }),
     );
 
-    expect(screen.getByText(/^- -\s*0 ventas$/)).toBeInTheDocument();
+    expect(screen.getByText(/Sin valoraciones todavía\s*·\s*0 ventas/)).toBeInTheDocument();
   });
 
   it('falls back to seller_name when the public profile has no full name', async () => {

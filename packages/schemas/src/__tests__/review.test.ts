@@ -14,11 +14,17 @@ const backendReview = {
 };
 
 describe('Review', () => {
-  it('parses the backend review and drops reviewer_role', () => {
+  it('parses the backend review and keeps who reviewed (buyer or seller)', () => {
     const parsed = Review.parse(backendReview);
 
     expect(parsed.rating).toBe(5);
-    expect(parsed).not.toHaveProperty('reviewer_role');
+    expect(parsed.reviewer_role).toBe('buyer');
+  });
+
+  it('accepts a review from an older back that does not send the role', () => {
+    const { reviewer_role: _role, ...withoutRole } = backendReview;
+
+    expect(Review.parse(withoutRole).reviewer_role).toBeUndefined();
   });
 
   it('accepts a review without comment', () => {

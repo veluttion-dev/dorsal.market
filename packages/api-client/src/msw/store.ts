@@ -1,4 +1,10 @@
-import type { Review, TimelineEvent, TransactionStatus, UserProfile } from '@dorsal/schemas';
+import type {
+  Review,
+  TimelineEvent,
+  TransactionStatus,
+  UserProfile,
+  WalletMovement,
+} from '@dorsal/schemas';
 
 const SEED_USER_ID = '550e8400-e29b-41d4-a716-446655440001';
 const E2E_BUYER_USER_ID = '550e8400-e29b-41d4-a716-446655440002';
@@ -68,10 +74,12 @@ export const mockStore = {
   passwords: new Map<string, string>([['demo@dorsal.market', 'demo1234']]),
   transactions: new Map<string, MockTransaction>(),
   reviews: new Map<string, Review>(),
+  wallets: new Map<string, { pending_amount: number; movements: WalletMovement[] }>(),
   SEED_USER_ID,
 };
 
 export function resetStore() {
   mockStore.transactions.clear();
   mockStore.reviews.clear();
+  mockStore.wallets.clear();
 }

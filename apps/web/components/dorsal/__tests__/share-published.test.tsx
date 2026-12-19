@@ -17,7 +17,7 @@ describe('SharePublishedDialog', () => {
     for (const network of ['WhatsApp', 'Facebook', 'X', 'Telegram', 'TikTok']) {
       expect(screen.getByText(network)).toBeInTheDocument();
     }
-    expect(screen.getByText('Instagram Stories')).toBeInTheDocument();
+    expect(screen.getByText('Instagram')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Copiar enlace' })).toBeInTheDocument();
   });
 

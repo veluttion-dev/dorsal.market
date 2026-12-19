@@ -35,7 +35,7 @@ export default async function CalendarioYearPage({ params }: Params) {
   const years = getCalendarYears();
 
   return (
-    <main className="container mx-auto max-w-4xl space-y-6 px-4 py-10">
+    <main className="container mx-auto max-w-6xl space-y-6 px-4 py-10">
       <header>
         <p className="text-xs font-semibold uppercase tracking-wider text-accent">{t('eyebrow')}</p>
         <h1 className="display mt-2 text-5xl sm:text-6xl">{t('title', { year })}</h1>

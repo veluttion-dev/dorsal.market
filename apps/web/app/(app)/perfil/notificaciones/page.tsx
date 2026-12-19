@@ -78,9 +78,9 @@ export default function NotificationsPage() {
   }
 
   return (
-    <main className="container mx-auto max-w-4xl px-4 py-10">
-      <header className="mb-8">
-        <h1 className="display text-5xl">{t('title')}</h1>
+    <div>
+      <header className="mb-6">
+        <h2 className="display text-3xl">{t('title')}</h2>
         <p className="mt-2 text-sm text-text-secondary">{t('subtitle')}</p>
       </header>
 
@@ -114,6 +114,6 @@ export default function NotificationsPage() {
           )}
         </div>
       ) : null}
-    </main>
+    </div>
   );
 }

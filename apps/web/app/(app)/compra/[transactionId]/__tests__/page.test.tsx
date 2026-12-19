@@ -81,8 +81,8 @@ vi.mock('@/components/transaction/seller-problem-report.client', () => ({
   SellerProblemReport: () => <div>Seller problem report</div>,
 }));
 
-vi.mock('@/features/users/components/review-form.client', () => ({
-  ReviewForm: () => <div>Review form</div>,
+vi.mock('@/features/users/components/review-prompt.client', () => ({
+  ReviewPrompt: () => <div>Review form</div>,
 }));
 
 const base = {

@@ -41,13 +41,7 @@ export function ShareDorsal({
           <DialogTitle>{t('title')}</DialogTitle>
           <DialogDescription>{t('description')}</DialogDescription>
         </DialogHeader>
-        <ShareOptions
-          dorsalId={dorsalId}
-          race={race}
-          distance={distance}
-          price={price}
-          active={open}
-        />
+        <ShareOptions dorsalId={dorsalId} race={race} distance={distance} price={price} />
       </DialogContent>
     </Dialog>
   );

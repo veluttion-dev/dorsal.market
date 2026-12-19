@@ -1,6 +1,6 @@
+import { MedalRating, formatRating } from '@/components/rating/medal-rating';
 import type { PublicUserProfile } from '@dorsal/schemas';
-import { Star } from 'lucide-react';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 
 export async function SellerCard({
   seller,
@@ -10,6 +10,8 @@ export async function SellerCard({
   fallbackName: string | null;
 }) {
   const t = await getTranslations('seller_card');
+  const tRating = await getTranslations('rating');
+  const locale = await getLocale();
   const displayName = seller?.full_name ?? fallbackName ?? t('fallback');
 
   return (
@@ -22,11 +24,23 @@ export async function SellerCard({
         <div>
           <p className="font-semibold">{displayName}</p>
           {seller && (
-            <p className="flex items-center gap-1 text-sm text-text-secondary">
-              <Star className="h-3.5 w-3.5 fill-current text-accent" />
-              {seller.avg_rating_seller?.toFixed(1) ?? '-'} -{' '}
-              {t('sales', { count: seller.total_sales })}
-            </p>
+            <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-text-secondary">
+              <MedalRating
+                size="sm"
+                value={seller.avg_rating_seller}
+                label={
+                  seller.avg_rating_seller === null
+                    ? tRating('none')
+                    : tRating('aria', { value: formatRating(seller.avg_rating_seller, locale) })
+                }
+              />
+              <p>
+                {seller.avg_rating_seller === null
+                  ? tRating('none')
+                  : formatRating(seller.avg_rating_seller, locale)}{' '}
+                · {t('sales', { count: seller.total_sales })}
+              </p>
+            </div>
           )}
         </div>
       </div>

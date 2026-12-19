@@ -1,11 +1,13 @@
 import { reviewsHandlers } from './reviews';
 import { transactionsHandlers } from './transactions';
 import { usersHandlers } from './users';
+import { walletHandlers } from './wallet';
 
 export const handlersByModule = {
   users: usersHandlers,
   transactions: transactionsHandlers,
   reviews: reviewsHandlers,
+  wallet: walletHandlers,
 } as const;
 
 export type ApiModule = keyof typeof handlersByModule;

@@ -29,7 +29,7 @@ const backendReview = {
 };
 
 describe('ReviewsHttpAdapter.listForUser', () => {
-  it('requests the first page of 100 without auth and unwraps items', async () => {
+  it('requests the first page of 100 with the session token and unwraps items', async () => {
     const get = vi.fn(async (_path: string, _opts?: HttpRequest) => ({
       items: [backendReview],
       total: 1,
@@ -43,11 +43,10 @@ describe('ReviewsHttpAdapter.listForUser', () => {
 
     expect(get).toHaveBeenCalledWith(`api/v1/users/${SELLER_ID}/reviews`, {
       query: { page: 1, page_size: 100 },
-      auth: false,
     });
     expect(reviews).toHaveLength(1);
     expect(reviews[0]?.id).toBe(backendReview.id);
-    expect(reviews[0]).not.toHaveProperty('reviewer_role');
+    expect(reviews[0]?.reviewer_role).toBe('buyer');
   });
 
   it('returns an empty list for an empty page', async () => {
@@ -117,7 +116,7 @@ describe('ReviewsHttpAdapter over the real HttpClient', () => {
     fetchMock.mockReset();
   });
 
-  it('sends page=1&page_size=100 and no Authorization header even with a session token', async () => {
+  it('sends page=1&page_size=100 with the session token, so the owner gets their private comments', async () => {
     fetchMock.mockResolvedValueOnce(
       new Response(
         JSON.stringify({
@@ -140,7 +139,7 @@ describe('ReviewsHttpAdapter over the real HttpClient', () => {
     expect(parsedUrl.pathname).toBe(`/api/v1/users/${SELLER_ID}/reviews`);
     expect(parsedUrl.searchParams.get('page')).toBe('1');
     expect(parsedUrl.searchParams.get('page_size')).toBe('100');
-    expect(new Headers(init.headers).has('Authorization')).toBe(false);
+    expect(new Headers(init.headers).get('Authorization')).toBe('Bearer jwt-token');
     expect(reviews).toHaveLength(1);
   });
 

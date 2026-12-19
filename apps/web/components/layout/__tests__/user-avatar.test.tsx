@@ -62,13 +62,14 @@ describe('UserAvatar', () => {
 });
 
 describe('userMenuLinks', () => {
-  it('lists profile, purchases and disputes', () => {
+  it('lists profile, wallet, purchases and disputes', () => {
     expect(userMenuLinks(false)).toEqual([
       { href: '/perfil', labelKey: 'profile' },
+      { href: '/perfil/cartera', labelKey: 'wallet' },
       { href: '/perfil/historial', labelKey: 'purchases' },
       { href: '/perfil/disputas', labelKey: 'disputes' },
     ]);
-    expect(userMenuLinks(undefined)).toHaveLength(3);
+    expect(userMenuLinks(undefined)).toHaveLength(4);
   });
 
   it('adds Admin for admins', () => {

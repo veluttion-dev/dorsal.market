@@ -8,7 +8,7 @@
     "main_nav": "Nabigazio-menu nagusia",
     "sign_out": "Irten",
     "how_to_buy": "Nola erosi",
-    "how_to_publish": "Nola argitaratu",
+    "how_to_publish": "Nola saldu",
     "notifications": "Jakinarazpenak",
     "dorsals": "Dortsalak",
     "how_it_works": "Nola dabilen",
@@ -20,7 +20,8 @@
     "disputes": "Nire erreklamazioak",
     "admin": "Admin",
     "go_home": "KMBIO, joan hasierako orrira",
-    "calendar": "Egutegia"
+    "calendar": "Lasterketen egutegia",
+    "wallet": "Nire diru-zorroa"
   },
   "footer": {
     "tagline": "Erosi eta saldu herri-lasterketetako dortsalak, ordainketa gordailuan dela. Korrikalarientzat egina.",
@@ -32,7 +33,7 @@
     "link_explore": "Arakatu dortsalak",
     "link_sell": "Saldu dortsal bat",
     "link_guide_buy": "Nola erosi dortsal bat",
-    "link_guide_sell": "Nola argitaratu dortsal bat",
+    "link_guide_sell": "Nola saldu dortsal bat",
     "link_login": "Hasi saioa",
     "link_register": "Sortu kontua",
     "col_help": "Laguntza eta lege-oharrak",
@@ -98,20 +99,16 @@
     "title": "Partekatu dortsal hau",
     "description": "Aukeratu non partekatu edo kopiatu esteka nahi duzun lekuan itsasteko.",
     "text": "{race} lasterketako dortsala salgai ({distance}), {price}, KMBIO-n, ordainketa babestuarekin.",
-    "instagram": "Instagram Stories",
     "copy_link": "Kopiatu esteka",
     "copied": "Esteka arbelean kopiatu da",
     "copy_failed": "Ezin izan da kopiatu. Kopiatu esteka eskuz:",
     "more": "Aukera gehiago",
     "email": "Posta",
-    "story_shared_hint": "Aukeratu {network} menuan. Esteka kopiatuta dago: itsatsi esteka-eranskailuarekin.",
-    "story_downloaded": "Irudia deskargatu eta esteka kopiatu dugu. Igo ezazu {network}-era eta itsatsi esteka.",
-    "story_badge": "Dortsala salgai",
-    "story_cta": "Ordainketa babestuta titular-aldaketa arte",
     "published_title": "Partekatu!",
     "published_description": "Zure dortsala salgai dago. Zenbat eta korrikalari gehiagok ikusi, orduan eta lehenago saltzen da: partekatu zure sareetan.",
     "published_skip": "Orain ez, ikusi nire dortsala",
-    "story_open_app": "Irudia gordeta. {network} irekitzen dugu: aukeratu galeriatik istorioarentzat."
+    "dm_copied": "Mezua kopiatuta. {network} irekitzen: aukeratu kontaktu bat eta itsatsi txatean.",
+    "dm_open": "{network} irekitzen. Kopiatu beheko esteka eta itsatsi zure kontaktuaren txatean."
   },
   "included_items": {
     "chip": "Kronometraje-txipa",
@@ -161,11 +158,15 @@
   },
   "sell": {
     "page_title": "Saldu dortsala",
-    "heading": "Argitaratu zure dortsala",
+    "heading": "Saldu zure dortsala",
     "subtitle": "Une honetan KMBIO ez du komisiorik kobratzen.",
     "configure_hint": "Kobrantzak orain konfigura ditzakezu eta formulariora itzuli idatzitakoa galdu gabe.",
     "configure_link": "Konfiguratu kobrantzak",
-    "transfer_warning": "Egiaztatu zure lasterketak dortsala lagatzen uzten duela. Uzten ez badu, ez argitaratu."
+    "transfer_warning": "Egiaztatu zure lasterketak dortsala lagatzen uzten duela. Uzten ez badu, ez argitaratu.",
+    "payout_info": "Erosleak aldaketa berresten duenean, dirua zure KMBIO diru-zorrora iritsiko da. Handik zure banku-kontura edo PayPal-era aterako duzu.",
+    "payout_title": "Honela kobratzen duzu",
+    "wallet_link": "Ikusi nire diru-zorroa",
+    "configure_title": "Konfiguratu zure kobrantzak"
   },
   "onboarding": {
     "eyebrow": "Stripe Connect",
@@ -419,7 +420,8 @@
     "min_length_error": "Idatzi gutxienez 20 karaktere iritzia baliagarria izan dadin.",
     "rate_limited": "Une honetan ezin dugu iritzi gehiago jaso. Saiatu geroago.",
     "error": "Ezin izan da iritzia bidali. Saiatu berriro.",
-    "success": "Eskerrik asko, zure iritzia jaso dugu"
+    "success": "Eskerrik asko, zure iritzia jaso dugu",
+    "mobile_label": "Iritzia"
   },
   "photo_upload": {
     "preview_alt": "Dortsalaren aurrebista",
@@ -498,11 +500,22 @@
     "invalid_date": "Sartu data baliozko bat"
   },
   "review": {
-    "title": "Baloratu eragiketa",
+    "title": "Baloratu eragiketa hau",
     "comment_label": "Iruzkina",
     "save": "Gorde balorazioa",
     "saved_toast": "Balorazioa gordeta",
-    "already_reviewed_toast": "Eragiketa hau baloratuta zegoen"
+    "already_reviewed_toast": "Eragiketa hau baloratuta zegoen",
+    "prompt_body": "Zure balorazioak beste korrikalariei profil honetaz fidatzen laguntzen die.",
+    "prompt_cta": "Baloratu",
+    "dialog_title": "Nola joan zen?",
+    "dialog_description": "Eman 1etik 5era domina eragiketako beste pertsonari.",
+    "private_note": "Zure iruzkina pribatua da: beste pertsonak bakarrik ikusiko du bere profilean. Gainerako erabiltzaileek dominen batez bestekoa bakarrik ikusten dute.",
+    "skip": "Orain ez",
+    "tier_1": "Gaizki atera zen",
+    "tier_2": "Hobetzeko modukoa",
+    "tier_3": "Zuzena",
+    "tier_4": "Oso ondo",
+    "tier_5": "Urrezko domina!"
   },
   "profile": {
     "title": "Profila",
@@ -513,7 +526,7 @@
     "saved_toast": "Profila gordeta",
     "save": "Gorde profila",
     "payouts_title": "Kobrantzak",
-    "payouts_body": "Konfiguratu zure kobrantza-kontua dortsalak argitaratu eta erosleak aldaketa berrestean ordainketa jasotzeko.",
+    "payouts_body": "Konektatu zure kobrantza-kontua dortsalak saltzeko. Erosleak aldaketa berresten duenean, dirua zure KMBIO diru-zorrora iristen da.",
     "payouts_cta": "Konfiguratu kobrantzak",
     "history_title": "Historia eta jarraipenak",
     "history_body": "Berrikusi zure erosketak eta salmentak, sartu eragiketa bakoitzaren jarraipenean eta egin egiteke dauden ekintzak.",
@@ -549,7 +562,18 @@
     "required_note": "* Nahitaezko eremuak",
     "my_purchases": "Nire erosketak",
     "my_disputes_link": "Nire erreklamazioak",
-    "optional": "(aukerakoa)"
+    "optional": "(aukerakoa)",
+    "sections_label": "Profilaren ataalak",
+    "section_data": "Nire datuak",
+    "section_history": "Erosketak eta salmentak",
+    "section_ratings": "Balorazioak",
+    "section_payouts": "Kobrantzak",
+    "section_disputes": "Eztabaidak",
+    "section_notifications": "Jakinarazpenak",
+    "wallet_title": "Zure diru-zorroa",
+    "wallet_body": "Kontsultatu zure saldoa, atera dirua zure bankura edo PayPal-era eta kargatu saldoa erosteko.",
+    "wallet_cta": "Joan diru-zorrora",
+    "section_wallet": "Diru-zorroa"
   },
   "auth": {
     "login_title": "Sartu",
@@ -606,7 +630,9 @@
     "error_expired_code": "Kodea iraungi da. Eskatu berri bat.",
     "error_invalid_credentials": "Posta edo pasahitz okerra.",
     "error_too_many": "Saiakera gehiegi. Itxaron minutu batzuk eta saiatu berriro.",
-    "error_unknown": "Ezin izan da eragiketa osatu. Saiatu berriro."
+    "error_unknown": "Ezin izan da eragiketa osatu. Saiatu berriro.",
+    "or_continue_with": "edo jarraitu honekin",
+    "login_google": "Jarraitu Google-rekin"
   },
   "error": {
     "title": "Zerbait gaizki joan da",
@@ -622,9 +648,9 @@
   },
   "guide_sell": {
     "eyebrow": "Salmenta-gida",
-    "title": "Nola argitaratu dortsal bat",
-    "intro": "Saldu erabiliko ez duzun dortsala. Erosleak aurrez ordaintzen du, dirua gordailuan geratzen da eta aldaketa berresten duenean kobratzen duzu, edo froga bidali eta 5 egunera erantzuten ez badu.",
-    "cta_label": "Argitaratu dortsal bat",
+    "title": "Nola saldu dortsal bat",
+    "intro": "Saldu erabiliko ez duzun dortsala. Erosleak aurrez ordaintzen du eta dirua gordailuan geratzen da. Aldaketa berresten duenean, edo froga bidali eta 5 egunera erantzuten ez badu, dirua zure KMBIO diru-zorrora iristen da eta handik zure bankura edo PayPal-era aterako duzu.",
+    "cta_label": "Saldu dortsal bat",
     "step1_title": "Sortu zure kontua",
     "step1_body": "Erregistratu eta osatu zure nortasun-datuak.",
     "step2_title": "Aktibatu kobrantzak",
@@ -637,8 +663,8 @@
     "step5_body": "Izapidetu aldaketa lasterketaren antolatzaileekin, eroslearen datuak erabiliz.",
     "step6_title": "Igo froga",
     "step6_body": "Erantsi aldaketaren egiaztagiria erosleak dortsala berea dela egiazta dezan.",
-    "step7_title": "Kobratu",
-    "step7_body": "Erosleak aldaketa berresten duenean, edo 5 egun erantzunik gabe igarotzen badira, dirua zure kontura askatzen da.",
+    "step7_title": "Jaso dirua zure diru-zorroan",
+    "step7_body": "Erosleak aldaketa berresten duenean, edo 5 egun erantzunik gabe igarotzen badira, dirua zure KMBIO diru-zorrora askatzen da. Diru-zorroa atalean, nahi duzunean atera dezakezu zure banku-kontura edo PayPal-era.",
     "step0_title": "Egiaztatu lasterketaren araudia",
     "step0_body": "Lasterketa guztiek ez dute uzten dortsala lagatzen. Zureak uzten ez badu, ez argitaratu."
   },
@@ -801,10 +827,11 @@
     "contact_title": "Kontaktua",
     "guide_buy_title": "Nola erosi dortsal bat",
     "guide_buy_description": "Urratsez urratseko gida KMBIO-n dortsal bat erosteko, ordainketa gordailuan eta titulartasun-aldaketa egiaztatuta.",
-    "guide_sell_title": "Nola argitaratu dortsal bat",
-    "guide_sell_description": "Urratsez urratseko gida zure dortsala KMBIO-n saltzeko: argitaratu, kudeatu titulartasun-aldaketa eta kobratu modu seguruan.",
+    "guide_sell_title": "Nola saldu dortsal bat",
+    "guide_sell_description": "Urratsez urratseko gida zure dortsala KMBIO-n saltzeko: argitaratu, kudeatu titulartasun-aldaketa eta jaso dirua zure diru-zorroan zure bankura edo PayPal-era ateratzeko.",
     "calendar_title": "Espainiako lasterketen egutegia {year}",
-    "calendar_description": "Espainiako lasterketa guztiak {year}an: bilatu izenaren, hiriaren, probintziaren, hilabetearen edo distantziaren arabera eta aurkitu salgai dauden dortsalak."
+    "calendar_description": "Espainiako lasterketa guztiak {year}an: bilatu izenaren, hiriaren, probintziaren, hilabetearen edo distantziaren arabera eta aurkitu salgai dauden dortsalak.",
+    "wallet_title": "Nire diru-zorroa"
   },
   "status_label": {
     "PENDING_PAYMENT": "Ordainketa egiteke",
@@ -1158,5 +1185,65 @@
       "11": "Azaroa",
       "12": "Abendua"
     }
+  },
+  "rating": {
+    "aria": "5 dominatik {value}",
+    "none": "Oraindik baloraziorik ez",
+    "sales": "{count, plural, =0 {salmentarik ez} one {salmenta #} other {# salmenta}}",
+    "loading": "Balorazioak kargatzen...",
+    "panel_intro": "Horrela ikusten zaituzte besteek: dominen batez bestekoa bakarrik. Utzi dizkizuten iruzkinak zuk bakarrik ikusten dituzu.",
+    "as_seller": "Saltzaile gisa",
+    "as_buyer": "Erosle gisa",
+    "purchases": "{count, plural, =0 {erosketarik ez} one {erosketa #} other {# erosketa}}",
+    "private_title": "Jasotako iruzkinak",
+    "private_body": "Pribatuak: zuk bakarrik ikusten dituzu.",
+    "empty": "Oraindik inork ez zaitu baloratu. Eragiketa bakoitza amaitu ondoren, erosleak eta saltzaileak elkar baloratzen dute.",
+    "no_comment": "Iruzkinik gabe",
+    "load_error": "Ezin izan dira balorazioak kargatu."
+  },
+  "wallet": {
+    "title": "Nire diru-zorroa",
+    "intro": "Hemen iristen da zure salmenten dirua. Atera ezazu zure banku-kontura edo PayPal-era nahi duzunean, edo kargatu saldoa zure diru-zorroan.",
+    "balance_label": "Saldoa",
+    "available": "Saldo erabilgarria",
+    "pending": "Askatzeko dagoena",
+    "pending_hint": "Salmenta martxan: zure saldora iritsiko da erosleak aldaketa berresten duenean.",
+    "withdraw": "Atera dirua",
+    "top_up": "Kargatu saldoa",
+    "withdraw_title": "Atera dirua",
+    "withdraw_description": "Aukeratu non jaso nahi duzun. Erabilgarri: {available}.",
+    "method": "Non jasotzen duzu?",
+    "method_bank": "Banku-kontua",
+    "method_paypal": "PayPal",
+    "iban_label": "Zure kontuaren IBAN-a",
+    "paypal_label": "Zure PayPal kontuaren posta",
+    "amount": "Zenbatekoa (€)",
+    "amount_all": "Dena",
+    "withdraw_note": "Atera-eskaera zure mugimenduetan zain agertuko da amaitu arte.",
+    "submit_withdraw": "Atera",
+    "submitting": "Bidaltzen...",
+    "withdraw_ok": "Atera-eskaera eginda. Zure mugimenduetan zain ikusiko duzu.",
+    "topup_title": "Kargatu saldoa",
+    "topup_description": "Aukeratu zenbat sartu nahi duzun zure diru-zorroan.",
+    "topup_amount": "Beste zenbateko bat (€)",
+    "submit_topup": "Kargatu",
+    "topup_ok": "{amount} kargatu dituzu zure diru-zorroan.",
+    "movements_title": "Mugimenduak",
+    "movements_empty": "Oraindik ez duzu mugimendurik.",
+    "loading": "Kargatzen...",
+    "load_error": "Ezin izan da zure diru-zorroa kargatu.",
+    "status_pending": "Zain",
+    "type_SALE_RELEASED": "Salmenta kobratua",
+    "type_TOP_UP": "Kargatzea",
+    "type_WITHDRAWAL": "Ateratzea",
+    "type_PURCHASE": "Erosketa",
+    "type_REFUND": "Itzulketa",
+    "err_amount": "Idatzi baliozko zenbateko bat, adibidez 12,50.",
+    "err_amount_min": "Gutxienekoa {min} da.",
+    "err_amount_max": "Gehienekoa {max} da.",
+    "err_amount_available": "Ez duzu hainbeste saldo erabilgarri.",
+    "err_iban": "IBAN-a ez da baliozkoa.",
+    "err_paypal": "Posta ez da baliozkoa.",
+    "err_generic": "Ezin izan da eragiketa osatu. Saiatu berriro."
   }
 }

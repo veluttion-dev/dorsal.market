@@ -2,10 +2,9 @@
 import { BrandIcon, type BrandIconName } from '@/components/dorsal/brand-icons';
 import { Button } from '@/components/ui/button';
 import {
-  STORY_APP_LINK,
-  type StoryNetwork,
+  DM_INBOX_LINK,
+  type DmNetwork,
   isMobileDevice,
-  storyImagePath,
 } from '@/features/dorsals/lib/share-actions';
 import { type ShareNetwork, buildShareLinks } from '@/features/dorsals/lib/share-links';
 import { cn } from '@/lib/utils';
@@ -33,33 +32,27 @@ function Tile({ tile, children }: { tile: string; children: ReactNode }) {
 }
 
 /**
- * Las redes y el enlace para compartir un dorsal. WhatsApp, Facebook, X y Telegram abren su
- * app por su enlace de compartir (en el móvil, la app instalada lo recoge). Instagram y TikTok
- * no admiten enlaces: se comparte la imagen vertical del dorsal por el menú del sistema y,
- * donde el navegador no puede, se descarga y se abre la app.
+ * Las redes y el enlace para compartir un dorsal. WhatsApp, Facebook, X y Telegram abren su app por su
+ * enlace de compartir. Instagram y TikTok no tienen ese enlace: se copia el mensaje y se abren sus mensajes
+ * directos, donde se elige el contacto y se pega. «Más opciones» usa el menú del sistema del móvil.
  */
 export function ShareOptions({
   dorsalId,
   race,
   distance,
   price,
-  active = true,
 }: {
   dorsalId: string;
   race: string;
   distance: string;
   price: string;
-  /** La imagen se prepara solo cuando las opciones están a la vista. */
-  active?: boolean;
 }) {
   const t = useTranslations('share');
   const [url, setUrl] = useState('');
   const [copied, setCopied] = useState(false);
   const [canNativeShare, setCanNativeShare] = useState(false);
   const [mobile, setMobile] = useState(false);
-  const [story, setStory] = useState<File | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const storyPath = storyImagePath(dorsalId);
   const text = t('text', { race, distance, price });
 
   useEffect(() => {
@@ -67,23 +60,6 @@ export function ShareOptions({
     setCanNativeShare(typeof navigator.share === 'function');
     setMobile(isMobileDevice(navigator.userAgent));
   }, [dorsalId]);
-
-  // La imagen se prepara antes: compartir un archivo exige hacerlo dentro del mismo toque.
-  useEffect(() => {
-    if (!active || story) return;
-    let cancelled = false;
-    fetch(storyPath)
-      .then((response) => (response.ok ? response.blob() : Promise.reject(response.status)))
-      .then((blob) => {
-        if (!cancelled) {
-          setStory(new File([blob], `kmbio-${dorsalId}.png`, { type: 'image/png' }));
-        }
-      })
-      .catch(() => undefined);
-    return () => {
-      cancelled = true;
-    };
-  }, [active, story, storyPath, dorsalId]);
 
   const links = url ? buildShareLinks({ url, text, title: race }) : null;
 
@@ -103,31 +79,20 @@ export function ShareOptions({
     }
   }
 
-  async function shareStory(network: StoryNetwork) {
-    // Sin esperar: tanto el portapapeles como el menú nativo piden el gesto del usuario.
-    void copyLink(true);
-    if (story && navigator.canShare?.({ files: [story] })) {
-      toast.info(t('story_shared_hint', { network }));
-      try {
-        await navigator.share({ files: [story] });
-      } catch {
-        // La persona cerró el menú: no hay nada que deshacer.
-      }
-      return;
+  async function shareByMessage(network: DmNetwork) {
+    // El mensaje (texto + enlace) queda en el portapapeles para pegarlo en el chat que se elija.
+    let copiedOk = false;
+    try {
+      await navigator.clipboard.writeText(`${text} ${url}`);
+      copiedOk = true;
+    } catch {
+      // Sin portapapeles se abre igualmente la app; el enlace sigue visible abajo.
     }
-    // El navegador no comparte archivos: se descarga la imagen y, en el móvil, se abre la app.
-    const anchor = document.createElement('a');
-    anchor.href = story ? URL.createObjectURL(story) : storyPath;
-    anchor.download = `kmbio-${dorsalId}.png`;
-    anchor.click();
-    if (story) setTimeout(() => URL.revokeObjectURL(anchor.href), 1000);
+    toast.success(t(copiedOk ? 'dm_copied' : 'dm_open', { network }));
     if (mobile) {
-      toast.success(t('story_open_app', { network }));
-      setTimeout(() => {
-        window.location.href = STORY_APP_LINK[network];
-      }, 900);
+      window.location.href = DM_INBOX_LINK[network];
     } else {
-      toast.success(t('story_downloaded', { network }));
+      window.open(DM_INBOX_LINK[network], '_blank', 'noopener,noreferrer');
     }
   }
 
@@ -158,15 +123,19 @@ export function ShareOptions({
           </li>
         ))}
         <li>
-          <button type="button" onClick={() => shareStory('Instagram')} className={tileClass}>
+          <button
+            type="button"
+            onClick={() => void shareByMessage('Instagram')}
+            className={tileClass}
+          >
             <Tile tile="bg-gradient-to-tr from-[#FEDA75] via-[#D62976] to-[#4F5BD5] text-white">
               <BrandIcon name="instagram" />
             </Tile>
-            {t('instagram')}
+            Instagram
           </button>
         </li>
         <li>
-          <button type="button" onClick={() => shareStory('TikTok')} className={tileClass}>
+          <button type="button" onClick={() => void shareByMessage('TikTok')} className={tileClass}>
             <Tile tile="bg-ink text-white ring-1 ring-white/20">
               <BrandIcon name="tiktok" />
             </Tile>

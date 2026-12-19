@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { STORY_APP_LINK, isMobileDevice, storyImagePath } from '../share-actions';
+import { DM_INBOX_LINK, isMobileDevice } from '../share-actions';
 
 describe('share actions', () => {
   it('detects phones and tablets by user agent', () => {
@@ -8,12 +8,8 @@ describe('share actions', () => {
     expect(isMobileDevice('Mozilla/5.0 (X11; Linux x86_64) Chrome/130.0')).toBe(false);
   });
 
-  it('points at the story image of the dorsal', () => {
-    expect(storyImagePath('abc')).toBe('/dorsales/abc/historia');
-  });
-
-  it('opens each app through its own scheme', () => {
-    expect(STORY_APP_LINK.Instagram).toBe('instagram://story-camera');
-    expect(STORY_APP_LINK.TikTok).toBe('tiktok://');
+  it('opens the direct messages of each network over https, so the installed app can take it', () => {
+    expect(DM_INBOX_LINK.Instagram).toBe('https://www.instagram.com/direct/new/');
+    expect(DM_INBOX_LINK.TikTok).toBe('https://www.tiktok.com/messages');
   });
 });

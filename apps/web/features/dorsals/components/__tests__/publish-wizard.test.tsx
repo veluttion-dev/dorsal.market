@@ -15,6 +15,10 @@ vi.mock('next/navigation', () => ({
   useRouter: () => ({ push: mocks.push }),
 }));
 
+vi.mock('@/features/users/hooks/use-public-profile', () => ({
+  usePublicProfile: () => ({ data: undefined }),
+}));
+
 vi.mock('sonner', () => ({
   toast: { error: vi.fn(), success: vi.fn() },
 }));

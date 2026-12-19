@@ -1,4 +1,5 @@
 'use client';
+import { MedalRating, formatRating } from '@/components/rating/medal-rating';
 import { daysUntilRace } from '@/features/dorsals/lib/days-left';
 import { distanceLabel } from '@/features/dorsals/lib/distances';
 import { formatRaceDate } from '@/i18n/format-date';
@@ -21,12 +22,16 @@ export const STATUS_BADGE: Record<DorsalStatus, { className: string }> = {
 export function DorsalCard({
   dorsal,
   transition = true,
+  seller,
 }: {
   dorsal: DorsalSummary;
+  /** Reputación del vendedor. El listado del back no la trae; la usa la vista previa de «Vender». */
+  seller?: { average: number | null; sales: number } | undefined;
   /** Falso si el mismo dorsal puede salir dos veces en la página. */
   transition?: boolean;
 }) {
   const t = useTranslations('dorsals');
+  const tRating = useTranslations('rating');
   const tDistance = useTranslations('distance');
   const locale = useLocale();
   // La vista previa de «Publicar» llega sin distancia hasta que se elige.
@@ -57,6 +62,24 @@ export function DorsalCard({
           <span>{t('days_before')}</span>
           <span className="font-led text-3xl font-black">{days}</span>
           <span>{t('days_after')}</span>
+        </p>
+      ) : null}
+      {seller ? (
+        <p className="mx-3 mt-3 flex items-center justify-between gap-2 text-xs">
+          <MedalRating
+            size="sm"
+            value={seller.average}
+            label={
+              seller.average === null
+                ? tRating('none')
+                : tRating('aria', { value: formatRating(seller.average, locale) })
+            }
+          />
+          <span className="font-mono">
+            {seller.average === null
+              ? tRating('none')
+              : `${formatRating(seller.average, locale)} · ${tRating('sales', { count: seller.sales })}`}
+          </span>
         </p>
       ) : null}
       <p className="mx-3 mt-3 flex items-center justify-between gap-2 border-t-2 border-dashed border-ink px-5 pb-8 pt-2">

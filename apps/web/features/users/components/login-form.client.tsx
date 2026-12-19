@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { NativeLogin } from './native-login.client';
+import { SocialLogin } from './social-login.client';
 
 export function LoginForm({
   cognitoEnabled,
@@ -77,6 +78,7 @@ export function LoginForm({
           )}
         </div>
       )}
+      {cognitoEnabled ? <SocialLogin callbackUrl={callbackUrl} /> : null}
       <p className="mt-6 text-center text-sm text-text-secondary">
         {t('no_account')}{' '}
         <Link

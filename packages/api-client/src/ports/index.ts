@@ -4,3 +4,4 @@ export * from './transactions';
 export * from './reviews';
 export * from './uploads';
 export * from './notifications';
+export * from './wallet';
