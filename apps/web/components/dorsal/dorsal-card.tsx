@@ -34,7 +34,7 @@ export function DorsalCard({
   const days = daysUntilRace(dorsal.race_date);
 
   const bib = (
-    <Bib band={dorsal.race_name}>
+    <Bib band={dorsal.race_name} distance={dorsal.distance}>
       <p
         className={cn(
           'display px-3 pt-3 text-center',

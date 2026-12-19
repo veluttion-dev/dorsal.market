@@ -1,4 +1,5 @@
 'use client';
+import { DISTANCE_TONE } from '@/features/dorsals/lib/distance-colors';
 import { distanceLabel } from '@/features/dorsals/lib/distances';
 import { cn } from '@/lib/utils';
 import { Distance } from '@dorsal/schemas';
@@ -29,11 +30,19 @@ export function DistanceChips({
             aria-pressed={active}
             className={cn(
               'min-h-11 min-w-16 flex-none rounded-full border-2 px-4 font-mono text-sm font-bold transition',
-              active
-                ? 'border-coral bg-coral text-on-coral'
-                : 'border-border text-text-secondary hover:border-border-hover',
+              active ? 'border-ink' : 'border-border text-text-secondary hover:border-border-hover',
             )}
+            style={
+              active
+                ? { backgroundColor: DISTANCE_TONE[d].bg, color: DISTANCE_TONE[d].fg }
+                : undefined
+            }
           >
+            <span
+              aria-hidden="true"
+              className="mr-2 inline-block size-2.5 rounded-full border border-ink/30 align-middle"
+              style={{ backgroundColor: DISTANCE_TONE[d].bg }}
+            />
             {distanceLabel(d, tDistance)}
           </button>
         );

@@ -31,4 +31,10 @@ describe('DorsalCard', () => {
     const link = screen.getByRole('link');
     expect(link).toHaveAttribute('href', `/dorsales/${sample.id}`);
   });
+
+  it('paints the band with the color of the distance', () => {
+    render(<DorsalCard dorsal={sample} />);
+    const band = screen.getByText('San Silvestre Madrid').closest('h3');
+    expect(band).toHaveStyle({ backgroundColor: '#2EC4B6' });
+  });
 });

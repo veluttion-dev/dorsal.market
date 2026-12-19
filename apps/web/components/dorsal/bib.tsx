@@ -1,4 +1,6 @@
+import { distanceStyle } from '@/features/dorsals/lib/distance-colors';
 import { cn } from '@/lib/utils';
+import type { Distance } from '@dorsal/schemas';
 import type { HTMLAttributes, ReactNode } from 'react';
 
 const PINS = ['left-3 top-3', 'right-3 top-3', 'left-3 bottom-3', 'right-3 bottom-3'];
@@ -9,8 +11,14 @@ export function Bib({
   children,
   className,
   bandAs: Band = 'h3',
+  distance,
   ...props
-}: HTMLAttributes<HTMLElement> & { band: ReactNode; bandAs?: 'h3' | 'p' }) {
+}: HTMLAttributes<HTMLElement> & {
+  band: ReactNode;
+  bandAs?: 'h3' | 'p';
+  /** Pinta la banda con el color de la distancia; sin ella queda en rojo KMBIO. */
+  distance?: Distance | undefined;
+}) {
   return (
     <article
       className={cn(
@@ -29,7 +37,13 @@ export function Bib({
           )}
         />
       ))}
-      <Band className="flex min-h-16 items-center justify-center bg-coral px-9 py-2 text-center font-mono text-sm font-bold leading-tight">
+      <Band
+        className={cn(
+          'flex min-h-16 items-center justify-center px-9 py-2 text-center font-mono text-sm font-bold leading-tight',
+          !distance && 'bg-coral',
+        )}
+        style={distance ? distanceStyle(distance) : undefined}
+      >
         <span className="line-clamp-2">{band}</span>
       </Band>
       {children}
