@@ -7,7 +7,12 @@ import { useTranslations } from 'next-intl';
 
 const ALL = Distance.options;
 
-export function DistanceChips({
+/** Estilo común de las pastillas de filtro (distancias y orden). */
+export const CHIP_CLASS =
+  'min-h-11 flex-none rounded-full border-2 px-4 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral';
+
+/** Las pastillas de distancia, sueltas, para poder ponerlas en una fila con otras. */
+export function DistanceChipItems({
   value,
   onChange,
 }: {
@@ -19,7 +24,7 @@ export function DistanceChips({
     onChange(value.includes(d) ? value.filter((x) => x !== d) : [...value, d]);
   }
   return (
-    <div className="-mx-1 flex gap-2 overflow-x-auto p-1">
+    <>
       {ALL.map((d) => {
         const active = value.includes(d);
         return (
@@ -29,7 +34,8 @@ export function DistanceChips({
             onClick={() => toggle(d)}
             aria-pressed={active}
             className={cn(
-              'min-h-11 min-w-16 flex-none rounded-full border-2 px-4 font-mono text-sm font-bold transition',
+              CHIP_CLASS,
+              'min-w-16 font-mono',
               active ? 'border-ink' : 'border-border text-text-secondary hover:border-border-hover',
             )}
             style={
@@ -47,6 +53,20 @@ export function DistanceChips({
           </button>
         );
       })}
+    </>
+  );
+}
+
+export function DistanceChips({
+  value,
+  onChange,
+}: {
+  value: Distance[];
+  onChange: (next: Distance[]) => void;
+}) {
+  return (
+    <div className="-mx-1 flex gap-2 overflow-x-auto p-1">
+      <DistanceChipItems value={value} onChange={onChange} />
     </div>
   );
 }

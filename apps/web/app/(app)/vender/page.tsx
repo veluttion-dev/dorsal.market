@@ -20,15 +20,18 @@ export default async function VenderPage() {
         <p className="mt-4 max-w-2xl rounded-md border-2 border-dashed border-coral px-4 py-3 text-sm">
           {t('transfer_warning')}
         </p>
-        <p className="mt-3 text-sm text-text-secondary">{t('configure_hint')}</p>
+      </header>
+      <PublishWizard draftOwnerId={session?.user?.id ?? null} />
+      <section className="mt-10 rounded-lg border border-border bg-bg-card p-5">
+        <h2 className="font-semibold">{t('configure_title')}</h2>
+        <p className="mt-1 text-sm text-text-secondary">{t('configure_hint')}</p>
         <Link
           href="/vender/onboarding"
           className="mt-3 inline-flex rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-bg-elevated"
         >
           {t('configure_link')}
         </Link>
-      </header>
-      <PublishWizard draftOwnerId={session?.user?.id ?? null} />
+      </section>
     </main>
   );
 }

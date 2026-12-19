@@ -16,8 +16,19 @@ describe('parseRealModules', () => {
 
 describe('deriveMockedModules', () => {
   it('returns the complement of real modules', () => {
-    expect(deriveMockedModules(['dorsals'])).toEqual(['users', 'transactions', 'reviews']);
-    expect(deriveMockedModules([])).toEqual(['dorsals', 'users', 'transactions', 'reviews']);
+    expect(deriveMockedModules(['dorsals'])).toEqual([
+      'users',
+      'transactions',
+      'reviews',
+      'wallet',
+    ]);
+    expect(deriveMockedModules([])).toEqual([
+      'dorsals',
+      'users',
+      'transactions',
+      'reviews',
+      'wallet',
+    ]);
   });
 });
 
@@ -30,6 +41,7 @@ describe('createApi', () => {
       transactions: expect.any(Object),
       notifications: expect.any(Object),
       reviews: expect.any(Object),
+      wallet: expect.any(Object),
       uploads: expect.any(Object),
     });
   });

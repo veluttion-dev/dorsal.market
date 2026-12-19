@@ -1,9 +1,12 @@
 'use client';
+import { Bib } from '@/components/dorsal/bib';
 import { DistanceChips } from '@/components/dorsal/distance-chips.client';
 import { Button } from '@/components/ui/button';
+import { daysUntilRace } from '@/features/dorsals/lib/days-left';
 import { DISTANCE_TONE } from '@/features/dorsals/lib/distance-colors';
 import { distanceLabel } from '@/features/dorsals/lib/distances';
-import { formatDate } from '@/i18n/format-date';
+import { formatRaceDate } from '@/i18n/format-date';
+import { cn } from '@/lib/utils';
 import { Distance, type Race } from '@dorsal/schemas';
 import { ExternalLink, Search, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
@@ -30,8 +33,6 @@ const SELECT =
 /** Buscador y lista de carreras del año. Los filtros viven en la URL, así se puede compartir una búsqueda. */
 export function RaceCalendar({ races }: { races: Race[] }) {
   const t = useTranslations('calendar');
-  const tDistance = useTranslations('distance');
-  const locale = useLocale();
   const [query, setQuery] = useQueryStates(PARSERS);
 
   const filters: RaceFilters = {
@@ -137,57 +138,10 @@ export function RaceCalendar({ races }: { races: Race[] }) {
             >
               {t(`months.${group.month}`)}
             </h2>
-            <ul className="divide-y divide-border">
+            <ul className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(min(100%,17rem),1fr))] gap-5">
               {group.races.map((race) => (
-                <li
-                  key={race.id}
-                  className="grid gap-3 py-4 sm:grid-cols-[88px_minmax(0,1fr)_auto]"
-                >
-                  <p className="flex items-baseline gap-2 sm:block">
-                    <span className="display block text-5xl leading-none">
-                      {race.date.slice(8)}
-                    </span>
-                    <span className="font-mono text-xs font-bold uppercase text-text-secondary">
-                      {formatDate(new Date(`${race.date}T00:00:00Z`), locale, {
-                        month: 'short',
-                        timeZone: 'UTC',
-                      })}
-                    </span>
-                  </p>
-                  <div className="min-w-0 space-y-2">
-                    <h3 className="text-lg font-bold leading-tight">{race.name}</h3>
-                    <p className="text-sm text-text-secondary">
-                      {race.city} · {race.province}
-                    </p>
-                    <ul className="flex flex-wrap gap-1.5" aria-label={t('distances_label')}>
-                      {race.distances.map((distance) => (
-                        <li
-                          key={distance}
-                          className="rounded-full px-2.5 py-0.5 font-mono text-xs font-bold"
-                          style={{
-                            backgroundColor: DISTANCE_TONE[distance].bg,
-                            color: DISTANCE_TONE[distance].fg,
-                          }}
-                        >
-                          {distanceLabel(distance, tDistance)}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="flex flex-wrap items-start gap-2 sm:flex-col sm:items-stretch">
-                    <Button asChild size="sm" className="min-h-11">
-                      <Link href={{ pathname: '/dorsales', query: { race_name: race.name } }}>
-                        {t('see_dorsals')}
-                      </Link>
-                    </Button>
-                    <Button asChild size="sm" variant="outline" className="min-h-11 gap-1.5">
-                      <a href={race.url} target="_blank" rel="noopener noreferrer">
-                        {t('official_site')}
-                        <ExternalLink aria-hidden="true" className="size-4" />
-                        <span className="sr-only">{t('opens_new_tab')}</span>
-                      </a>
-                    </Button>
-                  </div>
+                <li key={race.id}>
+                  <RaceCard race={race} />
                 </li>
               ))}
             </ul>
@@ -195,5 +149,73 @@ export function RaceCalendar({ races }: { races: Race[] }) {
         ))
       )}
     </div>
+  );
+}
+
+/** La carrera con el mismo dorsal de papel que los dorsales a la venta, para que todo el sitio case. */
+function RaceCard({ race }: { race: Race }) {
+  const t = useTranslations('calendar');
+  const tDorsals = useTranslations('dorsals');
+  const tDistance = useTranslations('distance');
+  const locale = useLocale();
+  const [main = 'other', ...others] = race.distances;
+  const label = distanceLabel(main, tDistance);
+  const days = daysUntilRace(race.date);
+
+  return (
+    <Bib band={race.name} distance={main} className="flex h-full flex-col">
+      <p
+        className={cn(
+          'display px-3 pt-3 text-center',
+          label.length > 5 ? 'py-3 text-6xl' : 'text-8xl',
+        )}
+      >
+        {label}
+      </p>
+      {others.length > 0 ? (
+        <ul
+          className="flex flex-wrap justify-center gap-1.5 px-6 pt-1"
+          aria-label={t('distances_label')}
+        >
+          {others.map((distance) => (
+            <li
+              key={distance}
+              className="rounded-full px-2.5 py-0.5 font-mono text-xs font-bold"
+              style={{
+                backgroundColor: DISTANCE_TONE[distance].bg,
+                color: DISTANCE_TONE[distance].fg,
+              }}
+            >
+              {distanceLabel(distance, tDistance)}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      <p className="truncate px-6 pb-3 pt-1 text-center font-mono text-xs">
+        {formatRaceDate(race.date, locale)} · {race.city}, {race.province}
+      </p>
+      {days !== null ? (
+        <p className="mx-3 flex items-baseline justify-between rounded-sm bg-ink px-3 py-2 font-mono text-xs uppercase text-led">
+          <span>{tDorsals('days_before')}</span>
+          <span className="font-led text-3xl font-black">{days}</span>
+          <span>{tDorsals('days_after')}</span>
+        </p>
+      ) : null}
+      <div className="mt-3" />
+      <div className="mx-3 mt-auto flex flex-wrap items-center gap-2 border-t-2 border-dashed border-ink px-2 pb-8 pt-3">
+        <Button asChild size="sm" className="min-h-11 flex-1">
+          <Link href={{ pathname: '/dorsales', query: { race_name: race.name } }}>
+            {t('see_dorsals')}
+          </Link>
+        </Button>
+        <Button asChild size="sm" variant="outline" className="min-h-11 gap-1.5 bg-transparent">
+          <a href={race.url} target="_blank" rel="noopener noreferrer">
+            {t('official_site')}
+            <ExternalLink aria-hidden="true" className="size-4" />
+            <span className="sr-only">{t('opens_new_tab')}</span>
+          </a>
+        </Button>
+      </div>
+    </Bib>
   );
 }

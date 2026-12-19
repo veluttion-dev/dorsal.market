@@ -13,11 +13,14 @@ export class ReviewsHttpAdapter implements ReviewsPort {
     );
   }
 
+  /**
+   * Reseñas recibidas por un usuario. El back las muestra a todos, pero el comentario solo llega si el
+   * token es el del propio usuario valorado (comentarios privados): por eso se envía el token siempre.
+   */
   async listForUser(userId: string): Promise<Review[]> {
     const page = ReviewPage.parse(
       await this.http.get(`api/v1/users/${userId}/reviews`, {
         query: { page: 1, page_size: REVIEWS_PAGE_SIZE },
-        auth: false,
       }),
     );
     return page.items;

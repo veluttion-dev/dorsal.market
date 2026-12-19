@@ -101,9 +101,9 @@ export default function HistoryPage() {
   const sales = useMySales({ limit: 20, offset: 0 });
 
   return (
-    <main className="container mx-auto max-w-4xl px-4 py-10">
-      <header className="mb-8">
-        <h1 className="display text-5xl">{t('title')}</h1>
+    <div>
+      <header className="mb-6">
+        <h2 className="display text-3xl">{t('title')}</h2>
       </header>
       <Tabs defaultValue="purchases">
         <TabsList>
@@ -128,6 +128,6 @@ export default function HistoryPage() {
           />
         </TabsContent>
       </Tabs>
-    </main>
+    </div>
   );
 }

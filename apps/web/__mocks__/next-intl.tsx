@@ -13,12 +13,31 @@ function resolve(obj: Messages, key: string): string | undefined {
   return typeof current === 'string' ? current : undefined;
 }
 
+/** Mínimo de ICU `{n, plural, =0 {…} one {…} other {…}}`: lo justo para que los textos con plural se lean en los tests. */
+function plural(message: string, params: Record<string, unknown>): string {
+  return message.replace(
+    /\{(\w+), plural, ((?:[=\w]+ \{[^}]*\} ?)+)\}/g,
+    (_, name, body: string) => {
+      const count = Number(params[name]);
+      const options = new Map<string, string>();
+      for (const match of body.matchAll(/([=\w]+) \{([^}]*)\}/g))
+        options.set(match[1] ?? '', match[2] ?? '');
+      const chosen =
+        options.get(`=${count}`) ??
+        options.get(count === 1 ? 'one' : 'other') ??
+        options.get('other') ??
+        '';
+      return chosen.replace(/#/g, String(count));
+    },
+  );
+}
+
 function makeT(namespace?: string) {
   return (key: string, params?: Record<string, unknown>): string => {
     const fullKey = namespace ? `${namespace}.${key}` : key;
     const val = resolve(messages as Messages, fullKey) ?? key;
     if (!params) return val;
-    return val.replace(/\{(\w+)\}/g, (_, k) => String(params[k] ?? ''));
+    return plural(val, params).replace(/\{(\w+)\}/g, (_, k) => String(params[k] ?? ''));
   };
 }
 

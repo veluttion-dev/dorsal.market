@@ -6,6 +6,7 @@ import {
   UploadsHttpAdapter,
   UploadsMockAdapter,
   UsersHttpAdapter,
+  WalletHttpAdapter,
 } from './adapters';
 import { type HttpClient, type HttpClientOptions, createHttp } from './http';
 import type {
@@ -15,6 +16,7 @@ import type {
   TransactionsPort,
   UploadsPort,
   UsersPort,
+  WalletPort,
 } from './ports';
 
 export interface Api {
@@ -25,6 +27,7 @@ export interface Api {
   notifications: NotificationsPort;
   reviews: ReviewsPort;
   uploads: UploadsPort;
+  wallet: WalletPort;
 }
 
 export type ApiFactoryOptions = HttpClientOptions & {
@@ -41,16 +44,18 @@ export function createApi(opts: ApiFactoryOptions): Api {
     transactions: new TransactionsHttpAdapter(http),
     notifications: new NotificationsHttpAdapter(http),
     reviews: new ReviewsHttpAdapter(http),
+    wallet: new WalletHttpAdapter(http),
     uploads: realModules.includes('dorsals')
       ? new UploadsHttpAdapter(http)
       : new UploadsMockAdapter(),
   };
 }
 
-export type ApiModule = 'dorsals' | 'users' | 'transactions' | 'reviews';
+/** `wallet` no tiene back todavía: va siempre con MSW hasta que se añada a `NEXT_PUBLIC_REAL_API_MODULES`. */
+export type ApiModule = 'dorsals' | 'users' | 'transactions' | 'reviews' | 'wallet';
 
 export function parseRealModules(csv: string | undefined): ApiModule[] {
-  const all: ApiModule[] = ['dorsals', 'users', 'transactions', 'reviews'];
+  const all: ApiModule[] = ['dorsals', 'users', 'transactions', 'reviews', 'wallet'];
   if (!csv) return [];
   return csv
     .split(',')
@@ -59,6 +64,6 @@ export function parseRealModules(csv: string | undefined): ApiModule[] {
 }
 
 export function deriveMockedModules(real: ApiModule[]): ApiModule[] {
-  const all: ApiModule[] = ['dorsals', 'users', 'transactions', 'reviews'];
+  const all: ApiModule[] = ['dorsals', 'users', 'transactions', 'reviews', 'wallet'];
   return all.filter((m) => !real.includes(m));
 }

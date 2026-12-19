@@ -8,7 +8,7 @@
     "main_nav": "Menú de navegació principal",
     "sign_out": "Surt",
     "how_to_buy": "Com comprar",
-    "how_to_publish": "Com publicar",
+    "how_to_publish": "Com vendre",
     "notifications": "Notificacions",
     "dorsals": "Dorsals",
     "how_it_works": "Com funciona",
@@ -20,7 +20,8 @@
     "disputes": "Les meves disputes",
     "admin": "Admin",
     "go_home": "KMBIO, ves a la portada",
-    "calendar": "Calendari"
+    "calendar": "Calendari de curses",
+    "wallet": "La meva cartera"
   },
   "footer": {
     "tagline": "Compra i ven dorsals de curses populars amb el pagament en custòdia. Fet per a corredors.",
@@ -32,7 +33,7 @@
     "link_explore": "Explora dorsals",
     "link_sell": "Ven un dorsal",
     "link_guide_buy": "Com comprar un dorsal",
-    "link_guide_sell": "Com publicar un dorsal",
+    "link_guide_sell": "Com vendre un dorsal",
     "link_login": "Inicia la sessió",
     "link_register": "Crea un compte",
     "col_help": "Ajuda i legal",
@@ -98,20 +99,16 @@
     "title": "Compartir aquest dorsal",
     "description": "Tria on compartir-lo o copia l'enllaç per enganxar-lo on vulguis.",
     "text": "Es ven dorsal per a {race} ({distance}) per {price} a KMBIO, amb pagament protegit.",
-    "instagram": "Instagram Stories",
     "copy_link": "Copiar l'enllaç",
     "copied": "Enllaç copiat al porta-retalls",
     "copy_failed": "No s'ha pogut copiar. Copia l'enllaç a mà:",
     "more": "Més opcions",
     "email": "Correu",
-    "story_shared_hint": "Tria {network} al menú. L'enllaç ja està copiat: enganxa'l amb l'adhesiu d'enllaç.",
-    "story_downloaded": "Hem descarregat la imatge i copiat l'enllaç. Puja-la a {network} i enganxa l'enllaç.",
-    "story_badge": "Dorsal en venda",
-    "story_cta": "Pagament protegit fins al canvi de titular",
     "published_title": "Comparteix-ho!",
     "published_description": "El teu dorsal ja és a la venda. Com més corredors el vegin, abans es ven: comparteix-lo a les teves xarxes.",
     "published_skip": "Ara no, veure el meu dorsal",
-    "story_open_app": "Imatge desada. Obrim {network}: tria-la de la galeria per a la història."
+    "dm_copied": "Missatge copiat. Obrim {network}: tria un contacte i enganxa'l al xat.",
+    "dm_open": "Obrim {network}. Copia l'enllaç de sota i enganxa'l al xat del teu contacte."
   },
   "included_items": {
     "chip": "Xip de cronometratge",
@@ -161,11 +158,15 @@
   },
   "sell": {
     "page_title": "Vendre un dorsal",
-    "heading": "Publica el teu dorsal",
+    "heading": "Ven el teu dorsal",
     "subtitle": "Ara mateix KMBIO no cobra comissió.",
     "configure_hint": "Pots configurar els cobraments ara i tornar al formulari sense perdre el que hagis escrit.",
     "configure_link": "Configura els cobraments",
-    "transfer_warning": "Comprova que la teva cursa permet cedir el dorsal. Si no ho permet, no el publiquis."
+    "transfer_warning": "Comprova que la teva cursa permet cedir el dorsal. Si no ho permet, no el publiquis.",
+    "payout_info": "Quan el comprador confirmi el canvi, els diners arribaran a la teva cartera de KMBIO. Des d'allà els retires al teu compte bancari o a PayPal.",
+    "payout_title": "Així cobres",
+    "wallet_link": "Veure la meva cartera",
+    "configure_title": "Configura els teus cobraments"
   },
   "onboarding": {
     "eyebrow": "Stripe Connect",
@@ -419,7 +420,8 @@
     "min_length_error": "Escriu com a mínim 20 caràcters perquè el comentari sigui útil.",
     "rate_limited": "Ara mateix no podem rebre més comentaris. Torna-ho a provar més tard.",
     "error": "No s'ha pogut enviar el comentari. Torna-ho a provar.",
-    "success": "Gràcies, hem rebut el teu comentari"
+    "success": "Gràcies, hem rebut el teu comentari",
+    "mobile_label": "Feedback"
   },
   "photo_upload": {
     "preview_alt": "Vista prèvia del dorsal",
@@ -498,11 +500,22 @@
     "invalid_date": "Introdueix una data vàlida"
   },
   "review": {
-    "title": "Valora l'operació",
+    "title": "Valora aquesta operació",
     "comment_label": "Comentari",
     "save": "Desa la valoració",
     "saved_toast": "Valoració desada",
-    "already_reviewed_toast": "Ja havies valorat aquesta operació"
+    "already_reviewed_toast": "Ja havies valorat aquesta operació",
+    "prompt_body": "La teva valoració ajuda altres corredors a fiar-se d'aquest perfil.",
+    "prompt_cta": "Valorar",
+    "dialog_title": "Com va anar?",
+    "dialog_description": "Puntua de l'1 al 5 medalles l'altra persona de l'operació.",
+    "private_note": "El teu comentari és privat: només el veurà l'altra persona al seu perfil. La resta d'usuaris només veuen la mitjana de medalles.",
+    "skip": "Ara no",
+    "tier_1": "Va sortir malament",
+    "tier_2": "Millorable",
+    "tier_3": "Correcte",
+    "tier_4": "Molt bé",
+    "tier_5": "Medalla d'or!"
   },
   "profile": {
     "title": "Perfil",
@@ -513,7 +526,7 @@
     "saved_toast": "Perfil desat",
     "save": "Desa el perfil",
     "payouts_title": "Cobraments",
-    "payouts_body": "Configura el teu compte de cobraments per poder publicar dorsals i rebre el pagament quan el comprador confirmi el canvi.",
+    "payouts_body": "Connecta el teu compte de cobraments per poder vendre dorsals. Quan el comprador confirma el canvi, els diners arriben a la teva cartera de KMBIO.",
     "payouts_cta": "Configura els cobraments",
     "history_title": "Historial i seguiments",
     "history_body": "Revisa les teves compres i vendes, entra al seguiment de cada operació i fes les accions pendents.",
@@ -549,7 +562,18 @@
     "required_note": "* Camps obligatoris",
     "my_purchases": "Les meves compres",
     "my_disputes_link": "Les meves disputes",
-    "optional": "(opcional)"
+    "optional": "(opcional)",
+    "sections_label": "Seccions del perfil",
+    "section_data": "Les meves dades",
+    "section_history": "Compres i vendes",
+    "section_ratings": "Valoracions",
+    "section_payouts": "Cobraments",
+    "section_disputes": "Disputes",
+    "section_notifications": "Notificacions",
+    "wallet_title": "La teva cartera",
+    "wallet_body": "Consulta el teu saldo, retira els diners al teu banc o a PayPal i recarrega saldo per comprar.",
+    "wallet_cta": "Anar a la cartera",
+    "section_wallet": "Cartera"
   },
   "auth": {
     "login_title": "Entra",
@@ -606,7 +630,9 @@
     "error_expired_code": "El codi ha caducat. Demana'n un de nou.",
     "error_invalid_credentials": "Correu o contrasenya incorrectes.",
     "error_too_many": "Massa intents. Espera uns minuts i torna-ho a provar.",
-    "error_unknown": "No s'ha pogut completar l'operació. Torna-ho a provar."
+    "error_unknown": "No s'ha pogut completar l'operació. Torna-ho a provar.",
+    "or_continue_with": "o continua amb",
+    "login_google": "Continua amb Google"
   },
   "error": {
     "title": "Alguna cosa ha anat malament",
@@ -622,9 +648,9 @@
   },
   "guide_sell": {
     "eyebrow": "Guia de venda",
-    "title": "Com publicar un dorsal",
-    "intro": "Ven el dorsal que no faràs servir. El comprador paga per avançat, els diners queden en custòdia i cobres quan confirma el canvi, o 5 dies després d'enviar la prova si no respon.",
-    "cta_label": "Publica un dorsal",
+    "title": "Com vendre un dorsal",
+    "intro": "Ven el dorsal que no faràs servir. El comprador paga per avançat i els diners queden en custòdia. Quan confirma el canvi, o 5 dies després d'enviar la prova si no respon, els diners arriben a la teva cartera de KMBIO i des d'allà els retires al teu banc o a PayPal.",
+    "cta_label": "Vendre un dorsal",
     "step1_title": "Crea el teu compte",
     "step1_body": "Registra't i completa les teves dades d'identitat.",
     "step2_title": "Activa els cobraments",
@@ -637,8 +663,8 @@
     "step5_body": "Tramita el canvi amb l'organització de la cursa fent servir les dades del comprador.",
     "step6_title": "Puja la prova",
     "step6_body": "Adjunta el justificant del canvi perquè el comprador pugui verificar que el dorsal ja és seu.",
-    "step7_title": "Cobra",
-    "step7_body": "Quan el comprador confirma el canvi, o si passen 5 dies sense resposta, els diners s'alliberen al teu compte.",
+    "step7_title": "Rep els diners a la teva cartera",
+    "step7_body": "Quan el comprador confirma el canvi, o si passen 5 dies sense resposta, els diners s'alliberen a la teva cartera de KMBIO. Des de la secció Cartera els retires al teu compte bancari o a PayPal quan vulguis.",
     "step0_title": "Comprova el reglament de la cursa",
     "step0_body": "No totes les curses permeten cedir el dorsal. Si la teva no ho permet, no el publiquis."
   },
@@ -801,10 +827,11 @@
     "contact_title": "Contacte",
     "guide_buy_title": "Com comprar un dorsal",
     "guide_buy_description": "Guia pas a pas per comprar un dorsal a KMBIO amb pagament en custòdia i canvi de titularitat verificat.",
-    "guide_sell_title": "Com publicar un dorsal",
-    "guide_sell_description": "Guia pas a pas per vendre el teu dorsal a KMBIO: publica, gestiona el canvi de titularitat i cobra de forma segura.",
+    "guide_sell_title": "Com vendre un dorsal",
+    "guide_sell_description": "Guia pas a pas per vendre el teu dorsal a KMBIO: publica'l, gestiona el canvi de titularitat i rep els diners a la teva cartera per retirar-los al teu banc o a PayPal.",
     "calendar_title": "Calendari de curses d'Espanya {year}",
-    "calendar_description": "Totes les curses d'Espanya el {year}: cerca per nom, ciutat, província, mes o distància i troba'n el dorsal a la venda."
+    "calendar_description": "Totes les curses d'Espanya el {year}: cerca per nom, ciutat, província, mes o distància i troba'n el dorsal a la venda.",
+    "wallet_title": "La meva cartera"
   },
   "status_label": {
     "PENDING_PAYMENT": "Pendent de pagament",
@@ -1158,5 +1185,65 @@
       "11": "Novembre",
       "12": "Desembre"
     }
+  },
+  "rating": {
+    "aria": "{value} de 5 medalles",
+    "none": "Encara sense valoracions",
+    "sales": "{count, plural, =0 {sense vendes} one {# venda} other {# vendes}}",
+    "loading": "Carregant valoracions...",
+    "panel_intro": "Així et veuen els altres: només la mitjana de medalles. Els comentaris que et deixen només els veus tu.",
+    "as_seller": "Com a venedor",
+    "as_buyer": "Com a comprador",
+    "purchases": "{count, plural, =0 {sense compres} one {# compra} other {# compres}}",
+    "private_title": "Comentaris rebuts",
+    "private_body": "Privats: només els veus tu.",
+    "empty": "Encara ningú t'ha valorat. Després de cada operació acabada, comprador i venedor es valoren.",
+    "no_comment": "Sense comentari",
+    "load_error": "No s'han pogut carregar les valoracions."
+  },
+  "wallet": {
+    "title": "La meva cartera",
+    "intro": "Aquí arriben els diners de les teves vendes. Retira'ls al teu compte bancari o a PayPal quan vulguis, o recarrega saldo a la teva cartera.",
+    "balance_label": "Saldo",
+    "available": "Saldo disponible",
+    "pending": "Pendent d'alliberar",
+    "pending_hint": "Vendes en curs: arribarà al teu saldo quan el comprador confirmi el canvi.",
+    "withdraw": "Retirar diners",
+    "top_up": "Recarregar saldo",
+    "withdraw_title": "Retirar diners",
+    "withdraw_description": "Tria on vols rebre'ls. Disponible: {available}.",
+    "method": "On els reps?",
+    "method_bank": "Compte bancari",
+    "method_paypal": "PayPal",
+    "iban_label": "IBAN del teu compte",
+    "paypal_label": "Correu del teu compte de PayPal",
+    "amount": "Import (€)",
+    "amount_all": "Tot",
+    "withdraw_note": "Veuràs la retirada als teus moviments com a pendent fins que es completi.",
+    "submit_withdraw": "Retirar",
+    "submitting": "Enviant...",
+    "withdraw_ok": "Retirada sol·licitada. La veuràs com a pendent als teus moviments.",
+    "topup_title": "Recarregar saldo",
+    "topup_description": "Tria quant vols posar a la teva cartera.",
+    "topup_amount": "Un altre import (€)",
+    "submit_topup": "Recarregar",
+    "topup_ok": "Has recarregat {amount} a la teva cartera.",
+    "movements_title": "Moviments",
+    "movements_empty": "Encara no tens moviments.",
+    "loading": "Carregant...",
+    "load_error": "No s'ha pogut carregar la teva cartera.",
+    "status_pending": "Pendent",
+    "type_SALE_RELEASED": "Venda cobrada",
+    "type_TOP_UP": "Recàrrega",
+    "type_WITHDRAWAL": "Retirada",
+    "type_PURCHASE": "Compra",
+    "type_REFUND": "Reemborsament",
+    "err_amount": "Escriu un import vàlid, per exemple 12,50.",
+    "err_amount_min": "El mínim és {min}.",
+    "err_amount_max": "El màxim és {max}.",
+    "err_amount_available": "No tens tant saldo disponible.",
+    "err_iban": "L'IBAN no és vàlid.",
+    "err_paypal": "El correu no és vàlid.",
+    "err_generic": "No s'ha pogut completar l'operació. Torna-ho a provar."
   }
 }

@@ -1,8 +1,10 @@
 import { CreateReviewInput, type Review } from '@dorsal/schemas';
 import { http, HttpResponse } from 'msw';
+import { currentUserId } from './identity';
 import { mockStore } from './store';
 
-const BASE = process.env.NEXT_PUBLIC_BACKEND_API_URL ?? 'http://localhost:8000';
+// Comodín: en un túnel o en el móvil el navegador llama a `/backend-api` en vez de a localhost:8000.
+const BASE = '*';
 
 export const reviewsHandlers = [
   http.post(`${BASE}/api/v1/reviews`, async ({ request }) => {
@@ -29,7 +31,11 @@ export const reviewsHandlers = [
     const all = [...mockStore.reviews.values()]
       .filter((r) => r.reviewee_id === params.id)
       .sort((a, b) => b.created_at.localeCompare(a.created_at));
-    const items = all.slice((page - 1) * pageSize, page * pageSize);
+    // Comentarios privados, como en el back: solo los lee el usuario valorado.
+    const canReadComments = currentUserId(request) === params.id;
+    const items = all
+      .slice((page - 1) * pageSize, page * pageSize)
+      .map((review) => (canReadComments ? review : { ...review, comment: null }));
     return HttpResponse.json({
       items,
       total: all.length,

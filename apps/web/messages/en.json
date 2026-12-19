@@ -8,7 +8,7 @@
     "main_nav": "Main navigation menu",
     "sign_out": "Sign out",
     "how_to_buy": "How to buy",
-    "how_to_publish": "How to list",
+    "how_to_publish": "How to sell",
     "notifications": "Notifications",
     "dorsals": "Bibs",
     "how_it_works": "How it works",
@@ -20,7 +20,8 @@
     "disputes": "My disputes",
     "admin": "Admin",
     "go_home": "KMBIO, go to the home page",
-    "calendar": "Calendar"
+    "calendar": "Race calendar",
+    "wallet": "Wallet"
   },
   "footer": {
     "tagline": "Buy and sell bibs for popular races with the payment held in escrow. Made for runners.",
@@ -32,7 +33,7 @@
     "link_explore": "Browse bibs",
     "link_sell": "Sell a bib",
     "link_guide_buy": "How to buy a bib",
-    "link_guide_sell": "How to list a bib",
+    "link_guide_sell": "How to sell a bib",
     "link_login": "Sign in",
     "link_register": "Create account",
     "col_help": "Help and legal",
@@ -98,20 +99,16 @@
     "title": "Share this bib",
     "description": "Pick where to share it or copy the link to paste it anywhere.",
     "text": "Bib for sale for {race} ({distance}) at {price} on KMBIO, with protected payment.",
-    "instagram": "Instagram Stories",
     "copy_link": "Copy link",
     "copied": "Link copied to the clipboard",
     "copy_failed": "Could not copy it. Copy the link by hand:",
     "more": "More options",
     "email": "Email",
-    "story_shared_hint": "Pick {network} in the menu. The link is already copied: paste it with the link sticker.",
-    "story_downloaded": "We downloaded the image and copied the link. Upload it to {network} and paste the link.",
-    "story_badge": "Bib for sale",
-    "story_cta": "Payment held until the bib is transferred",
     "published_title": "Share it!",
     "published_description": "Your bib is now for sale. The more runners see it, the sooner it sells: share it on your networks.",
     "published_skip": "Not now, view my bib",
-    "story_open_app": "Image saved. Opening {network}: pick it from your gallery for the story."
+    "dm_copied": "Message copied. Opening {network}: pick a contact and paste it in the chat.",
+    "dm_open": "Opening {network}. Copy the link below and paste it in your contact's chat."
   },
   "included_items": {
     "chip": "Timing chip",
@@ -161,11 +158,15 @@
   },
   "sell": {
     "page_title": "Sell a bib",
-    "heading": "List your bib",
+    "heading": "Sell your bib",
     "subtitle": "KMBIO is not charging a fee right now.",
     "configure_hint": "You can set up payouts now and come back to the form without losing what you typed.",
     "configure_link": "Set up payouts",
-    "transfer_warning": "Check that your race allows the bib to be transferred. If it doesn't, don't list it."
+    "transfer_warning": "Check that your race allows the bib to be transferred. If it doesn't, don't list it.",
+    "payout_info": "When the buyer confirms the transfer, the money lands in your KMBIO wallet. From there you withdraw it to your bank account or PayPal.",
+    "payout_title": "How you get paid",
+    "wallet_link": "View my wallet",
+    "configure_title": "Set up your payouts"
   },
   "onboarding": {
     "eyebrow": "Stripe Connect",
@@ -419,7 +420,8 @@
     "min_length_error": "Write at least 20 characters so the feedback is useful.",
     "rate_limited": "We can't receive more feedback right now. Try again later.",
     "error": "The feedback couldn't be sent. Try again.",
-    "success": "Thanks, we have received your feedback"
+    "success": "Thanks, we have received your feedback",
+    "mobile_label": "Feedback"
   },
   "photo_upload": {
     "preview_alt": "Bib preview",
@@ -498,11 +500,22 @@
     "invalid_date": "Enter a valid date"
   },
   "review": {
-    "title": "Rate this order",
+    "title": "Rate this deal",
     "comment_label": "Comment",
     "save": "Save rating",
     "saved_toast": "Rating saved",
-    "already_reviewed_toast": "You had already rated this order"
+    "already_reviewed_toast": "You had already rated this order",
+    "prompt_body": "Your rating helps other runners trust this profile.",
+    "prompt_cta": "Rate",
+    "dialog_title": "How did it go?",
+    "dialog_description": "Give the other person in this deal 1 to 5 medals.",
+    "private_note": "Your comment is private: only the other person sees it in their profile. Everyone else only sees the medal average.",
+    "skip": "Not now",
+    "tier_1": "It went badly",
+    "tier_2": "Could be better",
+    "tier_3": "Fine",
+    "tier_4": "Very good",
+    "tier_5": "Gold medal!"
   },
   "profile": {
     "title": "Profile",
@@ -513,7 +526,7 @@
     "saved_toast": "Profile saved",
     "save": "Save profile",
     "payouts_title": "Payouts",
-    "payouts_body": "Set up your payout account to list bibs and get paid when the buyer confirms the transfer.",
+    "payouts_body": "Connect your payout account so you can sell bibs. When the buyer confirms the transfer, the money lands in your KMBIO wallet.",
     "payouts_cta": "Set up payouts",
     "history_title": "History and tracking",
     "history_body": "Review your purchases and sales, open the tracking of each order and do the pending actions.",
@@ -549,7 +562,18 @@
     "required_note": "* Required fields",
     "my_purchases": "My purchases",
     "my_disputes_link": "My disputes",
-    "optional": "(optional)"
+    "optional": "(optional)",
+    "sections_label": "Profile sections",
+    "section_data": "My details",
+    "section_history": "Purchases & sales",
+    "section_ratings": "Ratings",
+    "section_payouts": "Payouts",
+    "section_disputes": "Disputes",
+    "section_notifications": "Notifications",
+    "wallet_title": "Your wallet",
+    "wallet_body": "Check your balance, withdraw money to your bank or PayPal and top up to buy.",
+    "wallet_cta": "Go to wallet",
+    "section_wallet": "Wallet"
   },
   "auth": {
     "login_title": "Sign in",
@@ -606,7 +630,9 @@
     "error_expired_code": "The code has expired. Ask for a new one.",
     "error_invalid_credentials": "Wrong email or password.",
     "error_too_many": "Too many attempts. Wait a few minutes and try again.",
-    "error_unknown": "The operation couldn't be completed. Try again."
+    "error_unknown": "The operation couldn't be completed. Try again.",
+    "or_continue_with": "or continue with",
+    "login_google": "Continue with Google"
   },
   "error": {
     "title": "Something went wrong",
@@ -622,9 +648,9 @@
   },
   "guide_sell": {
     "eyebrow": "Selling guide",
-    "title": "How to list a bib",
-    "intro": "Sell the bib you won't use. The buyer pays up front, the money is held in escrow and you are paid when they confirm the transfer, or 5 days after you send the proof if they don't reply.",
-    "cta_label": "List a bib",
+    "title": "How to sell a bib",
+    "intro": "Sell the bib you won't use. The buyer pays up front and the money is held in escrow. When they confirm the transfer, or 5 days after you send the proof if they don't reply, the money lands in your KMBIO wallet and you withdraw it from there to your bank or PayPal.",
+    "cta_label": "Sell a bib",
     "step1_title": "Create your account",
     "step1_body": "Sign up and complete your identity details.",
     "step2_title": "Enable payouts",
@@ -637,8 +663,8 @@
     "step5_body": "Arrange the transfer with the race organiser using the buyer's details.",
     "step6_title": "Upload the proof",
     "step6_body": "Attach the transfer receipt so the buyer can check the bib is now theirs.",
-    "step7_title": "Get paid",
-    "step7_body": "When the buyer confirms the transfer, or after 5 days without a reply, the money is released to your account.",
+    "step7_title": "Get the money in your wallet",
+    "step7_body": "When the buyer confirms the transfer, or after 5 days without a reply, the money is released to your KMBIO wallet. From the Wallet section you withdraw it to your bank account or PayPal whenever you like.",
     "step0_title": "Check the race rules",
     "step0_body": "Not every race allows bibs to be transferred. If yours doesn't, don't list it."
   },
@@ -801,10 +827,11 @@
     "contact_title": "Contact",
     "guide_buy_title": "How to buy a bib",
     "guide_buy_description": "Step-by-step guide to buying a bib on KMBIO with escrow payment and a verified transfer.",
-    "guide_sell_title": "How to list a bib",
-    "guide_sell_description": "Step-by-step guide to selling your bib on KMBIO: list it, manage the transfer and get paid safely.",
+    "guide_sell_title": "How to sell a bib",
+    "guide_sell_description": "Step-by-step guide to selling your bib on KMBIO: list it, manage the transfer and get the money in your wallet to withdraw to your bank or PayPal.",
     "calendar_title": "Spain race calendar {year}",
-    "calendar_description": "Every race in Spain in {year}: search by name, city, province, month or distance and find bibs for sale."
+    "calendar_description": "Every race in Spain in {year}: search by name, city, province, month or distance and find bibs for sale.",
+    "wallet_title": "Wallet"
   },
   "status_label": {
     "PENDING_PAYMENT": "Payment pending",
@@ -1158,5 +1185,65 @@
       "11": "November",
       "12": "December"
     }
+  },
+  "rating": {
+    "aria": "{value} out of 5 medals",
+    "none": "No ratings yet",
+    "sales": "{count, plural, =0 {no sales} one {# sale} other {# sales}}",
+    "loading": "Loading ratings...",
+    "panel_intro": "This is how others see you: just the medal average. Only you can see the comments left for you.",
+    "as_seller": "As a seller",
+    "as_buyer": "As a buyer",
+    "purchases": "{count, plural, =0 {no purchases} one {# purchase} other {# purchases}}",
+    "private_title": "Comments received",
+    "private_body": "Private: only you can see them.",
+    "empty": "Nobody has rated you yet. After each finished deal, buyer and seller rate each other.",
+    "no_comment": "No comment",
+    "load_error": "Could not load ratings."
+  },
+  "wallet": {
+    "title": "Wallet",
+    "intro": "Your sales money lands here. Withdraw it to your bank account or PayPal whenever you want, or top up your wallet.",
+    "balance_label": "Balance",
+    "available": "Available balance",
+    "pending": "Pending release",
+    "pending_hint": "Sales in progress: it reaches your balance when the buyer confirms the transfer.",
+    "withdraw": "Withdraw money",
+    "top_up": "Top up",
+    "withdraw_title": "Withdraw money",
+    "withdraw_description": "Choose where you want to receive it. Available: {available}.",
+    "method": "Where do you receive it?",
+    "method_bank": "Bank account",
+    "method_paypal": "PayPal",
+    "iban_label": "Your account IBAN",
+    "paypal_label": "Your PayPal account email",
+    "amount": "Amount (€)",
+    "amount_all": "All",
+    "withdraw_note": "You will see the withdrawal in your movements as pending until it completes.",
+    "submit_withdraw": "Withdraw",
+    "submitting": "Sending...",
+    "withdraw_ok": "Withdrawal requested. You will see it as pending in your movements.",
+    "topup_title": "Top up your balance",
+    "topup_description": "Choose how much to add to your wallet.",
+    "topup_amount": "Other amount (€)",
+    "submit_topup": "Top up",
+    "topup_ok": "You topped up {amount} to your wallet.",
+    "movements_title": "Movements",
+    "movements_empty": "You have no movements yet.",
+    "loading": "Loading...",
+    "load_error": "Could not load your wallet.",
+    "status_pending": "Pending",
+    "type_SALE_RELEASED": "Sale paid out",
+    "type_TOP_UP": "Top-up",
+    "type_WITHDRAWAL": "Withdrawal",
+    "type_PURCHASE": "Purchase",
+    "type_REFUND": "Refund",
+    "err_amount": "Enter a valid amount, for example 12.50.",
+    "err_amount_min": "The minimum is {min}.",
+    "err_amount_max": "The maximum is {max}.",
+    "err_amount_available": "You don't have that much available.",
+    "err_iban": "The IBAN is not valid.",
+    "err_paypal": "The email is not valid.",
+    "err_generic": "The operation could not be completed. Try again."
   }
 }

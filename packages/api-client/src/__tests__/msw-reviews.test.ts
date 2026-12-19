@@ -90,11 +90,26 @@ describe('MSW reviews handler (backend page shape)', () => {
     const newest = seedReview(4);
     seedReview(0);
     seedReview(1, OTHER_SELLER_ID);
-    const adapter = new ReviewsHttpAdapter(createHttp({ baseUrl: BASE }));
+    const adapter = new ReviewsHttpAdapter(
+      createHttp({ baseUrl: BASE, getUserId: () => SELLER_ID }),
+    );
 
     const reviews = await adapter.listForUser(SELLER_ID);
 
     expect(reviews).toHaveLength(2);
     expect(reviews[0]).toEqual(newest);
+  });
+
+  it('keeps comments private: only the reviewed user reads them', async () => {
+    seedReview(1);
+    const anonymous = new ReviewsHttpAdapter(createHttp({ baseUrl: BASE }));
+    const other = new ReviewsHttpAdapter(
+      createHttp({ baseUrl: BASE, getUserId: () => OTHER_SELLER_ID }),
+    );
+    const owner = new ReviewsHttpAdapter(createHttp({ baseUrl: BASE, getUserId: () => SELLER_ID }));
+
+    expect((await anonymous.listForUser(SELLER_ID))[0]).toMatchObject({ rating: 2, comment: null });
+    expect((await other.listForUser(SELLER_ID))[0]?.comment).toBeNull();
+    expect((await owner.listForUser(SELLER_ID))[0]?.comment).toBe('Comentario 1');
   });
 });

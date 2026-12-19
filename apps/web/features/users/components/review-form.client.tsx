@@ -1,12 +1,12 @@
 'use client';
 import { CharCounter } from '@/components/form/char-counter';
+import { MedalInput } from '@/components/rating/medal-input.client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useTransactionError } from '@/features/transactions/hooks/use-transaction-error';
 import { useCreateReview } from '@/features/users/hooks/use-create-review';
 import { REVIEW_COMMENT_MAX, type TransactionStatus } from '@dorsal/schemas';
-import { Star } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { toast } from 'sonner';
@@ -29,9 +29,15 @@ function isDuplicateReviewError(error: unknown) {
 export function ReviewForm({
   transactionId,
   status,
+  embedded = false,
+  onDone,
 }: {
   transactionId: string;
   status: TransactionStatus;
+  /** Dentro de un modal: sin borde ni título propios. */
+  embedded?: boolean;
+  /** Se llama al guardar la valoración o al ver que ya existía. */
+  onDone?: () => void;
 }) {
   const transactionError = useTransactionError();
   const t = useTranslations('review');
@@ -52,10 +58,12 @@ export function ReviewForm({
       });
       setReviewSubmitted(true);
       toast.success(t('saved_toast'));
+      onDone?.();
     } catch (error) {
       if (isDuplicateReviewError(error)) {
         setReviewSubmitted(true);
         toast.error(t('already_reviewed_toast'));
+        onDone?.();
         return;
       }
       toast.error(transactionError(error));
@@ -63,22 +71,12 @@ export function ReviewForm({
   }
 
   return (
-    <form className="rounded-lg border border-border bg-bg-card p-5" onSubmit={submit}>
-      <h2 className="font-semibold">{t('title')}</h2>
-      <div className="mt-4 flex gap-2">
-        {[1, 2, 3, 4, 5].map((value) => (
-          <Button
-            key={value}
-            type="button"
-            variant={rating === value ? 'default' : 'outline'}
-            className="h-10 w-10 p-0"
-            onClick={() => setRating(value)}
-          >
-            <Star className={rating >= value ? 'fill-current' : ''} />
-            <span className="sr-only">{value}</span>
-          </Button>
-        ))}
-      </div>
+    <form
+      className={embedded ? undefined : 'rounded-lg border border-border bg-bg-card p-5'}
+      onSubmit={submit}
+    >
+      {embedded ? null : <h2 className="font-semibold">{t('title')}</h2>}
+      <MedalInput value={rating} onChange={setRating} className={embedded ? undefined : 'mt-4'} />
       <div className="mt-4 space-y-1.5">
         <Label htmlFor="review-comment">{t('comment_label')}</Label>
         <Input
@@ -89,6 +87,7 @@ export function ReviewForm({
           onChange={(event) => setComment(event.target.value)}
         />
         <CharCounter id="review-comment-counter" count={comment.length} max={REVIEW_COMMENT_MAX} />
+        <p className="text-xs text-text-secondary">{t('private_note')}</p>
       </div>
       <Button type="submit" className="mt-4 w-full" disabled={createReview.isPending}>
         {t('save')}

@@ -17,7 +17,7 @@ import {
 } from '@/features/transactions/hooks/use-dispute-thread';
 import { useSellerTransaction } from '@/features/transactions/hooks/use-seller-transaction';
 import { useTransactionError } from '@/features/transactions/hooks/use-transaction-error';
-import { ReviewForm } from '@/features/users/components/review-form.client';
+import { ReviewPrompt } from '@/features/users/components/review-prompt.client';
 import { NotFoundError } from '@dorsal/api-client';
 import { formatPrice } from '@dorsal/domain';
 import type {
@@ -245,13 +245,13 @@ export default function TransactionTrackingPage({
                 {tx.status === 'TRANSFER_SUBMITTED' && (
                   <ConfirmAction transactionId={tx.transaction_id} status={tx.status} />
                 )}
-                <ReviewForm transactionId={tx.transaction_id} status={tx.status} />
+                <ReviewPrompt transactionId={tx.transaction_id} status={tx.status} />
               </>
             )}
             {role === 'seller' && isSellerTransaction(tx) && (
               <>
                 <TransferActions transactionId={tx.transaction_id} status={tx.status} />
-                <ReviewForm transactionId={tx.transaction_id} status={tx.status} />
+                <ReviewPrompt transactionId={tx.transaction_id} status={tx.status} />
               </>
             )}
           </TrackingCourse>

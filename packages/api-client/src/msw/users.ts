@@ -3,7 +3,8 @@ import { http, HttpResponse } from 'msw';
 import { bearerIdentity, currentUserId } from './identity';
 import { mockStore } from './store';
 
-const BASE = process.env.NEXT_PUBLIC_BACKEND_API_URL ?? 'http://localhost:8000';
+// Comodín: en un túnel o en el móvil el navegador llama a `/backend-api` en vez de a localhost:8000.
+const BASE = '*';
 
 function displayName(user: UserProfile) {
   return [user.first_name, user.last_name].filter(Boolean).join(' ') || user.email;

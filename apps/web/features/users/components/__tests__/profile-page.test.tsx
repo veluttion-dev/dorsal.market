@@ -61,7 +61,7 @@ describe('ProfilePage', () => {
     );
   });
 
-  it('links to payout configuration from profile', () => {
+  it('shows only the profile form: payouts, history and disputes live in their own sections', () => {
     mocks.profile = {
       id: '11111111-1111-4111-8111-111111111111',
       email: 'seller@example.com',
@@ -72,49 +72,22 @@ describe('ProfilePage', () => {
 
     render(<ProfilePage />);
 
-    expect(screen.getByRole('heading', { name: /cobros/i })).toBeVisible();
-    expect(screen.getByRole('link', { name: /configurar cobros/i })).toHaveAttribute(
-      'href',
-      '/vender/onboarding',
-    );
+    expect(screen.getByText('Profile form')).toBeVisible();
+    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /historial y seguimientos/i })).toBeNull();
   });
 
-  it('links to purchase and sales history from profile', () => {
+  it('puts the title on the page only while completing the profile', () => {
     mocks.profile = {
       id: '11111111-1111-4111-8111-111111111111',
       email: 'seller@example.com',
       first_name: 'Seller',
       last_name: 'Demo',
-      profile_complete: true,
+      profile_complete: false,
     };
 
-    render(<ProfilePage />);
+    render(<ProfilePage completeMode />);
 
-    expect(screen.getByRole('heading', { name: /historial y seguimientos/i })).toBeVisible();
-    expect(screen.getByRole('link', { name: /ver historial/i })).toHaveAttribute(
-      'href',
-      '/perfil/historial',
-    );
-  });
-
-  it('links to «Mis compras» and «Mis disputas» from profile', () => {
-    mocks.profile = {
-      id: '11111111-1111-4111-8111-111111111111',
-      email: 'buyer@example.com',
-      first_name: 'Ana',
-      last_name: 'Buyer',
-      profile_complete: true,
-    };
-
-    render(<ProfilePage />);
-
-    expect(screen.getByRole('link', { name: 'Mis compras' })).toHaveAttribute(
-      'href',
-      '/perfil/historial',
-    );
-    expect(screen.getByRole('link', { name: 'Mis disputas' })).toHaveAttribute(
-      'href',
-      '/perfil/disputas',
-    );
+    expect(screen.getByRole('heading', { level: 1, name: /completar perfil/i })).toBeVisible();
   });
 });

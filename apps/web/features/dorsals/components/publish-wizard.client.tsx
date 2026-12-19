@@ -23,12 +23,13 @@ import {
 } from '@/features/dorsals/lib/spain-locations';
 import { useTransactionError } from '@/features/transactions/hooks/use-transaction-error';
 import { isSellerOnboardingRequiredError } from '@/features/transactions/lib/errors';
+import { usePublicProfile } from '@/features/users/hooks/use-public-profile';
 import { useValidationMessage } from '@/lib/use-validation-message';
 import { cn } from '@/lib/utils';
 import { formatPrice } from '@dorsal/domain';
 import { Distance, PublishDorsalInput, ShirtSize, todayIsoDate } from '@dorsal/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Camera, CreditCard, MapPin, Phone, Trophy } from 'lucide-react';
+import { Camera, CreditCard, MapPin, Phone, Trophy, Wallet } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -74,6 +75,8 @@ function draftLocation(location: unknown): string {
 export function PublishWizard({ draftOwnerId }: { draftOwnerId?: string | null } = {}) {
   const transactionError = useTransactionError();
   const t = useTranslations('publish_wizard');
+  const tSell = useTranslations('sell');
+  const ownProfile = usePublicProfile(draftOwnerId);
   const tDistance = useTranslations('distance');
   const router = useRouter();
   const publish = usePublishDorsal();
@@ -172,7 +175,45 @@ export function PublishWizard({ draftOwnerId }: { draftOwnerId?: string | null }
   };
 
   return (
-    <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_280px]">
+    <div className="space-y-8">
+      {/* Vista previa de la tarjeta: arriba, para verla mientras se rellena. No se puede pulsar ni la leen los lectores de pantalla. */}
+      <section className="grid items-start gap-6 md:grid-cols-[280px_minmax(0,1fr)]">
+        <aside className="mx-auto w-full max-w-[280px]">
+          <p className="mb-2 font-mono text-xs text-text-muted">{t('preview_title')}</p>
+          <div inert aria-hidden="true">
+            <DorsalCard
+              transition={false}
+              dorsal={{
+                id: 'preview',
+                race_name: String(values.race_name || t('preview_race')),
+                distance: (values.distance || null) as Distance,
+                location: String(values.location || t('preview_city')),
+                race_date: values.race_date ? String(values.race_date) : null,
+                price_amount: Number(values.price_amount) || 0,
+                photo_url: String(values.photo_url || ''),
+                status: 'published',
+              }}
+              seller={{
+                average: ownProfile.data?.avg_rating_seller ?? null,
+                sales: ownProfile.data?.total_sales ?? 0,
+              }}
+            />
+          </div>
+        </aside>
+        <div className="space-y-3 rounded-lg border border-border bg-bg-card p-5">
+          <h2 className="flex items-center gap-2 font-semibold">
+            <Wallet aria-hidden="true" className="size-5 text-coral" />
+            {tSell('payout_title')}
+          </h2>
+          <p className="text-sm text-text-secondary">{tSell('payout_info')}</p>
+          <Link
+            href="/perfil/cartera"
+            className="inline-block text-sm font-medium text-accent hover:underline"
+          >
+            {tSell('wallet_link')}
+          </Link>
+        </div>
+      </section>
       <SharePublishedDialog
         dorsal={published}
         onClose={() => {
@@ -592,26 +633,6 @@ export function PublishWizard({ draftOwnerId }: { draftOwnerId?: string | null }
           </div>
         </div>
       </form>
-
-      {/* Vista previa de la tarjeta: no se puede pulsar ni la leen los lectores de pantalla. */}
-      <aside className="mx-auto w-full max-w-[280px] lg:sticky lg:top-24">
-        <p className="mb-2 font-mono text-xs text-text-muted">{t('preview_title')}</p>
-        <div inert aria-hidden="true">
-          <DorsalCard
-            transition={false}
-            dorsal={{
-              id: 'preview',
-              race_name: String(values.race_name || t('preview_race')),
-              distance: (values.distance || null) as Distance,
-              location: String(values.location || t('preview_city')),
-              race_date: values.race_date ? String(values.race_date) : null,
-              price_amount: Number(values.price_amount) || 0,
-              photo_url: String(values.photo_url || ''),
-              status: 'published',
-            }}
-          />
-        </div>
-      </aside>
     </div>
   );
 }

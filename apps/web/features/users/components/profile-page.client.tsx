@@ -6,7 +6,6 @@ import { usePatchProfile } from '@/features/users/hooks/use-patch-profile';
 import { isSessionAuthError } from '@/features/users/lib/session-errors';
 import { signOut } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
-import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { toast } from 'sonner';
 
@@ -44,31 +43,15 @@ export function ProfilePage({ completeMode = false }: { completeMode?: boolean }
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="display text-5xl">{completeMode ? t('complete_title') : t('title')}</h1>
-        <p className="mt-2 text-sm text-text-secondary">{t('subtitle')}</p>
+        {completeMode ? <h1 className="display text-5xl">{t('complete_title')}</h1> : null}
+        <p
+          className={
+            completeMode ? 'mt-2 text-sm text-text-secondary' : 'text-sm text-text-secondary'
+          }
+        >
+          {t('subtitle')}
+        </p>
       </div>
-      <section className="rounded-lg border border-border bg-bg-card p-5">
-        <h2 className="text-lg font-semibold">{t('payouts_title')}</h2>
-        <p className="mt-2 text-sm text-text-secondary">{t('payouts_body')}</p>
-        <Button asChild className="mt-4" variant="outline">
-          <Link href="/vender/onboarding">{t('payouts_cta')}</Link>
-        </Button>
-      </section>
-      <section className="rounded-lg border border-border bg-bg-card p-5">
-        <h2 className="text-lg font-semibold">{t('history_title')}</h2>
-        <p className="mt-2 text-sm text-text-secondary">{t('history_body')}</p>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <Button asChild>
-            <Link href="/perfil/historial">{t('my_purchases')}</Link>
-          </Button>
-          <Button asChild variant="outline">
-            <Link href="/perfil/historial">{t('history_cta')}</Link>
-          </Button>
-          <Button asChild variant="outline">
-            <Link href="/perfil/disputas">{t('my_disputes_link')}</Link>
-          </Button>
-        </div>
-      </section>
       <ProfileForm
         user={me.data}
         onSubmit={async (input) => {

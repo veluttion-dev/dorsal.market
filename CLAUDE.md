@@ -50,7 +50,7 @@ Un solo test: `pnpm --filter @dorsal/<pkg> exec vitest run -t "nombre del test"`
 
 La env var `NEXT_PUBLIC_REAL_API_MODULES` (CSV) decide qué módulos van contra el backend real; el resto los mockea MSW en dev. Estado backend: Catalog, Transaction, Identity y Review tienen contrato real (Review: página `{items,total,page,page_size,total_pages}` desenvuelta en `ReviewsHttpAdapter`, ADR-041 del back). El front se adapta al contrato del back (ADR-040): los esquemas zod reflejan sus respuestas. `.env.example` trae `NEXT_PUBLIC_REAL_API_MODULES=dorsals` como default de dev.
 
-**Catalog (`dorsals`) no tiene handler MSW** y nunca se mockea: el tipo `ApiModule` de `src/msw/index.ts` lo excluye y `msw-bootstrap.tsx` lo filtra antes de `buildHandlers`. Si trabajas el front sin backend, `dorsals` debe ir a un Catalog real en `:8000` (o ajusta el set de módulos reales). Solo hay handlers MSW para `users`, `transactions` y `reviews`.
+**Catalog (`dorsals`) no tiene handler MSW** y nunca se mockea: el tipo `ApiModule` de `src/msw/index.ts` lo excluye y `msw-bootstrap.tsx` lo filtra antes de `buildHandlers`. Si trabajas el front sin backend, `dorsals` debe ir a un Catalog real en `:8000` (o ajusta el set de módulos reales). Solo hay handlers MSW para `users`, `transactions`, `reviews` y `wallet`. **`wallet` no tiene contrato en el back** (saldo, movimientos, retiradas a banco/PayPal y recargas): el contrato `api/v1/wallet*` de `packages/schemas/src/wallet.ts` es una propuesta y va siempre con MSW hasta que el back lo implemente y se añada `wallet` a `NEXT_PUBLIC_REAL_API_MODULES`.
 
 Los componentes **nunca llaman `fetch`** — solo usan hooks de TanStack Query que envuelven los puertos. Migrar de mock a real es cambiar la env var, sin tocar UI.
 

@@ -1,5 +1,6 @@
 'use client';
 
+import { MessageSquareHeart } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import { FeedbackDialog } from './feedback-dialog.client';
@@ -8,6 +9,7 @@ export function FeedbackTab() {
   const t = useTranslations('feedback');
   const [open, setOpen] = useState(false);
   const tabRef = useRef<HTMLButtonElement>(null);
+  const fabRef = useRef<HTMLButtonElement>(null);
   const hasOpenedRef = useRef(false);
 
   useEffect(() => {
@@ -17,7 +19,10 @@ export function FeedbackTab() {
     }
 
     if (hasOpenedRef.current) {
-      tabRef.current?.focus();
+      // Solo uno de los dos botones se ve según el ancho: se enfoca el visible.
+      const tab = tabRef.current;
+      const visible = tab && getComputedStyle(tab).display !== 'none' ? tab : fabRef.current;
+      visible?.focus();
     }
   }, [open]);
 
@@ -32,6 +37,17 @@ export function FeedbackTab() {
           onClick={() => setOpen(true)}
         >
           {t('tab_button')}
+        </button>
+      )}
+      {!open && (
+        <button
+          ref={fabRef}
+          type="button"
+          className="fixed bottom-4 right-4 z-40 flex min-h-12 items-center gap-2 rounded-full bg-coral px-4 text-sm font-bold text-on-coral shadow-elevated transition-colors hover:bg-coral-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary md:hidden"
+          onClick={() => setOpen(true)}
+        >
+          <MessageSquareHeart aria-hidden="true" className="size-5" />
+          {t('mobile_label')}
         </button>
       )}
       <FeedbackDialog open={open} onOpenChange={setOpen} />

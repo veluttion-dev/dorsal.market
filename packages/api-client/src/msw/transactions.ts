@@ -22,7 +22,8 @@ import { http, HttpResponse } from 'msw';
 import { currentUserId as currentIdentityUserId } from './identity';
 import { type MockTransaction, mockStore } from './store';
 
-const BASE = process.env.NEXT_PUBLIC_BACKEND_API_URL ?? 'http://localhost:8000';
+// Comodín: en un túnel o en el móvil el navegador llama a `/backend-api` en vez de a localhost:8000.
+const BASE = '*';
 const SELLER_ID = '33333333-3333-4333-8333-333333333333';
 
 function currentUserId(request: Request) {

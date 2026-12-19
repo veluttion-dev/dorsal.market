@@ -8,7 +8,7 @@
     "main_nav": "Menú de navegación principal",
     "sign_out": "Salir",
     "how_to_buy": "Cómo comprar",
-    "how_to_publish": "Cómo publicar",
+    "how_to_publish": "Cómo vender",
     "notifications": "Notificaciones",
     "dorsals": "Dorsales",
     "how_it_works": "Cómo funciona",
@@ -20,7 +20,8 @@
     "disputes": "Mis disputas",
     "admin": "Admin",
     "go_home": "KMBIO, ir a la portada",
-    "calendar": "Calendario"
+    "calendar": "Calendario de carreras",
+    "wallet": "Mi cartera"
   },
   "footer": {
     "tagline": "Compra y vende dorsales de carreras populares con pago en custodia. Hecho para corredores.",
@@ -32,7 +33,7 @@
     "link_explore": "Explorar dorsales",
     "link_sell": "Vender un dorsal",
     "link_guide_buy": "Cómo comprar un dorsal",
-    "link_guide_sell": "Cómo publicar un dorsal",
+    "link_guide_sell": "Cómo vender un dorsal",
     "link_login": "Iniciar sesión",
     "link_register": "Crear cuenta",
     "col_help": "Ayuda y legal",
@@ -98,20 +99,16 @@
     "title": "Compartir este dorsal",
     "description": "Elige dónde compartirlo o copia el enlace para pegarlo donde quieras.",
     "text": "Se vende dorsal para {race} ({distance}) por {price} en KMBIO, con pago protegido.",
-    "instagram": "Instagram Stories",
     "copy_link": "Copiar enlace",
     "copied": "Enlace copiado al portapapeles",
     "copy_failed": "No se ha podido copiar. Copia el enlace a mano:",
     "more": "Más opciones",
     "email": "Correo",
-    "story_shared_hint": "Elige {network} en el menú. El enlace ya está copiado: pégalo con el sticker de enlace.",
-    "story_downloaded": "Hemos descargado la imagen y copiado el enlace. Súbela a {network} y pega el enlace.",
-    "story_badge": "Dorsal en venta",
-    "story_cta": "Pago protegido hasta el cambio de titular",
     "published_title": "¡Compártelo!",
     "published_description": "Tu dorsal ya está a la venta. Cuantos más corredores lo vean, antes se vende: compártelo en tus redes.",
     "published_skip": "Ahora no, ver mi dorsal",
-    "story_open_app": "Imagen guardada. Abrimos {network}: elígela en tu galería para la historia."
+    "dm_copied": "Mensaje copiado. Abrimos {network}: elige un contacto y pégalo en el chat.",
+    "dm_open": "Abrimos {network}. Copia el enlace de abajo y pégalo en el chat de tu contacto."
   },
   "included_items": {
     "chip": "Chip cronometraje",
@@ -161,11 +158,15 @@
   },
   "sell": {
     "page_title": "Vender dorsal",
-    "heading": "Publica tu dorsal",
+    "heading": "Vende tu dorsal",
     "subtitle": "Ahora mismo KMBIO no cobra comisión.",
     "configure_hint": "Puedes configurar cobros ahora y volver al formulario sin perder lo que hayas escrito.",
     "configure_link": "Configurar cobros",
-    "transfer_warning": "Comprueba que tu carrera permite ceder el dorsal. Si no lo permite, no lo publiques."
+    "transfer_warning": "Comprueba que tu carrera permite ceder el dorsal. Si no lo permite, no lo publiques.",
+    "payout_info": "Cuando el comprador confirme el cambio, el dinero llegará a tu cartera de KMBIO. Desde allí lo retiras a tu cuenta bancaria o a PayPal.",
+    "payout_title": "Así cobras",
+    "wallet_link": "Ver mi cartera",
+    "configure_title": "Configura tus cobros"
   },
   "onboarding": {
     "eyebrow": "Stripe Connect",
@@ -419,7 +420,8 @@
     "min_length_error": "Escribe al menos 20 caracteres para que el feedback sea util.",
     "rate_limited": "Ahora mismo no podemos recibir mas feedback. Intentalo mas tarde.",
     "error": "No se pudo enviar el feedback. Intentalo de nuevo.",
-    "success": "Gracias, hemos recibido tu feedback"
+    "success": "Gracias, hemos recibido tu feedback",
+    "mobile_label": "Feedback"
   },
   "photo_upload": {
     "preview_alt": "Vista previa del dorsal",
@@ -498,11 +500,22 @@
     "invalid_date": "Introduce una fecha válida"
   },
   "review": {
-    "title": "Valorar operacion",
+    "title": "Valora esta operación",
     "comment_label": "Comentario",
     "save": "Guardar valoracion",
     "saved_toast": "Valoracion guardada",
-    "already_reviewed_toast": "Ya habias valorado esta operacion"
+    "already_reviewed_toast": "Ya habias valorado esta operacion",
+    "prompt_body": "Tu valoración ayuda a otros corredores a fiarse de este perfil.",
+    "prompt_cta": "Valorar",
+    "dialog_title": "¿Cómo fue?",
+    "dialog_description": "Puntúa de 1 a 5 medallas a la otra persona de la operación.",
+    "private_note": "Tu comentario es privado: solo lo verá la otra persona en su perfil. El resto de usuarios solo ve la media de medallas.",
+    "skip": "Ahora no",
+    "tier_1": "Salió mal",
+    "tier_2": "Mejorable",
+    "tier_3": "Correcto",
+    "tier_4": "Muy bien",
+    "tier_5": "¡Medalla de oro!"
   },
   "profile": {
     "title": "Perfil",
@@ -513,7 +526,7 @@
     "saved_toast": "Perfil guardado",
     "save": "Guardar perfil",
     "payouts_title": "Cobros",
-    "payouts_body": "Configura tu cuenta de cobros para poder publicar dorsales y recibir el pago cuando el comprador confirme el cambio.",
+    "payouts_body": "Conecta tu cuenta de cobros para poder vender dorsales. Cuando el comprador confirma el cambio, el dinero llega a tu cartera de KMBIO.",
     "payouts_cta": "Configurar cobros",
     "history_title": "Historial y seguimientos",
     "history_body": "Revisa tus compras y ventas, entra al seguimiento de cada operacion y ejecuta las acciones pendientes.",
@@ -549,7 +562,18 @@
     "required_note": "* Campos obligatorios",
     "my_purchases": "Mis compras",
     "my_disputes_link": "Mis disputas",
-    "optional": "(opcional)"
+    "optional": "(opcional)",
+    "sections_label": "Secciones del perfil",
+    "section_data": "Mis datos",
+    "section_history": "Compras y ventas",
+    "section_ratings": "Valoraciones",
+    "section_payouts": "Cobros",
+    "section_disputes": "Disputas",
+    "section_notifications": "Notificaciones",
+    "wallet_title": "Tu cartera",
+    "wallet_body": "Consulta tu saldo, retira el dinero a tu banco o a PayPal y recarga saldo para comprar.",
+    "wallet_cta": "Ir a la cartera",
+    "section_wallet": "Cartera"
   },
   "auth": {
     "login_title": "Entrar",
@@ -606,7 +630,9 @@
     "error_expired_code": "El código ha caducado. Pide uno nuevo.",
     "error_invalid_credentials": "Correo o contraseña incorrectos.",
     "error_too_many": "Demasiados intentos. Espera unos minutos e inténtalo de nuevo.",
-    "error_unknown": "No se pudo completar la operación. Inténtalo de nuevo."
+    "error_unknown": "No se pudo completar la operación. Inténtalo de nuevo.",
+    "or_continue_with": "o continúa con",
+    "login_google": "Continuar con Google"
   },
   "error": {
     "title": "Algo salió mal",
@@ -622,9 +648,9 @@
   },
   "guide_sell": {
     "eyebrow": "Guía de venta",
-    "title": "Cómo publicar un dorsal",
-    "intro": "Vende el dorsal que no vas a usar. El comprador paga por adelantado, el dinero queda en custodia y cobras cuando confirma el cambio, o a los 5 días de enviar la prueba si no responde.",
-    "cta_label": "Publicar un dorsal",
+    "title": "Cómo vender un dorsal",
+    "intro": "Vende el dorsal que no vas a usar. El comprador paga por adelantado y el dinero queda en custodia. Cuando confirma el cambio, o a los 5 días de enviar la prueba si no responde, el dinero llega a tu cartera de KMBIO y desde ahí lo retiras a tu banco o a PayPal.",
+    "cta_label": "Vender un dorsal",
     "step1_title": "Crea tu cuenta",
     "step1_body": "Regístrate y completa tus datos de identidad.",
     "step2_title": "Activa los cobros",
@@ -637,8 +663,8 @@
     "step5_body": "Tramita el cambio con la organización de la carrera usando los datos del comprador.",
     "step6_title": "Sube la prueba",
     "step6_body": "Adjunta el justificante del cambio para que el comprador pueda verificar que el dorsal ya es suyo.",
-    "step7_title": "Cobra",
-    "step7_body": "Cuando el comprador confirma el cambio, o si pasan 5 días sin respuesta, el dinero se libera a tu cuenta.",
+    "step7_title": "Recibe el dinero en tu cartera",
+    "step7_body": "Cuando el comprador confirma el cambio, o si pasan 5 días sin respuesta, el dinero se libera a tu cartera de KMBIO. Desde la sección Cartera lo retiras a tu cuenta bancaria o a PayPal cuando quieras.",
     "step0_title": "Comprueba el reglamento de la carrera",
     "step0_body": "No todas las carreras dejan ceder el dorsal. Si la tuya no lo permite, no lo publiques."
   },
@@ -801,10 +827,11 @@
     "contact_title": "Contacto",
     "guide_buy_title": "Cómo comprar un dorsal",
     "guide_buy_description": "Guía paso a paso para comprar un dorsal en KMBIO con pago en custodia y cambio de titularidad verificado.",
-    "guide_sell_title": "Cómo publicar un dorsal",
-    "guide_sell_description": "Guía paso a paso para vender tu dorsal en KMBIO: publica, gestiona el cambio de titularidad y cobra de forma segura.",
+    "guide_sell_title": "Cómo vender un dorsal",
+    "guide_sell_description": "Guía paso a paso para vender tu dorsal en KMBIO: publícalo, gestiona el cambio de titularidad y recibe el dinero en tu cartera para retirarlo a tu banco o PayPal.",
     "calendar_title": "Calendario de carreras de España {year}",
-    "calendar_description": "Todas las carreras de España en {year}: busca por nombre, ciudad, provincia, mes o distancia y encuentra su dorsal a la venta."
+    "calendar_description": "Todas las carreras de España en {year}: busca por nombre, ciudad, provincia, mes o distancia y encuentra su dorsal a la venta.",
+    "wallet_title": "Mi cartera"
   },
   "status_label": {
     "PENDING_PAYMENT": "Pendiente de pago",
@@ -1158,5 +1185,65 @@
       "11": "Noviembre",
       "12": "Diciembre"
     }
+  },
+  "rating": {
+    "aria": "{value} de 5 medallas",
+    "none": "Sin valoraciones todavía",
+    "sales": "{count, plural, =0 {sin ventas} one {# venta} other {# ventas}}",
+    "loading": "Cargando valoraciones...",
+    "panel_intro": "Así te ven los demás: solo la media de medallas. Los comentarios que te dejan los ves únicamente tú.",
+    "as_seller": "Como vendedor",
+    "as_buyer": "Como comprador",
+    "purchases": "{count, plural, =0 {sin compras} one {# compra} other {# compras}}",
+    "private_title": "Comentarios recibidos",
+    "private_body": "Privados: solo los ves tú.",
+    "empty": "Todavía nadie te ha valorado. Tras cada operación terminada, comprador y vendedor se valoran.",
+    "no_comment": "Sin comentario",
+    "load_error": "No se pudieron cargar las valoraciones."
+  },
+  "wallet": {
+    "title": "Mi cartera",
+    "intro": "Aquí llega el dinero de tus ventas. Retíralo a tu cuenta bancaria o a PayPal cuando quieras, o recarga saldo en tu cartera.",
+    "balance_label": "Saldo",
+    "available": "Saldo disponible",
+    "pending": "Pendiente de liberar",
+    "pending_hint": "Ventas en curso: llegará a tu saldo cuando el comprador confirme el cambio.",
+    "withdraw": "Retirar dinero",
+    "top_up": "Recargar saldo",
+    "withdraw_title": "Retirar dinero",
+    "withdraw_description": "Elige dónde quieres recibirlo. Disponible: {available}.",
+    "method": "¿Dónde lo recibes?",
+    "method_bank": "Cuenta bancaria",
+    "method_paypal": "PayPal",
+    "iban_label": "IBAN de tu cuenta",
+    "paypal_label": "Correo de tu cuenta de PayPal",
+    "amount": "Importe (€)",
+    "amount_all": "Todo",
+    "withdraw_note": "Verás la retirada en tus movimientos como pendiente hasta que se complete.",
+    "submit_withdraw": "Retirar",
+    "submitting": "Enviando...",
+    "withdraw_ok": "Retirada solicitada. La verás como pendiente en tus movimientos.",
+    "topup_title": "Recargar saldo",
+    "topup_description": "Elige cuánto quieres meter en tu cartera.",
+    "topup_amount": "Otro importe (€)",
+    "submit_topup": "Recargar",
+    "topup_ok": "Has recargado {amount} en tu cartera.",
+    "movements_title": "Movimientos",
+    "movements_empty": "Todavía no tienes movimientos.",
+    "loading": "Cargando...",
+    "load_error": "No se pudo cargar tu cartera.",
+    "status_pending": "Pendiente",
+    "type_SALE_RELEASED": "Venta cobrada",
+    "type_TOP_UP": "Recarga",
+    "type_WITHDRAWAL": "Retirada",
+    "type_PURCHASE": "Compra",
+    "type_REFUND": "Reembolso",
+    "err_amount": "Escribe un importe válido, por ejemplo 12,50.",
+    "err_amount_min": "El mínimo es {min}.",
+    "err_amount_max": "El máximo es {max}.",
+    "err_amount_available": "No tienes tanto saldo disponible.",
+    "err_iban": "El IBAN no es válido.",
+    "err_paypal": "El correo no es válido.",
+    "err_generic": "No se pudo completar la operación. Inténtalo de nuevo."
   }
 }

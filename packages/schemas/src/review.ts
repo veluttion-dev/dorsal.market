@@ -6,6 +6,8 @@ export const Review = z.object({
   transaction_id: Uuid,
   reviewer_id: Uuid,
   reviewee_id: Uuid,
+  /** Rol de quien valora: `buyer` valora a un vendedor y `seller` a un comprador. */
+  reviewer_role: z.enum(['buyer', 'seller']).optional(),
   rating: z.number().int().min(1).max(5),
   comment: z.string().nullable(),
   created_at: IsoDateTime,
