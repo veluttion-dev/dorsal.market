@@ -19,7 +19,8 @@
     "purchases": "Mis compras",
     "disputes": "Mis disputas",
     "admin": "Admin",
-    "go_home": "KMBIO, ir a la portada"
+    "go_home": "KMBIO, ir a la portada",
+    "calendar": "Calendario"
   },
   "footer": {
     "tagline": "Compra y vende dorsales de carreras populares con pago en custodia. Hecho para corredores.",
@@ -38,7 +39,8 @@
     "link_contact": "Contacto",
     "link_privacy": "Privacidad",
     "link_cookies": "Cookies",
-    "link_terms": "Términos"
+    "link_terms": "Términos",
+    "link_calendar": "Calendario de carreras"
   },
   "home": {
     "title_start": "Pásale el",
@@ -105,7 +107,11 @@
     "story_shared_hint": "Elige {network} en el menú. El enlace ya está copiado: pégalo con el sticker de enlace.",
     "story_downloaded": "Hemos descargado la imagen y copiado el enlace. Súbela a {network} y pega el enlace.",
     "story_badge": "Dorsal en venta",
-    "story_cta": "Pago protegido hasta el cambio de titular"
+    "story_cta": "Pago protegido hasta el cambio de titular",
+    "published_title": "¡Compártelo!",
+    "published_description": "Tu dorsal ya está a la venta. Cuantos más corredores lo vean, antes se vende: compártelo en tus redes.",
+    "published_skip": "Ahora no, ver mi dorsal",
+    "story_open_app": "Imagen guardada. Abrimos {network}: elígela en tu galería para la historia."
   },
   "included_items": {
     "chip": "Chip cronometraje",
@@ -796,7 +802,9 @@
     "guide_buy_title": "Cómo comprar un dorsal",
     "guide_buy_description": "Guía paso a paso para comprar un dorsal en KMBIO con pago en custodia y cambio de titularidad verificado.",
     "guide_sell_title": "Cómo publicar un dorsal",
-    "guide_sell_description": "Guía paso a paso para vender tu dorsal en KMBIO: publica, gestiona el cambio de titularidad y cobra de forma segura."
+    "guide_sell_description": "Guía paso a paso para vender tu dorsal en KMBIO: publica, gestiona el cambio de titularidad y cobra de forma segura.",
+    "calendar_title": "Calendario de carreras de España {year}",
+    "calendar_description": "Todas las carreras de España en {year}: busca por nombre, ciudad, provincia, mes o distancia y encuentra su dorsal a la venta."
   },
   "status_label": {
     "PENDING_PAYMENT": "Pendiente de pago",
@@ -1115,5 +1123,40 @@
     "intro": "Que ya has visto la animación de entrada.",
     "analytics_title": "Analítica y publicidad",
     "analytics": "No se usa ninguna."
+  },
+  "calendar": {
+    "eyebrow": "Calendario",
+    "title": "Carreras de España {year}",
+    "intro": "Busca la carrera que te interesa o échale un vistazo a todas. Si ya tiene dorsales a la venta, te lo decimos.",
+    "years_label": "Año del calendario",
+    "search_label": "Buscar carrera",
+    "search_placeholder": "Nombre, ciudad o provincia",
+    "filter_month": "Mes",
+    "all_months": "Todos los meses",
+    "filter_province": "Provincia",
+    "all_provinces": "Toda España",
+    "clear": "Quitar filtros",
+    "count": "{count, plural, =0 {Ninguna carrera} one {# carrera} other {# carreras}}",
+    "empty_title": "No hay carreras así",
+    "empty_body": "Prueba con otra palabra, otro mes u otra distancia, o quita los filtros.",
+    "see_dorsals": "Ver dorsales",
+    "official_site": "Web oficial",
+    "opens_new_tab": "(se abre en una pestaña nueva)",
+    "distances_label": "Distancias",
+    "disclaimer": "Las fechas salen de las webs oficiales de cada prueba y pueden cambiar. Confirma siempre fecha, plazos y si permite ceder el dorsal en la web de la organización.",
+    "months": {
+      "1": "Enero",
+      "2": "Febrero",
+      "3": "Marzo",
+      "4": "Abril",
+      "5": "Mayo",
+      "6": "Junio",
+      "7": "Julio",
+      "8": "Agosto",
+      "9": "Septiembre",
+      "10": "Octubre",
+      "11": "Noviembre",
+      "12": "Diciembre"
+    }
   }
 }

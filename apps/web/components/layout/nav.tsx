@@ -35,6 +35,9 @@ export async function Nav({
           <Link href="/dorsales" className={NAV_LINK}>
             {t('dorsals')}
           </Link>
+          <Link href="/calendario" className={NAV_LINK}>
+            {t('calendar')}
+          </Link>
           <Link href="/vender" className={NAV_LINK}>
             {t('sell')}
           </Link>

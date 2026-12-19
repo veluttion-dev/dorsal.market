@@ -1,0 +1,803 @@
+[
+  {
+    "id": "10k-valencia-ibercaja-2027",
+    "name": "10K Valencia Ibercaja",
+    "date": "2027-01-10",
+    "city": "Valencia",
+    "province": "Valencia",
+    "distances": ["10k"],
+    "url": "https://10kvalencia.com/en/reglamento-10k/"
+  },
+  {
+    "id": "5k-ibiza-2027",
+    "name": "5K Ibiza",
+    "date": "2027-01-10",
+    "city": "Platja d'en Bossa (Sant Josep de sa Talaia)",
+    "province": "Illes Balears",
+    "distances": ["5k"],
+    "url": "https://10kibiza.com/"
+  },
+  {
+    "id": "mitja-badia-de-roses-2027",
+    "name": "Mitja Badia de Roses",
+    "date": "2027-01-10",
+    "city": "Roses",
+    "province": "Girona",
+    "distances": ["21k", "other"],
+    "url": "https://www.finishers.com/es/evento/mitja-badia-de-roses"
+  },
+  {
+    "id": "mitja-marato-sitges-2027",
+    "name": "Mitja Marató de Sitges",
+    "date": "2027-01-10",
+    "city": "Sitges",
+    "province": "Barcelona",
+    "distances": ["21k"],
+    "url": "https://carreraspopulares.com/carrera/mitja-marato-de-sitges"
+  },
+  {
+    "id": "carrera-popular-villa-de-muel-2027",
+    "name": "XVII Carrera Popular Villa de Muel",
+    "date": "2027-01-10",
+    "city": "Muel",
+    "province": "Zaragoza",
+    "distances": ["other"],
+    "url": "https://fartlecksport.com/"
+  },
+  {
+    "id": "trofeo-paris-2027",
+    "name": "XXVI Trofeo París",
+    "date": "2027-01-10",
+    "city": "Madrid",
+    "province": "Madrid",
+    "distances": ["10k", "5k"],
+    "url": "https://carreraspopulares.com/carrera/trofeo-paris"
+  },
+  {
+    "id": "carrera-global-humanitaria-zaragoza-2027",
+    "name": "III Carrera Global Humanitaria",
+    "date": "2027-01-17",
+    "city": "Zaragoza",
+    "province": "Zaragoza",
+    "distances": ["other"],
+    "url": "https://fartlecksport.com/"
+  },
+  {
+    "id": "ultramediterrania-2027",
+    "name": "Ultramediterrània",
+    "date": "2027-01-22",
+    "city": "Alcoi",
+    "province": "Alicante/Alacant",
+    "distances": ["ultra", "trail"],
+    "url": "https://www.ultramediterrania.com/"
+  },
+  {
+    "id": "10k-internacional-vila-de-santa-pola-2027",
+    "name": "10K Internacional Vila de Santa Pola",
+    "date": "2027-01-23",
+    "city": "Santa Pola",
+    "province": "Alicante",
+    "distances": ["10k"],
+    "url": "https://www.mitjasantapola.com/"
+  },
+  {
+    "id": "mitja-marato-granollers-2027",
+    "name": "La Mitja Marató Internacional de Granollers",
+    "date": "2027-01-24",
+    "city": "Granollers",
+    "province": "Barcelona",
+    "distances": ["21k", "10k", "5k"],
+    "url": "https://www.finishers.com/es/evento/semi-de-granollers"
+  },
+  {
+    "id": "mitja-marato-santa-pola-2027",
+    "name": "Mitja Marató Internacional Vila de Santa Pola",
+    "date": "2027-01-24",
+    "city": "Santa Pola",
+    "province": "Alicante",
+    "distances": ["21k", "10k"],
+    "url": "https://www.comunitatvalenciana.com/es/alacant-alicante/santa-pola/eventos/media-maraton-internacional-de-santa-pola"
+  },
+  {
+    "id": "media-maraton-10k-el-puerto-2027",
+    "name": "Media Maratón & 10K El Puerto",
+    "date": "2027-01-31",
+    "city": "El Puerto de Santa María",
+    "province": "Cádiz",
+    "distances": ["21k", "10k"],
+    "url": "https://haid.app/en/events/media-maraton-and-10k-el-puerto-mq8s87v5"
+  },
+  {
+    "id": "media-maraton-ciudad-de-getafe-2027",
+    "name": "Media Maratón Internacional Ciudad de Getafe",
+    "date": "2027-01-31",
+    "city": "Getafe",
+    "province": "Madrid",
+    "distances": ["21k"],
+    "url": "https://haid.app/en/events/media-maraton-ciudad-de-getafe-mq8s86qa"
+  },
+  {
+    "id": "5k-10k-frio-extremo-monreal-del-campo-2027",
+    "name": "XI 5K 10K Frío Extremo",
+    "date": "2027-02-06",
+    "city": "Monreal del Campo",
+    "province": "Teruel",
+    "distances": ["10k", "5k"],
+    "url": "https://fartlecksport.com/"
+  },
+  {
+    "id": "10k-ibiza-platja-den-bossa-2027",
+    "name": "10K Ibiza Platja d'en Bossa",
+    "date": "2027-02-07",
+    "city": "Platja d'en Bossa (Sant Josep de sa Talaia)",
+    "province": "Illes Balears",
+    "distances": ["10k"],
+    "url": "https://10kibiza.com/"
+  },
+  {
+    "id": "maraton-murcia-costa-calida-2027",
+    "name": "Maratón Murcia Costa Cálida",
+    "date": "2027-02-07",
+    "city": "Murcia",
+    "province": "Murcia",
+    "distances": ["42k", "21k"],
+    "url": "https://www.finishers.com/es/evento/maraton-de-murcia"
+  },
+  {
+    "id": "mitja-marato-barcelona-2027",
+    "name": "Hyundai Mitja Marató Barcelona by Brooks",
+    "date": "2027-02-14",
+    "city": "Barcelona",
+    "province": "Barcelona",
+    "distances": ["21k"],
+    "url": "https://mitjamarato.barcelona/"
+  },
+  {
+    "id": "marato-bp-castello-2027",
+    "name": "Marató bp Castelló",
+    "date": "2027-02-14",
+    "city": "Castellón de la Plana",
+    "province": "Castellón",
+    "distances": ["42k"],
+    "url": "https://www.maratonbpcastellon.com/"
+  },
+  {
+    "id": "mammutmarsch-madrid-2027",
+    "name": "Mammutmarsch Madrid",
+    "date": "2027-02-20",
+    "city": "Madrid",
+    "province": "Madrid",
+    "distances": ["caminata"],
+    "url": "https://mammutmarsch.de/50-km-marsch/mammutmarsch-madrid-30-50-km/"
+  },
+  {
+    "id": "10kfem-valencia-2027",
+    "name": "10KFem València",
+    "date": "2027-02-21",
+    "city": "Valencia",
+    "province": "Valencia",
+    "distances": ["10k"],
+    "url": "https://www.visitvalencia.com/agenda-valencia/corre-la-10kfem-2027-por-el-centro-de-valencia"
+  },
+  {
+    "id": "medio-maraton-internacional-alicante-2027",
+    "name": "Medio Maratón Internacional de Alicante",
+    "date": "2027-02-21",
+    "city": "Alicante",
+    "province": "Alicante",
+    "distances": ["21k", "10k"],
+    "url": "https://www.finishers.com/es/evento/media-maraton-de-alicante-y-10k"
+  },
+  {
+    "id": "5k-10k-ciudad-de-carinena-2027",
+    "name": "XI 5K 10K Ciudad de Cariñena",
+    "date": "2027-02-21",
+    "city": "Cariñena",
+    "province": "Zaragoza",
+    "distances": ["10k", "5k"],
+    "url": "https://www.zaragoza.es/sede/servicio/cultura/evento/315745"
+  },
+  {
+    "id": "zurich-maraton-sevilla-2027",
+    "name": "Zurich Maratón de Sevilla",
+    "date": "2027-02-21",
+    "city": "Sevilla",
+    "province": "Sevilla",
+    "distances": ["42k"],
+    "url": "https://www.zurichmaratonsevilla.es/"
+  },
+  {
+    "id": "transgrancanaria-2027",
+    "name": "Transgrancanaria HG",
+    "date": "2027-02-26",
+    "city": "Las Palmas de Gran Canaria",
+    "province": "Las Palmas",
+    "distances": ["ultra", "trail"],
+    "url": "https://www.transgrancanaria.net/"
+  },
+  {
+    "id": "10k-barakaldo-2027",
+    "name": "10K Barakaldo",
+    "date": "2027-02-28",
+    "city": "Barakaldo",
+    "province": "Bizkaia",
+    "distances": ["10k"],
+    "url": "https://www.bizkaia.eus/es/kirolbidepro/agenda/-/evento-detalle/inscripci%C3%B3n-10k-barakaldo-2027"
+  },
+  {
+    "id": "cursa-popular-santi-centelles-2027",
+    "name": "Cursa Popular Santi Centelles",
+    "date": "2027-02-28",
+    "city": "Terrassa",
+    "province": "Barcelona",
+    "distances": ["5k"],
+    "url": "https://running.life/es/carrera/cursa-popular-santi-centelles"
+  },
+  {
+    "id": "mitja-marato-cambrils-2027",
+    "name": "Grup Oliva Motor Mitja Marató de Cambrils Costa Daurada",
+    "date": "2027-02-28",
+    "city": "Cambrils",
+    "province": "Tarragona",
+    "distances": ["21k", "10k"],
+    "url": "https://mitjadecambrils.com/es"
+  },
+  {
+    "id": "mitja-marato-ciutat-de-girona-2027",
+    "name": "Mitja Marató Ciutat de Girona",
+    "date": "2027-02-28",
+    "city": "Girona",
+    "province": "Girona",
+    "distances": ["21k"],
+    "url": "https://www.planomato.com/es/girona/p/mitja-marato-girona"
+  },
+  {
+    "id": "mitja-marato-terrassa-2027",
+    "name": "Mitja Marató de Terrassa",
+    "date": "2027-02-28",
+    "city": "Terrassa",
+    "province": "Barcelona",
+    "distances": ["21k"],
+    "url": "https://running.life/es/carrera/mitja-marato-de-terrassa"
+  },
+  {
+    "id": "5k-10k-ciudad-de-teruel-2027",
+    "name": "XVI 5K 10K Ciudad de Teruel",
+    "date": "2027-02-28",
+    "city": "Teruel",
+    "province": "Teruel",
+    "distances": ["10k", "5k"],
+    "url": "https://carreraspopulares.com/carrera/10k-y-5k-ciudad-de-teruel"
+  },
+  {
+    "id": "10k-bilbao-2027",
+    "name": "10K Bilbao Rural Kutxa",
+    "date": "2027-03-06",
+    "city": "Bilbao",
+    "province": "Bizkaia",
+    "distances": ["10k"],
+    "url": "https://www.bizkaia.eus/es/kirolbidepro/agenda/-/evento-detalle/inscripcion-10k-bilbao-2027"
+  },
+  {
+    "id": "galatzo-trail-2027",
+    "name": "Galatzó Trail Mallorca Mountain Marathon",
+    "date": "2027-03-07",
+    "city": "Es Capdellà",
+    "province": "Illes Balears",
+    "distances": ["trail"],
+    "url": "https://www.galatzotrail.com/"
+  },
+  {
+    "id": "medio-maraton-malaga-2027",
+    "name": "TotalEnergies Medio Maratón de Málaga",
+    "date": "2027-03-07",
+    "city": "Málaga",
+    "province": "Málaga",
+    "distances": ["21k"],
+    "url": "https://www.finishers.com/es/evento/medio-maraton-de-malaga"
+  },
+  {
+    "id": "cursa-4-termes-2027",
+    "name": "Cursa 4 Termes",
+    "date": "2027-03-13",
+    "city": "Mont-roig del Camp",
+    "province": "Tarragona",
+    "distances": ["trail"],
+    "url": "https://carrerasdemontana.com/2026/12/12/calendario-carreras-montana-cataluna-2027-feec-mayayo/"
+  },
+  {
+    "id": "desafio-torrox-10k-2027",
+    "name": "Desafío Torrox 10K Internacional",
+    "date": "2027-03-14",
+    "city": "Torrox",
+    "province": "Málaga",
+    "distances": ["10k"],
+    "url": "https://running.life/es/carrera/desafio-torrox-10k-internacional"
+  },
+  {
+    "id": "maraton-badajoz-2027",
+    "name": "Maratón de Badajoz",
+    "date": "2027-03-14",
+    "city": "Badajoz",
+    "province": "Badajoz",
+    "distances": ["42k"],
+    "url": "https://www.finishers.com/es/evento/maraton-de-badajoz"
+  },
+  {
+    "id": "bilbao-bilbao-2027",
+    "name": "Marcha Cicloturista Bilbao-Bilbao",
+    "date": "2027-03-14",
+    "city": "Bilbao",
+    "province": "Bizkaia",
+    "distances": ["ciclismo"],
+    "url": "https://www.bilbaobilbao.com/"
+  },
+  {
+    "id": "media-maraton-zaragoza-2027",
+    "name": "Rodi Media Maratón Ibercaja Ciudad de Zaragoza",
+    "date": "2027-03-14",
+    "city": "Zaragoza",
+    "province": "Zaragoza",
+    "distances": ["21k", "5k"],
+    "url": "https://www.enjoyzaragoza.es/media-maraton-zaragoza/"
+  },
+  {
+    "id": "zurich-marato-barcelona-2027",
+    "name": "Zurich Marató Barcelona",
+    "date": "2027-03-14",
+    "city": "Barcelona",
+    "province": "Barcelona",
+    "distances": ["42k"],
+    "url": "https://zurichmaratobarcelona.es/en"
+  },
+  {
+    "id": "media-maraton-zubiri-pamplona-2027",
+    "name": "XI Media Maratón Zubiri-Pamplona",
+    "date": "2027-03-21",
+    "city": "Pamplona",
+    "province": "Navarra",
+    "distances": ["21k"],
+    "url": "https://www.pamplona.es/actualidad/eventos/xi-media-maraton-zubiri-pamplona-2027"
+  },
+  {
+    "id": "5k-10k-fraga-memorial-joaquin-calucho-2027",
+    "name": "XVI 5K 10K Fraga Memorial Joaquín Calucho",
+    "date": "2027-03-21",
+    "city": "Fraga",
+    "province": "Huesca",
+    "distances": ["10k", "5k"],
+    "url": "https://carreraspopulares.com/carrera/10k-de-fraga"
+  },
+  {
+    "id": "calamorro-skyrace-2027",
+    "name": "Calamorro Skyrace",
+    "date": "2027-04-04",
+    "city": "Benalmádena",
+    "province": "Málaga",
+    "distances": ["trail"],
+    "url": "https://carrerasdemontana.com/2026/12/04/calendario-skyrunning-2027-mayayo/"
+  },
+  {
+    "id": "media-maraton-san-sebastian-2027",
+    "name": "Media Maratón de San Sebastián",
+    "date": "2027-04-04",
+    "city": "San Sebastián",
+    "province": "Gipuzkoa",
+    "distances": ["21k", "10k"],
+    "url": "https://www.finishers.com/en/event/semi-marathon-de-san-sebastian"
+  },
+  {
+    "id": "movistar-medio-maraton-madrid-2027",
+    "name": "Movistar Medio Maratón de Madrid",
+    "date": "2027-04-04",
+    "city": "Madrid",
+    "province": "Madrid",
+    "distances": ["21k"],
+    "url": "https://www.finishers.com/es/evento/medio-maraton-de-madrid"
+  },
+  {
+    "id": "media-maraton-leon-2027",
+    "name": "XVII Media Maratón de León",
+    "date": "2027-04-04",
+    "city": "León",
+    "province": "León",
+    "distances": ["21k", "5k"],
+    "url": "https://www.diariodeleon.es/deportes/260505/2083956/lleva-cabo-apertura-plazo-inscripcion-xvii-media-maraton-leon-correr-4-ano-2027.html"
+  },
+  {
+    "id": "tenerife-bluetrail-2027",
+    "name": "Tenerife Bluetrail",
+    "date": "2027-04-09",
+    "city": "Adeje",
+    "province": "Santa Cruz de Tenerife",
+    "distances": ["ultra", "trail"],
+    "url": "https://tenerife.utmb.world/es/"
+  },
+  {
+    "id": "media-maraton-elche-2027",
+    "name": "Media Maratón de Elche",
+    "date": "2027-04-11",
+    "city": "Elche",
+    "province": "Alicante",
+    "distances": ["21k", "10k"],
+    "url": "https://www.finishers.com/es/evento/media-maraton-elche"
+  },
+  {
+    "id": "medio-maraton-vig-bay-2027",
+    "name": "Medio Maratón Gran Bahía Vig-Bay",
+    "date": "2027-04-11",
+    "city": "Vigo",
+    "province": "Pontevedra",
+    "distances": ["21k", "10k"],
+    "url": "https://www.finishers.com/es/evento/medio-maraton-gran-bahia-vig-bay"
+  },
+  {
+    "id": "media-maraton-gran-bahia-vig-bay-2027",
+    "name": "Medio Maratón Gran Bahía Vig-Bay",
+    "date": "2027-04-11",
+    "city": "Vigo",
+    "province": "Pontevedra",
+    "distances": ["21k", "10k"],
+    "url": "https://www.finishers.com/es/evento/medio-maraton-gran-bahia-vig-bay"
+  },
+  {
+    "id": "anfi-challenge-mogan-gran-canaria-2027",
+    "name": "ANFI Challenge Mogán-Gran Canaria",
+    "date": "2027-04-17",
+    "city": "Mogán",
+    "province": "Las Palmas",
+    "distances": ["triatlon"],
+    "url": "https://www.endurancesportswire.com/anfi-challenge-mogan-gran-canaria-introduces-new-two-day-race-format-for-2027/"
+  },
+  {
+    "id": "half-marathon-magaluf-2027",
+    "name": "Half Marathon Magaluf",
+    "date": "2027-04-17",
+    "city": "Magaluf (Calvià)",
+    "province": "Illes Balears",
+    "distances": ["21k", "10k"],
+    "url": "https://halfmarathonmagaluf.com/"
+  },
+  {
+    "id": "ironman-703-valencia-2027",
+    "name": "IRONMAN 70.3 Valencia",
+    "date": "2027-04-18",
+    "city": "Valencia",
+    "province": "Valencia/València",
+    "distances": ["triatlon"],
+    "url": "https://www.visitvalencia.com/agenda-valencia/ironman-703-valencia-el-triatlon-que-combina-natacion-ciclismo-y-running-0"
+  },
+  {
+    "id": "maraton-zaragoza-2027",
+    "name": "Mann-Filter Maratón de Zaragoza",
+    "date": "2027-04-18",
+    "city": "Zaragoza",
+    "province": "Zaragoza",
+    "distances": ["42k", "10k"],
+    "url": "https://www.finishers.com/es/evento/maraton-de-zaragoza"
+  },
+  {
+    "id": "medio-maraton-almeria-2027",
+    "name": "Medio Maratón de Almería",
+    "date": "2027-04-18",
+    "city": "Almería",
+    "province": "Almería",
+    "distances": ["21k", "other"],
+    "url": "https://www.finishers.com/es/evento/media-maraton-de-almeria"
+  },
+  {
+    "id": "mitja-marato-delta-de-lebre-2027",
+    "name": "Mitja Marató Delta de l'Ebre",
+    "date": "2027-04-18",
+    "city": "Amposta",
+    "province": "Tarragona",
+    "distances": ["21k"],
+    "url": "https://running.life/el/event/mitja-delta-de-lebre"
+  },
+  {
+    "id": "mallorca-312-2027",
+    "name": "Mallorca 312",
+    "date": "2027-04-24",
+    "city": "Palma",
+    "province": "Illes Balears",
+    "distances": ["ciclismo"],
+    "url": "https://www.mallorca312.com/"
+  },
+  {
+    "id": "orbea-monegros-2027",
+    "name": "Orbea Monegros",
+    "date": "2027-04-24",
+    "city": "Sariñena",
+    "province": "Huesca",
+    "distances": ["ciclismo"],
+    "url": "https://www.orbea.com/es-ar/m/orbea-monegros-2027"
+  },
+  {
+    "id": "penyagolosa-trails-2027",
+    "name": "Penyagolosa Trails (CSP y MiM)",
+    "date": "2027-04-24",
+    "city": "Castelló de la Plana",
+    "province": "Castellón/Castelló",
+    "distances": ["ultra"],
+    "url": "https://www.penyagolosatrails.com/"
+  },
+  {
+    "id": "zurich-rock-n-roll-running-series-madrid-2027",
+    "name": "Zurich Rock 'n' Roll Running Series Madrid",
+    "date": "2027-04-25",
+    "city": "Madrid",
+    "province": "Madrid",
+    "distances": ["42k", "21k"],
+    "url": "https://www.finishers.com/es/evento/maraton-de-madrid"
+  },
+  {
+    "id": "trail-menorca-cami-de-cavalls-2027",
+    "name": "Trail Menorca Camí de Cavalls",
+    "date": "2027-04-30",
+    "city": "Ciutadella de Menorca",
+    "province": "Illes Balears",
+    "distances": ["ultra", "trail"],
+    "url": "https://gotrail.run/en/event/trail-menorca-cami-de-cavalls-cdc"
+  },
+  {
+    "id": "the-traka-girona-2027",
+    "name": "The Traka Girona",
+    "date": "2027-05-01",
+    "city": "Girona",
+    "province": "Girona",
+    "distances": ["ciclismo"],
+    "url": "https://www.thetraka.com/"
+  },
+  {
+    "id": "berga-rasos-berga-2027",
+    "name": "Berga-Rasos-Berga, Memorial Xavi Batriu",
+    "date": "2027-05-08",
+    "city": "Berga",
+    "province": "Barcelona",
+    "distances": ["trail"],
+    "url": "https://carrerasdemontana.com/2026/12/12/calendario-carreras-montana-cataluna-2027-feec-mayayo/"
+  },
+  {
+    "id": "ironman-703-alcudia-mallorca-2027",
+    "name": "IRONMAN 70.3 Alcúdia-Mallorca",
+    "date": "2027-05-08",
+    "city": "Alcúdia",
+    "province": "Illes Balears",
+    "distances": ["triatlon"],
+    "url": "https://www.hdsports.org/triathlons/ironman-70-3-mallorca"
+  },
+  {
+    "id": "transvulcania-2027",
+    "name": "Transvulcania adidas",
+    "date": "2027-05-08",
+    "city": "Fuencaliente de la Palma",
+    "province": "Santa Cruz de Tenerife",
+    "distances": ["ultra", "trail"],
+    "url": "https://transvulcania.com/en/transvulcania-adidas-2027-opens-registration-following-a-historic-event-that-set-eight-records/"
+  },
+  {
+    "id": "challenge-salou-2027",
+    "name": "Challenge Salou",
+    "date": "2027-05-09",
+    "city": "Salou",
+    "province": "Tarragona",
+    "distances": ["triatlon"],
+    "url": "https://www.challenge-salou.com/"
+  },
+  {
+    "id": "10k-nocturna-albacete-2027",
+    "name": "10K Nocturna de Albacete",
+    "date": "2027-05-15",
+    "city": "Albacete",
+    "province": "Albacete",
+    "distances": ["10k"],
+    "url": "https://vivirediciones.es/?p=1140972"
+  },
+  {
+    "id": "ironman-lanzarote-2027",
+    "name": "IRONMAN Lanzarote",
+    "date": "2027-05-15",
+    "city": "Puerto del Carmen",
+    "province": "Las Palmas",
+    "distances": ["ironman"],
+    "url": "https://www.hdsports.org/triathlons/ironman-lanzarote"
+  },
+  {
+    "id": "sierra-nevada-limite-gran-fondo-2027",
+    "name": "Sierra Nevada Límite Gran Fondo",
+    "date": "2027-05-15",
+    "city": "Cenes de la Vega",
+    "province": "Granada",
+    "distances": ["ciclismo"],
+    "url": "https://www.sierranevadalimite.com/"
+  },
+  {
+    "id": "maraton-martin-fiz-vitoria-gasteiz-2027",
+    "name": "EDP Vitoria-Gasteiz Maratón Martín Fiz",
+    "date": "2027-05-16",
+    "city": "Vitoria-Gasteiz",
+    "province": "Araba/Álava",
+    "distances": ["42k", "21k", "10k", "5k"],
+    "url": "https://www.finishers.com/es/evento/vitoria-gasteiz-maraton-martin-fiz"
+  },
+  {
+    "id": "europeo-triatlon-distancia-media-pamplona-2027",
+    "name": "Campeonato de Europa de Triatlón de Larga Distancia Media Pamplona",
+    "date": "2027-05-29",
+    "city": "Pamplona",
+    "province": "Navarra",
+    "distances": ["triatlon"],
+    "url": "https://triathlon.org/events/2027-europe-triathlon-middle-distance-championships-pamplona/race-info"
+  },
+  {
+    "id": "desafio-lagos-de-covadonga-2027",
+    "name": "Desafío Lagos de Covadonga",
+    "date": "2027-06-05",
+    "city": "Cangas de Onís",
+    "province": "Asturias",
+    "distances": ["ciclismo"],
+    "url": "https://www.desafiolagosdecovadonga.com/"
+  },
+  {
+    "id": "zegama-aizkorri-2027",
+    "name": "Zegama-Aizkorri Mendi Maratoia",
+    "date": "2027-06-06",
+    "city": "Zegama",
+    "province": "Gipuzkoa",
+    "distances": ["trail"],
+    "url": "https://www.zegama-aizkorri.com/en"
+  },
+  {
+    "id": "quebrantahuesos-2027",
+    "name": "Marcha Cicloturista Quebrantahuesos",
+    "date": "2027-06-19",
+    "city": "Sabiñánigo",
+    "province": "Huesca",
+    "distances": ["ciclismo"],
+    "url": "https://www.quebrantahuesos.com"
+  },
+  {
+    "id": "val-d-aran-by-utmb-2027",
+    "name": "Val d'Aran by UTMB",
+    "date": "2027-07-08",
+    "city": "Vielha e Mijaran",
+    "province": "Lleida",
+    "distances": ["ultra", "trail"],
+    "url": "https://valdaran.utmb.world/es/"
+  },
+  {
+    "id": "ironman-vitoria-gasteiz-2027",
+    "name": "IRONMAN Vitoria-Gasteiz e IRONMAN 70.3",
+    "date": "2027-07-11",
+    "city": "Vitoria-Gasteiz",
+    "province": "Araba/Álava",
+    "distances": ["ironman", "triatlon"],
+    "url": "https://www.hdsports.org/triathlons/ironman-vitoria-gasteiz"
+  },
+  {
+    "id": "desafio-urbion-2027",
+    "name": "Desafío Urbión",
+    "date": "2027-09-03",
+    "city": "Covaleda",
+    "province": "Soria",
+    "distances": ["ultra", "trail"],
+    "url": "https://www.desafiourbion.com/"
+  },
+  {
+    "id": "canfranc-canfranc-2027",
+    "name": "Canfranc-Canfranc",
+    "date": "2027-09-10",
+    "city": "Canfranc",
+    "province": "Huesca",
+    "distances": ["ultra", "trail"],
+    "url": "https://carrerasdemontana.com/2026/11/17/canfranc-estacion-2027-mayayo/"
+  },
+  {
+    "id": "marbella-t100-triathlon-2027",
+    "name": "Marbella Triathlon (T100)",
+    "date": "2027-09-19",
+    "city": "Marbella",
+    "province": "Málaga",
+    "distances": ["triatlon"],
+    "url": "https://triathlon.org/es/news/pto-and-world-triathlon-launch-triathlon-world-tour-brand-and-initial-2027-t50--t100-calendars"
+  },
+  {
+    "id": "gorbeia-suzien-2027",
+    "name": "Gorbeia Suzien",
+    "date": "2027-09-25",
+    "city": "Zeanuri",
+    "province": "Bizkaia",
+    "distances": ["trail"],
+    "url": "https://carrerasdemontana.com/2026/12/04/calendario-skyrunning-2027-mayayo/"
+  },
+  {
+    "id": "ultra-pirineu-2027",
+    "name": "Salomon Ultra Pirineu",
+    "date": "2027-10-02",
+    "city": "Bagà",
+    "province": "Barcelona",
+    "distances": ["ultra", "trail"],
+    "url": "https://www.ultrapirineu.com/"
+  },
+  {
+    "id": "ironman-barcelona-2027",
+    "name": "IRONMAN Barcelona",
+    "date": "2027-10-03",
+    "city": "Calella",
+    "province": "Barcelona",
+    "distances": ["ironman"],
+    "url": "https://www.hdsports.org/triathlons/ironman-barcelona"
+  },
+  {
+    "id": "bilbao-night-running-fest-2027",
+    "name": "Bilbao Night Running Fest",
+    "date": "2027-10-16",
+    "city": "Bilbao",
+    "province": "Bizkaia",
+    "distances": ["21k", "10k"],
+    "url": "https://www.finishers.com/en/event/bilbao-night-running-fest"
+  },
+  {
+    "id": "tui-palma-marathon-mallorca-2027",
+    "name": "TUI Palma Marathon Mallorca",
+    "date": "2027-10-17",
+    "city": "Palma",
+    "province": "Illes Balears",
+    "distances": ["42k", "21k", "10k"],
+    "url": "https://www.finishers.com/es/evento/maraton-de-palma-de-mallorca"
+  },
+  {
+    "id": "medio-maraton-valencia-trinidad-alfonso-2027",
+    "name": "Medio Maratón Valencia Trinidad Alfonso Zurich",
+    "date": "2027-10-24",
+    "city": "Valencia",
+    "province": "Valencia",
+    "distances": ["21k"],
+    "url": "https://www.valenciaciudaddelrunning.com/medio/reglamento-21k-valencia-2027/"
+  },
+  {
+    "id": "marato-muntanya-catalunya-2027",
+    "name": "Primera Marató de Muntanya de Catalunya",
+    "date": "2027-10-24",
+    "city": "Sant Llorenç Savall",
+    "province": "Barcelona",
+    "distances": ["trail"],
+    "url": "https://carrerasdemontana.com/2026/12/12/calendario-carreras-montana-cataluna-2027-feec-mayayo/"
+  },
+  {
+    "id": "ironman-703-malaga-2027",
+    "name": "IRONMAN 70.3 Málaga",
+    "date": "2027-10-31",
+    "city": "Málaga",
+    "province": "Málaga",
+    "distances": ["triatlon"],
+    "url": "https://www.hdsports.org/triathlons/ironman-70-3-malaga"
+  },
+  {
+    "id": "cursa-de-l-alba-montserrat-2027",
+    "name": "Cursa de l'Alba - Marató de Montserrat",
+    "date": "2027-11-06",
+    "city": "Collbató",
+    "province": "Barcelona",
+    "distances": ["trail"],
+    "url": "https://carrerasdemontana.com/2026/12/12/calendario-carreras-montana-cataluna-2027-feec-mayayo/"
+  },
+  {
+    "id": "behobia-san-sebastian-2027",
+    "name": "Behobia - San Sebastián",
+    "date": "2027-11-14",
+    "city": "San Sebastián",
+    "province": "Gipuzkoa",
+    "distances": ["other"],
+    "url": "https://www.behobia-sansebastian.com/en/race/race-sheet"
+  },
+  {
+    "id": "maraton-valencia-trinidad-alfonso-2027",
+    "name": "Maratón Valencia Trinidad Alfonso Zurich",
+    "date": "2027-12-05",
+    "city": "Valencia",
+    "province": "Valencia",
+    "distances": ["42k"],
+    "url": "https://www.valenciaciudaddelrunning.com/en/marathon/"
+  }
+]

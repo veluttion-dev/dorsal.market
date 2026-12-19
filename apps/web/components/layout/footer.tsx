@@ -10,6 +10,7 @@ export async function Footer() {
       title: t('col_platform'),
       links: [
         { href: '/dorsales', label: t('link_explore') },
+        { href: '/calendario', label: t('link_calendar') },
         { href: '/vender', label: t('link_sell') },
       ],
     },

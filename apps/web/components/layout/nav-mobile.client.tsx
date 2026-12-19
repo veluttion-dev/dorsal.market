@@ -27,6 +27,7 @@ export function NavMobile({
 
   const LINKS = [
     { href: '/dorsales', label: t('dorsals') },
+    { href: '/calendario', label: t('calendar') },
     { href: '/vender', label: t('sell') },
     { href: '/#como-funciona', label: t('how_it_works') },
     { href: '/guias/comprar', label: t('how_to_buy') },

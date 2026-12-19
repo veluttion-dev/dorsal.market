@@ -1,3 +1,4 @@
+import { getCalendarYears } from '@/features/calendar/server/get-races';
 import { searchDorsals } from '@/features/dorsals/server/search';
 import type { MetadataRoute } from 'next';
 
@@ -5,6 +6,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
 const PAGES = [
   '/',
   '/dorsales',
+  ...getCalendarYears().map((year) => `/calendario/${year}`),
   '/guias/comprar',
   '/guias/vender',
   '/contacto',

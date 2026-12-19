@@ -19,7 +19,8 @@
     "purchases": "My purchases",
     "disputes": "My disputes",
     "admin": "Admin",
-    "go_home": "KMBIO, go to the home page"
+    "go_home": "KMBIO, go to the home page",
+    "calendar": "Calendar"
   },
   "footer": {
     "tagline": "Buy and sell bibs for popular races with the payment held in escrow. Made for runners.",
@@ -38,7 +39,8 @@
     "link_contact": "Contact",
     "link_privacy": "Privacy",
     "link_cookies": "Cookies",
-    "link_terms": "Terms"
+    "link_terms": "Terms",
+    "link_calendar": "Race calendar"
   },
   "home": {
     "title_start": "Pass the",
@@ -105,7 +107,11 @@
     "story_shared_hint": "Pick {network} in the menu. The link is already copied: paste it with the link sticker.",
     "story_downloaded": "We downloaded the image and copied the link. Upload it to {network} and paste the link.",
     "story_badge": "Bib for sale",
-    "story_cta": "Payment held until the bib is transferred"
+    "story_cta": "Payment held until the bib is transferred",
+    "published_title": "Share it!",
+    "published_description": "Your bib is now for sale. The more runners see it, the sooner it sells: share it on your networks.",
+    "published_skip": "Not now, view my bib",
+    "story_open_app": "Image saved. Opening {network}: pick it from your gallery for the story."
   },
   "included_items": {
     "chip": "Timing chip",
@@ -796,7 +802,9 @@
     "guide_buy_title": "How to buy a bib",
     "guide_buy_description": "Step-by-step guide to buying a bib on KMBIO with escrow payment and a verified transfer.",
     "guide_sell_title": "How to list a bib",
-    "guide_sell_description": "Step-by-step guide to selling your bib on KMBIO: list it, manage the transfer and get paid safely."
+    "guide_sell_description": "Step-by-step guide to selling your bib on KMBIO: list it, manage the transfer and get paid safely.",
+    "calendar_title": "Spain race calendar {year}",
+    "calendar_description": "Every race in Spain in {year}: search by name, city, province, month or distance and find bibs for sale."
   },
   "status_label": {
     "PENDING_PAYMENT": "Payment pending",
@@ -1115,5 +1123,40 @@
     "intro": "That you have already seen the opening animation.",
     "analytics_title": "Analytics and advertising",
     "analytics": "None is used."
+  },
+  "calendar": {
+    "eyebrow": "Calendar",
+    "title": "Races in Spain {year}",
+    "intro": "Search for the race you want or browse them all. If it already has bibs for sale, we show you.",
+    "years_label": "Calendar year",
+    "search_label": "Search races",
+    "search_placeholder": "Name, city or province",
+    "filter_month": "Month",
+    "all_months": "All months",
+    "filter_province": "Province",
+    "all_provinces": "All of Spain",
+    "clear": "Clear filters",
+    "count": "{count, plural, =0 {No races} one {# race} other {# races}}",
+    "empty_title": "No races match",
+    "empty_body": "Try another word, month or distance, or clear the filters.",
+    "see_dorsals": "See bibs",
+    "official_site": "Official site",
+    "opens_new_tab": "(opens in a new tab)",
+    "distances_label": "Distances",
+    "disclaimer": "Dates come from each race's official website and may change. Always confirm the date, deadlines and whether bib transfers are allowed on the organiser's site.",
+    "months": {
+      "1": "January",
+      "2": "February",
+      "3": "March",
+      "4": "April",
+      "5": "May",
+      "6": "June",
+      "7": "July",
+      "8": "August",
+      "9": "September",
+      "10": "October",
+      "11": "November",
+      "12": "December"
+    }
   }
 }
