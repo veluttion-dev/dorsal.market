@@ -7,7 +7,7 @@ test('unauthenticated users are redirected away from publishing', async ({ page 
   await expect(page).toHaveURL(/\/login/);
 });
 
-test('publishing a dorsal redirects to its detail page', async ({ page }) => {
+test('publishing a dorsal asks to share it and then opens its detail page', async ({ page }) => {
   await signInAsDemoUser(page);
   await page.goto('/vender');
 
@@ -30,6 +30,10 @@ test('publishing a dorsal redirects to its detail page', async ({ page }) => {
   await page.fill('#contact_phone', '600000000');
 
   await page.getByRole('button', { name: 'Publicar dorsal' }).click();
+  const share = page.getByRole('dialog', { name: /Compártelo/ });
+  await expect(share).toBeVisible();
+  await expect(share.getByText('WhatsApp')).toBeVisible();
+  await share.getByRole('button', { name: 'Ahora no, ver mi dorsal' }).click();
   await page.waitForURL(/\/dorsales\/[a-f0-9-]+$/);
-  await expect(page.getByText('E2E Race')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'E2E Race' })).toBeVisible();
 });

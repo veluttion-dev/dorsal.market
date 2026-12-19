@@ -1,5 +1,7 @@
 'use client';
 import { DorsalCard } from '@/components/dorsal/dorsal-card';
+import { SharePublishedDialog } from '@/components/dorsal/share-published.client';
+import type { PublishedDorsal } from '@/components/dorsal/share-published.client';
 import { FormSection } from '@/components/form/form-section';
 import { PhotoUpload } from '@/components/form/photo-upload.client';
 import { Button } from '@/components/ui/button';
@@ -23,6 +25,7 @@ import { useTransactionError } from '@/features/transactions/hooks/use-transacti
 import { isSellerOnboardingRequiredError } from '@/features/transactions/lib/errors';
 import { useValidationMessage } from '@/lib/use-validation-message';
 import { cn } from '@/lib/utils';
+import { formatPrice } from '@dorsal/domain';
 import { Distance, PublishDorsalInput, ShirtSize, todayIsoDate } from '@dorsal/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Camera, CreditCard, MapPin, Phone, Trophy } from 'lucide-react';
@@ -100,6 +103,8 @@ export function PublishWizard({ draftOwnerId }: { draftOwnerId?: string | null }
   );
   const provinceCities = getProvinceCities(province);
   const [step, setStep] = useState(0);
+  // Dorsal recién publicado: abre el modal de «¡Compártelo!» antes de ir a su ficha.
+  const [published, setPublished] = useState<PublishedDorsal | null>(null);
   const values = form.watch();
   const bibNumberField = form.register('bib_number');
 
@@ -116,7 +121,16 @@ export function PublishWizard({ draftOwnerId }: { draftOwnerId?: string | null }
       onSuccess: ({ dorsal_id }) => {
         clearPublishDraft(draftOwnerId);
         toast.success(publishMode ? t('toast_published') : t('toast_draft'));
-        router.push(`/dorsales/${dorsal_id}`);
+        if (!publishMode) {
+          router.push(`/dorsales/${dorsal_id}`);
+          return;
+        }
+        setPublished({
+          id: dorsal_id,
+          race: values.race_name ?? '',
+          distance: values.distance ? distanceLabel(values.distance, tDistance) : '',
+          price: formatPrice(values.price_amount ?? 0),
+        });
       },
       onError: (e) => {
         if (isSellerOnboardingRequiredError(e)) {
@@ -159,6 +173,14 @@ export function PublishWizard({ draftOwnerId }: { draftOwnerId?: string | null }
 
   return (
     <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_280px]">
+      <SharePublishedDialog
+        dorsal={published}
+        onClose={() => {
+          const id = published?.id;
+          setPublished(null);
+          if (id) router.push(`/dorsales/${id}`);
+        }}
+      />
       <form
         noValidate
         onSubmit={(event) => {

@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { daysUntilRace } from '@/features/dorsals/lib/days-left';
+import { distanceTone } from '@/features/dorsals/lib/distance-colors';
 import { distanceLabel } from '@/features/dorsals/lib/distances';
 import { getDorsalDetail } from '@/features/dorsals/server/get-detail';
 import { formatRaceDate } from '@/i18n/format-date';
@@ -35,6 +36,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
     readFile(join(process.cwd(), 'assets/fonts/barlow-condensed-latin-800-normal.woff')),
   ]);
   const distance = distanceLabel(d.distance, tDistance);
+  const tone = distanceTone(d.distance);
   const big = d.bib_number ?? distance;
   const days = daysUntilRace(d.race_date);
 
@@ -108,8 +110,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
             display: 'flex',
             justifyContent: 'center',
             padding: '28px 90px',
-            background: RED,
-            color: 'white',
+            background: tone.bg,
+            color: tone.fg,
             fontSize: 56,
             textTransform: 'uppercase',
             textAlign: 'center',

@@ -83,7 +83,7 @@ export default async function DorsalDetailPage({ params }: { params: Promise<Par
       <div className="flex flex-col gap-6 lg:grid lg:grid-cols-2 lg:items-start lg:gap-8">
         <div className="contents lg:block lg:space-y-5">
           <BibTransition id={d.id}>
-            <Bib band={d.race_name} bandAs="p">
+            <Bib band={d.race_name} bandAs="p" distance={d.distance}>
               <p
                 className={cn(
                   'display px-3 pt-4 text-center',
