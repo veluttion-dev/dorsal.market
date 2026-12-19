@@ -19,7 +19,8 @@
     "purchases": "Les meves compres",
     "disputes": "Les meves disputes",
     "admin": "Admin",
-    "go_home": "KMBIO, ves a la portada"
+    "go_home": "KMBIO, ves a la portada",
+    "calendar": "Calendari"
   },
   "footer": {
     "tagline": "Compra i ven dorsals de curses populars amb el pagament en custòdia. Fet per a corredors.",
@@ -38,7 +39,8 @@
     "link_contact": "Contacte",
     "link_privacy": "Privacitat",
     "link_cookies": "Galetes",
-    "link_terms": "Condicions"
+    "link_terms": "Condicions",
+    "link_calendar": "Calendari de curses"
   },
   "home": {
     "title_start": "Passa el",
@@ -105,7 +107,11 @@
     "story_shared_hint": "Tria {network} al menú. L'enllaç ja està copiat: enganxa'l amb l'adhesiu d'enllaç.",
     "story_downloaded": "Hem descarregat la imatge i copiat l'enllaç. Puja-la a {network} i enganxa l'enllaç.",
     "story_badge": "Dorsal en venda",
-    "story_cta": "Pagament protegit fins al canvi de titular"
+    "story_cta": "Pagament protegit fins al canvi de titular",
+    "published_title": "Comparteix-ho!",
+    "published_description": "El teu dorsal ja és a la venda. Com més corredors el vegin, abans es ven: comparteix-lo a les teves xarxes.",
+    "published_skip": "Ara no, veure el meu dorsal",
+    "story_open_app": "Imatge desada. Obrim {network}: tria-la de la galeria per a la història."
   },
   "included_items": {
     "chip": "Xip de cronometratge",
@@ -796,7 +802,9 @@
     "guide_buy_title": "Com comprar un dorsal",
     "guide_buy_description": "Guia pas a pas per comprar un dorsal a KMBIO amb pagament en custòdia i canvi de titularitat verificat.",
     "guide_sell_title": "Com publicar un dorsal",
-    "guide_sell_description": "Guia pas a pas per vendre el teu dorsal a KMBIO: publica, gestiona el canvi de titularitat i cobra de forma segura."
+    "guide_sell_description": "Guia pas a pas per vendre el teu dorsal a KMBIO: publica, gestiona el canvi de titularitat i cobra de forma segura.",
+    "calendar_title": "Calendari de curses d'Espanya {year}",
+    "calendar_description": "Totes les curses d'Espanya el {year}: cerca per nom, ciutat, província, mes o distància i troba'n el dorsal a la venda."
   },
   "status_label": {
     "PENDING_PAYMENT": "Pendent de pagament",
@@ -1115,5 +1123,40 @@
     "intro": "Que ja has vist l'animació d'entrada.",
     "analytics_title": "Analítica i publicitat",
     "analytics": "No se'n fa servir cap."
+  },
+  "calendar": {
+    "eyebrow": "Calendari",
+    "title": "Curses d'Espanya {year}",
+    "intro": "Cerca la cursa que t'interessa o fes-hi un cop d'ull a totes. Si ja té dorsals a la venda, t'ho diem.",
+    "years_label": "Any del calendari",
+    "search_label": "Cerca una cursa",
+    "search_placeholder": "Nom, ciutat o província",
+    "filter_month": "Mes",
+    "all_months": "Tots els mesos",
+    "filter_province": "Província",
+    "all_provinces": "Tot Espanya",
+    "clear": "Treu els filtres",
+    "count": "{count, plural, =0 {Cap cursa} one {# cursa} other {# curses}}",
+    "empty_title": "No hi ha curses així",
+    "empty_body": "Prova una altra paraula, un altre mes o una altra distància, o treu els filtres.",
+    "see_dorsals": "Veure dorsals",
+    "official_site": "Web oficial",
+    "opens_new_tab": "(s'obre en una pestanya nova)",
+    "distances_label": "Distàncies",
+    "disclaimer": "Les dates surten de les webs oficials de cada prova i poden canviar. Confirma sempre la data, els terminis i si permet cedir el dorsal a la web de l'organització.",
+    "months": {
+      "1": "Gener",
+      "2": "Febrer",
+      "3": "Març",
+      "4": "Abril",
+      "5": "Maig",
+      "6": "Juny",
+      "7": "Juliol",
+      "8": "Agost",
+      "9": "Setembre",
+      "10": "Octubre",
+      "11": "Novembre",
+      "12": "Desembre"
+    }
   }
 }

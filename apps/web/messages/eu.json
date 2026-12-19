@@ -19,7 +19,8 @@
     "purchases": "Nire erosketak",
     "disputes": "Nire erreklamazioak",
     "admin": "Admin",
-    "go_home": "KMBIO, joan hasierako orrira"
+    "go_home": "KMBIO, joan hasierako orrira",
+    "calendar": "Egutegia"
   },
   "footer": {
     "tagline": "Erosi eta saldu herri-lasterketetako dortsalak, ordainketa gordailuan dela. Korrikalarientzat egina.",
@@ -38,7 +39,8 @@
     "link_contact": "Kontaktua",
     "link_privacy": "Pribatutasuna",
     "link_cookies": "Cookieak",
-    "link_terms": "Baldintzak"
+    "link_terms": "Baldintzak",
+    "link_calendar": "Lasterketen egutegia"
   },
   "home": {
     "title_start": "Pasatu",
@@ -105,7 +107,11 @@
     "story_shared_hint": "Aukeratu {network} menuan. Esteka kopiatuta dago: itsatsi esteka-eranskailuarekin.",
     "story_downloaded": "Irudia deskargatu eta esteka kopiatu dugu. Igo ezazu {network}-era eta itsatsi esteka.",
     "story_badge": "Dortsala salgai",
-    "story_cta": "Ordainketa babestuta titular-aldaketa arte"
+    "story_cta": "Ordainketa babestuta titular-aldaketa arte",
+    "published_title": "Partekatu!",
+    "published_description": "Zure dortsala salgai dago. Zenbat eta korrikalari gehiagok ikusi, orduan eta lehenago saltzen da: partekatu zure sareetan.",
+    "published_skip": "Orain ez, ikusi nire dortsala",
+    "story_open_app": "Irudia gordeta. {network} irekitzen dugu: aukeratu galeriatik istorioarentzat."
   },
   "included_items": {
     "chip": "Kronometraje-txipa",
@@ -796,7 +802,9 @@
     "guide_buy_title": "Nola erosi dortsal bat",
     "guide_buy_description": "Urratsez urratseko gida KMBIO-n dortsal bat erosteko, ordainketa gordailuan eta titulartasun-aldaketa egiaztatuta.",
     "guide_sell_title": "Nola argitaratu dortsal bat",
-    "guide_sell_description": "Urratsez urratseko gida zure dortsala KMBIO-n saltzeko: argitaratu, kudeatu titulartasun-aldaketa eta kobratu modu seguruan."
+    "guide_sell_description": "Urratsez urratseko gida zure dortsala KMBIO-n saltzeko: argitaratu, kudeatu titulartasun-aldaketa eta kobratu modu seguruan.",
+    "calendar_title": "Espainiako lasterketen egutegia {year}",
+    "calendar_description": "Espainiako lasterketa guztiak {year}an: bilatu izenaren, hiriaren, probintziaren, hilabetearen edo distantziaren arabera eta aurkitu salgai dauden dortsalak."
   },
   "status_label": {
     "PENDING_PAYMENT": "Ordainketa egiteke",
@@ -1115,5 +1123,40 @@
     "intro": "Sarrerako animazioa ikusi duzula.",
     "analytics_title": "Analitika eta publizitatea",
     "analytics": "Ez da bat ere erabiltzen."
+  },
+  "calendar": {
+    "eyebrow": "Egutegia",
+    "title": "Espainiako lasterketak {year}",
+    "intro": "Bilatu interesatzen zaizun lasterketa edo begiratu guztiei. Dortsalak salgai badaude, esango dizugu.",
+    "years_label": "Egutegiko urtea",
+    "search_label": "Bilatu lasterketa",
+    "search_placeholder": "Izena, hiria edo probintzia",
+    "filter_month": "Hilabetea",
+    "all_months": "Hilabete guztiak",
+    "filter_province": "Probintzia",
+    "all_provinces": "Espainia osoa",
+    "clear": "Kendu iragazkiak",
+    "count": "{count, plural, =0 {Lasterketarik ez} one {Lasterketa #} other {# lasterketa}}",
+    "empty_title": "Ez dago horrelako lasterketarik",
+    "empty_body": "Saiatu beste hitz batekin, beste hilabete batekin edo beste distantzia batekin, edo kendu iragazkiak.",
+    "see_dorsals": "Ikusi dortsalak",
+    "official_site": "Webgune ofiziala",
+    "opens_new_tab": "(fitxa berri batean irekitzen da)",
+    "distances_label": "Distantziak",
+    "disclaimer": "Datak proba bakoitzaren webgune ofizialetik datoz eta alda daitezke. Egiaztatu beti data, epeak eta dortsala lagatzea onartzen den antolakuntzaren webgunean.",
+    "months": {
+      "1": "Urtarrila",
+      "2": "Otsaila",
+      "3": "Martxoa",
+      "4": "Apirila",
+      "5": "Maiatza",
+      "6": "Ekaina",
+      "7": "Uztaila",
+      "8": "Abuztua",
+      "9": "Iraila",
+      "10": "Urria",
+      "11": "Azaroa",
+      "12": "Abendua"
+    }
   }
 }
