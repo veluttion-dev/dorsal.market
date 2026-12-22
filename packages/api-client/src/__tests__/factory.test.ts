@@ -21,6 +21,7 @@ describe('deriveMockedModules', () => {
       'transactions',
       'reviews',
       'wallet',
+      'alerts',
     ]);
     expect(deriveMockedModules([])).toEqual([
       'dorsals',
@@ -28,6 +29,7 @@ describe('deriveMockedModules', () => {
       'transactions',
       'reviews',
       'wallet',
+      'alerts',
     ]);
   });
 });
@@ -36,6 +38,7 @@ describe('createApi', () => {
   it('produces an api object with all ports', () => {
     const api = createApi({ baseUrl: 'http://test', getUserId: () => null });
     expect(api).toMatchObject({
+      alerts: expect.objectContaining({ create: expect.any(Function) }),
       dorsals: expect.objectContaining({ search: expect.any(Function) }),
       users: expect.any(Object),
       transactions: expect.any(Object),

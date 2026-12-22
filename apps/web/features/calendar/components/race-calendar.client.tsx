@@ -2,6 +2,7 @@
 import { Bib } from '@/components/dorsal/bib';
 import { DistanceChips } from '@/components/dorsal/distance-chips.client';
 import { Button } from '@/components/ui/button';
+import { FollowRaceButton } from '@/features/alerts/components/follow-race-button.client';
 import { daysUntilRace } from '@/features/dorsals/lib/days-left';
 import { DISTANCE_TONE } from '@/features/dorsals/lib/distance-colors';
 import { distanceLabel } from '@/features/dorsals/lib/distances';
@@ -202,13 +203,19 @@ function RaceCard({ race }: { race: Race }) {
         </p>
       ) : null}
       <div className="mt-3" />
-      <div className="mx-3 mt-auto flex flex-wrap items-center gap-2 border-t-2 border-dashed border-ink px-2 pb-8 pt-3">
-        <Button asChild size="sm" className="min-h-11 flex-1">
+      <div className="mx-3 mt-auto grid grid-cols-2 gap-2 border-t-2 border-dashed border-ink px-2 pb-8 pt-3">
+        <Button asChild size="sm" className="col-span-2 min-h-11">
           <Link href={{ pathname: '/dorsales', query: { race_name: race.name } }}>
             {t('see_dorsals')}
           </Link>
         </Button>
-        <Button asChild size="sm" variant="outline" className="min-h-11 gap-1.5 bg-transparent">
+        <FollowRaceButton raceName={race.name} className="w-full" />
+        <Button
+          asChild
+          size="sm"
+          variant="outline"
+          className="min-h-11 w-full gap-1.5 bg-transparent"
+        >
           <a href={race.url} target="_blank" rel="noopener noreferrer">
             {t('official_site')}
             <ExternalLink aria-hidden="true" className="size-4" />

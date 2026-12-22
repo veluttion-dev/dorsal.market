@@ -573,7 +573,8 @@
     "wallet_title": "Zure diru-zorroa",
     "wallet_body": "Kontsultatu zure saldoa, atera dirua zure bankura edo PayPal-era eta kargatu saldoa erosteko.",
     "wallet_cta": "Joan diru-zorrora",
-    "section_wallet": "Diru-zorroa"
+    "section_wallet": "Diru-zorroa",
+    "section_alerts": "Alertak"
   },
   "auth": {
     "login_title": "Sartu",
@@ -831,7 +832,8 @@
     "guide_sell_description": "Urratsez urratseko gida zure dortsala KMBIO-n saltzeko: argitaratu, kudeatu titulartasun-aldaketa eta jaso dirua zure diru-zorroan zure bankura edo PayPal-era ateratzeko.",
     "calendar_title": "Espainiako lasterketen egutegia {year}",
     "calendar_description": "Espainiako lasterketa guztiak {year}an: bilatu izenaren, hiriaren, probintziaren, hilabetearen edo distantziaren arabera eta aurkitu salgai dauden dortsalak.",
-    "wallet_title": "Nire diru-zorroa"
+    "wallet_title": "Nire diru-zorroa",
+    "alerts_title": "Lasterketa-alertak"
   },
   "status_label": {
     "PENDING_PAYMENT": "Ordainketa egiteke",
@@ -1245,5 +1247,42 @@
     "err_iban": "IBAN-a ez da baliozkoa.",
     "err_paypal": "Posta ez da baliozkoa.",
     "err_generic": "Ezin izan da eragiketa osatu. Saiatu berriro."
+  },
+  "alerts": {
+    "follow": "Abisatu",
+    "following": "Abisuarekin",
+    "follow_aria": "Abisatu {race} lasterketako dortsalak daudenean",
+    "unfollow_aria": "Utzi {race} lasterketako abisuak jasotzeari",
+    "login_aria": "Hasi saioa {race} lasterketaren abisuak jasotzeko",
+    "covered_aria": "{race} lasterketaren abisuak jasotzen dituzu dagoeneko «{alert}» alertarekin. Kudeatu alertak",
+    "followed_toast": "Abisatuko dizugu {race} lasterketako dortsal bat dagoenean",
+    "unfollowed_toast": "Ez duzu {race} lasterketaren abisurik jasoko",
+    "deleted_toast": "{race} lasterketaren alerta ezabatu da",
+    "error": "Ezin izan da alerta gorde. Saiatu berriro.",
+    "limit": "{max} alertako gehienezko mugara iritsi zara. Ezabatu bat beste bat gehitzeko.",
+    "title": "Lasterketa-alertak",
+    "intro": "Jakinarazpen bat bidaltzen dizugu norbaitek jarraitzen duzun lasterketa bateko dortsal bat argitaratzen duenean. Dortsal bakoitzak behin bakarrik abisatzen zaitu.",
+    "add_label": "Jarraitu nahi duzun lasterketa",
+    "add_placeholder": "Adib. Valentziako Maratoia",
+    "add_button": "Jarraitu lasterketari",
+    "add_hint": "Maiuskulek eta azentuek ez dute axolarik: «valencia»k «Maratón Valencia»ri buruz abisatzen zaitu.",
+    "name_invalid": "Idatzi gutxienez 3 letra edo zenbaki.",
+    "load_error": "Ezin izan dira zure alertak kargatu.",
+    "empty_title": "Oraindik ez duzu lasterketarik jarraitzen",
+    "empty_body": "Jarraitu egutegitik edo idatzi bere izena goian, eta dortsal bat ateratzen denean abisatuko dizugu.",
+    "empty_cta": "Ikusi egutegia",
+    "count": "{max} alertatik {count}",
+    "status_active": "Aktibo",
+    "status_paused": "Pausean",
+    "last_notified": "Azken abisua: {date}",
+    "never_notified": "Oraindik abisurik gabe",
+    "pause": "Pausatu",
+    "resume": "Berrekin",
+    "delete": "Ezabatu",
+    "pause_aria": "Pausatu {race} lasterketaren alerta",
+    "resume_aria": "Berrekin {race} lasterketaren alerta",
+    "delete_aria": "Ezabatu {race} lasterketaren alerta",
+    "no_results_title": "Ez duzu «{race}» lasterketako dortsalik aurkitzen?",
+    "no_results_body": "Norbaitek salgai jartzen duenean abisatuko dizugu."
   }
 }

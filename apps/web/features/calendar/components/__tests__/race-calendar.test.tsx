@@ -1,8 +1,15 @@
 import type { Race } from '@dorsal/schemas';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { NuqsTestingAdapter } from 'nuqs/adapters/testing';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { RaceCalendar } from '../race-calendar.client';
+
+// El botón «Avisarme» tiene sus propios tests; aquí solo importa que cada carrera lo lleve.
+vi.mock('@/features/alerts/components/follow-race-button.client', () => ({
+  FollowRaceButton: ({ raceName }: { raceName: string }) => (
+    <button type="button">Avisarme de {raceName}</button>
+  ),
+}));
 
 const races: Race[] = [
   {
@@ -70,5 +77,12 @@ describe('RaceCalendar', () => {
     const official = within(item).getByRole('link', { name: /Web oficial/ });
     expect(official).toHaveAttribute('href', 'https://example.org/zegama');
     expect(official).toHaveAttribute('rel', expect.stringContaining('noopener'));
+  });
+
+  it('offers an alert on every race card', () => {
+    setup();
+    const item = screen.getByText('Zegama-Aizkorri').closest('li') as HTMLElement;
+    expect(within(item).getByRole('button', { name: 'Avisarme de Zegama-Aizkorri' })).toBeVisible();
+    expect(screen.getAllByRole('button', { name: /^Avisarme de/ })).toHaveLength(2);
   });
 });

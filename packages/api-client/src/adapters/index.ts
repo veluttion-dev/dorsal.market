@@ -6,3 +6,4 @@ export * from './uploads-http';
 export * from './uploads-mock';
 export * from './notifications-http';
 export * from './wallet-http';
+export * from './alerts-http';

@@ -573,7 +573,8 @@
     "wallet_title": "Tu cartera",
     "wallet_body": "Consulta tu saldo, retira el dinero a tu banco o a PayPal y recarga saldo para comprar.",
     "wallet_cta": "Ir a la cartera",
-    "section_wallet": "Cartera"
+    "section_wallet": "Cartera",
+    "section_alerts": "Alertas"
   },
   "auth": {
     "login_title": "Entrar",
@@ -831,7 +832,8 @@
     "guide_sell_description": "Guía paso a paso para vender tu dorsal en KMBIO: publícalo, gestiona el cambio de titularidad y recibe el dinero en tu cartera para retirarlo a tu banco o PayPal.",
     "calendar_title": "Calendario de carreras de España {year}",
     "calendar_description": "Todas las carreras de España en {year}: busca por nombre, ciudad, provincia, mes o distancia y encuentra su dorsal a la venta.",
-    "wallet_title": "Mi cartera"
+    "wallet_title": "Mi cartera",
+    "alerts_title": "Alertas de carrera"
   },
   "status_label": {
     "PENDING_PAYMENT": "Pendiente de pago",
@@ -1245,5 +1247,42 @@
     "err_iban": "El IBAN no es válido.",
     "err_paypal": "El correo no es válido.",
     "err_generic": "No se pudo completar la operación. Inténtalo de nuevo."
+  },
+  "alerts": {
+    "follow": "Avisarme",
+    "following": "Con aviso",
+    "follow_aria": "Avisarme cuando haya dorsales de {race}",
+    "unfollow_aria": "Dejar de recibir avisos de {race}",
+    "login_aria": "Inicia sesión para recibir avisos de {race}",
+    "covered_aria": "Ya recibes avisos de {race} con tu alerta «{alert}». Gestionar alertas",
+    "followed_toast": "Te avisaremos cuando haya un dorsal de {race}",
+    "unfollowed_toast": "Ya no recibirás avisos de {race}",
+    "deleted_toast": "Alerta de {race} borrada",
+    "error": "No se pudo guardar la alerta. Inténtalo de nuevo.",
+    "limit": "Has llegado al máximo de {max} alertas. Borra alguna para añadir otra.",
+    "title": "Alertas de carrera",
+    "intro": "Te avisamos con una notificación cuando alguien publica un dorsal de una carrera que sigues. Cada dorsal te avisa una sola vez.",
+    "add_label": "Carrera que quieres seguir",
+    "add_placeholder": "Ej. Maratón Valencia",
+    "add_button": "Seguir carrera",
+    "add_hint": "No importan las mayúsculas ni las tildes: «valencia» te avisa de «Maratón Valencia».",
+    "name_invalid": "Escribe al menos 3 letras o números.",
+    "load_error": "No se pudieron cargar tus alertas.",
+    "empty_title": "Todavía no sigues ninguna carrera",
+    "empty_body": "Síguela desde el calendario o escribe su nombre arriba y te avisamos en cuanto salga un dorsal.",
+    "empty_cta": "Ver el calendario",
+    "count": "{count} de {max} alertas",
+    "status_active": "Activa",
+    "status_paused": "En pausa",
+    "last_notified": "Último aviso: {date}",
+    "never_notified": "Aún sin avisos",
+    "pause": "Pausar",
+    "resume": "Reanudar",
+    "delete": "Borrar",
+    "pause_aria": "Pausar la alerta de {race}",
+    "resume_aria": "Reanudar la alerta de {race}",
+    "delete_aria": "Borrar la alerta de {race}",
+    "no_results_title": "¿No encuentras dorsales de «{race}»?",
+    "no_results_body": "Te avisamos en cuanto alguien ponga uno a la venta."
   }
 }
