@@ -1,6 +1,7 @@
 'use client';
 import { DorsalGrid } from '@/components/dorsal/dorsal-grid';
 import { Button } from '@/components/ui/button';
+import { NoResultsAlert } from '@/features/alerts/components/no-results-alert.client';
 import { useDorsalsList } from '@/features/dorsals/hooks/use-dorsals-list';
 import { FILTER_PARSERS } from '@/features/dorsals/lib/filter-parsers.client';
 import { filtersFromQueryState } from '@/features/dorsals/lib/filters-url';
@@ -45,6 +46,7 @@ export function DorsalsListClient({
           <Button variant="outline" onClick={() => void setQ(null)}>
             <ClearLabel />
           </Button>
+          {q.race_name?.trim() ? <NoResultsAlert raceName={q.race_name.trim()} /> : null}
         </div>
       ) : (
         <DorsalGrid items={data?.items ?? []} />

@@ -29,6 +29,7 @@ describe('ProfileShell', () => {
       ['Valoraciones', '/perfil/valoraciones'],
       ['Cobros', '/perfil/cobros'],
       ['Cartera', '/perfil/cartera'],
+      ['Alertas', '/perfil/alertas'],
       ['Disputas', '/perfil/disputas'],
       ['Notificaciones', '/perfil/notificaciones'],
     ]);

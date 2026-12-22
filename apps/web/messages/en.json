@@ -573,7 +573,8 @@
     "wallet_title": "Your wallet",
     "wallet_body": "Check your balance, withdraw money to your bank or PayPal and top up to buy.",
     "wallet_cta": "Go to wallet",
-    "section_wallet": "Wallet"
+    "section_wallet": "Wallet",
+    "section_alerts": "Alerts"
   },
   "auth": {
     "login_title": "Sign in",
@@ -831,7 +832,8 @@
     "guide_sell_description": "Step-by-step guide to selling your bib on KMBIO: list it, manage the transfer and get the money in your wallet to withdraw to your bank or PayPal.",
     "calendar_title": "Spain race calendar {year}",
     "calendar_description": "Every race in Spain in {year}: search by name, city, province, month or distance and find bibs for sale.",
-    "wallet_title": "Wallet"
+    "wallet_title": "Wallet",
+    "alerts_title": "Race alerts"
   },
   "status_label": {
     "PENDING_PAYMENT": "Payment pending",
@@ -1245,5 +1247,42 @@
     "err_iban": "The IBAN is not valid.",
     "err_paypal": "The email is not valid.",
     "err_generic": "The operation could not be completed. Try again."
+  },
+  "alerts": {
+    "follow": "Notify me",
+    "following": "Following",
+    "follow_aria": "Notify me when bibs of {race} are listed",
+    "unfollow_aria": "Stop notifications for {race}",
+    "login_aria": "Log in to get notified about {race}",
+    "covered_aria": "You already get notified about {race} through your alert “{alert}”. Manage alerts",
+    "followed_toast": "We'll let you know when a bib of {race} is listed",
+    "unfollowed_toast": "You will no longer be notified about {race}",
+    "deleted_toast": "Alert for {race} deleted",
+    "error": "Could not save the alert. Please try again.",
+    "limit": "You have reached the maximum of {max} alerts. Delete one to add another.",
+    "title": "Race alerts",
+    "intro": "We send you a notification when someone lists a bib for a race you follow. Each bib notifies you only once.",
+    "add_label": "Race you want to follow",
+    "add_placeholder": "E.g. Valencia Marathon",
+    "add_button": "Follow race",
+    "add_hint": "Case and accents don't matter: “valencia” notifies you about “Maratón Valencia”.",
+    "name_invalid": "Enter at least 3 letters or numbers.",
+    "load_error": "Could not load your alerts.",
+    "empty_title": "You don't follow any race yet",
+    "empty_body": "Follow one from the calendar or type its name above and we'll notify you as soon as a bib is listed.",
+    "empty_cta": "See the calendar",
+    "count": "{count} of {max} alerts",
+    "status_active": "Active",
+    "status_paused": "Paused",
+    "last_notified": "Last alert: {date}",
+    "never_notified": "No alerts yet",
+    "pause": "Pause",
+    "resume": "Resume",
+    "delete": "Delete",
+    "pause_aria": "Pause the alert for {race}",
+    "resume_aria": "Resume the alert for {race}",
+    "delete_aria": "Delete the alert for {race}",
+    "no_results_title": "Can't find bibs for “{race}”?",
+    "no_results_body": "We'll notify you as soon as someone lists one."
   }
 }

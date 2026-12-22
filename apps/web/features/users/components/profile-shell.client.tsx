@@ -11,6 +11,7 @@ const SECTIONS = [
   { href: '/perfil/valoraciones', key: 'ratings' },
   { href: '/perfil/cobros', key: 'payouts' },
   { href: '/perfil/cartera', key: 'wallet' },
+  { href: '/perfil/alertas', key: 'alerts' },
   { href: '/perfil/disputas', key: 'disputes' },
   { href: '/perfil/notificaciones', key: 'notifications' },
 ] as const;

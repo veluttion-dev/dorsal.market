@@ -7,3 +7,4 @@ export * from './transaction';
 export * from './review';
 export * from './notification';
 export * from './wallet';
+export * from './alert';

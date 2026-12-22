@@ -573,7 +573,8 @@
     "wallet_title": "A túa carteira",
     "wallet_body": "Consulta o teu saldo, retira o diñeiro ao teu banco ou a PayPal e recarga saldo para mercar.",
     "wallet_cta": "Ir á carteira",
-    "section_wallet": "Carteira"
+    "section_wallet": "Carteira",
+    "section_alerts": "Alertas"
   },
   "auth": {
     "login_title": "Entrar",
@@ -831,7 +832,8 @@
     "guide_sell_description": "Guía paso a paso para vender o teu dorsal en KMBIO: publícao, xestiona o cambio de titularidade e recibe o diñeiro na túa carteira para retiralo ao teu banco ou a PayPal.",
     "calendar_title": "Calendario de carreiras de España {year}",
     "calendar_description": "Todas as carreiras de España en {year}: busca por nome, cidade, provincia, mes ou distancia e atopa os dorsais á venda.",
-    "wallet_title": "A miña carteira"
+    "wallet_title": "A miña carteira",
+    "alerts_title": "Alertas de carreira"
   },
   "status_label": {
     "PENDING_PAYMENT": "Pendente de pagamento",
@@ -1245,5 +1247,42 @@
     "err_iban": "O IBAN non é válido.",
     "err_paypal": "O correo non é válido.",
     "err_generic": "Non se puido completar a operación. Téntao de novo."
+  },
+  "alerts": {
+    "follow": "Avisarme",
+    "following": "Con aviso",
+    "follow_aria": "Avisarme cando haxa dorsais de {race}",
+    "unfollow_aria": "Deixar de recibir avisos de {race}",
+    "login_aria": "Inicia sesión para recibir avisos de {race}",
+    "covered_aria": "Xa recibes avisos de {race} coa túa alerta «{alert}». Xestionar alertas",
+    "followed_toast": "Avisarémoste cando haxa un dorsal de {race}",
+    "unfollowed_toast": "Xa non recibirás avisos de {race}",
+    "deleted_toast": "Alerta de {race} borrada",
+    "error": "Non se puido gardar a alerta. Téntao de novo.",
+    "limit": "Chegaches ao máximo de {max} alertas. Borra algunha para engadir outra.",
+    "title": "Alertas de carreira",
+    "intro": "Avisámoste cunha notificación cando alguén publica un dorsal dunha carreira que segues. Cada dorsal avísate unha soa vez.",
+    "add_label": "Carreira que queres seguir",
+    "add_placeholder": "Ex. Maratón de Valencia",
+    "add_button": "Seguir carreira",
+    "add_hint": "Non importan as maiúsculas nin os acentos: «valencia» avísate de «Maratón Valencia».",
+    "name_invalid": "Escribe polo menos 3 letras ou números.",
+    "load_error": "Non se puideron cargar as túas alertas.",
+    "empty_title": "Aínda non segues ningunha carreira",
+    "empty_body": "Séguea desde o calendario ou escribe o seu nome arriba e avisámoste en canto saia un dorsal.",
+    "empty_cta": "Ver o calendario",
+    "count": "{count} de {max} alertas",
+    "status_active": "Activa",
+    "status_paused": "En pausa",
+    "last_notified": "Último aviso: {date}",
+    "never_notified": "Aínda sen avisos",
+    "pause": "Pausar",
+    "resume": "Reanudar",
+    "delete": "Borrar",
+    "pause_aria": "Pausar a alerta de {race}",
+    "resume_aria": "Reanudar a alerta de {race}",
+    "delete_aria": "Borrar a alerta de {race}",
+    "no_results_title": "Non atopas dorsais de «{race}»?",
+    "no_results_body": "Avisámoste en canto alguén poña un á venda."
   }
 }

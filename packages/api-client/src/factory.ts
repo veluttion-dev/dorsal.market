@@ -1,4 +1,5 @@
 import {
+  AlertsHttpAdapter,
   DorsalsHttpAdapter,
   NotificationsHttpAdapter,
   ReviewsHttpAdapter,
@@ -10,6 +11,7 @@ import {
 } from './adapters';
 import { type HttpClient, type HttpClientOptions, createHttp } from './http';
 import type {
+  AlertsPort,
   DorsalsPort,
   NotificationsPort,
   ReviewsPort,
@@ -28,6 +30,7 @@ export interface Api {
   reviews: ReviewsPort;
   uploads: UploadsPort;
   wallet: WalletPort;
+  alerts: AlertsPort;
 }
 
 export type ApiFactoryOptions = HttpClientOptions & {
@@ -45,17 +48,21 @@ export function createApi(opts: ApiFactoryOptions): Api {
     notifications: new NotificationsHttpAdapter(http),
     reviews: new ReviewsHttpAdapter(http),
     wallet: new WalletHttpAdapter(http),
+    alerts: new AlertsHttpAdapter(http),
     uploads: realModules.includes('dorsals')
       ? new UploadsHttpAdapter(http)
       : new UploadsMockAdapter(),
   };
 }
 
-/** `wallet` no tiene back todavía: va siempre con MSW hasta que se añada a `NEXT_PUBLIC_REAL_API_MODULES`. */
-export type ApiModule = 'dorsals' | 'users' | 'transactions' | 'reviews' | 'wallet';
+/**
+ * `wallet` no tiene back todavía: va siempre con MSW hasta que se añada a `NEXT_PUBLIC_REAL_API_MODULES`.
+ * `alerts` ya existe en el back (ADR-046); se mockea hasta que se añada ahí.
+ */
+export type ApiModule = 'dorsals' | 'users' | 'transactions' | 'reviews' | 'wallet' | 'alerts';
 
 export function parseRealModules(csv: string | undefined): ApiModule[] {
-  const all: ApiModule[] = ['dorsals', 'users', 'transactions', 'reviews', 'wallet'];
+  const all: ApiModule[] = ['dorsals', 'users', 'transactions', 'reviews', 'wallet', 'alerts'];
   if (!csv) return [];
   return csv
     .split(',')
@@ -64,6 +71,6 @@ export function parseRealModules(csv: string | undefined): ApiModule[] {
 }
 
 export function deriveMockedModules(real: ApiModule[]): ApiModule[] {
-  const all: ApiModule[] = ['dorsals', 'users', 'transactions', 'reviews', 'wallet'];
+  const all: ApiModule[] = ['dorsals', 'users', 'transactions', 'reviews', 'wallet', 'alerts'];
   return all.filter((m) => !real.includes(m));
 }

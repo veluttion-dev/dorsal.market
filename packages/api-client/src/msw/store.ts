@@ -1,4 +1,5 @@
 import type {
+  RaceAlert,
   Review,
   TimelineEvent,
   TransactionStatus,
@@ -75,6 +76,7 @@ export const mockStore = {
   transactions: new Map<string, MockTransaction>(),
   reviews: new Map<string, Review>(),
   wallets: new Map<string, { pending_amount: number; movements: WalletMovement[] }>(),
+  alerts: new Map<string, RaceAlert[]>(),
   SEED_USER_ID,
 };
 
@@ -82,4 +84,5 @@ export function resetStore() {
   mockStore.transactions.clear();
   mockStore.reviews.clear();
   mockStore.wallets.clear();
+  mockStore.alerts.clear();
 }

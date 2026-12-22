@@ -573,7 +573,8 @@
     "wallet_title": "La teva cartera",
     "wallet_body": "Consulta el teu saldo, retira els diners al teu banc o a PayPal i recarrega saldo per comprar.",
     "wallet_cta": "Anar a la cartera",
-    "section_wallet": "Cartera"
+    "section_wallet": "Cartera",
+    "section_alerts": "Alertes"
   },
   "auth": {
     "login_title": "Entra",
@@ -831,7 +832,8 @@
     "guide_sell_description": "Guia pas a pas per vendre el teu dorsal a KMBIO: publica'l, gestiona el canvi de titularitat i rep els diners a la teva cartera per retirar-los al teu banc o a PayPal.",
     "calendar_title": "Calendari de curses d'Espanya {year}",
     "calendar_description": "Totes les curses d'Espanya el {year}: cerca per nom, ciutat, província, mes o distància i troba'n el dorsal a la venda.",
-    "wallet_title": "La meva cartera"
+    "wallet_title": "La meva cartera",
+    "alerts_title": "Alertes de cursa"
   },
   "status_label": {
     "PENDING_PAYMENT": "Pendent de pagament",
@@ -1245,5 +1247,42 @@
     "err_iban": "L'IBAN no és vàlid.",
     "err_paypal": "El correu no és vàlid.",
     "err_generic": "No s'ha pogut completar l'operació. Torna-ho a provar."
+  },
+  "alerts": {
+    "follow": "Avisa'm",
+    "following": "Amb avís",
+    "follow_aria": "Avisa'm quan hi hagi dorsals de {race}",
+    "unfollow_aria": "Deixar de rebre avisos de {race}",
+    "login_aria": "Inicia la sessió per rebre avisos de {race}",
+    "covered_aria": "Ja reps avisos de {race} amb la teva alerta «{alert}». Gestiona les alertes",
+    "followed_toast": "T'avisarem quan hi hagi un dorsal de {race}",
+    "unfollowed_toast": "Ja no rebràs avisos de {race}",
+    "deleted_toast": "Alerta de {race} esborrada",
+    "error": "No s'ha pogut desar l'alerta. Torna-ho a provar.",
+    "limit": "Has arribat al màxim de {max} alertes. Esborra'n alguna per afegir-ne una altra.",
+    "title": "Alertes de cursa",
+    "intro": "T'avisem amb una notificació quan algú publica un dorsal d'una cursa que segueixes. Cada dorsal t'avisa només una vegada.",
+    "add_label": "Cursa que vols seguir",
+    "add_placeholder": "Ex. Marató de València",
+    "add_button": "Segueix la cursa",
+    "add_hint": "Les majúscules i els accents no importen: «valencia» t'avisa de «Maratón Valencia».",
+    "name_invalid": "Escriu almenys 3 lletres o números.",
+    "load_error": "No s'han pogut carregar les teves alertes.",
+    "empty_title": "Encara no segueixes cap cursa",
+    "empty_body": "Segueix-la des del calendari o escriu-ne el nom a dalt i t'avisem així que surti un dorsal.",
+    "empty_cta": "Veure el calendari",
+    "count": "{count} de {max} alertes",
+    "status_active": "Activa",
+    "status_paused": "En pausa",
+    "last_notified": "Últim avís: {date}",
+    "never_notified": "Encara sense avisos",
+    "pause": "Pausa",
+    "resume": "Reprèn",
+    "delete": "Esborra",
+    "pause_aria": "Posa en pausa l'alerta de {race}",
+    "resume_aria": "Reprèn l'alerta de {race}",
+    "delete_aria": "Esborra l'alerta de {race}",
+    "no_results_title": "No trobes dorsals de «{race}»?",
+    "no_results_body": "T'avisem així que algú en posi un a la venda."
   }
 }
