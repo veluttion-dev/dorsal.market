@@ -184,8 +184,12 @@
     "charges_pending": "Pendiente de configurar",
     "mock_notice": "Modo local: Transaction esta mockeado, asi que Stripe no abrira una URL real.",
     "cta": "Configurar pagos",
-    "complete_banner": "Has vuelto de Stripe. Si Stripe aun necesita datos, pulsa Configurar pagos para completar los pasos pendientes y poder publicar.",
-    "refresh_banner": "El enlace de Stripe caduco. Pulsa \"Configurar pagos\" para reanudar."
+    "complete_banner": "Has vuelto de Stripe. Aquí tienes el estado actualizado de tu cuenta.",
+    "refresh_banner": "El enlace de Stripe caduco. Pulsa \"Configurar pagos\" para reanudar.",
+    "checking_stripe": "Has vuelto de Stripe. Estamos comprobando el estado de tu cuenta…",
+    "charges_in_progress": "Configuración empezada: Stripe aún necesita datos",
+    "cta_continue": "Continuar configuración",
+    "ready_cta": "Publicar un dorsal"
   },
   "history": {
     "title": "Historial",

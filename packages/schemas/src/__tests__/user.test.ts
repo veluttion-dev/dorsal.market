@@ -31,6 +31,46 @@ describe('UserProfile', () => {
   });
 });
 
+describe('UserProfile.payouts_status', () => {
+  const base = {
+    id: '550e8400-e29b-41d4-a716-446655440001',
+    email: 'ana@example.com',
+    first_name: null,
+    last_name: null,
+    dni: null,
+    gender: null,
+    age: null,
+    phone_number: null,
+    postal_code: null,
+    address: null,
+    estimated_time: null,
+    t_shirt_size: null,
+    club: null,
+    federation_license: null,
+    medical_info: null,
+    emergency_contact: null,
+    additional_info: null,
+    profile_complete: false,
+    runner_data_complete: true,
+  };
+
+  it.each(['not_started', 'pending', 'enabled'] as const)('accepts %s', (payouts_status) => {
+    expect(UserProfile.parse({ ...base, payouts_status }).payouts_status).toBe(payouts_status);
+  });
+
+  it('stays optional so a back without the field still parses', () => {
+    expect(UserProfile.parse(base).payouts_status).toBeUndefined();
+  });
+
+  it('rejects an unknown status', () => {
+    expect(() => UserProfile.parse({ ...base, payouts_status: 'ready' })).toThrow();
+  });
+
+  it('is not editable through the profile patch', () => {
+    expect(PatchUserProfileInput.parse({ payouts_status: 'enabled' })).toEqual({});
+  });
+});
+
 describe('PatchUserProfileInput', () => {
   it('accepts partial updates and explicit nulls', () => {
     expect(

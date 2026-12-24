@@ -45,6 +45,10 @@ export const ContactAddress = z.object({
   address: z.string().nullable().optional(),
 });
 
+/** Estado de los cobros del vendedor (Stripe Connect), tal como lo expone `GET /me` del back. */
+export const PayoutsStatus = z.enum(['not_started', 'pending', 'enabled']);
+export type PayoutsStatus = z.infer<typeof PayoutsStatus>;
+
 export const UserProfile = z.object({
   id: Uuid,
   email: z.string().email(),
@@ -69,6 +73,8 @@ export const UserProfile = z.object({
   additional_info: z.string().nullable(),
   profile_complete: z.boolean(),
   runner_data_complete: z.boolean(),
+  // Opcional: un back anterior a este campo no lo envía (se trata como `not_started`).
+  payouts_status: PayoutsStatus.optional(),
 });
 export type UserProfile = z.infer<typeof UserProfile>;
 
@@ -80,6 +86,7 @@ export const PatchUserProfileInput = UserProfile.omit({
   t_shirt_size: true,
   profile_complete: true,
   runner_data_complete: true,
+  payouts_status: true,
 })
   .partial()
   .extend({
