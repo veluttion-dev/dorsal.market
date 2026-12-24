@@ -9,6 +9,8 @@ const PAGES = [
   ...getCalendarYears().map((year) => `/calendario/${year}`),
   '/guias/comprar',
   '/guias/vender',
+  '/acerca',
+  '/faq',
   '/contacto',
   '/privacidad',
   '/cookies',

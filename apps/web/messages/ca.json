@@ -42,7 +42,10 @@
     "link_privacy": "Privacitat",
     "link_cookies": "Galetes",
     "link_terms": "Condicions",
-    "link_calendar": "Calendari de curses"
+    "link_calendar": "Calendari de curses",
+    "link_about": "Sobre KMBIO",
+    "link_faq": "Preguntes freqüents",
+    "link_fees": "Comissions i tarifes"
   },
   "home": {
     "title_start": "Passa el",
@@ -838,7 +841,11 @@
     "calendar_title": "Calendari de curses d'Espanya {year}",
     "calendar_description": "Totes les curses d'Espanya el {year}: cerca per nom, ciutat, província, mes o distància i troba'n el dorsal a la venda.",
     "wallet_title": "La meva cartera",
-    "alerts_title": "Alertes de cursa"
+    "alerts_title": "Alertes de cursa",
+    "about_title": "Sobre KMBIO: què fem i com evitem estafes",
+    "about_description": "Què és KMBIO, com protegeix cada compra d'un dorsal amb pagament en custòdia, prova del canvi de titularitat i disputes, i per què ara no cobra comissió.",
+    "faq_title": "Preguntes freqüents",
+    "faq_description": "Respostes sobre comprar i vendre dorsals a KMBIO: comissions, diners en custòdia, terminis, disputes i dades que veu el venedor."
   },
   "status_label": {
     "PENDING_PAYMENT": "Pendent de pagament",
@@ -1289,5 +1296,53 @@
     "delete_aria": "Esborra l'alerta de {race}",
     "no_results_title": "No trobes dorsals de «{race}»?",
     "no_results_body": "T'avisem així que algú en posi un a la venda."
+  },
+  "about": {
+    "eyebrow": "Sobre KMBIO",
+    "title": "Què fem i per què et pots refiar",
+    "intro": "KMBIO és un marketplace de dorsals de curses populars. Posa en contacte qui no correrà amb qui sí, i custodia els diners mentre es fa el canvi de titular.",
+    "safety_title": "Com ens assegurem que no hi hagi estafes",
+    "safety_intro": "Cap d'aquestes mesures depèn que et fiïs de l'altra persona: formen part del funcionament de la plataforma.",
+    "safeguard_custody_title": "Els diners queden en custòdia",
+    "safeguard_custody_body": "Quan compres, l'import es reté. El venedor no el rep fins que el canvi de titularitat està fet.",
+    "safeguard_proof_title": "El venedor demostra el canvi",
+    "safeguard_proof_body": "Per cobrar, el venedor puja el justificant del canvi de titularitat i tu el pots revisar abans de confirmar.",
+    "safeguard_deadlines_title": "Terminis clars per als dos",
+    "safeguard_deadlines_body": "El venedor té 7 dies per enviar la prova; si no ho fa, et tornem els diners. Tu tens 5 dies des que s'envia per confirmar o obrir una disputa.",
+    "safeguard_disputes_title": "Les disputes les revisa una persona",
+    "safeguard_disputes_body": "Si alguna cosa no quadra, obres una disputa abans que s'acabi el termini. El nostre equip la revisa i decideix si et reemborsen o es paga al venedor.",
+    "safeguard_stripe_title": "Pagaments amb Stripe",
+    "safeguard_stripe_body": "Els pagaments i els cobraments passen per Stripe. KMBIO no desa les dades de la teva targeta.",
+    "limits": "El que no podem garantir: que l'organització d'una cursa permeti cedir el dorsal. KMBIO no organitza les curses, així que comprova'n el reglament abans de publicar o comprar.",
+    "fees_title": "Comissions i tarifes",
+    "fees_now": "Ara mateix KMBIO no cobra cap comissió.",
+    "fees_detail": "Ni a qui ven ni a qui compra. Si alguna cosa canvia, s'indicarà aquí.",
+    "cta_faq": "Preguntes freqüents",
+    "cta_buy": "Com comprar un dorsal",
+    "cta_sell": "Com vendre un dorsal"
+  },
+  "faq": {
+    "eyebrow": "Ajuda",
+    "title": "Preguntes freqüents",
+    "intro": "El que més ens pregunten abans de comprar o vendre un dorsal.",
+    "q_cost": "Quant costa fer servir KMBIO?",
+    "a_cost": "Ara mateix KMBIO no cobra cap comissió, ni a qui compra ni a qui ven.",
+    "q_money": "Què passa amb els meus diners quan compro?",
+    "a_money": "Queden en custòdia mentre el venedor canvia la titularitat. S'alliberen quan confirmes el canvi, o als 5 dies de rebre la prova si no respons.",
+    "q_seller_no_transfer": "I si el venedor no fa el canvi?",
+    "a_seller_no_transfer": "Té 7 dies per enviar la prova del canvi. Si no l'envia, et tornen els diners.",
+    "q_dispute": "Què és una disputa i quan cal obrir-la?",
+    "a_dispute": "És la manera d'avisar que el canvi no s'ha fet. Obre-la abans que passin els 5 dies de confirmació: el nostre equip la revisa i decideix si et reemborsen o es paga al venedor.",
+    "q_race_allows": "Puc vendre el dorsal de qualsevol cursa?",
+    "a_race_allows": "No. No totes les curses deixen cedir el dorsal. Consulta'n el reglament abans de publicar o comprar; si no ho permet, no ho facis.",
+    "q_seller_data": "Quines dades veu el venedor?",
+    "a_seller_data": "Les necessàries per tramitar el canvi de titularitat: el teu nom, DNI, correu, telèfon, talla, temps estimat, contacte d'emergència i les dades mèdiques que hagis omplert.",
+    "q_payout": "Com cobro quan venc?",
+    "a_payout": "Primer actives els teus cobraments. Quan el comprador confirma el canvi, o passen 5 dies sense resposta després d'enviar la prova, els diners arriben a la teva cartera de KMBIO.",
+    "q_alerts": "Com m'assabento si surt un dorsal de la meva cursa?",
+    "a_alerts": "Prem «Avisa'm» a la cursa del calendari. Quan algú publiqui un dorsal que hi coincideixi, t'avisem a les teves notificacions.",
+    "more": "No trobes el teu dubte?",
+    "cta_contact": "Escriu-nos",
+    "cta_about": "Sobre KMBIO"
   }
 }
