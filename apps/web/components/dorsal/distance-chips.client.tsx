@@ -36,7 +36,9 @@ export function DistanceChipItems({
             className={cn(
               CHIP_CLASS,
               'min-w-16 font-mono',
-              active ? 'border-ink' : 'border-border text-text-secondary hover:border-border-hover',
+              active
+                ? 'border-text-primary'
+                : 'border-border text-text-secondary hover:border-border-hover',
             )}
             style={
               active
@@ -46,7 +48,7 @@ export function DistanceChipItems({
           >
             <span
               aria-hidden="true"
-              className="mr-2 inline-block size-2.5 rounded-full border border-ink/30 align-middle"
+              className="mr-2 inline-block size-2.5 rounded-full border border-border-hover align-middle"
               style={{ backgroundColor: DISTANCE_TONE[d].bg }}
             />
             {distanceLabel(d, tDistance)}

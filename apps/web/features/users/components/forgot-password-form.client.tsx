@@ -76,7 +76,7 @@ export function ForgotPasswordForm() {
             />
           </div>
           {error && (
-            <p role="alert" className="text-sm text-red-500">
+            <p role="alert" className="text-sm text-red-500 dark:text-red-400">
               {error}
             </p>
           )}
@@ -120,7 +120,7 @@ export function ForgotPasswordForm() {
             />
           </div>
           {error && (
-            <p role="alert" className="text-sm text-red-500">
+            <p role="alert" className="text-sm text-red-500 dark:text-red-400">
               {error}
             </p>
           )}

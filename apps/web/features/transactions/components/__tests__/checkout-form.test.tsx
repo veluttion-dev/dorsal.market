@@ -38,7 +38,8 @@ vi.mock('@/features/transactions/hooks/use-update-checkout-runner-data', () => (
   }),
 }));
 
-vi.mock('@/features/transactions/lib/stripe', () => ({
+vi.mock('@/features/transactions/lib/stripe', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/features/transactions/lib/stripe')>()),
   getStripe: () => Promise.resolve(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY ? {} : null),
 }));
 

@@ -80,7 +80,7 @@ export function NativeLogin({ callbackUrl }: { callbackUrl: string }) {
         </Link>
       </div>
       {error && (
-        <p role="alert" className="text-sm text-red-500">
+        <p role="alert" className="text-sm text-red-500 dark:text-red-400">
           {error}
         </p>
       )}

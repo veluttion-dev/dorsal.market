@@ -343,7 +343,9 @@ export function DisputeThread({
             <strong
               className={cn(
                 'block text-base font-bold',
-                outcome === 'won' ? 'text-emerald-300' : 'text-red-300',
+                outcome === 'won'
+                  ? 'text-emerald-700 dark:text-emerald-300'
+                  : 'text-red-700 dark:text-red-300',
               )}
             >
               {t(outcome === 'won' ? 'outcome_won_title' : 'outcome_lost_title')}
@@ -367,7 +369,7 @@ export function DisputeThread({
             <ShieldCheck className="relative h-6 w-6" />
           </span>
           <span className="space-y-0.5">
-            <strong className="block text-base font-bold text-blue-300">
+            <strong className="block text-base font-bold text-blue-700 dark:text-blue-300">
               {t('admin_reviewing_title')}
             </strong>
             <span className="block text-sm text-text-primary">{t('admin_reviewing_body')}</span>
@@ -506,7 +508,7 @@ export function DisputeThread({
                 </p>
               </div>
               {attachError ? (
-                <p role="alert" className="text-sm text-red-600">
+                <p role="alert" className="text-sm text-red-600 dark:text-red-400">
                   {attachError}
                 </p>
               ) : null}
@@ -535,7 +537,7 @@ export function DisputeThread({
             </div>
           ) : null}
           {error ? (
-            <p id={errorId} role="alert" className="text-sm text-red-600">
+            <p id={errorId} role="alert" className="text-sm text-red-600 dark:text-red-400">
               {error}
             </p>
           ) : null}

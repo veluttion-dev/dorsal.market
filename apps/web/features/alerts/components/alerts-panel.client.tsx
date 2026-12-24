@@ -37,7 +37,9 @@ function AlertRow({ alert }: { alert: RaceAlert }) {
           <span
             className={cn(
               'rounded-full px-2.5 py-0.5 font-mono text-xs font-bold',
-              alert.active ? 'bg-ink text-white' : 'bg-bg-elevated text-text-secondary',
+              alert.active
+                ? 'bg-text-primary text-bg-primary'
+                : 'bg-bg-elevated text-text-secondary',
             )}
           >
             {alert.active ? t('status_active') : t('status_paused')}
@@ -162,7 +164,10 @@ export function AlertsPanel() {
         <p
           id="alert-race-hint"
           role={invalid ? 'alert' : undefined}
-          className={cn('text-sm', invalid ? 'text-red-500' : 'text-text-secondary')}
+          className={cn(
+            'text-sm',
+            invalid ? 'text-red-500 dark:text-red-400' : 'text-text-secondary',
+          )}
         >
           {invalid
             ? t('name_invalid')
@@ -173,7 +178,7 @@ export function AlertsPanel() {
       </form>
 
       {alerts.isError ? (
-        <p role="alert" className="text-sm text-red-500">
+        <p role="alert" className="text-sm text-red-500 dark:text-red-400">
           {t('load_error')}
         </p>
       ) : alerts.isLoading ? (

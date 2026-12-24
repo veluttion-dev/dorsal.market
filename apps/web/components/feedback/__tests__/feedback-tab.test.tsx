@@ -13,6 +13,15 @@ describe('FeedbackTab', () => {
     expect(tab).toHaveClass('h-11');
   });
 
+  it('shows the full label on the mobile button too, not just «Feedback»', () => {
+    render(<FeedbackTab />);
+
+    const mobile = screen.getByRole('button', { name: '¡Ayúdanos a mejorar!' });
+
+    expect(mobile).toHaveClass('md:hidden');
+    expect(mobile).not.toHaveTextContent(/^feedback$/i);
+  });
+
   it('opens the feedback dialog', async () => {
     const user = userEvent.setup();
     render(<FeedbackTab />);

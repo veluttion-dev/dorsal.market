@@ -428,8 +428,7 @@
     "min_length_error": "Escriu com a mínim 20 caràcters perquè el comentari sigui útil.",
     "rate_limited": "Ara mateix no podem rebre més comentaris. Torna-ho a provar més tard.",
     "error": "No s'ha pogut enviar el comentari. Torna-ho a provar.",
-    "success": "Gràcies, hem rebut el teu comentari",
-    "mobile_label": "Feedback"
+    "success": "Gràcies, hem rebut el teu comentari"
   },
   "photo_upload": {
     "preview_alt": "Vista prèvia del dorsal",

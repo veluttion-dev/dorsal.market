@@ -428,8 +428,7 @@
     "min_length_error": "Escribe polo menos 20 caracteres para que o comentario sexa útil.",
     "rate_limited": "Agora mesmo non podemos recibir máis comentarios. Téntao máis tarde.",
     "error": "Non se puido enviar o comentario. Téntao de novo.",
-    "success": "Grazas, recibimos o teu comentario",
-    "mobile_label": "Feedback"
+    "success": "Grazas, recibimos o teu comentario"
   },
   "photo_upload": {
     "preview_alt": "Vista previa do dorsal",

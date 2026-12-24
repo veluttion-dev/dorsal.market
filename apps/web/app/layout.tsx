@@ -27,8 +27,11 @@ const spaceMono = Space_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#f4f4f2',
-  colorScheme: 'light',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f4f4f2' },
+    { media: '(prefers-color-scheme: dark)', color: '#111111' },
+  ],
+  colorScheme: 'light dark',
 };
 
 export async function generateMetadata(): Promise<Metadata> {

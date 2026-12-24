@@ -428,8 +428,7 @@
     "min_length_error": "Idatzi gutxienez 20 karaktere iritzia baliagarria izan dadin.",
     "rate_limited": "Une honetan ezin dugu iritzi gehiago jaso. Saiatu geroago.",
     "error": "Ezin izan da iritzia bidali. Saiatu berriro.",
-    "success": "Eskerrik asko, zure iritzia jaso dugu",
-    "mobile_label": "Iritzia"
+    "success": "Eskerrik asko, zure iritzia jaso dugu"
   },
   "photo_upload": {
     "preview_alt": "Dortsalaren aurrebista",

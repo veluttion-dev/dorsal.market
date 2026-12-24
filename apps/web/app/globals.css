@@ -2,8 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-/* KMBIO: rojo dorsal #E63B2E, negro #111111 y blanco. Solo modo claro: la web no cambia
-   a oscuro ni por el sistema ni por el navegador, y no hay interruptor. */
+/* KMBIO: rojo dorsal #E63B2E, negro #111111 y blanco. El modo claro es la base; el oscuro solo
+   entra si el navegador o el sistema lo piden (`prefers-color-scheme: dark`), sin interruptor.
+   Los valores oscuros salen de los neutros de la guía de marca (kmbio-brand/tokens). */
 :root {
   color-scheme: light;
   --bg-primary: #f4f4f2;
@@ -25,6 +26,31 @@
   --border-hover: rgba(17, 17, 17, 0.4);
   --shadow-card: 0 1px 0 rgba(17, 17, 17, 0.12);
   --shadow-elevated: 0 12px 40px rgba(17, 17, 17, 0.16);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg-primary: #111111;
+    --bg-secondary: #1a1514;
+    --bg-card: #1a1514;
+    --bg-elevated: #2a2322;
+    --text-primary: #fef7f5;
+    --text-secondary: #d5cecd;
+    --text-muted: #b3acab;
+    --coral: #e63b2e;
+    --coral-hover: #ef5a4e;
+    --coral-glow: rgba(230, 59, 46, 0.3);
+    --coral-subtle: rgba(230, 59, 46, 0.16);
+    --accent: #f89081;
+    --olive: #34c79a;
+    --olive-dark: #009b73;
+    --olive-subtle: rgba(0, 155, 115, 0.2);
+    --border: rgba(254, 247, 245, 0.18);
+    --border-hover: rgba(254, 247, 245, 0.4);
+    --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.6);
+    --shadow-elevated: 0 12px 40px rgba(0, 0, 0, 0.6);
+  }
 }
 
 @layer base {

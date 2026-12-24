@@ -64,7 +64,7 @@ export function DorsalSearch() {
           onClick={() => setOpen((current) => !current)}
           className={cn(
             'flex min-h-12 flex-none items-center gap-2 rounded-lg border-2 px-4 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral',
-            open ? 'border-ink bg-bg-elevated' : 'border-border hover:border-border-hover',
+            open ? 'border-text-primary bg-bg-elevated' : 'border-border hover:border-border-hover',
           )}
         >
           <SlidersHorizontal aria-hidden="true" className="size-4" />
@@ -89,7 +89,7 @@ export function DorsalSearch() {
                 className={cn(
                   CHIP_CLASS,
                   active
-                    ? 'border-ink bg-ink text-white'
+                    ? 'border-text-primary bg-text-primary text-bg-primary'
                     : 'border-border text-text-secondary hover:border-border-hover',
                 )}
               >

@@ -428,8 +428,7 @@
     "min_length_error": "Write at least 20 characters so the feedback is useful.",
     "rate_limited": "We can't receive more feedback right now. Try again later.",
     "error": "The feedback couldn't be sent. Try again.",
-    "success": "Thanks, we have received your feedback",
-    "mobile_label": "Feedback"
+    "success": "Thanks, we have received your feedback"
   },
   "photo_upload": {
     "preview_alt": "Bib preview",
