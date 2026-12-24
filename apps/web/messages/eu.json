@@ -184,8 +184,12 @@
     "charges_pending": "Konfiguratzeke",
     "mock_notice": "Modu lokala: Transaction simulatuta dago, beraz Stripe-k ez du benetako URLrik irekiko.",
     "cta": "Konfiguratu ordainketak",
-    "complete_banner": "Stripe-tik itzuli zara. Stripe-k datu gehiago behar baditu, sakatu Konfiguratu ordainketak falta diren urratsak osatu eta argitaratu ahal izateko.",
-    "refresh_banner": "Stripe-ko esteka iraungi da. Sakatu \"Konfiguratu ordainketak\" jarraitzeko."
+    "complete_banner": "Stripe-tik itzuli zara. Hona hemen zure kontuaren egoera eguneratua.",
+    "refresh_banner": "Stripe-ko esteka iraungi da. Sakatu \"Konfiguratu ordainketak\" jarraitzeko.",
+    "checking_stripe": "Stripe-tik itzuli zara. Zure kontuaren egoera egiaztatzen ari gara…",
+    "charges_in_progress": "Konfigurazioa hasita: Stripe-k datuak behar ditu oraindik",
+    "cta_continue": "Jarraitu konfigurazioarekin",
+    "ready_cta": "Dortsal bat argitaratu"
   },
   "history": {
     "title": "Historia",

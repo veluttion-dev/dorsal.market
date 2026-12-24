@@ -363,13 +363,16 @@ function toAdminSummary(dispute: MockDispute): AdminDisputeSummary {
 }
 
 export const transactionsHandlers = [
-  http.post(`${BASE}/api/v1/sellers/onboard`, () =>
-    HttpResponse.json({
+  http.post(`${BASE}/api/v1/sellers/onboard`, ({ request }) => {
+    const userId = currentUserId(request);
+    const user = userId ? mockStore.users.get(userId) : undefined;
+    if (userId && user) mockStore.users.set(userId, { ...user, payouts_status: 'enabled' });
+    return HttpResponse.json({
       account_id: 'acct_mock',
       onboarding_url: null,
       charges_enabled: true,
-    }),
-  ),
+    });
+  }),
 
   http.post(`${BASE}/api/v1/transactions`, async ({ request }) => {
     const body = (await request.json()) as {

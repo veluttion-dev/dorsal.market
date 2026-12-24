@@ -184,8 +184,12 @@
     "charges_pending": "Pendent de configurar",
     "mock_notice": "Mode local: Transaction està simulat, de manera que Stripe no obrirà cap URL real.",
     "cta": "Configura els pagaments",
-    "complete_banner": "Has tornat de Stripe. Si Stripe encara necessita dades, prem Configura els pagaments per completar els passos pendents i poder publicar.",
-    "refresh_banner": "L'enllaç de Stripe ha caducat. Prem \"Configura els pagaments\" per reprendre."
+    "complete_banner": "Has tornat de Stripe. Aquí tens l'estat actualitzat del teu compte.",
+    "refresh_banner": "L'enllaç de Stripe ha caducat. Prem \"Configura els pagaments\" per reprendre.",
+    "checking_stripe": "Has tornat de Stripe. Estem comprovant l'estat del teu compte…",
+    "charges_in_progress": "Configuració començada: Stripe encara necessita dades",
+    "cta_continue": "Continuar la configuració",
+    "ready_cta": "Publicar un dorsal"
   },
   "history": {
     "title": "Historial",

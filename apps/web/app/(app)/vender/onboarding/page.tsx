@@ -4,12 +4,14 @@ import { useOnboardSeller } from '@/features/transactions/hooks/use-onboard-sell
 import { useTransactionError } from '@/features/transactions/hooks/use-transaction-error';
 import { isTransactionsMocked } from '@/features/transactions/lib/environment';
 import { useMe } from '@/features/users/hooks/use-me';
-import type { SellerOnboardingResponse } from '@dorsal/schemas';
+import type { PayoutsStatus, SellerOnboardingResponse } from '@dorsal/schemas';
+import { useQueryClient } from '@tanstack/react-query';
 import { CheckCircle2, ExternalLink, Loader2 } from 'lucide-react';
 import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
+import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
 export default function SellerOnboardingPage() {
@@ -18,9 +20,48 @@ export default function SellerOnboardingPage() {
   const { data } = useSession();
   const me = useMe();
   const onboard = useOnboardSeller();
+  const queryClient = useQueryClient();
   const [lastResult, setLastResult] = useState<SellerOnboardingResponse | null>(null);
   const mockedTransactions = isTransactionsMocked();
   const status = useSearchParams()?.get('status') ?? null;
+  const returnedFromStripe = status === 'complete';
+  // Al volver de Stripe se comprueba el estado una vez, sin que la persona tenga que pulsar de nuevo.
+  const [checking, setChecking] = useState(returnedFromStripe);
+  const checkedOnReturn = useRef(false);
+  const { mutateAsync: runOnboarding } = onboard;
+  const sessionUserId = data?.user?.id;
+  const profileId = me.data?.id;
+
+  // `lastResult` manda mientras no se recargue; si no, el estado viene del perfil (`GET /me`).
+  const payouts: PayoutsStatus = lastResult?.charges_enabled
+    ? 'enabled'
+    : (me.data?.payouts_status ?? 'not_started');
+
+  function refreshProfile() {
+    return queryClient.invalidateQueries({ queryKey: ['users', 'me'] });
+  }
+
+  useEffect(() => {
+    if (!returnedFromStripe || checkedOnReturn.current || !sessionUserId || !profileId) return;
+    checkedOnReturn.current = true;
+    runOnboarding()
+      .then(async (result) => {
+        setLastResult(result);
+        await queryClient.invalidateQueries({ queryKey: ['users', 'me'] });
+        if (result.charges_enabled) toast.success(t('account_ready'));
+      })
+      .catch((error) => toast.error(transactionError(error)))
+      .finally(() => setChecking(false));
+    // `checkedOnReturn` garantiza una sola comprobación aunque cambien las demás dependencias.
+  }, [
+    returnedFromStripe,
+    sessionUserId,
+    profileId,
+    runOnboarding,
+    queryClient,
+    t,
+    transactionError,
+  ]);
 
   async function start() {
     if (!data?.user?.id) {
@@ -39,6 +80,7 @@ export default function SellerOnboardingPage() {
     try {
       const result = await onboard.mutateAsync();
       setLastResult(result);
+      await refreshProfile();
       if (result.onboarding_url) {
         window.open(result.onboarding_url, '_blank', 'noopener,noreferrer');
         toast.success(t('opened_stripe'));
@@ -58,10 +100,10 @@ export default function SellerOnboardingPage() {
         <p className="text-sm font-medium uppercase text-accent">{t('eyebrow')}</p>
         <h1 className="display mt-1 text-5xl">{t('title')}</h1>
       </header>
-      {status === 'complete' && (
-        <div className="mb-6 rounded-lg border border-olive/40 bg-olive/10 p-4 text-sm">
-          {t('complete_banner')}
-        </div>
+      {returnedFromStripe && (
+        <output className="mb-6 block rounded-lg border border-olive/40 bg-olive/10 p-4 text-sm">
+          {checking ? t('checking_stripe') : t('complete_banner')}
+        </output>
       )}
       {status === 'refresh' && (
         <div className="mb-6 rounded-lg border border-coral/40 bg-coral/10 p-4 text-sm">
@@ -79,14 +121,24 @@ export default function SellerOnboardingPage() {
         <div className="rounded-lg border border-border bg-bg-elevated p-5">
           <p className="text-sm text-text-secondary">{t('status_label')}</p>
           <p className="mt-1 font-semibold">
-            {lastResult?.charges_enabled ? t('charges_enabled') : t('charges_pending')}
+            {payouts === 'enabled'
+              ? t('charges_enabled')
+              : payouts === 'pending'
+                ? t('charges_in_progress')
+                : t('charges_pending')}
           </p>
           {mockedTransactions && <p className="mt-2 text-sm text-text-muted">{t('mock_notice')}</p>}
         </div>
-        <Button type="button" disabled={onboard.isPending} onClick={start}>
-          {onboard.isPending ? <Loader2 className="animate-spin" /> : <ExternalLink />}
-          {t('cta')}
-        </Button>
+        {payouts === 'enabled' ? (
+          <Button asChild>
+            <Link href="/vender">{t('ready_cta')}</Link>
+          </Button>
+        ) : (
+          <Button type="button" disabled={onboard.isPending} onClick={start}>
+            {onboard.isPending ? <Loader2 className="animate-spin" /> : <ExternalLink />}
+            {payouts === 'pending' ? t('cta_continue') : t('cta')}
+          </Button>
+        )}
       </section>
     </main>
   );

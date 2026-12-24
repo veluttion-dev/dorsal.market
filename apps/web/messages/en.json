@@ -184,8 +184,12 @@
     "charges_pending": "Setup pending",
     "mock_notice": "Local mode: Transaction is mocked, so Stripe won't open a real URL.",
     "cta": "Set up payments",
-    "complete_banner": "You're back from Stripe. If Stripe still needs information, press Set up payments to finish the remaining steps before listing.",
-    "refresh_banner": "The Stripe link expired. Press \"Set up payments\" to resume."
+    "complete_banner": "You're back from Stripe. Here is the updated status of your account.",
+    "refresh_banner": "The Stripe link expired. Press \"Set up payments\" to resume.",
+    "checking_stripe": "You're back from Stripe. We're checking your account status…",
+    "charges_in_progress": "Setup started: Stripe still needs some details",
+    "cta_continue": "Continue setup",
+    "ready_cta": "Publish a bib"
   },
   "history": {
     "title": "History",
