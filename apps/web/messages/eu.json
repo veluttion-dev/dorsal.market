@@ -21,7 +21,8 @@
     "admin": "Admin",
     "go_home": "KMBIO, joan hasierako orrira",
     "calendar": "Lasterketen egutegia",
-    "wallet": "Nire diru-zorroa"
+    "wallet": "Nire diru-zorroa",
+    "transactions": "Erosketak eta salmentak"
   },
   "footer": {
     "tagline": "Erosi eta saldu herri-lasterketetako dortsalak, ordainketa gordailuan dela. Korrikalarientzat egina.",

@@ -16,7 +16,9 @@ export function ProfilePage({ completeMode = false }: { completeMode?: boolean }
   const router = useRouter();
   const params = useSearchParams();
 
-  if (me.isLoading) {
+  // `isPending` y no `isLoading`: la consulta espera a la sesión (`enabled`) y, hasta entonces, no está
+  // «cargando» pero tampoco tiene datos; sin esto se vería un error de carga fugaz.
+  if (me.isPending) {
     return <p className="text-sm text-text-secondary">{t('loading')}</p>;
   }
 

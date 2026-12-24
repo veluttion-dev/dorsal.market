@@ -21,7 +21,8 @@
     "admin": "Admin",
     "go_home": "KMBIO, ir a la portada",
     "calendar": "Calendario de carreras",
-    "wallet": "Mi cartera"
+    "wallet": "Mi cartera",
+    "transactions": "Compras y ventas"
   },
   "footer": {
     "tagline": "Compra y vende dorsales de carreras populares con pago en custodia. Hecho para corredores.",

@@ -25,3 +25,17 @@ test('local mock registration creates a user and lands on profile completion', a
   await expect(page).toHaveURL(/\/perfil\/completar$/);
   await expect(page.getByRole('heading', { name: /completar perfil/i })).toBeVisible();
 });
+
+test('a signed-in user reaches the purchases and sales history from the header in one click', async ({
+  page,
+}) => {
+  await page.goto('/login?callbackUrl=/perfil');
+  await page.getByRole('button', { name: /entrar como demo/i }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Perfil' })).toBeVisible();
+
+  await page.goto('/dorsales');
+  const shortcut = page.getByRole('link', { name: 'Compras y ventas' }).first();
+  await expect(shortcut).toBeVisible();
+  await shortcut.click();
+  await expect(page).toHaveURL(/\/perfil\/historial$/);
+});

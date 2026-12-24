@@ -21,7 +21,8 @@
     "admin": "Admin",
     "go_home": "KMBIO, ves a la portada",
     "calendar": "Calendari de curses",
-    "wallet": "La meva cartera"
+    "wallet": "La meva cartera",
+    "transactions": "Compres i vendes"
   },
   "footer": {
     "tagline": "Compra i ven dorsals de curses populars amb el pagament en custòdia. Fet per a corredors.",
