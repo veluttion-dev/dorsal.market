@@ -62,7 +62,7 @@ export function FollowRaceButton({
 
   if (state.kind === 'covered') {
     return (
-      <Button asChild size="sm" variant="outline" className={cn(base, 'border-ink')}>
+      <Button asChild size="sm" variant="outline" className={cn(base, 'border-text-primary')}>
         <Link
           href="/perfil/alertas"
           aria-label={t('covered_aria', { race: raceName, alert: state.alert.race_name })}
@@ -103,7 +103,7 @@ export function FollowRaceButton({
       type="button"
       size="sm"
       variant="outline"
-      className={cn(base, following && 'border-ink')}
+      className={cn(base, following && 'border-text-primary')}
       aria-pressed={following}
       aria-label={
         following ? t('unfollow_aria', { race: raceName }) : t('follow_aria', { race: raceName })

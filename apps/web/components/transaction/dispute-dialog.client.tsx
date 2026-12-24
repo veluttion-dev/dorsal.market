@@ -102,7 +102,11 @@ export function DisputeDialog({ transactionId }: { transactionId: string }) {
             max={DISPUTE_REASON_MAX}
           />
           {error ? (
-            <p id="dispute-reason-error" role="alert" className="text-sm text-red-600">
+            <p
+              id="dispute-reason-error"
+              role="alert"
+              className="text-sm text-red-600 dark:text-red-400"
+            >
               {error}
             </p>
           ) : null}

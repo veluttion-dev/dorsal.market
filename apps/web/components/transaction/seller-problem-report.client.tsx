@@ -116,7 +116,11 @@ export function SellerProblemReport({ transactionId }: { transactionId: string }
           max={SELLER_PROBLEM_MESSAGE_MAX}
         />
         {error ? (
-          <p id="seller-problem-error" role="alert" className="text-sm text-red-600">
+          <p
+            id="seller-problem-error"
+            role="alert"
+            className="text-sm text-red-600 dark:text-red-400"
+          >
             {error}
           </p>
         ) : null}

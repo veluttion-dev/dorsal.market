@@ -74,7 +74,7 @@ export function WalletPage() {
 
   if (summary.isError) {
     return (
-      <p role="alert" className="text-sm text-red-500">
+      <p role="alert" className="text-sm text-red-500 dark:text-red-400">
         {t('load_error')}
       </p>
     );

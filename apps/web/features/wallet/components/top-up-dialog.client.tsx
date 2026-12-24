@@ -72,7 +72,7 @@ export function TopUpDialog({
                 className={cn(
                   'min-h-12 rounded-lg border-2 text-sm font-bold transition',
                   parseAmount(amountText) === preset
-                    ? 'border-ink bg-bg-elevated'
+                    ? 'border-text-primary bg-bg-elevated'
                     : 'border-border text-text-secondary hover:border-border-hover',
                 )}
               >
@@ -89,7 +89,7 @@ export function TopUpDialog({
               onChange={(event) => setAmountText(event.target.value)}
               aria-invalid={Boolean(error)}
             />
-            {error ? <p className="text-sm text-red-500">{error}</p> : null}
+            {error ? <p className="text-sm text-red-500 dark:text-red-400">{error}</p> : null}
           </div>
           <Button type="submit" className="min-h-11 w-full" disabled={topUp.isPending}>
             {topUp.isPending ? t('submitting') : t('submit_topup')}

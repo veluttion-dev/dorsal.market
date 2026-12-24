@@ -18,13 +18,19 @@ test('home does not render script tags from client components', async ({ page })
   expect(scriptTagErrors).toEqual([]);
 });
 
-test('theme is always light, even when the system asks for dark', async ({ page }) => {
+test('theme is light by default and follows the browser when it asks for dark', async ({
+  page,
+}) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
+  // No hay interruptor de tema: solo manda la preferencia del navegador.
   await expect(page.getByRole('button', { name: /tema/i })).toHaveCount(0);
   const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   expect(await background()).toBe('rgb(244, 244, 242)');
 
   await page.emulateMedia({ colorScheme: 'dark' });
+  expect(await background()).toBe('rgb(17, 17, 17)');
+
+  await page.emulateMedia({ colorScheme: 'no-preference' });
   expect(await background()).toBe('rgb(244, 244, 242)');
 });

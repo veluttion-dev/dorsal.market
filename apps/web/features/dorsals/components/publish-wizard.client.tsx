@@ -65,7 +65,7 @@ const ISO_DATE_FORMAT_MESSAGE = 'must be YYYY-MM-DD';
 function FieldError({ message }: { message: string | undefined }) {
   const validation = useValidationMessage();
   if (!message) return null;
-  return <p className="text-sm text-red-500">{validation(message)}</p>;
+  return <p className="text-sm text-red-500 dark:text-red-400">{validation(message)}</p>;
 }
 
 function draftLocation(location: unknown): string {

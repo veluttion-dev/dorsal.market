@@ -121,7 +121,9 @@ export function PhotoUpload({
           )}
         </button>
       )}
-      {presign.isError && <p className="text-sm text-red-500">{t('upload_error')}</p>}
+      {presign.isError && (
+        <p className="text-sm text-red-500 dark:text-red-400">{t('upload_error')}</p>
+      )}
     </div>
   );
 }

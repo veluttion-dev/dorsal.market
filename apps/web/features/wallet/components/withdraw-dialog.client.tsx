@@ -112,7 +112,7 @@ export function WithdrawDialog({
                   className={cn(
                     'flex min-h-14 items-center justify-center gap-2 rounded-lg border-2 px-3 text-sm font-bold transition',
                     method === value
-                      ? 'border-ink bg-bg-elevated'
+                      ? 'border-text-primary bg-bg-elevated'
                       : 'border-border text-text-secondary hover:border-border-hover',
                   )}
                 >
@@ -143,7 +143,7 @@ export function WithdrawDialog({
               aria-invalid={Boolean(errors.destination)}
             />
             {errors.destination ? (
-              <p className="text-sm text-red-500">{errors.destination}</p>
+              <p className="text-sm text-red-500 dark:text-red-400">{errors.destination}</p>
             ) : null}
           </div>
 
@@ -167,7 +167,9 @@ export function WithdrawDialog({
                 {t('amount_all')}
               </Button>
             </div>
-            {errors.amount ? <p className="text-sm text-red-500">{errors.amount}</p> : null}
+            {errors.amount ? (
+              <p className="text-sm text-red-500 dark:text-red-400">{errors.amount}</p>
+            ) : null}
           </div>
 
           <p className="text-xs text-text-secondary">{t('withdraw_note')}</p>

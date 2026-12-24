@@ -135,7 +135,7 @@ export function RaceCalendar({ races }: { races: Race[] }) {
           <section key={group.month} aria-labelledby={`month-${group.month}`}>
             <h2
               id={`month-${group.month}`}
-              className="display sticky top-16 z-10 border-b-2 border-ink bg-bg-primary py-2 text-3xl"
+              className="display sticky top-16 z-10 border-b-2 border-text-primary bg-bg-primary py-2 text-3xl"
             >
               {t(`months.${group.month}`)}
             </h2>

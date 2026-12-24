@@ -428,8 +428,7 @@
     "min_length_error": "Escribe al menos 20 caracteres para que el feedback sea util.",
     "rate_limited": "Ahora mismo no podemos recibir mas feedback. Intentalo mas tarde.",
     "error": "No se pudo enviar el feedback. Intentalo de nuevo.",
-    "success": "Gracias, hemos recibido tu feedback",
-    "mobile_label": "Feedback"
+    "success": "Gracias, hemos recibido tu feedback"
   },
   "photo_upload": {
     "preview_alt": "Vista previa del dorsal",

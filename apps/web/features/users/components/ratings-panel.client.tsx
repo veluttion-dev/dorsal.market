@@ -71,7 +71,7 @@ export function RatingsPanel() {
         <h2 className="display text-3xl">{t('private_title')}</h2>
         <p className="mt-1 text-sm text-text-secondary">{t('private_body')}</p>
         {reviews.isError ? (
-          <p role="alert" className="mt-4 text-sm text-red-500">
+          <p role="alert" className="mt-4 text-sm text-red-500 dark:text-red-400">
             {t('load_error')}
           </p>
         ) : items.length === 0 ? (

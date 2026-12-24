@@ -232,7 +232,7 @@ function ResolvePanel({ disputeId }: { disputeId: string }) {
               </p>
             ) : null}
             {error ? (
-              <p id={errorId} role="alert" className="text-sm text-red-600">
+              <p id={errorId} role="alert" className="text-sm text-red-600 dark:text-red-400">
                 {error}
               </p>
             ) : null}

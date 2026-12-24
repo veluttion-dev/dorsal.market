@@ -47,7 +47,7 @@ export function FeedbackTab() {
           onClick={() => setOpen(true)}
         >
           <MessageSquareHeart aria-hidden="true" className="size-5" />
-          {t('mobile_label')}
+          {t('tab_button')}
         </button>
       )}
       <FeedbackDialog open={open} onOpenChange={setOpen} />

@@ -49,7 +49,9 @@ export default async function CalendarioYearPage({ params }: Params) {
                 aria-current={value === year ? 'page' : undefined}
                 className={cn(
                   'min-h-11 rounded-full border-2 px-4 py-2 font-mono text-sm font-bold',
-                  value === year ? 'border-ink bg-ink text-white' : 'border-border',
+                  value === year
+                    ? 'border-text-primary bg-text-primary text-bg-primary'
+                    : 'border-border',
                 )}
               >
                 {value}

@@ -28,7 +28,7 @@ export function CharCounter({
       aria-live="polite"
       className={cn(
         'text-right text-xs tabular-nums',
-        outOfRange ? 'text-red-500' : 'text-text-secondary',
+        outOfRange ? 'text-red-500 dark:text-red-400' : 'text-text-secondary',
         className,
       )}
     >

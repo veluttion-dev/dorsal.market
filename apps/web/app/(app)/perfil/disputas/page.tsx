@@ -78,7 +78,7 @@ export default function MyDisputesPage() {
       {disputes.isError ? (
         <div
           role="alert"
-          className="rounded-lg border border-red-300 bg-red-50 p-5 text-sm text-red-700"
+          className="rounded-lg border border-red-300 bg-red-50 p-5 text-sm text-red-700 dark:border-red-500/40 dark:bg-red-500/10 dark:text-red-300"
         >
           {t('load_error')} {transactionError(disputes.error)}
         </div>

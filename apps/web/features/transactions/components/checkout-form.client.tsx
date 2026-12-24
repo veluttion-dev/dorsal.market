@@ -10,7 +10,11 @@ import { useReserveListing } from '@/features/transactions/hooks/use-reserve-lis
 import { useTransactionError } from '@/features/transactions/hooks/use-transaction-error';
 import { useUpdateCheckoutRunnerData } from '@/features/transactions/hooks/use-update-checkout-runner-data';
 import { isDorsalUnavailableError } from '@/features/transactions/lib/errors';
-import { getStripe } from '@/features/transactions/lib/stripe';
+import {
+  browserPrefersDark,
+  getStripe,
+  stripeAppearance,
+} from '@/features/transactions/lib/stripe';
 import { useMe } from '@/features/users/hooks/use-me';
 import { canBuyWithProfile } from '@/features/users/lib/profile-completion';
 import { isSessionAuthError } from '@/features/users/lib/session-errors';
@@ -578,7 +582,9 @@ export function CheckoutForm({
                   }
                 />
                 {fieldErrors.estimated_time && (
-                  <p className="text-sm text-red-500">{fieldErrors.estimated_time}</p>
+                  <p className="text-sm text-red-500 dark:text-red-400">
+                    {fieldErrors.estimated_time}
+                  </p>
                 )}
               </div>
             )}
@@ -605,7 +611,9 @@ export function CheckoutForm({
                   ))}
                 </select>
                 {fieldErrors.t_shirt_size && (
-                  <p className="text-sm text-red-500">{fieldErrors.t_shirt_size}</p>
+                  <p className="text-sm text-red-500 dark:text-red-400">
+                    {fieldErrors.t_shirt_size}
+                  </p>
                 )}
               </div>
             )}
@@ -636,7 +644,9 @@ export function CheckoutForm({
                   }}
                 />
                 {fieldErrors.emergency_contact && (
-                  <p className="text-sm text-red-500">{fieldErrors.emergency_contact}</p>
+                  <p className="text-sm text-red-500 dark:text-red-400">
+                    {fieldErrors.emergency_contact}
+                  </p>
                 )}
               </div>
             )}
@@ -699,7 +709,13 @@ export function CheckoutForm({
           {t('simulate')}
         </Button>
       ) : (
-        <Elements stripe={stripePromise} options={{ clientSecret: activeReservation.clientSecret }}>
+        <Elements
+          stripe={stripePromise}
+          options={{
+            clientSecret: activeReservation.clientSecret,
+            appearance: stripeAppearance(browserPrefersDark()),
+          }}
+        >
           <StripePaymentForm
             transactionId={activeReservation.transactionId}
             onBeforePayment={saveRunnerDataBeforePayment}

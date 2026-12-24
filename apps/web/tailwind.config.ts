@@ -4,8 +4,8 @@ import type { Config } from 'tailwindcss';
 import animate from 'tailwindcss-animate';
 
 const config: Config = {
-  // Solo modo claro: ningún elemento activa la clase `dark`.
-  darkMode: 'class',
+  // El modo oscuro sigue al navegador (`prefers-color-scheme`); no hay interruptor ni clase `dark`.
+  darkMode: 'media',
   content: [
     './app/**/*.{ts,tsx}',
     './components/**/*.{ts,tsx}',

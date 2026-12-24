@@ -30,7 +30,34 @@ describe('distance colors', () => {
     expect(contrast(bg, fg)).toBeGreaterThanOrEqual(4.5);
   });
 
+  it('only uses colors from the brand palette', () => {
+    const brand = new Set([
+      '#FEBBB0',
+      '#F89081',
+      '#E63B2E',
+      '#A7281E',
+      '#55100A',
+      '#009B73',
+      '#A058E7',
+      '#A97A00',
+      '#0092B0',
+      '#EDE6E5',
+      '#B3ACAB',
+      '#111111',
+      '#FFFFFF',
+    ]);
+    for (const { bg, fg } of Object.values(DISTANCE_TONE)) {
+      expect(brand.has(bg)).toBe(true);
+      expect(brand.has(fg)).toBe(true);
+    }
+  });
+
+  it('orders the running distances from light to dark red', () => {
+    const order = (['5k', '10k', '21k', '42k'] as const).map((d) => luminance(DISTANCE_TONE[d].bg));
+    expect(order).toEqual([...order].sort((a, b) => b - a));
+  });
+
   it('falls back to the neutral tone without a distance', () => {
-    expect(distanceStyle(undefined)).toEqual({ backgroundColor: '#CFCFCB', color: '#111111' });
+    expect(distanceStyle(undefined)).toEqual({ backgroundColor: '#EDE6E5', color: '#111111' });
   });
 });

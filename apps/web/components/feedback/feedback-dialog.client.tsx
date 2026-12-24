@@ -169,7 +169,7 @@ export function FeedbackDialog({ open, onOpenChange }: FeedbackDialogProps) {
             }}
           />
           {error ? (
-            <p id="feedback-message-error" className="text-sm text-red-600">
+            <p id="feedback-message-error" className="text-sm text-red-600 dark:text-red-400">
               {error}
             </p>
           ) : null}
@@ -215,7 +215,7 @@ export function FeedbackDialog({ open, onOpenChange }: FeedbackDialogProps) {
             {t('images_helper', { max: FEEDBACK_MAX_ATTACHMENTS, mb: MAX_MB })}
           </p>
           {attachError ? (
-            <p role="alert" className="text-sm text-red-600">
+            <p role="alert" className="text-sm text-red-600 dark:text-red-400">
               {attachError}
             </p>
           ) : null}

@@ -242,7 +242,7 @@ function field(
         aria-describedby={error ? `${id}-error` : undefined}
       />
       {error && (
-        <p id={`${id}-error`} role="alert" className="text-sm text-red-500">
+        <p id={`${id}-error`} role="alert" className="text-sm text-red-500 dark:text-red-400">
           {error}
         </p>
       )}
@@ -286,7 +286,7 @@ function selectField(
         </SelectContent>
       </Select>
       {error && (
-        <p id={`${id}-error`} role="alert" className="text-sm text-red-500">
+        <p id={`${id}-error`} role="alert" className="text-sm text-red-500 dark:text-red-400">
           {error}
         </p>
       )}
@@ -525,7 +525,7 @@ export function ProfileForm({
       </FormSection>
 
       {submitError && (
-        <p role="alert" className="text-sm text-red-500">
+        <p role="alert" className="text-sm text-red-500 dark:text-red-400">
           {submitError}
         </p>
       )}
