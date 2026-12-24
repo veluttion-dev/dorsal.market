@@ -41,7 +41,10 @@
     "link_privacy": "Pribatutasuna",
     "link_cookies": "Cookieak",
     "link_terms": "Baldintzak",
-    "link_calendar": "Lasterketen egutegia"
+    "link_calendar": "Lasterketen egutegia",
+    "link_about": "KMBIOri buruz",
+    "link_faq": "Ohiko galderak",
+    "link_fees": "Komisioak eta tarifak"
   },
   "home": {
     "title_start": "Pasatu",
@@ -833,7 +836,11 @@
     "calendar_title": "Espainiako lasterketen egutegia {year}",
     "calendar_description": "Espainiako lasterketa guztiak {year}an: bilatu izenaren, hiriaren, probintziaren, hilabetearen edo distantziaren arabera eta aurkitu salgai dauden dortsalak.",
     "wallet_title": "Nire diru-zorroa",
-    "alerts_title": "Lasterketa-alertak"
+    "alerts_title": "Lasterketa-alertak",
+    "about_title": "KMBIOri buruz: zer egiten dugun eta nola saihesten ditugun iruzurrak",
+    "about_description": "Zer den KMBIO, nola babesten duen dortsal bakoitzaren erosketa zainpeko ordainketarekin, titulartasun-aldaketaren frogarekin eta eztabaidekin, eta zergatik ez duen oraingoz komisiorik kobratzen.",
+    "faq_title": "Ohiko galderak",
+    "faq_description": "KMBIOn dortsalak erosi eta saltzeari buruzko erantzunak: komisioak, zainpeko dirua, epeak, eztabaidak eta saltzaileak ikusten dituen datuak."
   },
   "status_label": {
     "PENDING_PAYMENT": "Ordainketa egiteke",
@@ -1284,5 +1291,53 @@
     "delete_aria": "Ezabatu {race} lasterketaren alerta",
     "no_results_title": "Ez duzu «{race}» lasterketako dortsalik aurkitzen?",
     "no_results_body": "Norbaitek salgai jartzen duenean abisatuko dizugu."
+  },
+  "about": {
+    "eyebrow": "KMBIOri buruz",
+    "title": "Zer egiten dugun eta zergatik fida zaitezkeen",
+    "intro": "KMBIO herri-lasterketen dortsalen merkatua da. Korritu ez duenak eta korrituko duenak harremanetan jartzen ditu, eta titularra aldatzen den bitartean dirua zainpean mantentzen du.",
+    "safety_title": "Nola ziurtatzen dugun iruzurrik ez egotea",
+    "safety_intro": "Neurri hauetako bakar batek ere ez du besteaz fidatzea eskatzen: plataformaren funtzionamenduan txertatuta daude.",
+    "safeguard_custody_title": "Dirua zainpean geratzen da",
+    "safeguard_custody_body": "Erosten duzunean, zenbatekoa atxikita geratzen da. Saltzaileak ez du jasotzen titulartasun-aldaketa egin arte.",
+    "safeguard_proof_title": "Saltzaileak aldaketa frogatzen du",
+    "safeguard_proof_body": "Kobratzeko, saltzaileak titulartasun-aldaketaren egiaztagiria igotzen du, eta zuk berrikus dezakezu berretsi aurretik.",
+    "safeguard_deadlines_title": "Epe argiak bientzat",
+    "safeguard_deadlines_body": "Saltzaileak 7 egun ditu froga bidaltzeko; bidaltzen ez badu, dirua itzultzen zaizu. Zuk 5 egun dituzu, bidaltzen denetik, berresteko edo eztabaida bat irekitzeko.",
+    "safeguard_disputes_title": "Eztabaidak pertsona batek berrikusten ditu",
+    "safeguard_disputes_body": "Zerbait ez badator bat, eztabaida bat irekitzen duzu epea amaitu aurretik. Gure taldeak berrikusten du eta erabakitzen du itzuli egingo zaizun ala saltzaileari ordainduko zaion.",
+    "safeguard_stripe_title": "Stripe bidezko ordainketak",
+    "safeguard_stripe_body": "Ordainketak eta kobrantzak Stripe bidez egiten dira. KMBIOk ez ditu zure txartelaren datuak gordetzen.",
+    "limits": "Ezin dugun bermatu: lasterketaren antolakuntzak dortsala lagatzea onartzea. KMBIOk ez ditu lasterketak antolatzen; beraz, begiratu araudia argitaratu edo erosi aurretik.",
+    "fees_title": "Komisioak eta tarifak",
+    "fees_now": "Oraingoz KMBIOk ez du komisiorik kobratzen.",
+    "fees_detail": "Ez saltzaileari, ez erosleari. Zerbait aldatzen bada, hemen adieraziko da.",
+    "cta_faq": "Ohiko galderak",
+    "cta_buy": "Nola erosi dortsal bat",
+    "cta_sell": "Nola saldu dortsal bat"
+  },
+  "faq": {
+    "eyebrow": "Laguntza",
+    "title": "Ohiko galderak",
+    "intro": "Dortsal bat erosi edo saldu aurretik gehien galdetzen dizkiguten gauzak.",
+    "q_cost": "Zenbat balio du KMBIO erabiltzeak?",
+    "a_cost": "Oraingoz KMBIOk ez du komisiorik kobratzen, ez erosleei ez saltzaileei.",
+    "q_money": "Zer gertatzen da nire dirua erosten dudanean?",
+    "a_money": "Zainpean geratzen da saltzaileak titulartasuna aldatzen duen bitartean. Aldaketa berresten duzunean askatzen da, edo froga jaso eta 5 egunera, erantzuten ez baduzu.",
+    "q_seller_no_transfer": "Eta saltzaileak aldaketa egiten ez badu?",
+    "a_seller_no_transfer": "7 egun ditu aldaketaren froga bidaltzeko. Bidaltzen ez badu, dirua itzultzen zaizu.",
+    "q_dispute": "Zer da eztabaida bat eta noiz ireki behar da?",
+    "a_dispute": "Aldaketa egin ez dela jakinarazteko modua da. Ireki berrespen-epeko 5 egunak igaro aurretik: gure taldeak berrikusten du eta erabakitzen du itzuli egingo zaizun ala saltzaileari ordainduko zaion.",
+    "q_race_allows": "Edozein lasterketaren dortsala sal dezaket?",
+    "a_race_allows": "Ez. Lasterketa guztiek ez dute dortsala lagatzen uzten. Begiratu araudia argitaratu edo erosi aurretik; onartzen ez badu, ez egin.",
+    "q_seller_data": "Zer datu ikusten ditu saltzaileak?",
+    "a_seller_data": "Titulartasun-aldaketa izapidetzeko beharrezkoak: zure izena, NAN, posta elektronikoa, telefonoa, tailla, aurreikusitako denbora, larrialdietarako kontaktua eta bete dituzun datu medikoak.",
+    "q_payout": "Nola kobratzen dut saltzen dudanean?",
+    "a_payout": "Lehenengo, zure kobrantzak aktibatzen dituzu. Erosleak aldaketa berresten duenean, edo froga bidali eta 5 egun erantzunik gabe igarotzen direnean, dirua zure KMBIO zorroan sartzen da.",
+    "q_alerts": "Nola jakingo dut nire lasterketaren dortsal bat ateratzen bada?",
+    "a_alerts": "Sakatu egutegiko lasterketaren «Abisatu» botoia. Norbaitek horrekin bat datorren dortsal bat argitaratzen duenean, zure jakinarazpenetan abisatzen dizugu.",
+    "more": "Ez duzu zure zalantza aurkitzen?",
+    "cta_contact": "Idatzi iezaguzu",
+    "cta_about": "KMBIOri buruz"
   }
 }

@@ -12,6 +12,7 @@ export async function Footer() {
         { href: '/dorsales', label: t('link_explore') },
         { href: '/calendario', label: t('link_calendar') },
         { href: '/vender', label: t('link_sell') },
+        { href: '/acerca', label: t('link_about') },
       ],
     },
     {
@@ -24,6 +25,8 @@ export async function Footer() {
     {
       title: t('col_help'),
       links: [
+        { href: '/faq', label: t('link_faq') },
+        { href: '/acerca#tarifas', label: t('link_fees') },
         { href: '/contacto', label: t('link_contact') },
         { href: '/privacidad', label: t('link_privacy') },
         { href: '/cookies', label: t('link_cookies') },

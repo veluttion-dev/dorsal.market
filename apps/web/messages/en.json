@@ -41,7 +41,10 @@
     "link_privacy": "Privacy",
     "link_cookies": "Cookies",
     "link_terms": "Terms",
-    "link_calendar": "Race calendar"
+    "link_calendar": "Race calendar",
+    "link_about": "About KMBIO",
+    "link_faq": "FAQ",
+    "link_fees": "Fees and pricing"
   },
   "home": {
     "title_start": "Pass the",
@@ -833,7 +836,11 @@
     "calendar_title": "Spain race calendar {year}",
     "calendar_description": "Every race in Spain in {year}: search by name, city, province, month or distance and find bibs for sale.",
     "wallet_title": "Wallet",
-    "alerts_title": "Race alerts"
+    "alerts_title": "Race alerts",
+    "about_title": "About KMBIO: what we do and how we prevent scams",
+    "about_description": "What KMBIO is, how it protects every bib purchase with custody payment, proof of the name change and disputes, and why it charges no commission right now.",
+    "faq_title": "Frequently asked questions",
+    "faq_description": "Answers about buying and selling bibs on KMBIO: fees, money in custody, deadlines, disputes and what data the seller sees."
   },
   "status_label": {
     "PENDING_PAYMENT": "Payment pending",
@@ -1284,5 +1291,53 @@
     "delete_aria": "Delete the alert for {race}",
     "no_results_title": "Can't find bibs for “{race}”?",
     "no_results_body": "We'll notify you as soon as someone lists one."
+  },
+  "about": {
+    "eyebrow": "About KMBIO",
+    "title": "What we do and why you can trust it",
+    "intro": "KMBIO is a marketplace for bibs from popular races. It connects someone who will not run with someone who will, and holds the money while the bib changes hands.",
+    "safety_title": "How we make sure there are no scams",
+    "safety_intro": "None of these measures depend on you trusting the other person: they are built into how the platform works.",
+    "safeguard_custody_title": "Your money is held in custody",
+    "safeguard_custody_body": "When you buy, the amount is held. The seller does not receive it until the bib transfer is done.",
+    "safeguard_proof_title": "The seller proves the transfer",
+    "safeguard_proof_body": "To get paid, the seller uploads proof of the name change and you can review it before confirming.",
+    "safeguard_deadlines_title": "Clear deadlines for both",
+    "safeguard_deadlines_body": "The seller has 7 days to send the proof; if they do not, you get your money back. You have 5 days from when it is sent to confirm or open a dispute.",
+    "safeguard_disputes_title": "A person reviews the disputes",
+    "safeguard_disputes_body": "If something is wrong, you open a dispute before the deadline ends. Our team reviews it and decides whether you are refunded or the seller is paid.",
+    "safeguard_stripe_title": "Payments with Stripe",
+    "safeguard_stripe_body": "Payments and payouts go through Stripe. KMBIO does not store your card details.",
+    "limits": "What we cannot guarantee: that a race organiser allows bibs to be transferred. KMBIO does not organise the races, so check the race rules before you list or buy.",
+    "fees_title": "Fees and pricing",
+    "fees_now": "Right now KMBIO charges no commission.",
+    "fees_detail": "Neither to the seller nor to the buyer. If that changes, it will be stated here.",
+    "cta_faq": "Frequently asked questions",
+    "cta_buy": "How to buy a bib",
+    "cta_sell": "How to sell a bib"
+  },
+  "faq": {
+    "eyebrow": "Help",
+    "title": "Frequently asked questions",
+    "intro": "What people ask us most before buying or selling a bib.",
+    "q_cost": "How much does KMBIO cost?",
+    "a_cost": "Right now KMBIO charges no commission, neither to buyers nor to sellers.",
+    "q_money": "What happens to my money when I buy?",
+    "a_money": "It is held in custody while the seller changes the name on the bib. It is released when you confirm the change, or 5 days after you receive the proof if you do not reply.",
+    "q_seller_no_transfer": "What if the seller does not make the transfer?",
+    "a_seller_no_transfer": "They have 7 days to send the proof of the transfer. If they do not, your money is refunded.",
+    "q_dispute": "What is a dispute and when should I open one?",
+    "a_dispute": "It is how you report that the transfer has not been made. Open it before the 5 confirmation days pass: our team reviews it and decides whether you are refunded or the seller is paid.",
+    "q_race_allows": "Can I sell the bib of any race?",
+    "a_race_allows": "No. Not every race lets you transfer a bib. Check its rules before you list or buy; if it does not allow it, do not.",
+    "q_seller_data": "What data does the seller see?",
+    "a_seller_data": "What is needed to process the name change: your name, ID number, email, phone, shirt size, estimated time, emergency contact and any medical details you filled in.",
+    "q_payout": "How do I get paid when I sell?",
+    "a_payout": "First you set up your payouts. When the buyer confirms the transfer, or 5 days pass without a reply after you send the proof, the money reaches your KMBIO wallet.",
+    "q_alerts": "How do I find out if a bib for my race comes up?",
+    "a_alerts": "Tap \"Notify me\" on the race in the calendar. When someone lists a bib that matches it, we tell you in your notifications.",
+    "more": "Can't find your question?",
+    "cta_contact": "Write to us",
+    "cta_about": "About KMBIO"
   }
 }

@@ -41,7 +41,10 @@
     "link_privacy": "Privacidad",
     "link_cookies": "Cookies",
     "link_terms": "Términos",
-    "link_calendar": "Calendario de carreras"
+    "link_calendar": "Calendario de carreras",
+    "link_about": "Sobre KMBIO",
+    "link_faq": "Preguntas frecuentes",
+    "link_fees": "Comisiones y tarifas"
   },
   "home": {
     "title_start": "Pásale el",
@@ -833,7 +836,11 @@
     "calendar_title": "Calendario de carreras de España {year}",
     "calendar_description": "Todas las carreras de España en {year}: busca por nombre, ciudad, provincia, mes o distancia y encuentra su dorsal a la venta.",
     "wallet_title": "Mi cartera",
-    "alerts_title": "Alertas de carrera"
+    "alerts_title": "Alertas de carrera",
+    "about_title": "Sobre KMBIO: qué hacemos y cómo evitamos estafas",
+    "about_description": "Qué es KMBIO, cómo protege cada compra de un dorsal con pago en custodia, prueba del cambio de titularidad y disputas, y por qué ahora no cobra comisión.",
+    "faq_title": "Preguntas frecuentes",
+    "faq_description": "Respuestas sobre comprar y vender dorsales en KMBIO: comisiones, dinero en custodia, plazos, disputas y datos que ve el vendedor."
   },
   "status_label": {
     "PENDING_PAYMENT": "Pendiente de pago",
@@ -1284,5 +1291,53 @@
     "delete_aria": "Borrar la alerta de {race}",
     "no_results_title": "¿No encuentras dorsales de «{race}»?",
     "no_results_body": "Te avisamos en cuanto alguien ponga uno a la venta."
+  },
+  "about": {
+    "eyebrow": "Sobre KMBIO",
+    "title": "Qué hacemos y por qué puedes fiarte",
+    "intro": "KMBIO es un marketplace de dorsales de carreras populares. Pone en contacto a quien no va a correr con quien sí, y custodia el dinero mientras se hace el cambio de titular.",
+    "safety_title": "Cómo nos aseguramos de que no haya estafas",
+    "safety_intro": "Ninguna de estas medidas depende de que te fíes del otro: están en el funcionamiento de la plataforma.",
+    "safeguard_custody_title": "El dinero queda en custodia",
+    "safeguard_custody_body": "Cuando compras, el importe se retiene. El vendedor no lo recibe hasta que el cambio de titularidad está hecho.",
+    "safeguard_proof_title": "El vendedor demuestra el cambio",
+    "safeguard_proof_body": "Para cobrar, el vendedor sube el justificante del cambio de titularidad y tú puedes revisarlo antes de confirmar.",
+    "safeguard_deadlines_title": "Plazos claros para los dos",
+    "safeguard_deadlines_body": "El vendedor tiene 7 días para enviar la prueba; si no lo hace, se te devuelve el dinero. Tú tienes 5 días desde que se envía para confirmar o abrir una disputa.",
+    "safeguard_disputes_title": "Las disputas las revisa una persona",
+    "safeguard_disputes_body": "Si algo no cuadra, abres una disputa antes de que acabe el plazo. Nuestro equipo la revisa y decide si se te reembolsa o se paga al vendedor.",
+    "safeguard_stripe_title": "Pagos con Stripe",
+    "safeguard_stripe_body": "Los pagos y los cobros pasan por Stripe. KMBIO no guarda los datos de tu tarjeta.",
+    "limits": "Lo que no podemos garantizar: que la organización de una carrera permita ceder el dorsal. KMBIO no organiza las carreras, así que comprueba su reglamento antes de publicar o comprar.",
+    "fees_title": "Comisiones y tarifas",
+    "fees_now": "Ahora mismo KMBIO no cobra comisión.",
+    "fees_detail": "Ni a quien vende ni a quien compra. Si algo cambia, se indicará aquí.",
+    "cta_faq": "Preguntas frecuentes",
+    "cta_buy": "Cómo comprar un dorsal",
+    "cta_sell": "Cómo vender un dorsal"
+  },
+  "faq": {
+    "eyebrow": "Ayuda",
+    "title": "Preguntas frecuentes",
+    "intro": "Lo que más nos preguntan antes de comprar o vender un dorsal.",
+    "q_cost": "¿Cuánto cuesta usar KMBIO?",
+    "a_cost": "Ahora mismo KMBIO no cobra comisión, ni a quien compra ni a quien vende.",
+    "q_money": "¿Qué pasa con mi dinero cuando compro?",
+    "a_money": "Queda en custodia mientras el vendedor cambia la titularidad. Se libera cuando confirmas el cambio, o a los 5 días de recibir la prueba si no respondes.",
+    "q_seller_no_transfer": "¿Y si el vendedor no hace el cambio?",
+    "a_seller_no_transfer": "Tiene 7 días para enviar la prueba del cambio. Si no la envía, se te devuelve el dinero.",
+    "q_dispute": "¿Qué es una disputa y cuándo abrirla?",
+    "a_dispute": "Es la forma de avisar de que el cambio no se ha hecho. Ábrela antes de que pasen los 5 días de confirmación: nuestro equipo la revisa y decide si se te reembolsa o se paga al vendedor.",
+    "q_race_allows": "¿Puedo vender el dorsal de cualquier carrera?",
+    "a_race_allows": "No. No todas las carreras dejan ceder el dorsal. Consulta su reglamento antes de publicar o comprar; si no lo permite, no lo hagas.",
+    "q_seller_data": "¿Qué datos ve el vendedor?",
+    "a_seller_data": "Los necesarios para tramitar el cambio de titularidad: tu nombre, DNI, correo, teléfono, talla, tiempo estimado, contacto de emergencia y los datos médicos que hayas rellenado.",
+    "q_payout": "¿Cómo cobro cuando vendo?",
+    "a_payout": "Primero activas tus cobros. Cuando el comprador confirma el cambio, o pasan 5 días sin respuesta tras enviar la prueba, el dinero llega a tu cartera de KMBIO.",
+    "q_alerts": "¿Cómo me entero si sale un dorsal de mi carrera?",
+    "a_alerts": "Pulsa «Avisarme» en la carrera del calendario. Cuando alguien publique un dorsal que case con ella, te avisamos en tus notificaciones.",
+    "more": "¿No encuentras tu duda?",
+    "cta_contact": "Escríbenos",
+    "cta_about": "Sobre KMBIO"
   }
 }
