@@ -33,11 +33,16 @@ test('setting up payouts by hand also ends with the status updated, no reload ne
 }) => {
   await signInAsDemo(page);
 
+  await page.goto('/vender/onboarding');
+  let attempt = 0;
   await expect(async () => {
-    await page.goto('/vender/onboarding');
-    await expect(page.getByText('Pendiente de configurar')).toBeVisible({ timeout: 8000 });
+    attempt += 1;
+    // Un clic previo a la hidratación se pierde: se reintenta sin recargar y, si el mock no llegó a
+    // arrancar, cada cuarto intento recarga la página para empezar de cero.
+    if (attempt % 4 === 0) await page.reload();
+    await expect(page.getByText('Pendiente de configurar')).toBeVisible({ timeout: 4000 });
     await page.getByRole('button', { name: 'Configurar pagos' }).click();
-    await expect(page.getByText('Cuenta lista para cobrar')).toBeVisible({ timeout: 8000 });
+    await expect(page.getByText('Cuenta lista para cobrar')).toBeVisible({ timeout: 2500 });
   }).toPass(COLD_START);
 
   await expect(page.getByRole('link', { name: 'Publicar un dorsal' })).toBeVisible();
