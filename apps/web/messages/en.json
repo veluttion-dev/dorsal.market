@@ -21,7 +21,8 @@
     "admin": "Admin",
     "go_home": "KMBIO, go to the home page",
     "calendar": "Race calendar",
-    "wallet": "Wallet"
+    "wallet": "Wallet",
+    "transactions": "Purchases & sales"
   },
   "footer": {
     "tagline": "Buy and sell bibs for popular races with the payment held in escrow. Made for runners.",

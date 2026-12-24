@@ -8,12 +8,15 @@ const mocks = vi.hoisted(() => ({
   signOut: vi.fn(),
   profile: undefined as unknown,
   profileError: null as unknown,
+  waitingForSession: false,
 }));
 
 vi.mock('@/features/users/hooks/use-me', () => ({
   useMe: () => ({
     data: mocks.profile,
+    // Con la consulta desactivada (sesión sin cargar) TanStack no está «cargando» pero sí «pendiente».
     isLoading: false,
+    isPending: mocks.waitingForSession || (!mocks.profile && !mocks.profileError),
     isError: Boolean(mocks.profileError),
     error: mocks.profileError,
   }),
@@ -45,6 +48,7 @@ describe('ProfilePage', () => {
     mocks.signOut.mockReset();
     mocks.profile = undefined;
     mocks.profileError = null;
+    mocks.waitingForSession = false;
   });
 
   it('asks the user to sign in again when the backend rejects the stored session', async () => {
@@ -59,6 +63,17 @@ describe('ProfilePage', () => {
     await waitFor(() =>
       expect(mocks.signOut).toHaveBeenCalledWith({ callbackUrl: '/login?callbackUrl=%2Fperfil' }),
     );
+  });
+
+  it('shows a loading state, never the load error, while the session is still loading', () => {
+    mocks.waitingForSession = true;
+
+    render(<ProfilePage />);
+
+    expect(screen.getByText('Cargando perfil...')).toBeVisible();
+    expect(
+      screen.queryByText(/no se ha podido cargar|no se pudo cargar|error al cargar/i),
+    ).toBeNull();
   });
 
   it('shows only the profile form: payouts, history and disputes live in their own sections', () => {
