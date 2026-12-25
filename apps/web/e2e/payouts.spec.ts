@@ -1,19 +1,13 @@
 import { expect, test } from '@playwright/test';
-import { signInThroughLoginPage } from './helpers/auth';
-
-// En un runner lento el mock de la API arranca tarde: la primera carga puede abortarse. Cada intento
-// vuelve a cargar la página, que arranca el mock de nuevo.
-const COLD_START = { timeout: 45_000 };
+import { gotoWithMock, signInThroughLoginPage } from './helpers/auth';
 
 test('returning from Stripe checks the account by itself and shows the payouts ready', async ({
   page,
 }) => {
   await signInThroughLoginPage(page);
 
-  await expect(async () => {
-    await page.goto('/vender/onboarding?status=complete');
-    await expect(page.getByText('Cuenta lista para cobrar')).toBeVisible({ timeout: 8000 });
-  }).toPass(COLD_START);
+  await gotoWithMock(page, '/vender/onboarding?status=complete');
+  await expect(page.getByText('Cuenta lista para cobrar')).toBeVisible({ timeout: 15_000 });
 
   await expect(page.getByText(/aquí tienes el estado actualizado/i)).toBeVisible();
   await expect(page.getByRole('link', { name: 'Publicar un dorsal' })).toHaveAttribute(

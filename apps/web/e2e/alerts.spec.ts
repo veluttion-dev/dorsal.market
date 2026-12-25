@@ -1,16 +1,14 @@
 import { type Page, expect, test } from '@playwright/test';
-import { gotoAfterLogin, signInThroughLoginPage } from './helpers/auth';
+import { gotoWithMock, signInThroughLoginPage } from './helpers/auth';
 
 // Las alertas van con MSW en los e2e (el módulo `alerts` no está en NEXT_PUBLIC_REAL_API_MODULES).
 // El mock de la API vive en la memoria de la página: un `goto` entero lo vaciaría, así que se navega dentro de la app.
 async function clickAlertsTab(page: Page) {
-  await expect(async () => {
-    await page
-      .getByRole('navigation', { name: /secciones del perfil/i })
-      .getByRole('link', { name: 'Alertas' })
-      .click();
-    await expect(page).toHaveURL(/\/perfil\/alertas$/, { timeout: 2000 });
-  }).toPass({ timeout: 15_000 });
+  await page
+    .getByRole('navigation', { name: /secciones del perfil/i })
+    .getByRole('link', { name: 'Alertas' })
+    .click();
+  await expect(page).toHaveURL(/\/perfil\/alertas$/);
 }
 
 async function openAlertsTab(page: Page) {
@@ -37,25 +35,22 @@ test('a user follows a race from the calendar and manages the alert in the profi
   page,
 }) => {
   await signInThroughLoginPage(page);
-  await gotoAfterLogin(page, '/calendario');
+  await gotoWithMock(page, '/calendario');
   await expect(page).toHaveURL(/\/calendario\/\d{4}$/);
 
-  // Si se pulsa antes de que arranque el mock de la API, la petición se pierde: se reintenta.
   const follow = page.getByRole('button', { name: /^avisarme cuando haya dorsales de/i }).first();
   await expect(follow).toBeEnabled();
   const label = (await follow.getAttribute('aria-label')) ?? '';
   const race = label.replace(/^avisarme cuando haya dorsales de /i, '');
   expect(race.length).toBeGreaterThan(2);
 
-  await expect(async () => {
-    await page
-      .getByRole('button', { name: `Avisarme cuando haya dorsales de ${race}` })
-      .first()
-      .click();
-    await expect(
-      page.getByRole('button', { name: `Dejar de recibir avisos de ${race}` }).first(),
-    ).toBeVisible({ timeout: 2000 });
-  }).toPass();
+  await page
+    .getByRole('button', { name: `Avisarme cuando haya dorsales de ${race}` })
+    .first()
+    .click();
+  await expect(
+    page.getByRole('button', { name: `Dejar de recibir avisos de ${race}` }).first(),
+  ).toBeVisible();
 
   // La alerta aparece en el perfil.
   await openAlertsTab(page);
@@ -80,15 +75,11 @@ test('a user adds an alert by typing the race name in the profile', async ({ pag
   await signInThroughLoginPage(page);
   await clickAlertsTab(page);
 
-  await expect(async () => {
-    await page.getByLabel('Carrera que quieres seguir').fill('Maratón Valencia');
-    await page.getByRole('button', { name: 'Seguir carrera' }).click();
-    await expect(
-      page.getByRole('main').getByRole('listitem').filter({ hasText: 'Maratón Valencia' }),
-    ).toBeVisible({
-      timeout: 2000,
-    });
-  }).toPass();
+  await page.getByLabel('Carrera que quieres seguir').fill('Maratón Valencia');
+  await page.getByRole('button', { name: 'Seguir carrera' }).click();
+  await expect(
+    page.getByRole('main').getByRole('listitem').filter({ hasText: 'Maratón Valencia' }),
+  ).toBeVisible();
 
   await page.getByLabel('Carrera que quieres seguir').fill('!!');
   await page.getByRole('button', { name: 'Seguir carrera' }).click();

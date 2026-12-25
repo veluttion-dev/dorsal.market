@@ -56,19 +56,27 @@ export async function signInWithBackendToken(
   });
 }
 
-/** Entra con el botón «Entrar como demo» y espera a que el perfil termine de cargar. */
-export async function signInThroughLoginPage(page: Page) {
-  await page.goto('/login?callbackUrl=/perfil');
-  await page.getByRole('button', { name: /entrar como demo/i }).click();
-  // El login recarga la página entera: navegar antes de que acabe aborta el siguiente `goto`.
-  // Se compara la ruta porque la URL del login también termina en `/perfil`.
-  await page.waitForURL((url) => url.pathname === '/perfil', { timeout: 20_000 });
-  await expect(page.getByRole('heading', { level: 1, name: 'Perfil' })).toBeVisible();
+/**
+ * Espera a que el mock de la API (MSW) controle la página. Al salir de una página, MSW puede dar de
+ * baja su worker; la siguiente carga sin él y MSW la recarga para recuperarlo. Actuar antes de esa
+ * recarga pierde el clic o aborta la navegación.
+ */
+export async function waitForMock(page: Page) {
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
 }
 
-/** `goto` justo después del login: la navegación a `/perfil` aún puede abortarlo, así que se reintenta. */
-export async function gotoAfterLogin(page: Page, path: string) {
-  await expect(async () => {
-    await page.goto(path);
-  }).toPass({ timeout: 20_000 });
+/** `goto` para los tests con la API simulada: no sigue hasta que la página está estable. */
+export async function gotoWithMock(page: Page, path: string) {
+  await page.goto(path);
+  await waitForMock(page);
+}
+
+/** Entra con el botón «Entrar como demo» y espera a que el perfil esté listo. */
+export async function signInThroughLoginPage(page: Page) {
+  await gotoWithMock(page, '/login?callbackUrl=/perfil');
+  await page.getByRole('button', { name: /entrar como demo/i }).click();
+  // Se compara la ruta porque la URL del login también termina en `/perfil`.
+  await page.waitForURL((url) => url.pathname === '/perfil', { timeout: 20_000 });
+  await waitForMock(page);
+  await expect(page.getByRole('heading', { level: 1, name: 'Perfil' })).toBeVisible();
 }
