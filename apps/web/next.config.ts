@@ -1,3 +1,4 @@
+import { withSentryConfig } from '@sentry/nextjs';
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
@@ -60,4 +61,14 @@ const config: NextConfig = {
   },
 };
 
-export default withNextIntl(config);
+// Los source maps solo se suben cuando el despliegue tiene token; sin él el build no cambia.
+const sentryAuthToken = process.env.SENTRY_AUTH_TOKEN;
+
+export default withSentryConfig(withNextIntl(config), {
+  ...(process.env.SENTRY_ORG ? { org: process.env.SENTRY_ORG } : {}),
+  ...(process.env.SENTRY_PROJECT ? { project: process.env.SENTRY_PROJECT } : {}),
+  ...(sentryAuthToken ? { authToken: sentryAuthToken } : {}),
+  sourcemaps: { disable: !sentryAuthToken },
+  silent: !process.env.CI,
+  telemetry: false,
+});
