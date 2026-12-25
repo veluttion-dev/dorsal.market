@@ -26,8 +26,9 @@ const PHOTOS_DIR = join(dirname(fileURLToPath(import.meta.url)), 'photos');
 // Mismo id que `SEED_USER_ID` de packages/api-client/src/msw/store.ts (demo@dorsal.market):
 // los dorsales con este vendedor son "los tuyos" y no se pueden comprar a uno mismo.
 const DEMO_USER_ID = '550e8400-e29b-41d4-a716-446655440001';
-const OTHER_SELLER_ID = '550e8400-e29b-41d4-a716-446655440002';
-const OTHER_SELLER_NAME = 'Ana Buyer';
+// No puede ser el demo ni el comprador de los e2e (…002): nadie compra su propio dorsal.
+const OTHER_SELLER_ID = '550e8400-e29b-41d4-a716-446655440003';
+const OTHER_SELLER_NAME = 'Lucía Vendedora';
 
 const photo = (name) => `${HOST}/local-dev-photos/${name}.jpg`;
 
@@ -83,7 +84,10 @@ function seed() {
       bib_number: '12045',
       start_corral: 'Cajón B',
       included_items: items({ shirt: true, bag: true, medal: true, refreshments: true }),
-      purchase_requirements: reqs({ requires_estimated_time: true, requires_emergency_contact: true }),
+      purchase_requirements: reqs({
+        requires_estimated_time: true,
+        requires_emergency_contact: true,
+      }),
       sale_reason: 'Una lesión me impide llegar a la salida.',
     },
     {

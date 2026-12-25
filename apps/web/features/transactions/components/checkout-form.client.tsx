@@ -237,13 +237,18 @@ export function CheckoutForm({
   const reserve = useReserveListing();
   const expireReservation = useExpireReservation();
   const updateCheckoutRunnerData = useUpdateCheckoutRunnerData();
-  const stripeConfigured = Boolean(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY);
   const stripePromise = useMemo(() => getStripe(), []);
   const dorsalId = dorsal.id;
   const purchaseRequirements = dorsal.purchase_requirements;
   const [activeReservation, setActiveReservation] = useState<CheckoutReservationState | null>(() =>
     loadCheckoutReservation(dorsalId),
   );
+  // Con las compras simuladas (MSW) el secreto es falso y Stripe Elements rompería la página.
+  const mockedPayment =
+    process.env.NODE_ENV !== 'production' &&
+    Boolean(activeReservation?.clientSecret.endsWith('_secret_mock'));
+  const stripeConfigured =
+    Boolean(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY) && !mockedPayment;
   const [reservationRemainingMs, setReservationRemainingMs] = useState(() =>
     getReservationRemainingMs(activeReservation),
   );

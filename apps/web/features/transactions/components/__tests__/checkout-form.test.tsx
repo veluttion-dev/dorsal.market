@@ -504,6 +504,19 @@ describe('CheckoutForm', () => {
     expect(mocks.push).not.toHaveBeenCalledWith('/dorsales');
   });
 
+  it('offers the simulated payment for a mocked reservation even with a Stripe key', async () => {
+    process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY = 'pk_test_123';
+    mocks.mutateAsync.mockResolvedValueOnce({
+      transaction_id: '11111111-1111-4111-8111-111111111111',
+      payment_client_secret: 'pi_mock_1_secret_mock',
+      reservation_expires_at: new Date(Date.now() + 15 * 60 * 1000).toISOString(),
+    });
+
+    render(<CheckoutForm dorsal={makeDorsal()} />);
+
+    expect(await screen.findByRole('button', { name: /simular pago/i })).toBeVisible();
+  });
+
   it('keeps the dorsal of a live reservation so the checkout survives a reload', async () => {
     mocks.mutateAsync.mockResolvedValueOnce({
       transaction_id: '11111111-1111-4111-8111-111111111111',

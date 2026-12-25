@@ -10,6 +10,17 @@ const webPort = Number(customWebPort ?? 3000);
 const webUrl = `http://localhost:${webPort}`;
 const baseURL = process.env.BASE_URL ?? webUrl;
 
+// El Catalog no tiene mock MSW: los e2e levantan el catálogo falso en el puerto de BACKEND_API_URL.
+// Con un back ya escuchando ahí en local se reutiliza; con tokens del back real no se arranca.
+const catalogUrl = new URL(backendApiUrl);
+const useMockCatalog = catalogUrl.hostname === 'localhost' && !process.env.E2E_SELLER_TOKEN;
+const mockCatalog = {
+  command: 'node ../../scripts/mock-catalog/server.mjs',
+  env: { MOCK_CATALOG_PORT: catalogUrl.port || '8000' },
+  url: new URL('/api/v1/dorsals', catalogUrl).href,
+  reuseExistingServer: !process.env.CI,
+};
+
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
@@ -35,17 +46,21 @@ export default defineConfig({
       timeout: 180_000,
     },
   ],
-  webServer: {
-    command: `pnpm exec next dev --port ${webPort}`,
-    env: {
-      ...process.env,
-      BACKEND_API_URL: backendApiUrl,
-      NEXT_PUBLIC_BACKEND_API_URL: publicBackendApiUrl,
-      NEXTAUTH_SECRET: e2eAuthSecret,
-      ...(customWebPort ? { NEXTAUTH_URL: webUrl, AUTH_URL: webUrl } : {}),
+  webServer: [
+    ...(useMockCatalog ? [mockCatalog] : []),
+    {
+      command: `pnpm exec next dev --port ${webPort}`,
+      env: {
+        NEXT_PUBLIC_REAL_API_MODULES: 'dorsals',
+        ...process.env,
+        BACKEND_API_URL: backendApiUrl,
+        NEXT_PUBLIC_BACKEND_API_URL: publicBackendApiUrl,
+        NEXTAUTH_SECRET: e2eAuthSecret,
+        ...(customWebPort ? { NEXTAUTH_URL: webUrl, AUTH_URL: webUrl } : {}),
+      },
+      url: webUrl,
+      reuseExistingServer: !process.env.CI && !customWebPort,
+      timeout: 120_000,
     },
-    url: webUrl,
-    reuseExistingServer: !process.env.CI && !customWebPort,
-    timeout: 120_000,
-  },
+  ],
 });
