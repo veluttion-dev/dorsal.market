@@ -1,8 +1,10 @@
 # feat/dorsales
 
+> **Estado actual:** esta área ya está implementada e integrada en `main`. Las tareas y el status de abajo son el registro histórico de la planificación; las ramas nuevas salen de `main`.
+
 **Goal:** Implementar el módulo Catalog: explorar dorsales en venta, ver el detalle, publicar uno nuevo. Es la primera experiencia "real" del usuario en el producto: lo que google indexa y lo que un comprador potencial recorre antes de logarse.
 
-**Backend status:** ✅ **Vivo**. Endpoints en `http://localhost:8000`. Contrato en [`postman/dorsales-api.postman_collection.json`](../../postman/dorsales-api.postman_collection.json).
+**Backend status:** ✅ **Vivo** (lecturas públicas; publicar y subir fotos requieren Bearer). Endpoints en `http://localhost:8000`. Contrato en [`postman/dorsales-api.postman_collection.json`](../../postman/dorsales-api.postman_collection.json).
 
 **Plan de implementación detallado:** [`docs/superpowers/plans/2026-05-09-feat-dorsales.md`](../superpowers/plans/2026-05-09-feat-dorsales.md) — 12 tasks.
 
@@ -16,7 +18,7 @@ Formulario multi-sección con preview en vivo. Foto obligatoria. Campos: nombre 
 
 - Endpoint: `POST /api/v1/dorsals` con `publish: true | false` (draft).
 - Validación cliente/servidor desde el mismo `PublishDorsalInput` Zod schema.
-- Foto sube vía mock presign (S3 real cuando el backend lo libere — el contrato ya está definido en `packages/api-client/src/ports/uploads.ts`).
+- La foto se sube con `POST /api/v1/dorsals/photos` (multipart), que devuelve `photo_url`. Fuera de producción, sin `dorsals` en los módulos reales se usa `UploadsMockAdapter`.
 
 ### UC-04 — Explorar y filtrar
 
@@ -80,19 +82,17 @@ Detalle paso a paso en el plan; aquí solo el resumen para tracking:
 ## Cómo empezar
 
 ```bash
-git switch feat/foundation
+git switch main
 git pull
-git switch -c feat/dorsales
+git switch -c feat/<nombre>
 
-# Levanta el backend Catalog en localhost:8000 (repo paralelo)
-# En apps/web/.env.local asegúrate:
+# Con el backend (repo paralelo) en localhost:8000, en apps/web/.env.local:
 #   NEXT_PUBLIC_REAL_API_MODULES=dorsals
+# Sin backend: `pnpm mock:catalog`
 
 pnpm dev
 # Visita http://localhost:3000/dorsales
 ```
-
-Sigue las tasks del plan en orden. Cada task tiene su propio commit.
 
 ---
 

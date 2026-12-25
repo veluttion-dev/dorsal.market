@@ -1,27 +1,16 @@
 # feat/usuarios
 
+> **Estado actual:** esta área ya está implementada e integrada en `main`. Las tareas y el status de abajo son el registro histórico de la planificación; las ramas nuevas salen de `main`.
+
 **Goal:** Implementar el modulo Identity: Cognito login/session, perfil privado, perfil publico, validacion de datos de corredor para compra, historial consumido desde `feat/transacciones` y resenas MVP.
 
-**Backend status:** Identity ya no debe tratarse como "pendiente".
+**Backend status:** ✅ Identity y Review están en el backend (`GET/PATCH /api/v1/me`, `GET /api/v1/users/{user_id}/public`, `/api/v1/reviews`). Alertas (`/api/v1/alerts*`) y notificaciones también.
 
-- `../MVP-Dorsales` tiene `origin/feature/identity` con UC-01 Cognito/local user y migracion `users`.
-- `origin/feature/UC-09-runner-profile` es la planificacion/implementacion mas reciente de perfil: `GET /api/v1/me`, `PATCH /api/v1/me`, `GET /api/v1/users/{user_id}/public`, `runner_data_complete`.
-- Esa linea de Identity todavia debe reconciliarse con `origin/main`, que contiene Transaction, Catalog e infra AWS pre.
-- Review sigue sin contrato estable para front; mantener MSW hasta que se integre el BC Review definitivo.
-
-**AWS pre context:** API `https://qvdpnzcyzf.execute-api.eu-west-1.amazonaws.com`, Cognito pool `eu-west-1_lwL5qYgyF`, client `4qgmipgbv45f2roaju09bl0sk3`, Hosted UI domain `dorsales-pre`.
+**AWS PRE:** región `eu-north-1`, Cognito pool `eu-north-1_jOMl3gQ2e`, Hosted UI domain `dorsales-pre`; client id y URL de la API con `terraform output` en `infra/` del backend.
 
 **Plan actualizado:** [`docs/superpowers/plans/2026-05-30-feat-usuarios-backend-sync.md`](../superpowers/plans/2026-05-30-feat-usuarios-backend-sync.md).
 
 **Plan anterior:** [`docs/superpowers/plans/2026-05-09-feat-usuarios.md`](../superpowers/plans/2026-05-09-feat-usuarios.md) queda como referencia historica; no ejecutar sin aplicar el sync del 2026-05-30.
-
----
-
-## Base Recomendada
-
-`feat/usuarios` debe arrancar desde `feat/foundation` despues de mergear `feat/transacciones`.
-
-Si hay que empezar antes, crear temporalmente desde `feat/transacciones` y rebasear a `feat/foundation` cuando transacciones este mergeada.
 
 ---
 
@@ -30,7 +19,7 @@ Si hay que empezar antes, crear temporalmente desde `feat/transacciones` y rebas
 ### UC-01 - Registro e inicio de sesion
 
 - En entorno real, Cognito es la fuente de identidad. El front no debe llamar a `api/v1/auth/login` ni `api/v1/auth/register` porque el back no emite passwords/tokens propios.
-- Auth.js debe usar proveedor Cognito/OIDC y guardar en sesion el `id_token/access_token` necesario para `Authorization: Bearer <JWT>`.
+- Auth.js usa login propio contra Cognito (`USER_PASSWORD_AUTH`) y el provider Cognito/OIDC (Google vía Hosted UI, solo con `NEXT_PUBLIC_COGNITO_GOOGLE_ENABLED=true`), y guarda en sesion el token para `Authorization: Bearer <JWT>`.
 - En desarrollo, se puede conservar un bridge Credentials/MSW, pero solo si `users` no esta en `NEXT_PUBLIC_REAL_API_MODULES` y nunca en produccion.
 - Tras primer login o perfil incompleto: redireccion a `/perfil/completar`.
 
@@ -49,7 +38,7 @@ profile_complete
 runner_data_complete
 ```
 
-`runner_data_complete` es el gate principal antes de comprar. En la rama UC-09 del back se calcula con `estimated_time`, `t_shirt_size` y `emergency_contact`.
+`profile_complete` es el gate de compra (`canBuyWithProfile`). `runner_data_complete` se calcula en el back con `estimated_time`, `t_shirt_size` y `emergency_contact`.
 
 ### UC-10 - Historial
 
@@ -65,8 +54,8 @@ useMySales()
 ### UC-11 - Resenas MVP
 
 - Form rating 1-5 + comentario opcional.
-- Visible en seguimiento de compra/venta cuando la transaccion este `confirmed` o `released_to_seller`.
-- Backend Review aun no existe, asi que se mantiene MSW hasta que haya contrato real.
+- Visible en seguimiento de compra/venta cuando la transaccion lo permite.
+- Backend Review ya existe; MSW solo si `reviews` no esta en `NEXT_PUBLIC_REAL_API_MODULES`.
 
 ---
 
@@ -88,7 +77,7 @@ packages/api-client/src/{ports,adapters,msw}/reviews*.ts
 
 ## Zonas Compartidas
 
-- `apps/web/lib/auth.ts`: necesario para el mock server-side de Credentials mientras Identity backend no exista en local.
+- `apps/web/lib/auth.ts`: login con Cognito y fallback mock de desarrollo.
 - `apps/web/auth.config.ts`: solo si cambian rutas protegidas.
 - `apps/web/features/transactions/components/buyer-data-notice.client.tsx`: quitar copy temporal y mostrar estado real de perfil.
 - `apps/web/features/transactions/components/checkout-form.client.tsx`: bloquear checkout si el perfil no tiene `runner_data_complete`.
@@ -116,24 +105,18 @@ No meter un redirect global en `apps/web/app/(app)/layout.tsx` mientras `users` 
 ## Como Empezar
 
 ```bash
-git switch feat/foundation
+git switch main
 git pull
-git switch -c feat/usuarios
+git switch -c feat/<nombre>
 
-# Si feat/transacciones aun no esta en foundation:
-# git switch feat/transacciones
-# git pull
-# git switch -c feat/usuarios
-
-# Para probar con back real cuando Identity este mergeado/desplegado:
-#   NEXT_PUBLIC_API_BASE_URL=https://qvdpnzcyzf.execute-api.eu-west-1.amazonaws.com
-#   NEXT_PUBLIC_REAL_API_MODULES=dorsals,transactions,users
-#   Cognito Hosted UI/client configurado en Auth.js
-#
-# En local sin Identity real, NO anadas `users` ni `reviews`.
+# Con el backend (repo paralelo) en localhost:8000, en apps/web/.env.local:
+#   BACKEND_API_URL y NEXT_PUBLIC_BACKEND_API_URL
+#   NEXT_PUBLIC_REAL_API_MODULES=dorsals,users,transactions,reviews
+#   AUTH_COGNITO_* (ver .env.example)
+# Sin Identity real, NO anadas `users`: usuario demo demo@dorsal.market / demo1234
 
 pnpm dev
-# Seed user: demo@dorsal.market / demo1234
+# Visita http://localhost:3000/login
 ```
 
 ---

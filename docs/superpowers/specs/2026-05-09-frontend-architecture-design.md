@@ -1,5 +1,7 @@
 # Diseño de arquitectura — Frontend dorsal-market
 
+> **Documento histórico (2026-05-09).** El «estado de partida», los módulos pendientes, el tema, la auth y el modelo de ramas han cambiado: el estado actual está en el [README](../../../README.md), `CLAUDE.md` y `DESIGN.md`.
+
 - **Fecha:** 2026-05-09
 - **Estado:** Aprobado (brainstorming) — pendiente plan de implementación
 - **Autor:** Alejandro + Claude (sesión brainstorming superpowers)

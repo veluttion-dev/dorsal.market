@@ -6,13 +6,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 `dorsal.market` — marketplace de dorsales de carrera con escrow. Monorepo pnpm + Turborepo. Web prioritario (Next.js 16); móvil (Expo) es una fase futura no implementada. Backend FastAPI hexagonal en **repo separado**.
 
-Lee `README.md` para el panorama completo y `docs/superpowers/specs/2026-05-09-frontend-architecture-design.md` para las 16 ADRs con el porqué de cada decisión.
+Lee `README.md` para el panorama completo, `DESIGN.md` para el diseño y `docs/superpowers/specs/2026-05-09-frontend-architecture-design.md` para las 16 ADRs con el porqué de cada decisión.
 
 ## Commands
 
 ```bash
 pnpm install                                  # instala todo el workspace
 pnpm dev                                       # arranca apps/web en :3000
+pnpm mock:catalog                              # Catalog falso en :8000 (scripts/mock-catalog) para trabajar sin backend
 
 pnpm turbo run lint typecheck test build        # pipeline completo (lo que corre CI)
 pnpm turbo run typecheck                        # solo tsc --noEmit en todo el monorepo
@@ -46,18 +47,24 @@ Un solo test: `pnpm --filter @dorsal/<pkg> exec vitest run -t "nombre del test"`
 - `packages/tsconfig` — configs TS base compartidas.
 
 ### Mock layer intercambiable (ADR-004 — clave del proyecto)
-`packages/api-client` define un **puerto** (interfaz TS) por bounded context del backend: `DorsalsPort`, `UsersPort`, `TransactionsPort`, `ReviewsPort`. Cada puerto tiene un **HTTP adapter** real. Los módulos del backend que aún no existen se interceptan con **MSW** (`src/msw/`).
+`packages/api-client` define un **puerto** (interfaz TS) por bounded context del backend: `DorsalsPort`, `UsersPort`, `TransactionsPort`, `ReviewsPort`, `AlertsPort`, `NotificationsPort`, `WalletPort` y `UploadsPort`. Cada puerto tiene un **HTTP adapter** real (`UploadsPort` tiene además `UploadsMockAdapter`, que se usa solo fuera de producción y si `dorsals` no está en la lista de módulos reales). En desarrollo, los módulos que no estén en esa lista se interceptan con **MSW** (`src/msw/`); en producción MSW no arranca.
 
-La env var `NEXT_PUBLIC_REAL_API_MODULES` (CSV) decide qué módulos van contra el backend real; el resto los mockea MSW en dev. Estado backend: Catalog, Transaction, Identity y Review tienen contrato real (Review: página `{items,total,page,page_size,total_pages}` desenvuelta en `ReviewsHttpAdapter`, ADR-041 del back). El front se adapta al contrato del back (ADR-040): los esquemas zod reflejan sus respuestas. `.env.example` trae `NEXT_PUBLIC_REAL_API_MODULES=dorsals` como default de dev.
+La env var `NEXT_PUBLIC_REAL_API_MODULES` (CSV) decide qué módulos van contra el backend real; el resto los mockea MSW en dev. Estado backend: Catalog, Transaction, Identity, Review, Alert, Notification y Wallet están implementados (`wallet`, ADR-048 del back, aún sin desplegar). Review devuelve una página (`{items,total,page,page_size,total_pages}` desenvuelta en `ReviewsHttpAdapter`, ADR-041 del back). El front se adapta al contrato del back (ADR-040): los esquemas zod reflejan sus respuestas. `.env.example` trae `NEXT_PUBLIC_REAL_API_MODULES=dorsals` como default de dev. Las notificaciones no tienen mock: van siempre al backend.
 
-**Catalog (`dorsals`) no tiene handler MSW** y nunca se mockea: el tipo `ApiModule` de `src/msw/index.ts` lo excluye y `msw-bootstrap.tsx` lo filtra antes de `buildHandlers`. Si trabajas el front sin backend, `dorsals` debe ir a un Catalog real en `:8000` (o ajusta el set de módulos reales). Solo hay handlers MSW para `users`, `transactions`, `reviews`, `wallet` y `alerts`. **`wallet` no tiene contrato en el back** (saldo, movimientos, retiradas a banco/PayPal y recargas): el contrato `api/v1/wallet*` de `packages/schemas/src/wallet.ts` es una propuesta y va siempre con MSW hasta que el back lo implemente y se añada `wallet` a `NEXT_PUBLIC_REAL_API_MODULES`. **`alerts`** (alertas de carrera, `features/alerts`, pestaña `/perfil/alertas`, botón «Avisarme» en el calendario y oferta en `/dorsales` sin resultados) sí tiene contrato real en el back (ADR-046, `api/v1/alerts*`, aviso en la campanita al publicar un dorsal; el correo solo se registra en el log): va con MSW hasta que se añada `alerts` a `NEXT_PUBLIC_REAL_API_MODULES`. MSW no puede disparar avisos al publicar (el Catalog no tiene mock), así que eso solo se ve contra el back real. La API mock vive en la memoria de la página: en los e2e, navega dentro de la app en vez de `page.goto` o perderás el estado.
+**Catalog (`dorsals`) no tiene handler MSW** y nunca se mockea: el tipo `ApiModule` de `src/msw/index.ts` lo excluye y `msw-bootstrap.tsx` lo filtra antes de `buildHandlers`. Si trabajas el front sin backend, arranca `pnpm mock:catalog` en `:8000` (con `dorsals` en la lista, para que las fotos se suban al mock). Solo hay handlers MSW para `users`, `transactions`, `reviews`, `wallet` y `alerts`. **`wallet`** tiene contrato real en el back (`GET /api/v1/wallet`, `GET .../movements`, `POST .../withdrawals` con `Idempotency-Key`): es el saldo de la cuenta Stripe Connect del vendedor, con retirada al banco registrado en Stripe (mínimo 5 €) y pago automático a los 60 días; no hay recargas, PayPal ni IBAN. Va con MSW hasta que se añada `wallet` a `NEXT_PUBLIC_REAL_API_MODULES`. **`alerts`** (alertas de carrera, `features/alerts`, pestaña `/perfil/alertas`, botón «Avisarme» en el calendario y oferta en `/dorsales` sin resultados) sí tiene contrato real en el back (ADR-046, `api/v1/alerts*`, aviso en la campanita al publicar un dorsal; el correo solo se registra en el log): va con MSW hasta que se añada `alerts` a `NEXT_PUBLIC_REAL_API_MODULES`. MSW no puede disparar avisos al publicar (el Catalog no tiene mock), así que eso solo se ve contra el back real. La API mock vive en la memoria de la página: en los e2e, navega dentro de la app en vez de `page.goto` o perderás el estado.
 
 Los componentes **nunca llaman `fetch`** — solo usan hooks de TanStack Query que envuelven los puertos. Migrar de mock a real es cambiar la env var, sin tocar UI.
 
 ### Auth
-Auth.js v5 (`apps/web/lib/auth.ts`, `auth.config.ts`). El HTTP client (`packages/api-client/src/http.ts`) inyecta el header de auth: Catalog usa `X-User-Id` provisional, Transaction e Identity usan `Authorization: Bearer <JWT>`. Ambos coexisten durante la migración del backend.
+Auth.js v5 (`apps/web/lib/auth.ts`, `auth.config.ts`; `proxy.ts` protege `/vender`, `/perfil`, `/compra` y `/admin`, este último solo para el grupo `admin` de Cognito). El HTTP client (`packages/api-client/src/http.ts`) envía `Authorization: Bearer <JWT>` cuando hay sesión. También envía `X-User-Id`, herencia del primer Catalog: el backend actual no la lee.
 
-**Cognito es el dueño del auth real.** El backend Identity **no expone** rutas de registro/login: el signup y el login viven en Cognito (Hosted UI/OIDC), externos al REST. El provider Cognito ya está en `apps/web/lib/auth.ts`. El provider Credentials + `POST /api/v1/auth/{login,register}` de MSW son **solo fallback de desarrollo** (seed `demo@dorsal.market` / `demo1234`) y nunca deben usarse contra el backend real ni en producción. Pre AWS: pool `eu-west-1_lwL5qYgyF`, client `4qgmipgbv45f2roaju09bl0sk3`.
+**Cognito es el dueño del auth real.** El backend no expone rutas de registro/login. El front tiene tres vías:
+
+- **Login propio** (Cognito configurado y `users` real, o producción): el provider Credentials autentica contra Cognito con `USER_PASSWORD_AUTH` (`lib/cognito/api.ts`); registro, confirmación y recuperación van por `app/api/account/[action]`.
+- **Hosted UI/OIDC** (provider Cognito): botón de Google (`identity_provider=Google`, requiere el IdP de Google activado en el pool; solo se muestra con `NEXT_PUBLIC_COGNITO_GOOGLE_ENABLED=true`) y, en dev con `users` mockeado, botón de Cognito.
+- **Usuario demo / MSW** (solo `NODE_ENV=development` con `users` mockeado): `demo@dorsal.market` / `demo1234` y token `mock:`. Nunca contra el backend real.
+
+PRE está en AWS `eu-north-1`: pool `eu-north-1_jOMl3gQ2e`, dominio `dorsales-pre`; el client id (sin secreto) sale de `terraform output cognito_client_id` en `infra/` del backend.
 
 ### Identity (bounded context de usuarios)
 Contrato real (ver `postman/identity_bounded_context.postman_collection.json`):
@@ -83,17 +90,13 @@ Contrato real (ver `postman/transaction_bounded_context.postman_collection.json`
 - Forms: react-hook-form + zodResolver con los schemas de `packages/schemas`.
 - `features/<dominio>/` agrupa hooks/componentes/server-fetchers por slice funcional.
 
-## Modelo de ramas — trabajo en paralelo (ADR-012)
+## Modelo de ramas
 
-`feat/foundation` es la rama de integración long-lived (sale de `main`). Las tres ramas de features salen de foundation **en paralelo** y PR-ean **contra `feat/foundation`**:
+`main` es la rama de integración: las ramas de trabajo salen de `main` y abren PR contra `main`. Vercel solo construye `main`.
 
-- `feat/dorsales` — UC-02/04/05. Owns `app/(app)/{dorsales,vender}`, `features/dorsals`, `components/dorsal`.
-- `feat/usuarios` — UC-01/09/10/11. Owns `app/(auth)`, `app/(app)/perfil`, `features/users`.
-- `feat/transacciones` — UC-03/06/07/08. Owns `app/(app)/compra`, `features/transactions`, `components/transaction`.
+El modelo inicial (ADR-012: `feat/foundation` y tres ramas de features en paralelo) ya no se usa: esas ramas están integradas. `docs/branches/feat-*.md` sigue sirviendo como mapa de qué archivos pertenecen a cada área. Antes de tocar una zona compartida (`components/layout/nav.tsx`, `providers.tsx`, `api-client/src/http.ts`, `factory.ts`, `packages/domain/**`), coordina o hazlo en un PR aparte.
 
-Cada rama tiene un doc de onboarding en `docs/branches/feat-*.md` que lista archivos **owned** vs **shared**. Antes de tocar una zona compartida (`components/layout/nav.tsx`, `providers.tsx`, `api-client/src/http.ts`, `factory.ts`, `packages/domain/**`), coordina o hazlo en un PR aparte.
-
-Los planes de implementación paso a paso están en `docs/superpowers/plans/2026-05-09-feat-*.md`.
+Los planes de `docs/superpowers/plans/` son históricos.
 
 ## Convenciones
 
@@ -104,4 +107,4 @@ Los planes de implementación paso a paso están en `docs/superpowers/plans/2026
 
 ## Backend (repo paralelo)
 
-FastAPI + SQLAlchemy 2 (Alembic) + PostgreSQL + Stripe Connect + S3 + Cognito, hexagonal. Contratos en `postman/dorsales-api.postman_collection.json` (Catalog), `postman/transaction_bounded_context.postman_collection.json` (Transaction) y `postman/identity_bounded_context.postman_collection.json` (Identity). Levantar en `http://localhost:8000` para trabajar contra módulos reales.
+FastAPI + SQLAlchemy 2 (Alembic) + PostgreSQL + Stripe Connect + S3 + Cognito, hexagonal (repo `MVP-Dorsales`). Desplegado en AWS `eu-north-1` (PRE); la web, en Vercel (<https://dorsal-market.vercel.app>). Contratos en `postman/dorsales-api.postman_collection.json` (Catalog), `postman/transaction_bounded_context.postman_collection.json` (Transaction) y `postman/identity_bounded_context.postman_collection.json` (Identity); Review, Alert y Notification no tienen colección aquí. Levantar en `http://localhost:8000` para trabajar contra módulos reales.
