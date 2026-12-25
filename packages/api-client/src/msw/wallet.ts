@@ -1,4 +1,4 @@
-import { TopUpInput, type WalletMovement, WithdrawInput, normalizeIban } from '@dorsal/schemas';
+import { type WalletMovement, WithdrawInput } from '@dorsal/schemas';
 import { http, HttpResponse } from 'msw';
 import { currentUserId as currentIdentityUserId } from './identity';
 import { mockStore } from './store';
@@ -32,8 +32,8 @@ function walletOf(userId: string) {
       pending_amount: 45,
       movements: [
         movement('SALE_RELEASED', 62, 'Venta · Media Maratón de Madrid', 9),
-        movement('TOP_UP', 25, 'Recarga con tarjeta', 6),
-        movement('WITHDRAWAL', -40, 'Retirada a cuenta bancaria', 3),
+        movement('SALE_RELEASED', 25, 'Venta · 5K de la Primavera', 6),
+        movement('WITHDRAWAL', -40, 'Retirada a tu cuenta bancaria', 3),
         movement('SALE_RELEASED', 38.5, 'Venta · 10K Valencia Ciudad del Running', 1),
       ],
     };
@@ -60,6 +60,7 @@ export const walletHandlers = [
       currency: 'EUR',
       available_amount: availableOf(wallet),
       pending_amount: wallet.pending_amount,
+      payouts_enabled: true,
     });
   }),
 
@@ -88,28 +89,14 @@ export const walletHandlers = [
     if (parsed.data.amount > availableOf(wallet)) {
       return HttpResponse.json({ detail: 'insufficient_funds' }, { status: 409 });
     }
-    const destination =
-      parsed.data.method === 'bank'
-        ? `cuenta bancaria ·· ${normalizeIban(parsed.data.destination).slice(-4)}`
-        : `PayPal · ${parsed.data.destination}`;
     const created = movement(
       'WITHDRAWAL',
       -parsed.data.amount,
-      `Retirada a ${destination}`,
+      'Retirada a tu cuenta bancaria',
       0,
       'PENDING',
     );
     wallet.movements.push(created);
-    return HttpResponse.json(created, { status: 201 });
-  }),
-
-  http.post(`${BASE}/api/v1/wallet/top-ups`, async ({ request }) => {
-    const parsed = TopUpInput.safeParse(await request.json());
-    if (!parsed.success) {
-      return HttpResponse.json({ detail: parsed.error.issues[0]?.message }, { status: 422 });
-    }
-    const created = movement('TOP_UP', parsed.data.amount, 'Recarga con tarjeta', 0);
-    walletOf(currentUserId(request)).movements.push(created);
     return HttpResponse.json(created, { status: 201 });
   }),
 ];
