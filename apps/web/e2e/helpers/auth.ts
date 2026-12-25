@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import { type Page, expect } from '@playwright/test';
 import { encode } from 'next-auth/jwt';
 import type { BackendUser } from './backend';
 
@@ -54,4 +54,21 @@ export async function signInWithBackendToken(
     name: [user.first_name, user.last_name].filter(Boolean).join(' ') || user.email,
     authToken,
   });
+}
+
+/** Entra con el botón «Entrar como demo» y espera a que el perfil termine de cargar. */
+export async function signInThroughLoginPage(page: Page) {
+  await page.goto('/login?callbackUrl=/perfil');
+  await page.getByRole('button', { name: /entrar como demo/i }).click();
+  // El login recarga la página entera: navegar antes de que acabe aborta el siguiente `goto`.
+  // Se compara la ruta porque la URL del login también termina en `/perfil`.
+  await page.waitForURL((url) => url.pathname === '/perfil', { timeout: 20_000 });
+  await expect(page.getByRole('heading', { level: 1, name: 'Perfil' })).toBeVisible();
+}
+
+/** `goto` justo después del login: la navegación a `/perfil` aún puede abortarlo, así que se reintenta. */
+export async function gotoAfterLogin(page: Page, path: string) {
+  await expect(async () => {
+    await page.goto(path);
+  }).toPass({ timeout: 20_000 });
 }

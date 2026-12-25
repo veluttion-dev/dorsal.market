@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { gotoAfterLogin, signInThroughLoginPage } from './helpers/auth';
 
 test('demo credentials login lands on the profile page in local mock mode', async ({ page }) => {
   await page.goto('/login?callbackUrl=/perfil');
@@ -29,14 +30,8 @@ test('local mock registration creates a user and lands on profile completion', a
 test('a signed-in user reaches the purchases and sales history from the header in one click', async ({
   page,
 }) => {
-  await page.goto('/login?callbackUrl=/perfil');
-  await page.getByRole('button', { name: /entrar como demo/i }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Perfil' })).toBeVisible();
-
-  // La redirección del login puede seguir en curso y abortar este `goto`: se reintenta.
-  await expect(async () => {
-    await page.goto('/dorsales');
-  }).toPass();
+  await signInThroughLoginPage(page);
+  await gotoAfterLogin(page, '/dorsales');
   const shortcut = page.getByRole('link', { name: 'Compras y ventas' }).first();
   await expect(shortcut).toBeVisible();
   // Un clic anterior a la hidratación puede perderse: se reintenta.

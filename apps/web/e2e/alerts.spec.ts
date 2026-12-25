@@ -1,13 +1,7 @@
 import { type Page, expect, test } from '@playwright/test';
+import { gotoAfterLogin, signInThroughLoginPage } from './helpers/auth';
 
 // Las alertas van con MSW en los e2e (el módulo `alerts` no está en NEXT_PUBLIC_REAL_API_MODULES).
-async function signInAsDemo(page: Page) {
-  await page.goto('/login?callbackUrl=/perfil');
-  await page.getByRole('button', { name: /entrar como demo/i }).click();
-  // La propia página de login lleva `callbackUrl=/perfil` en la URL: se espera a la página del perfil.
-  await expect(page.getByRole('heading', { level: 1, name: 'Perfil' })).toBeVisible();
-}
-
 // El mock de la API vive en la memoria de la página: un `goto` entero lo vaciaría, así que se navega dentro de la app.
 async function clickAlertsTab(page: Page) {
   await expect(async () => {
@@ -42,8 +36,8 @@ test('signed-out users are sent to log in from «Avisarme» and come back', asyn
 test('a user follows a race from the calendar and manages the alert in the profile', async ({
   page,
 }) => {
-  await signInAsDemo(page);
-  await page.goto('/calendario');
+  await signInThroughLoginPage(page);
+  await gotoAfterLogin(page, '/calendario');
   await expect(page).toHaveURL(/\/calendario\/\d{4}$/);
 
   // Si se pulsa antes de que arranque el mock de la API, la petición se pierde: se reintenta.
@@ -83,7 +77,7 @@ test('a user follows a race from the calendar and manages the alert in the profi
 });
 
 test('a user adds an alert by typing the race name in the profile', async ({ page }) => {
-  await signInAsDemo(page);
+  await signInThroughLoginPage(page);
   await clickAlertsTab(page);
 
   await expect(async () => {
