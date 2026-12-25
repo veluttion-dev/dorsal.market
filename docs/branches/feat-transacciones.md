@@ -1,5 +1,7 @@
 # feat/transacciones
 
+> **Estado actual:** esta área ya está implementada e integrada en `main`. Las tareas y el status de abajo son el registro histórico de la planificación; las ramas nuevas salen de `main`.
+
 **Goal:** Implementar el módulo Transaction: onboarding del vendedor con Stripe Connect, reserva con PaymentIntent, vistas separadas buyer/seller del estado de la compra, flujo de prueba de transferencia (cambio de titularidad del dorsal), disputas, y "seller problem reports" para soporte post-resolución.
 
 **Backend status:** ✅ **Vivo** desde 2026-05-14. Endpoints en `http://localhost:8000`. Contrato en [`postman/transaction_bounded_context.postman_collection.json`](../../postman/transaction_bounded_context.postman_collection.json).
@@ -17,14 +19,14 @@
 ### UC-03 — Pasarela de pago (escrow) + disputas
 
 - **Onboarding del vendedor** (`POST /api/v1/sellers/onboard`) — prerequisito antes de poder vender. Lanza el flujo de Stripe Connect.
-- **Disputas** (`POST /api/v1/transactions/{id}/dispute`) — el comprador puede abrir una disputa si el cambio de titularidad no se completa. La resolución la maneja un admin (fuera de scope MVP del frontend).
+- **Disputas** (`POST /api/v1/transactions/{id}/dispute`) — el comprador puede abrir una disputa si el cambio de titularidad no se completa. La resuelve un admin desde `/admin` (grupo `admin` de Cognito).
 - **Seller problem reports** (`POST /api/v1/transactions/{id}/seller-problem-reports`) — soporte post-resolución para el vendedor (race rechazó el cambio, problema de payout, etc.). Categorías: `buyer_data_issue`, `race_rejected_transfer`, `payment_or_payout_issue`, `other`. Multipart con archivos opcionales.
 
 ### UC-06 — Compra de dorsal
 
 Flujo:
 1. Comprador pulsa "Comprar dorsal" en `/dorsales/[id]`.
-2. Frontend llama `POST /api/v1/transactions` con `{dorsal_id, buyer_id}`.
+2. Frontend llama `POST /api/v1/transactions` con `{dorsal_id, runner_data?}` (el comprador sale del JWT).
 3. Backend devuelve `transaction_id` + `client_secret` del Stripe PaymentIntent.
 4. Frontend monta `<Elements>` con el `clientSecret` y `<PaymentElement />` para la tarjeta.
 5. Stripe confirma el pago → backend recibe webhook `payment_intent.succeeded` y avanza el estado.
@@ -93,15 +95,14 @@ sentry.{client,server,edge}.config.ts                # nuevos
 ## Cómo empezar
 
 ```bash
-git switch feat/foundation
+git switch main
 git pull
-git switch -c feat/transacciones
+git switch -c feat/<nombre>
 
-# Levanta el backend Transaction en localhost:8000.
-# En apps/web/.env.local:
-#   NEXT_PUBLIC_REAL_API_MODULES=dorsals,transactions
-#   NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...        # opcional; sin clave, modo mock
-#   STRIPE_SECRET_KEY=sk_test_...                         # opcional; lo usa el backend
+# Con el backend (repo paralelo) en localhost:8000, en apps/web/.env.local:
+#   NEXT_PUBLIC_REAL_API_MODULES=dorsals,users,transactions
+#   NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...   # con transactions mockeado puede ir vacío
+# La clave secreta de Stripe se configura en el backend, no aquí.
 
 pnpm dev
 # Visita http://localhost:3000/dorsales, elige un dorsal, "Comprar"

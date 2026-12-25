@@ -11,17 +11,20 @@ Cada pieza tiene un trabajo; no se usan como adorno.
 
 ## Color
 
-Tokens en `packages/ui-tokens`, repetidos en `apps/web/app/globals.css` (hay que cambiar los dos).
-Tema oscuro por defecto y claro opcional.
+Marca KMBIO: rojo `#E63B2E`, negro `#111111` y blanco. Los nombres de los tokens están en
+`packages/ui-tokens`; los valores que cambian con el tema, en `apps/web/app/globals.css`.
+Claro por defecto; el oscuro solo entra si el navegador lo pide (`prefers-color-scheme: dark`),
+sin interruptor.
 
-- `coral` (#e8552d) es **fondo**. Encima va `text-on-coral` (oscuro): el blanco no llega a 4,5:1.
-- `text-accent` es el coral **como texto**; cambia con el tema para que se lea.
+- `coral` (#e63b2e, el rojo de marca) es **fondo**. Encima va `text-on-coral` (oscuro): el blanco no llega a 4,5:1.
+- `text-accent` es el rojo **como texto**; cambia con el tema para que se lea.
 - `paper`, `ink`, `led` y `led-bg` no cambian con el tema: el dorsal es de papel en los dos.
 
 ## Tipografía
 
 - **Archivo** para todo. Los titulares usan la clase `display` (ancho condensado, peso 900, mayúsculas).
-- **Space Mono** para el nombre de marca y los datos (fechas, ayudas).
+- **Barlow Condensed ExtraBold** (`font-brand`) solo para el logotipo.
+- **Space Mono** para los datos (fechas, ayudas).
 - **Doto** (`font-led`) solo para cifras de marcador y siglas de parcial.
 
 ## Forma
@@ -33,8 +36,6 @@ aviso. Sin degradados, cristal, fotos de banco ni rejillas tipo «bento».
 
 - Sin librerías de animación: CSS basta para todo lo que hay.
 - Siempre con `motion-reduce` o `prefers-reduced-motion`.
-- Intro: solo al entrar por `/`, una vez por sesión, ≤4 s (un corredor entrega el dorsal y el dorsal se sujeta), no intercepta clics, sin JS no existe
-  (`features/home/lib/intro-gate.ts`).
 - Lo que se mueve solo más de 5 s tiene botón de pausa.
 - Nada de animación en pantallas de pago ni formularios.
 - Iconos de «¿Qué incluye?» (`included-icons.tsx`): se mueven unos segundos y paran.
@@ -55,7 +56,7 @@ El listado del back no trae número de dorsal, talla ni cajón: en la tarjeta ma
 - **Publicar**: cinco pasos en un solo formulario (los ocultos siguen montados) con la tarjeta al
   lado.
 - **Legales**: borrador con huecos entre corchetes; sin revisión profesional no se publican.
-- La pestaña de sugerencias solo sale en pantallas medianas o más; en móvil está «Contacto».
+- Sugerencias: pestaña lateral en pantallas medianas o más; en móvil, botón flotante abajo a la derecha.
 
 ## Idiomas
 
