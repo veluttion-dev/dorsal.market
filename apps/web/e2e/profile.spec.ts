@@ -1,10 +1,8 @@
 import { expect, test } from '@playwright/test';
+import { signInThroughLoginPage } from './helpers/auth';
 
 test('profile PATCH updates runner fields in local mock mode', async ({ page }) => {
-  await page.goto('/login?callbackUrl=/perfil');
-  await page.getByRole('button', { name: /entrar como demo/i }).click();
-  await expect(page).toHaveURL(/\/perfil$/);
-  await expect(page.getByRole('heading', { name: 'Perfil' })).toBeVisible();
+  await signInThroughLoginPage(page);
 
   await page.getByLabel(/club/i).fill('E2E Runners');
   await page.getByLabel(/contacto de emergencia/i).fill('600000001');

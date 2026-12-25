@@ -1,20 +1,17 @@
 import { expect, test } from '@playwright/test';
-import { gotoAfterLogin, signInThroughLoginPage } from './helpers/auth';
+import { gotoWithMock, signInThroughLoginPage, waitForMock } from './helpers/auth';
 
 test('demo credentials login lands on the profile page in local mock mode', async ({ page }) => {
-  await page.goto('/login?callbackUrl=/perfil');
-  await page.getByRole('button', { name: /entrar como demo/i }).click();
-
-  await expect(page).toHaveURL(/\/perfil$/);
-  await expect(page.getByRole('heading', { name: 'Perfil' })).toBeVisible();
+  await signInThroughLoginPage(page);
 });
 
 test('local mock registration creates a user and lands on profile completion', async ({ page }) => {
   const email = `ana.e2e.${Date.now()}@example.com`;
 
   await page.goto('/registro?callbackUrl=/perfil/completar');
-  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+  await waitForMock(page);
   await page.reload();
+  await waitForMock(page);
   await page.getByLabel(/nombre completo/i).fill('Ana Garcia');
   await page.getByLabel(/email/i).fill(email);
   await page.getByLabel(/^dni/i).fill('12345678Z');
@@ -31,12 +28,9 @@ test('a signed-in user reaches the purchases and sales history from the header i
   page,
 }) => {
   await signInThroughLoginPage(page);
-  await gotoAfterLogin(page, '/dorsales');
+  await gotoWithMock(page, '/dorsales');
   const shortcut = page.getByRole('link', { name: 'Compras y ventas' }).first();
   await expect(shortcut).toBeVisible();
-  // Un clic anterior a la hidratación puede perderse: se reintenta.
-  await expect(async () => {
-    await shortcut.click();
-    await expect(page).toHaveURL(/\/perfil\/historial$/, { timeout: 2000 });
-  }).toPass();
+  await shortcut.click();
+  await expect(page).toHaveURL(/\/perfil\/historial$/);
 });
