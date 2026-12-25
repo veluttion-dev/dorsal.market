@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { UploadsHttpAdapter, UploadsMockAdapter } from '../adapters';
 import { createApi, deriveMockedModules, parseRealModules } from '../factory';
 
@@ -63,5 +63,14 @@ describe('createApi', () => {
     const api = createApi({ baseUrl: 'http://test', getUserId: () => null });
 
     expect(api.uploads).toBeInstanceOf(UploadsMockAdapter);
+  });
+
+  it('never fakes photo uploads in production, whatever the module list says', () => {
+    vi.stubEnv('NODE_ENV', 'production');
+
+    const api = createApi({ baseUrl: 'http://test', getUserId: () => null });
+
+    expect(api.uploads).toBeInstanceOf(UploadsHttpAdapter);
+    vi.unstubAllEnvs();
   });
 });
