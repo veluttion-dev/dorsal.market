@@ -2,6 +2,7 @@
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { FILTER_PARSERS } from '@/features/dorsals/lib/filter-parsers.client';
+import { useTypedBeforeHydration } from '@/lib/use-typed-before-hydration';
 import { cn } from '@/lib/utils';
 import type { Distance } from '@dorsal/schemas';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
@@ -24,6 +25,13 @@ const SORTS = [
 export function DorsalSearch() {
   const t = useTranslations('filters');
   const [q, setQ] = useQueryStates(FILTER_PARSERS);
+
+  const nameRef = useTypedBeforeHydration<HTMLInputElement>(q.race_name ?? '', (race_name) => {
+    void setQ({ race_name, page: null });
+  });
+  const locationRef = useTypedBeforeHydration<HTMLInputElement>(q.location ?? '', (location) => {
+    void setQ({ location, page: null });
+  });
 
   const applied = [
     q.location ? { id: 'location', label: q.location, clear: { location: null } } : null,
@@ -49,6 +57,7 @@ export function DorsalSearch() {
             className="pointer-events-none absolute left-3 top-1/2 size-5 -translate-y-1/2 text-text-muted"
           />
           <input
+            ref={nameRef}
             type="search"
             aria-label={t('search_label')}
             placeholder={t('search_label')}
@@ -116,6 +125,7 @@ export function DorsalSearch() {
           <div className="space-y-1.5">
             <Label htmlFor="location">{t('location_label')}</Label>
             <Input
+              ref={locationRef}
               id="location"
               value={q.location ?? ''}
               placeholder={t('location_placeholder')}

@@ -7,6 +7,7 @@ import { daysUntilRace } from '@/features/dorsals/lib/days-left';
 import { DISTANCE_TONE } from '@/features/dorsals/lib/distance-colors';
 import { distanceLabel } from '@/features/dorsals/lib/distances';
 import { formatRaceDate } from '@/i18n/format-date';
+import { useTypedBeforeHydration } from '@/lib/use-typed-before-hydration';
 import { cn } from '@/lib/utils';
 import { Distance, type Race } from '@dorsal/schemas';
 import { ExternalLink, Search, X } from 'lucide-react';
@@ -36,6 +37,14 @@ export function RaceCalendar({ races }: { races: Race[] }) {
   const t = useTranslations('calendar');
   const [query, setQuery] = useQueryStates(PARSERS);
 
+  const searchRef = useTypedBeforeHydration<HTMLInputElement>(query.q, (q) => void setQuery({ q }));
+  const monthRef = useTypedBeforeHydration<HTMLSelectElement>(String(query.month), (month) => {
+    void setQuery({ month: Number(month) || null });
+  });
+  const provinceRef = useTypedBeforeHydration<HTMLSelectElement>(query.province, (province) => {
+    void setQuery({ province });
+  });
+
   const filters: RaceFilters = {
     q: query.q,
     distances: query.distance,
@@ -60,6 +69,7 @@ export function RaceCalendar({ races }: { races: Race[] }) {
             className="pointer-events-none absolute left-3 top-1/2 size-5 -translate-y-1/2 text-text-muted"
           />
           <input
+            ref={searchRef}
             type="search"
             aria-label={t('search_label')}
             placeholder={t('search_placeholder')}
@@ -78,6 +88,7 @@ export function RaceCalendar({ races }: { races: Race[] }) {
           <label className="space-y-1 text-xs font-bold uppercase tracking-wide text-text-muted">
             {t('filter_month')}
             <select
+              ref={monthRef}
               className={SELECT}
               value={query.month}
               onChange={(event) => void setQuery({ month: Number(event.target.value) || null })}
@@ -93,6 +104,7 @@ export function RaceCalendar({ races }: { races: Race[] }) {
           <label className="space-y-1 text-xs font-bold uppercase tracking-wide text-text-muted">
             {t('filter_province')}
             <select
+              ref={provinceRef}
               className={SELECT}
               value={query.province}
               onChange={(event) => void setQuery({ province: event.target.value || null })}
