@@ -7,7 +7,7 @@ test('profile PATCH updates runner fields in local mock mode', async ({ page }) 
   await expect(page.getByRole('heading', { name: 'Perfil' })).toBeVisible();
 
   await page.getByLabel(/club/i).fill('E2E Runners');
-  await page.getByLabel(/contacto de emergencia/i).fill('Maria 600000001');
+  await page.getByLabel(/contacto de emergencia/i).fill('600000001');
   await page.getByRole('button', { name: /guardar perfil/i }).click();
 
   await expect(page.getByText(/perfil guardado/i)).toBeVisible();

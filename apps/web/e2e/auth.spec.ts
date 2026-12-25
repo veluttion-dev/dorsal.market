@@ -33,9 +33,15 @@ test('a signed-in user reaches the purchases and sales history from the header i
   await page.getByRole('button', { name: /entrar como demo/i }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Perfil' })).toBeVisible();
 
-  await page.goto('/dorsales');
+  // La redirección del login puede seguir en curso y abortar este `goto`: se reintenta.
+  await expect(async () => {
+    await page.goto('/dorsales');
+  }).toPass();
   const shortcut = page.getByRole('link', { name: 'Compras y ventas' }).first();
   await expect(shortcut).toBeVisible();
-  await shortcut.click();
-  await expect(page).toHaveURL(/\/perfil\/historial$/);
+  // Un clic anterior a la hidratación puede perderse: se reintenta.
+  await expect(async () => {
+    await shortcut.click();
+    await expect(page).toHaveURL(/\/perfil\/historial$/, { timeout: 2000 });
+  }).toPass();
 });

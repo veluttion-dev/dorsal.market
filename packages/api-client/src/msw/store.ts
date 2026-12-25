@@ -27,7 +27,7 @@ const seedUser: UserProfile = {
   club: 'Runners Madrid',
   federation_license: null,
   medical_info: null,
-  emergency_contact: 'Contacto emergencia +34600999888',
+  emergency_contact: '+34600999888',
   additional_info: null,
   profile_complete: true,
   runner_data_complete: true,

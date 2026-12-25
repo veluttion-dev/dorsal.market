@@ -19,6 +19,8 @@ test('buyer can reserve a dorsal and open transaction tracking', async ({ page }
   await expect(page).toHaveURL(/\/compra\/checkout\/[a-f0-9-]+$/);
   await expect(page.getByRole('heading', { name: /reserva tu dorsal/i })).toBeVisible();
 
+  // El Maratón de Madrid del catálogo falso pide el tiempo estimado.
+  await page.getByLabel('Tiempo estimado').fill('03:45:00');
   await page.getByRole('button', { name: /simular pago/i }).click();
   await expect(page).toHaveURL(/\/compra\/confirmada\?tx=/);
   await expect(page.getByRole('heading', { name: /compra confirmada/i })).toBeVisible();
@@ -27,5 +29,5 @@ test('buyer can reserve a dorsal and open transaction tracking', async ({ page }
   await page.getByRole('link', { name: /ver seguimiento/i }).click();
   await expect(page).toHaveURL(/\/compra\/[a-f0-9-]+$/);
   await expect(page.getByRole('heading', { name: /seguimiento/i })).toBeVisible();
-  await expect(page.getByText('Pago confirmado')).toBeVisible();
+  await expect(page.getByText('Pago retenido')).toBeVisible();
 });

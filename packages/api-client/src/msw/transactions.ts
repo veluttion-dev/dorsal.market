@@ -422,6 +422,16 @@ export const transactionsHandlers = [
     );
   }),
 
+  http.patch(`${BASE}/api/v1/transactions/:id/runner-data`, async ({ params, request }) => {
+    const tx = mockStore.transactions.get(params.id as string);
+    if (!tx) return HttpResponse.json({ detail: 'not found' }, { status: 404 });
+    const data = (await request.json()) as Partial<
+      Pick<MockTransaction, 'estimated_time' | 't_shirt_size' | 'emergency_contact'>
+    >;
+    mockStore.transactions.set(tx.transaction_id, { ...tx, ...data });
+    return HttpResponse.json({ processed: true });
+  }),
+
   http.post(`${BASE}/api/v1/transactions/:id/expire-reservation`, ({ params }) => {
     const tx = mockStore.transactions.get(params.id as string);
     if (tx?.status === 'PENDING_PAYMENT') {
