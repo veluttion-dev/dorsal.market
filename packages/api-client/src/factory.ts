@@ -49,16 +49,15 @@ export function createApi(opts: ApiFactoryOptions): Api {
     reviews: new ReviewsHttpAdapter(http),
     wallet: new WalletHttpAdapter(http),
     alerts: new AlertsHttpAdapter(http),
-    uploads: realModules.includes('dorsals')
-      ? new UploadsHttpAdapter(http)
-      : new UploadsMockAdapter(),
+    // El mock inventa la URL de la foto: en producción se sube siempre de verdad.
+    uploads:
+      realModules.includes('dorsals') || process.env.NODE_ENV === 'production'
+        ? new UploadsHttpAdapter(http)
+        : new UploadsMockAdapter(),
   };
 }
 
-/**
- * `wallet` no tiene back todavía: va siempre con MSW hasta que se añada a `NEXT_PUBLIC_REAL_API_MODULES`.
- * `alerts` ya existe en el back (ADR-046); se mockea hasta que se añada ahí.
- */
+/** Los módulos que no estén en `NEXT_PUBLIC_REAL_API_MODULES` se mockean con MSW, solo en desarrollo. */
 export type ApiModule = 'dorsals' | 'users' | 'transactions' | 'reviews' | 'wallet' | 'alerts';
 
 export function parseRealModules(csv: string | undefined): ApiModule[] {

@@ -49,6 +49,14 @@ describe('LoginForm', () => {
     expect(mocks.push).toHaveBeenCalledWith('/perfil');
   });
 
+  it('shows the Google button only when the user pool has Google enabled', () => {
+    const { rerender } = render(<LoginForm cognitoEnabled mockEnabled={false} />);
+    expect(screen.queryByRole('button', { name: /google/i })).not.toBeInTheDocument();
+
+    rerender(<LoginForm cognitoEnabled googleEnabled mockEnabled={false} />);
+    expect(screen.getByRole('button', { name: /google/i })).toBeInTheDocument();
+  });
+
   it('offers a local demo login only when users are mocked', async () => {
     mocks.signIn.mockResolvedValueOnce(undefined);
     const user = userEvent.setup();

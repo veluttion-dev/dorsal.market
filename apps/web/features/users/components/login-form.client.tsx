@@ -12,8 +12,11 @@ import { SocialLogin } from './social-login.client';
 export function LoginForm({
   cognitoEnabled,
   mockEnabled,
+  googleEnabled = false,
 }: {
   cognitoEnabled: boolean;
+  /** Solo si el User Pool tiene Google activado; si no, Cognito responde «Login option is not available». */
+  googleEnabled?: boolean;
   mockEnabled: boolean;
 }) {
   const t = useTranslations('auth');
@@ -78,7 +81,7 @@ export function LoginForm({
           )}
         </div>
       )}
-      {cognitoEnabled ? <SocialLogin callbackUrl={callbackUrl} /> : null}
+      {cognitoEnabled && googleEnabled ? <SocialLogin callbackUrl={callbackUrl} /> : null}
       <p className="mt-6 text-center text-sm text-text-secondary">
         {t('no_account')}{' '}
         <Link

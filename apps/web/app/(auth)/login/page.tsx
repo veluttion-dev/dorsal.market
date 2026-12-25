@@ -10,7 +10,11 @@ export default function Page() {
 
   return (
     <Suspense fallback={null}>
-      <LoginForm cognitoEnabled={cognitoEnabled} mockEnabled={mockEnabled} />
+      <LoginForm
+        cognitoEnabled={cognitoEnabled}
+        mockEnabled={mockEnabled}
+        googleEnabled={process.env.NEXT_PUBLIC_COGNITO_GOOGLE_ENABLED === 'true'}
+      />
     </Suspense>
   );
 }
