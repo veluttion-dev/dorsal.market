@@ -1,29 +1,18 @@
 'use client';
 import { Button } from '@/components/ui/button';
-import { TopUpDialog } from '@/features/wallet/components/top-up-dialog.client';
 import { WithdrawDialog } from '@/features/wallet/components/withdraw-dialog.client';
 import { useWalletMovements, useWalletSummary } from '@/features/wallet/hooks/use-wallet';
 import { cn } from '@/lib/utils';
 import { formatPrice } from '@dorsal/domain';
-import type { WalletMovement } from '@dorsal/schemas';
-import {
-  ArrowDownToLine,
-  ArrowUpFromLine,
-  Banknote,
-  Plus,
-  Trophy,
-  Undo2,
-  Wallet,
-} from 'lucide-react';
+import { WALLET_MIN_WITHDRAWAL_EUR, type WalletMovement } from '@dorsal/schemas';
+import { ArrowDownToLine, ArrowUpFromLine, Trophy, Wallet } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
+import Link from 'next/link';
 import { useState } from 'react';
 
 const ICONS = {
   SALE_RELEASED: Trophy,
-  TOP_UP: Plus,
   WITHDRAWAL: ArrowUpFromLine,
-  PURCHASE: Banknote,
-  REFUND: Undo2,
 } as const;
 
 function MovementRow({ movement }: { movement: WalletMovement }) {
@@ -64,13 +53,12 @@ function MovementRow({ movement }: { movement: WalletMovement }) {
   );
 }
 
-/** Saldo, retirar a banco o PayPal, recargar y movimientos. */
+/** Saldo, retirada al banco y movimientos. */
 export function WalletPage() {
   const t = useTranslations('wallet');
   const summary = useWalletSummary();
   const movements = useWalletMovements();
   const [withdrawOpen, setWithdrawOpen] = useState(false);
-  const [topUpOpen, setTopUpOpen] = useState(false);
 
   if (summary.isError) {
     return (
@@ -106,22 +94,21 @@ export function WalletPage() {
             <Button
               type="button"
               className="min-h-11 gap-2"
-              disabled={summary.isLoading || available < 1}
+              disabled={!summary.data?.payouts_enabled || available < WALLET_MIN_WITHDRAWAL_EUR}
               onClick={() => setWithdrawOpen(true)}
             >
               <ArrowDownToLine aria-hidden="true" />
               {t('withdraw')}
             </Button>
-            <Button
-              type="button"
-              variant="outline"
-              className="min-h-11 gap-2 bg-paper"
-              onClick={() => setTopUpOpen(true)}
-            >
-              <Plus aria-hidden="true" />
-              {t('top_up')}
-            </Button>
           </div>
+          {summary.data && !summary.data.payouts_enabled ? (
+            <p className="mt-3 text-sm">
+              {t('payouts_disabled')}{' '}
+              <Link href="/vender/onboarding" className="font-bold underline">
+                {t('payouts_setup')}
+              </Link>
+            </p>
+          ) : null}
         </div>
         <div className="rounded-lg border border-border bg-bg-card p-6">
           <p className="font-mono text-xs font-bold uppercase text-text-secondary">
@@ -152,7 +139,6 @@ export function WalletPage() {
       </section>
 
       <WithdrawDialog open={withdrawOpen} onOpenChange={setWithdrawOpen} available={available} />
-      <TopUpDialog open={topUpOpen} onOpenChange={setTopUpOpen} />
     </div>
   );
 }

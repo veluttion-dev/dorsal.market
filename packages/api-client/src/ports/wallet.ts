@@ -1,5 +1,4 @@
 import type {
-  TopUpInput,
   WalletMovement,
   WalletMovementPage,
   WalletSummary,
@@ -9,6 +8,6 @@ import type {
 export interface WalletPort {
   getSummary(): Promise<WalletSummary>;
   listMovements(query?: { page?: number; page_size?: number }): Promise<WalletMovementPage>;
-  withdraw(input: WithdrawInput): Promise<WalletMovement>;
-  topUp(input: TopUpInput): Promise<WalletMovement>;
+  /** La misma clave en un reintento no retira el dinero dos veces. */
+  withdraw(input: WithdrawInput, idempotencyKey: string): Promise<WalletMovement>;
 }

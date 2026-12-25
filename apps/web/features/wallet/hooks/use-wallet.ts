@@ -1,6 +1,6 @@
 'use client';
 import { useApi } from '@/lib/api-client';
-import type { TopUpInput, WithdrawInput } from '@dorsal/schemas';
+import type { WithdrawInput } from '@dorsal/schemas';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 
@@ -38,16 +38,8 @@ export function useWithdraw() {
   const api = useApi();
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (input: WithdrawInput) => api.wallet.withdraw(input),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['wallet'] }),
-  });
-}
-
-export function useTopUp() {
-  const api = useApi();
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: (input: TopUpInput) => api.wallet.topUp(input),
+    mutationFn: ({ input, idempotencyKey }: { input: WithdrawInput; idempotencyKey: string }) =>
+      api.wallet.withdraw(input, idempotencyKey),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['wallet'] }),
   });
 }
