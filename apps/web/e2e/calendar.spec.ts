@@ -8,7 +8,6 @@ test('the calendar lists races and the search narrows them down', async ({ page 
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Carreras de España');
 
   const items = page.getByRole('link', { name: 'Ver dorsales' });
-  // Con el esqueleto de carga la lista llega por streaming: se espera a la primera tarjeta.
   await expect(items.first()).toBeVisible();
   const total = await items.count();
   expect(total).toBeGreaterThan(5);

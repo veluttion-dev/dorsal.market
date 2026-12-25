@@ -39,7 +39,7 @@ Vista completa con foto grande, info de carrera, items incluidos, perfil del ven
 ## Archivos que esta rama puede tocar libremente (owned)
 
 ```
-apps/web/app/(app)/dorsales/page.tsx
+apps/web/app/(app)/dorsales/(listado)/page.tsx
 apps/web/app/(app)/dorsales/[id]/page.tsx
 apps/web/app/(app)/vender/page.tsx
 apps/web/features/dorsals/**

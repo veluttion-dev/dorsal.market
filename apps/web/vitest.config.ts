@@ -24,6 +24,7 @@ export default defineConfig({
         find: 'next-intl',
         replacement: path.resolve(__dirname, './__mocks__/next-intl.tsx'),
       },
+      { find: 'server-only', replacement: path.resolve(__dirname, './__mocks__/server-only.ts') },
       { find: '@', replacement: path.resolve(__dirname, '.') },
     ],
   },
