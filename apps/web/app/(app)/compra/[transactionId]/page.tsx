@@ -25,6 +25,7 @@ import type {
   SellerTransactionDetail,
   TransactionStatus,
 } from '@dorsal/schemas';
+import { ArrowLeft } from 'lucide-react';
 import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
@@ -208,6 +209,13 @@ export default function TransactionTrackingPage({
 
   return (
     <main className="container mx-auto max-w-5xl px-4 py-10">
+      <Link
+        href="/perfil/historial"
+        className="mb-6 inline-flex items-center gap-1 text-sm text-text-secondary hover:text-text-primary"
+      >
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+        {t('back')}
+      </Link>
       <Header tx={tx} role={role} />
       <div className="grid items-start gap-8 lg:grid-cols-[280px_1fr]">
         <aside className="lg:sticky lg:top-24">
@@ -245,13 +253,21 @@ export default function TransactionTrackingPage({
                 {tx.status === 'TRANSFER_SUBMITTED' && (
                   <ConfirmAction transactionId={tx.transaction_id} status={tx.status} />
                 )}
-                <ReviewPrompt transactionId={tx.transaction_id} status={tx.status} />
+                <ReviewPrompt
+                  transactionId={tx.transaction_id}
+                  status={tx.status}
+                  counterpartName={'seller_contact' in tx ? tx.seller_contact.full_name : null}
+                />
               </>
             )}
             {role === 'seller' && isSellerTransaction(tx) && (
               <>
                 <TransferActions transactionId={tx.transaction_id} status={tx.status} />
-                <ReviewPrompt transactionId={tx.transaction_id} status={tx.status} />
+                <ReviewPrompt
+                  transactionId={tx.transaction_id}
+                  status={tx.status}
+                  counterpartName={tx.buyer_contact.full_name}
+                />
               </>
             )}
           </TrackingCourse>

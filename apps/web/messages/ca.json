@@ -224,7 +224,8 @@
     "load_error": "No s'ha pogut carregar el seguiment. Comprova que la compra pertany al teu compte o torna a iniciar la sessió.",
     "no_events": "Encara no hi ha esdeveniments.",
     "history": "Historial",
-    "unknown_race": "Cursa sense nom"
+    "unknown_race": "Cursa sense nom",
+    "back": "Tornar a compres i vendes"
   },
   "checkout": {
     "page_title": "Pagament",
@@ -531,7 +532,8 @@
     "tier_2": "Millorable",
     "tier_3": "Correcte",
     "tier_4": "Molt bé",
-    "tier_5": "Medalla d'or!"
+    "tier_5": "Medalla d'or!",
+    "dialog_description_named": "Què tal amb {name}? Puntua d’1 a 5 medalles."
   },
   "profile": {
     "title": "Perfil",
@@ -1242,7 +1244,7 @@
   },
   "wallet": {
     "title": "La meva cartera",
-    "intro": "Aquí arriben els diners de les teves vendes. Retira'ls al compte bancari que vas registrar per cobrar. El que porti 60 dies sense retirar te l'ingressem automàticament.",
+    "intro": "Aquí arriben els diners de les teves vendes. Retira'ls al compte bancari que vas registrar. El que porti 60 dies sense retirar te l'ingressem automàticament. Les teves compres es paguen amb targeta: les veuràs als moviments, però no canvien aquest saldo.",
     "balance_label": "Saldo",
     "available": "Saldo disponible",
     "pending": "Pendent d'alliberar",
@@ -1268,7 +1270,10 @@
     "err_amount_available": "No tens tant saldo disponible.",
     "err_generic": "No s'ha pogut completar l'operació. Torna-ho a provar.",
     "payouts_disabled": "Per retirar diners has d'activar els cobraments.",
-    "payouts_setup": "Activar cobraments"
+    "payouts_setup": "Activar cobraments",
+    "card_note": "No canvia el teu saldo",
+    "type_PURCHASE": "Compra",
+    "type_REFUND": "Reemborsament"
   },
   "alerts": {
     "follow": "Avisa'm",
