@@ -7,6 +7,7 @@ const PAGES = [
   '/',
   '/dorsales',
   ...getCalendarYears().map((year) => `/calendario/${year}`),
+  '/como-funciona',
   '/guias/comprar',
   '/guias/vender',
   '/acerca',

@@ -72,9 +72,9 @@ export default async function Home({
             <Link href="/vender" className="inline-flex min-h-11 items-center">
               {t('sell_mine')} →
             </Link>
-            <a href="#como-funciona" className="inline-flex min-h-11 items-center">
-              {t('money_link')} ↓
-            </a>
+            <Link href="/como-funciona" className="inline-flex min-h-11 items-center">
+              {t('money_link')} →
+            </Link>
           </p>
         </div>
         {featured ? (

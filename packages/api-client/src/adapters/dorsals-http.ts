@@ -1,6 +1,7 @@
 import {
   DorsalDetail,
   DorsalListResponse,
+  MyListingsResponse,
   PublishDorsalInput,
   PublishDorsalResponse,
   type SearchDorsalsQuery,
@@ -19,6 +20,11 @@ export class DorsalsHttpAdapter implements DorsalsPort {
   async getById(id: string): Promise<DorsalDetail> {
     const raw = await this.http.get<unknown>(`api/v1/dorsals/${id}`, { auth: false });
     return DorsalDetail.parse(raw);
+  }
+
+  async listMine(): Promise<MyListingsResponse> {
+    const raw = await this.http.get<unknown>('api/v1/me/dorsals');
+    return MyListingsResponse.parse(raw);
   }
 
   async publish(input: PublishDorsalInput): Promise<PublishDorsalResponse> {

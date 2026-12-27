@@ -54,7 +54,7 @@
     "search_label": "Busca tu carrera",
     "search": "Buscar",
     "sell_mine": "Vender el mío",
-    "money_link": "¿Y mi dinero? Míralo",
+    "money_link": "Cómo protegemos tu dinero",
     "latest": "Buscan relevo",
     "see_all": "Ver todos los dorsales",
     "empty": "Todavía no hay ningún dorsal en venta. Publica el primero.",
@@ -386,8 +386,11 @@
   },
   "seller_actions": {
     "title": "Te toca",
-    "mark_started": "Marcar cambio iniciado",
-    "started_toast": "Cambio marcado como iniciado"
+    "mark_started": "Aceptar venta",
+    "started_toast": "Venta aceptada. Hemos avisado al comprador.",
+    "step_accept": "Acepta la venta.",
+    "step_change": "Cambia el titular con la organización usando los datos del comprador.",
+    "step_proof": "Sube la prueba del cambio."
   },
   "proof": {
     "upload": "Subir prueba",
@@ -438,7 +441,13 @@
     "drop_hint": "Arrastra una foto o haz clic",
     "file_types": "PNG / JPG / WEBP · Máx 4 MB",
     "upload_error": "No se pudo subir la foto",
-    "rejected": "La foto debe ser PNG, JPG o WEBP de hasta 4 MB"
+    "rejected": "La foto debe ser PNG, JPG o WEBP de hasta 4 MB",
+    "adjust_hint": "Arrastra la foto para centrar el dorsal y usa el deslizador para acercarlo.",
+    "zoom": "Zoom",
+    "cancel": "Cancelar",
+    "use_photo": "Usar esta foto",
+    "adjust": "Ajustar encuadre",
+    "crop_error": "No se pudo preparar la foto. Prueba con otra."
   },
   "publish_wizard": {
     "step1_title": "Foto del dorsal",
@@ -581,7 +590,8 @@
     "wallet_body": "Consulta tu saldo y retira el dinero a tu banco.",
     "wallet_cta": "Ir a la cartera",
     "section_wallet": "Cartera",
-    "section_alerts": "Alertas"
+    "section_alerts": "Alertas",
+    "section_listings": "Mis anuncios"
   },
   "auth": {
     "login_title": "Entrar",
@@ -772,11 +782,11 @@
         "seller": "Hay una reserva sin pagar."
       },
       "PAYMENT_RECEIVED": {
-        "buyer": "El vendedor tiene que hacer el cambio de titular. Si no envía la prueba a tiempo, se te reembolsa.",
-        "seller": "Tienes que enviar la prueba del cambio. Si no llega a tiempo, se reembolsa al comprador."
+        "buyer": "El vendedor tiene que aceptar la venta y hacer el cambio de titular. Si no envía la prueba a tiempo, se te reembolsa.",
+        "seller": "Han comprado tu dorsal. Acepta la venta y haz el cambio de titular; si la prueba no llega a tiempo, se reembolsa al comprador."
       },
       "TRANSFER_IN_PROGRESS": {
-        "buyer": "El vendedor está haciendo el cambio. Si no envía la prueba a tiempo, se te reembolsa.",
+        "buyer": "El vendedor ha aceptado la venta y está haciendo el cambio. Si no envía la prueba a tiempo, se te reembolsa.",
         "seller": "Sube la prueba del cambio. Si no llega a tiempo, se reembolsa al comprador."
       },
       "TRANSFER_SUBMITTED": {
@@ -799,7 +809,8 @@
         "buyer": "La reserva se ha cancelado.",
         "seller": "La reserva se ha cancelado."
       }
-    }
+    },
+    "s0_title_pending": "Pago pendiente"
   },
   "contact": {
     "title": "Escríbenos",
@@ -844,12 +855,14 @@
     "about_title": "Sobre KMBIO: qué hacemos y cómo evitamos estafas",
     "about_description": "Qué es KMBIO, cómo protege cada compra de un dorsal con pago en custodia, prueba del cambio de titularidad y disputas, y por qué ahora no cobra comisión.",
     "faq_title": "Preguntas frecuentes",
-    "faq_description": "Respuestas sobre comprar y vender dorsales en KMBIO: comisiones, dinero en custodia, plazos, disputas y datos que ve el vendedor."
+    "faq_description": "Respuestas sobre comprar y vender dorsales en KMBIO: comisiones, dinero en custodia, plazos, disputas y datos que ve el vendedor.",
+    "how_title": "Cómo funciona la compraventa de dorsales",
+    "how_description": "El proceso completo de KMBIO: pago en custodia, cambio de titular, plazos y disputas, para quien compra y para quien vende."
   },
   "status_label": {
     "PENDING_PAYMENT": "Pendiente de pago",
     "PAYMENT_RECEIVED": "Pago recibido",
-    "TRANSFER_IN_PROGRESS": "Cambio iniciado",
+    "TRANSFER_IN_PROGRESS": "Venta aceptada",
     "TRANSFER_SUBMITTED": "Prueba enviada",
     "IN_DISPUTE": "Disputa abierta",
     "RELEASED_TO_SELLER": "Fondos liberados",
@@ -1328,5 +1341,72 @@
     "more": "¿No encuentras tu duda?",
     "cta_contact": "Escríbenos",
     "cta_about": "Sobre KMBIO"
+  },
+  "listings": {
+    "title": "Mis anuncios",
+    "subtitle": "Tus dorsales en venta y en qué punto está cada uno. Los vendidos están en Compras y ventas.",
+    "loading": "Cargando tus anuncios…",
+    "load_error": "No se pudieron cargar tus anuncios.",
+    "empty": "No tienes ningún dorsal a la venta.",
+    "sell": "Publicar dorsal",
+    "unnamed_race": "Carrera sin nombre",
+    "open_sale": "Ver la venta",
+    "view": "Ver anuncio",
+    "state": {
+      "pending_payment": "Reservado, pago en curso",
+      "accept": "Vendido: te toca aceptar la venta",
+      "upload": "Venta aceptada: sube la prueba del cambio",
+      "waiting": "Prueba enviada: falta la confirmación",
+      "dispute": "En disputa",
+      "published": "A la venta",
+      "expired": "Carrera ya celebrada",
+      "draft": "Borrador",
+      "cancelled": "Retirado",
+      "reserved": "Reservado"
+    },
+    "hint": {
+      "pending_payment": "Si el pago no se completa, volverá a estar a la venta.",
+      "accept": "El pago está retenido. Acepta y haz el cambio de titular dentro del plazo.",
+      "upload": "Haz el cambio con la organización y adjunta el justificante.",
+      "waiting": "Cobrarás cuando el comprador confirme o venza su plazo.",
+      "dispute": "Nuestro equipo la está revisando.",
+      "published": "Te avisaremos cuando alguien lo compre.",
+      "expired": "Ya no se puede comprar.",
+      "draft": "Todavía no está publicado.",
+      "cancelled": "Ya no está a la venta.",
+      "reserved": "Hay una operación pendiente sobre este dorsal."
+    }
+  },
+  "how_it_works": {
+    "eyebrow": "Cómo funciona",
+    "title": "De tu dorsal a su dorsal",
+    "intro": "El dinero del comprador se queda retenido hasta que el dorsal cambia de titular. Así ni se paga por algo que no llega ni se cambia un dorsal sin haber cobrado.",
+    "steps_title": "El recorrido, paso a paso",
+    "role_buyer": "Si compras",
+    "role_seller": "Si vendes",
+    "s0_buyer": "Completa antes tu perfil de corredor: el cambio de titular necesita tus datos reales.",
+    "s0_seller": "Activa tus cobros y publica el dorsal con foto, precio y lo que incluye. Lo ves en «Mis anuncios».",
+    "s1_buyer": "Sigues la operación desde Compras y ventas.",
+    "s1_seller": "Recibes un aviso y un correo con los datos del comprador y los pasos a seguir.",
+    "s2_buyer": "Cuando el vendedor acepta la venta, te avisamos y te enviamos un correo.",
+    "s2_seller": "Acepta la venta, tramita el cambio con la organización y sube el justificante.",
+    "s3_buyer": "Revisa la prueba y confirma, o abre una disputa si algo no cuadra.",
+    "s3_seller": "Esperas la confirmación. Si hay disputa, puedes explicar tu versión en el hilo.",
+    "s4_buyer": "El dorsal es tuyo. Puedes valorar al vendedor.",
+    "s4_seller": "El dinero llega a tu cartera y lo retiras a tu banco. Puedes valorar al comprador.",
+    "cases_title": "Si algo no sale como esperabas",
+    "case_no_transfer_title": "El vendedor no hace el cambio",
+    "case_no_transfer_body": "Tiene 7 días para enviar la prueba. Si no la envía, se devuelve el dinero al comprador.",
+    "case_dispute_title": "El dorsal no está a tu nombre",
+    "case_dispute_body": "Abre una disputa antes de que pasen los 5 días de confirmación. El dinero sigue retenido mientras nuestro equipo la revisa.",
+    "case_no_answer_title": "El comprador no responde",
+    "case_no_answer_body": "A los 5 días de enviada la prueba, sin confirmación ni disputa, el pago se libera solo.",
+    "case_race_forbids_title": "La carrera no permite ceder el dorsal",
+    "case_race_forbids_body": "No todas lo permiten. Consulta el reglamento antes de publicar o comprar; si no lo permite, no lo hagas.",
+    "cta_buy": "Ver dorsales",
+    "cta_sell": "Vender el mío",
+    "guide_buy": "Guía de compra",
+    "guide_sell": "Guía de venta",
+    "faq": "Preguntas frecuentes"
   }
 }

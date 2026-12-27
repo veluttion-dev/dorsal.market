@@ -8,6 +8,7 @@ import {
   blankToNull,
   todayIsoDate,
 } from './common';
+import { TransactionStatus } from './transaction';
 import { ShirtSize } from './user';
 
 // `distance` modela el tipo de prueba (no solo la distancia). El orden aquí es
@@ -93,6 +94,24 @@ export const DorsalListResponse = z
   })
   .merge(Pagination);
 export type DorsalListResponse = z.infer<typeof DorsalListResponse>;
+
+/** `GET /api/v1/me/dorsals`: los dorsales propios sin vender, con la operación en curso si la hay. */
+export const MyListing = z.object({
+  id: Uuid,
+  race_name: z.string().nullable(),
+  race_date: z.string().nullable(),
+  location: z.string().nullable(),
+  distance: z.string().nullable(),
+  price_amount: z.coerce.number().nullable(),
+  photo_url: z.string(),
+  status: z.string(),
+  transaction_id: Uuid.nullable(),
+  transaction_status: TransactionStatus.nullable(),
+});
+export type MyListing = z.infer<typeof MyListing>;
+
+export const MyListingsResponse = z.object({ items: z.array(MyListing) });
+export type MyListingsResponse = z.infer<typeof MyListingsResponse>;
 
 const emptyStringToUndefined = (v: unknown) => (v === '' ? undefined : v);
 const emptyStringToNull = (v: unknown) => (v === '' ? null : v);

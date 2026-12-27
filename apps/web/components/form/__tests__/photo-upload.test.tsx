@@ -8,6 +8,24 @@ const mocks = vi.hoisted(() => ({
   toastError: vi.fn(),
 }));
 
+// jsdom no tiene canvas: el editor se sustituye por sus dos botones.
+vi.mock('@/components/form/photo-editor.client', () => ({
+  PhotoEditor: ({
+    file,
+    onConfirm,
+    onCancel,
+  }: { file: File; onConfirm: (file: File) => void; onCancel: () => void }) => (
+    <div>
+      <button type="button" onClick={() => onConfirm(file)}>
+        Usar foto
+      </button>
+      <button type="button" onClick={onCancel}>
+        Cancelar
+      </button>
+    </div>
+  ),
+}));
+
 vi.mock('sonner', () => ({
   toast: { error: mocks.toastError },
 }));
@@ -57,6 +75,7 @@ describe('PhotoUpload', () => {
 
     const file = new File(['replacement'], 'replacement.jpg', { type: 'image/jpeg' });
     await user.upload(changeInput, file);
+    await user.click(await screen.findByRole('button', { name: 'Usar foto' }));
 
     await waitFor(() =>
       expect(onChange).toHaveBeenCalledWith('https://example.com/replacement.jpg'),
@@ -80,6 +99,7 @@ describe('PhotoUpload', () => {
 
     const file = makeFile(name, type, 2 * 1024 * 1024);
     await user.upload(getDropInput(), file);
+    await user.click(await screen.findByRole('button', { name: 'Usar foto' }));
 
     await waitFor(() => expect(mocks.mutate).toHaveBeenCalledWith(file, expect.any(Object)));
     expect(mocks.toastError).not.toHaveBeenCalled();
@@ -91,6 +111,7 @@ describe('PhotoUpload', () => {
 
     const file = makeFile('dorsal-limite.jpg', 'image/jpeg', MAX_PHOTO_BYTES);
     await user.upload(getDropInput(), file);
+    await user.click(await screen.findByRole('button', { name: 'Usar foto' }));
 
     await waitFor(() => expect(mocks.mutate).toHaveBeenCalledWith(file, expect.any(Object)));
     expect(mocks.toastError).not.toHaveBeenCalled();
@@ -112,6 +133,16 @@ describe('PhotoUpload', () => {
     await waitFor(() => expect(mocks.toastError).toHaveBeenCalledWith(REJECTED_MESSAGE));
     expect(mocks.mutate).not.toHaveBeenCalled();
     expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('does not upload anything when the framing is cancelled', async () => {
+    const user = userEvent.setup();
+    render(<PhotoUpload value={null} onChange={vi.fn()} />);
+
+    await user.upload(getDropInput(), makeFile('dorsal.jpg', 'image/jpeg', 1024));
+    await user.click(await screen.findByRole('button', { name: 'Cancelar' }));
+
+    expect(mocks.mutate).not.toHaveBeenCalled();
   });
 
   it('keeps the current photo when a replacement is rejected', async () => {

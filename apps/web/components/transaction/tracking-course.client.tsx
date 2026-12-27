@@ -84,7 +84,11 @@ export function TrackingCourse({
             >
               <div>
                 <p className="font-led text-sm font-black text-accent">{escrow(`s${index}_km`)}</p>
-                <p className="text-lg font-bold">{t(`s${index}_title`)}</p>
+                <p className="text-lg font-bold">
+                  {index === 0 && status === 'PENDING_PAYMENT'
+                    ? t('s0_title_pending')
+                    : t(`s${index}_title`)}
+                </p>
                 {state === 'current' ? (
                   <p className="mt-1 inline-block rounded-sm bg-coral px-2 font-mono text-xs font-bold text-on-coral">
                     {won ? t('finished') : t('here')}

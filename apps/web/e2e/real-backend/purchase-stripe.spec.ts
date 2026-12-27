@@ -102,7 +102,7 @@ test.describe('compra contra el back real', () => {
     await signInWithBackendToken(page, seller, SELLER_TOKEN);
     await page.goto(`/compra/${transactionId}`);
 
-    await page.getByRole('button', { name: 'Marcar cambio iniciado' }).click();
+    await page.getByRole('button', { name: 'Aceptar venta' }).click();
     await expect(page.getByText('Cambio marcado como iniciado')).toBeVisible();
     await expect
       .poll(() => getTransactionStatus(request, SELLER_TOKEN, 'seller', transactionId), {

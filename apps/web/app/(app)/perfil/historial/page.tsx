@@ -30,7 +30,7 @@ function TransactionRow({
           <p className="text-sm text-text-secondary">{status}</p>
         </div>
       </Link>
-      {showReceipt && (
+      {showReceipt && item.technical_status !== 'PENDING_PAYMENT' && (
         <div className="border-t border-border px-4 py-2 text-right">
           <Link
             href={`/compra/${item.transaction_id}/recibo`}

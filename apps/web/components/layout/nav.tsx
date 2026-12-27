@@ -42,7 +42,7 @@ export async function Nav({
           <Link href="/vender" className={NAV_LINK}>
             {t('sell')}
           </Link>
-          <Link href="/#como-funciona" className={NAV_LINK}>
+          <Link href="/como-funciona" className={NAV_LINK}>
             {t('how_it_works')}
           </Link>
           <LanguageSelect />

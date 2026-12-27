@@ -1,7 +1,8 @@
 'use client';
+import { PhotoEditor } from '@/components/form/photo-editor.client';
 import { usePresignPhoto } from '@/features/dorsals/hooks/use-presign-photo';
 import { cn } from '@/lib/utils';
-import { Image as ImageIcon, Upload, X } from 'lucide-react';
+import { Crop, Image as ImageIcon, Upload, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
@@ -21,6 +22,9 @@ export function PhotoUpload({
   const [preview, setPreview] = useState<string | null>(value);
   const objectUrlRef = useRef<string | null>(null);
   const presign = usePresignPhoto();
+  // El archivo elegido se conserva para poder volver a encuadrarlo sin perder calidad.
+  const [original, setOriginal] = useState<File | null>(null);
+  const [editing, setEditing] = useState<File | null>(null);
 
   const setPreviewUrl = useCallback((next: string | null) => {
     if (objectUrlRef.current && objectUrlRef.current !== next) {
@@ -36,19 +40,21 @@ export function PhotoUpload({
     };
   }, []);
 
-  const onDrop = useCallback(
-    (accepted: File[]) => {
-      const file = accepted[0];
-      if (!file) return;
-      presign.mutate(file, {
-        onSuccess: ({ finalUrl, previewUrl }) => {
-          setPreviewUrl(previewUrl);
-          onChange(finalUrl);
-        },
-      });
-    },
-    [presign, onChange, setPreviewUrl],
-  );
+  const onDrop = useCallback((accepted: File[]) => {
+    const file = accepted[0];
+    if (file) setEditing(file);
+  }, []);
+
+  function upload(cropped: File) {
+    setOriginal(editing);
+    setEditing(null);
+    presign.mutate(cropped, {
+      onSuccess: ({ finalUrl, previewUrl }) => {
+        setPreviewUrl(previewUrl);
+        onChange(finalUrl);
+      },
+    });
+  }
 
   const { getRootProps, getInputProps, isDragActive, open } = useDropzone({
     onDrop,
@@ -66,12 +72,14 @@ export function PhotoUpload({
   return (
     <div className="space-y-2">
       <input {...getInputProps({ 'aria-label': preview ? t('change_aria') : t('drop_hint') })} />
-      {preview ? (
+      {editing ? (
+        <PhotoEditor file={editing} onConfirm={upload} onCancel={() => setEditing(null)} />
+      ) : preview ? (
         <div
           {...getRootProps({
             tabIndex: -1,
             className:
-              'relative aspect-video overflow-hidden rounded-lg border border-border bg-bg-elevated',
+              'relative aspect-[4/3] overflow-hidden rounded-lg border border-border bg-bg-elevated',
           })}
         >
           <img src={preview} alt={t('preview_alt')} className="h-full w-full object-cover" />
@@ -83,10 +91,21 @@ export function PhotoUpload({
           >
             <Upload className="h-4 w-4" />
           </button>
+          {original ? (
+            <button
+              type="button"
+              onClick={() => setEditing(original)}
+              className="absolute bottom-2 left-2 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-bg-primary/80 px-4 text-sm font-medium text-text-primary hover:bg-bg-primary"
+            >
+              <Crop aria-hidden="true" className="h-4 w-4" />
+              {t('adjust')}
+            </button>
+          ) : null}
           <button
             type="button"
             onClick={() => {
               setPreviewUrl(null);
+              setOriginal(null);
               onChange(null);
             }}
             className="absolute right-2 top-2 rounded-full bg-bg-primary/80 p-1.5 text-text-primary hover:bg-bg-primary"
@@ -101,7 +120,7 @@ export function PhotoUpload({
             onClick: open,
             role: 'button',
             className: cn(
-              'flex aspect-video cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-border bg-bg-elevated text-text-secondary transition',
+              'flex aspect-[4/3] cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-border bg-bg-elevated text-text-secondary transition',
               isDragActive && 'border-coral bg-coral-subtle text-accent',
             ),
           })}
