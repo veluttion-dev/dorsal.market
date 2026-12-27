@@ -54,7 +54,7 @@
     "search_label": "Bilatu zure lasterketa",
     "search": "Bilatu",
     "sell_mine": "Nirea saldu",
-    "money_link": "Eta nire dirua? Ikusi",
+    "money_link": "Nola babesten dugun zure dirua",
     "latest": "Errelebo bila",
     "see_all": "Ikusi dortsal guztiak",
     "empty": "Oraindik ez dago dortsalik salgai. Argitaratu lehenengoa.",
@@ -386,8 +386,11 @@
   },
   "seller_actions": {
     "title": "Zure txanda",
-    "mark_started": "Markatu aldaketa hasita",
-    "started_toast": "Aldaketa hasitako gisa markatuta"
+    "mark_started": "Onartu salmenta",
+    "started_toast": "Salmenta onartuta. Erosleari abisatu diogu.",
+    "step_accept": "Onartu salmenta.",
+    "step_change": "Aldatu titularra antolatzailearekin, eroslearen datuak erabilita.",
+    "step_proof": "Igo aldaketaren froga."
   },
   "proof": {
     "upload": "Igo froga",
@@ -438,7 +441,13 @@
     "drop_hint": "Arrastatu argazki bat edo egin klik",
     "file_types": "PNG / JPG / WEBP · Geh. 4 MB",
     "upload_error": "Ezin izan da argazkia igo",
-    "rejected": "Argazkiak PNG, JPG edo WEBP izan behar du, gehienez 4 MB"
+    "rejected": "Argazkiak PNG, JPG edo WEBP izan behar du, gehienez 4 MB",
+    "adjust_hint": "Arrastatu argazkia dortsala erdiratzeko eta erabili graduatzailea hurbiltzeko.",
+    "zoom": "Zooma",
+    "cancel": "Utzi",
+    "use_photo": "Erabili argazki hau",
+    "adjust": "Doitu enkoadraketa",
+    "crop_error": "Ezin izan da argazkia prestatu. Saiatu beste batekin."
   },
   "publish_wizard": {
     "step1_title": "Dortsalaren argazkia",
@@ -581,7 +590,8 @@
     "wallet_body": "Kontsultatu zure saldoa eta atera dirua zure bankura.",
     "wallet_cta": "Joan diru-zorrora",
     "section_wallet": "Diru-zorroa",
-    "section_alerts": "Alertak"
+    "section_alerts": "Alertak",
+    "section_listings": "Nire iragarkiak"
   },
   "auth": {
     "login_title": "Sartu",
@@ -772,11 +782,11 @@
         "seller": "Ordaindu gabeko erreserba bat dago."
       },
       "PAYMENT_RECEIVED": {
-        "buyer": "Saltzaileak titularra aldatu behar du. Froga garaiz bidaltzen ez badu, dirua itzultzen zaizu.",
-        "seller": "Aldaketaren froga bidali behar duzu. Garaiz iristen ez bada, erosleari dirua itzultzen zaio."
+        "buyer": "Saltzaileak salmenta onartu eta titular-aldaketa egin behar du. Froga garaiz bidaltzen ez badu, dirua itzuliko zaizu.",
+        "seller": "Zure dortsala erosi dute. Onartu salmenta eta egin titular-aldaketa; froga garaiz iristen ez bada, erosleari dirua itzuliko zaio."
       },
       "TRANSFER_IN_PROGRESS": {
-        "buyer": "Saltzailea aldaketa egiten ari da. Froga garaiz bidaltzen ez badu, dirua itzultzen zaizu.",
+        "buyer": "Saltzaileak salmenta onartu du eta aldaketa egiten ari da. Froga garaiz bidaltzen ez badu, dirua itzuliko zaizu.",
         "seller": "Igo aldaketaren froga. Garaiz iristen ez bada, erosleari dirua itzultzen zaio."
       },
       "TRANSFER_SUBMITTED": {
@@ -799,7 +809,8 @@
         "buyer": "Erreserba bertan behera geratu da.",
         "seller": "Erreserba bertan behera geratu da."
       }
-    }
+    },
+    "s0_title_pending": "Ordainketa egiteke"
   },
   "contact": {
     "title": "Idatzi iezaguzu",
@@ -844,12 +855,14 @@
     "about_title": "KMBIOri buruz: zer egiten dugun eta nola saihesten ditugun iruzurrak",
     "about_description": "Zer den KMBIO, nola babesten duen dortsal bakoitzaren erosketa zainpeko ordainketarekin, titulartasun-aldaketaren frogarekin eta eztabaidekin, eta zergatik ez duen oraingoz komisiorik kobratzen.",
     "faq_title": "Ohiko galderak",
-    "faq_description": "KMBIOn dortsalak erosi eta saltzeari buruzko erantzunak: komisioak, zainpeko dirua, epeak, eztabaidak eta saltzaileak ikusten dituen datuak."
+    "faq_description": "KMBIOn dortsalak erosi eta saltzeari buruzko erantzunak: komisioak, zainpeko dirua, epeak, eztabaidak eta saltzaileak ikusten dituen datuak.",
+    "how_title": "Nola funtzionatzen duen dortsalen salerosketak",
+    "how_description": "KMBIOren prozesu osoa: ordainketa zaindua, titular-aldaketa, epeak eta erreklamazioak, erosle eta saltzaileentzat."
   },
   "status_label": {
     "PENDING_PAYMENT": "Ordainketa egiteke",
     "PAYMENT_RECEIVED": "Ordainketa jasota",
-    "TRANSFER_IN_PROGRESS": "Aldaketa hasita",
+    "TRANSFER_IN_PROGRESS": "Salmenta onartuta",
     "TRANSFER_SUBMITTED": "Froga bidalita",
     "IN_DISPUTE": "Erreklamazioa irekita",
     "RELEASED_TO_SELLER": "Funtsak askatuta",
@@ -1328,5 +1341,72 @@
     "more": "Ez duzu zure zalantza aurkitzen?",
     "cta_contact": "Idatzi iezaguzu",
     "cta_about": "KMBIOri buruz"
+  },
+  "listings": {
+    "title": "Nire iragarkiak",
+    "subtitle": "Salgai dituzun dortsalak eta bakoitza zein egoeratan dagoen. Saldutakoak Erosketak eta salmentak atalean daude.",
+    "loading": "Zure iragarkiak kargatzen…",
+    "load_error": "Ezin izan dira zure iragarkiak kargatu.",
+    "empty": "Ez duzu dortsalik salgai.",
+    "sell": "Argitaratu dortsala",
+    "unnamed_race": "Izenik gabeko lasterketa",
+    "open_sale": "Ikusi salmenta",
+    "view": "Ikusi iragarkia",
+    "state": {
+      "pending_payment": "Erreserbatuta, ordainketa bidean",
+      "accept": "Salduta: salmenta onartzea dagokizu",
+      "upload": "Salmenta onartuta: igo aldaketaren froga",
+      "waiting": "Froga bidalita: baieztapenaren zain",
+      "dispute": "Erreklamazioan",
+      "published": "Salgai",
+      "expired": "Lasterketa egina",
+      "draft": "Zirriborroa",
+      "cancelled": "Kenduta",
+      "reserved": "Erreserbatuta"
+    },
+    "hint": {
+      "pending_payment": "Ordainketa osatzen ez bada, berriro salgai jarriko da.",
+      "accept": "Ordainketa atxikita dago. Onartu eta egin titular-aldaketa epearen barruan.",
+      "upload": "Egin aldaketa antolatzailearekin eta erantsi egiaztagiria.",
+      "waiting": "Erosleak baieztatzean edo bere epea amaitzean kobratuko duzu.",
+      "dispute": "Gure taldea aztertzen ari da.",
+      "published": "Norbaitek erostean abisatuko dizugu.",
+      "expired": "Jada ezin da erosi.",
+      "draft": "Oraindik ez dago argitaratuta.",
+      "cancelled": "Jada ez dago salgai.",
+      "reserved": "Dortsal honen gaineko eragiketa bat dago zain."
+    }
+  },
+  "how_it_works": {
+    "eyebrow": "Nola funtzionatzen du",
+    "title": "Zure dortsaletik berera",
+    "intro": "Eroslearen dirua atxikita geratzen da dortsalak titularra aldatu arte. Inork ez du ordaintzen iristen ez den zerbaitengatik, eta inork ez du dortsala aldatzen dirua hor egon gabe.",
+    "steps_title": "Ibilbidea, urratsez urrats",
+    "role_buyer": "Erosten baduzu",
+    "role_seller": "Saltzen baduzu",
+    "s0_buyer": "Osatu lehenik zure korrikalari-profila: titular-aldaketak zure benetako datuak behar ditu.",
+    "s0_seller": "Aktibatu kobrantzak eta argitaratu dortsala argazkiarekin, prezioarekin eta barne duenarekin. «Nire iragarkiak» atalean ikusiko duzu.",
+    "s1_buyer": "Eragiketa Erosketak eta salmentak atalean jarraitzen duzu.",
+    "s1_seller": "Jakinarazpen bat eta mezu elektroniko bat jasotzen dituzu eroslearen datuekin eta hurrengo urratsekin.",
+    "s2_buyer": "Saltzaileak salmenta onartzean, abisatu eta mezu bat bidaliko dizugu.",
+    "s2_seller": "Onartu salmenta, egin aldaketa antolatzailearekin eta igo egiaztagiria.",
+    "s3_buyer": "Berrikusi froga eta baieztatu, edo ireki erreklamazio bat zerbait bat ez badator.",
+    "s3_seller": "Baieztapenaren zain zaude. Erreklamaziorik bada, zure bertsioa harian azal dezakezu.",
+    "s4_buyer": "Dortsala zurea da. Saltzailea balora dezakezu.",
+    "s4_seller": "Dirua zure zorrora iristen da eta bankura ateratzen duzu. Eroslea balora dezakezu.",
+    "cases_title": "Zerbait espero bezala ez bada",
+    "case_no_transfer_title": "Saltzaileak ez du aldaketa egiten",
+    "case_no_transfer_body": "7 egun ditu froga bidaltzeko. Bidaltzen ez badu, erosleari dirua itzultzen zaio.",
+    "case_dispute_title": "Dortsala ez dago zure izenean",
+    "case_dispute_body": "Ireki erreklamazio bat baieztatzeko 5 egunak pasatu baino lehen. Dirua atxikita dago gure taldeak aztertzen duen bitartean.",
+    "case_no_answer_title": "Erosleak ez du erantzuten",
+    "case_no_answer_body": "Froga bidali eta 5 egunera, baieztapenik eta erreklamaziorik gabe, ordainketa berez askatzen da.",
+    "case_race_forbids_title": "Lasterketak ez du dortsala lagatzen uzten",
+    "case_race_forbids_body": "Ez dute denek uzten. Begiratu araudia argitaratu edo erosi aurretik; uzten ez badu, ez egin.",
+    "cta_buy": "Ikusi dortsalak",
+    "cta_sell": "Saldu nirea",
+    "guide_buy": "Erosteko gida",
+    "guide_sell": "Saltzeko gida",
+    "faq": "Ohiko galderak"
   }
 }

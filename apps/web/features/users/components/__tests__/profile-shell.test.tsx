@@ -25,6 +25,7 @@ describe('ProfileShell', () => {
     ]);
     expect(links).toEqual([
       ['Mis datos', '/perfil'],
+      ['Mis anuncios', '/perfil/anuncios'],
       ['Compras y ventas', '/perfil/historial'],
       ['Valoraciones', '/perfil/valoraciones'],
       ['Cobros', '/perfil/cobros'],

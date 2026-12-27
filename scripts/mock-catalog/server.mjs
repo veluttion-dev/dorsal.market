@@ -310,6 +310,18 @@ createServer(async (req, res) => {
     return send(res, 200, search(url.searchParams));
   }
 
+  if (path === '/api/v1/me/dorsals' && req.method === 'GET') {
+    const seller = req.headers['x-user-id'] ?? DEMO_USER_ID;
+    const mine = dorsals.filter((d) => d.seller_id === seller && d.status !== 'sold');
+    return send(res, 200, {
+      items: mine.map((d) => ({
+        ...pick(d, SUMMARY_KEYS),
+        transaction_id: null,
+        transaction_status: null,
+      })),
+    });
+  }
+
   if (path === '/api/v1/dorsals/photos' && req.method === 'POST') {
     await readBody(req);
     return send(res, 200, { photo_url: photo(`upload-${randomUUID()}`) });

@@ -7,6 +7,7 @@ import type { ReactNode } from 'react';
 
 const SECTIONS = [
   { href: '/perfil', key: 'data' },
+  { href: '/perfil/anuncios', key: 'listings' },
   { href: '/perfil/historial', key: 'history' },
   { href: '/perfil/valoraciones', key: 'ratings' },
   { href: '/perfil/cobros', key: 'payouts' },

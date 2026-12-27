@@ -104,6 +104,9 @@ importers:
       react-dropzone:
         specifier: 15.0.0
         version: 15.0.0(react@19.0.6)
+      react-easy-crop:
+        specifier: ^6.3.0
+        version: 6.3.0(@types/react@19.2.14)(react-dom@19.0.6(react@19.0.6))(react@19.0.6)
       react-hook-form:
         specifier: 7.53.2
         version: 7.53.2(react@19.0.6)
@@ -2750,6 +2753,9 @@ packages:
     resolution: {integrity: sha512-bdok/XvKII3nUpklnV6P2hxtMNrCboOjAcyBuQnWEhO665FwrSNRxU+AqpsyvO6LgGYPspN+lu5CLtw4jPRKNA==}
     engines: {node: '>=0.10.0'}
 
+  normalize-wheel@1.0.1:
+    resolution: {integrity: sha512-1OnlAPZ3zgrk8B91HyRj+eVv+kS5u+Z0SCsak6Xil/kmgEia50ga7zfkumayonZrImffAxPU/5WcyGhzetHNPA==}
+
   nuqs@2.8.9:
     resolution: {integrity: sha512-8ou6AEwsxMWSYo2qkfZtYFVzngwbKmg4c00HVxC1fF6CEJv3Fwm6eoZmfVPALB+vw8Udo7KL5uy96PFcYe1BIQ==}
     peerDependencies:
@@ -2937,6 +2943,16 @@ packages:
     engines: {node: '>= 10.13'}
     peerDependencies:
       react: '>= 16.8 || 18.0.0'
+
+  react-easy-crop@6.3.0:
+    resolution: {integrity: sha512-zMee+x6JaRPNY0c/5B1yURq9Blt9dyyfHpl3EHR8IB3BT6EcU0xCgqUYDIiGrmZrAaSpxDwrJBe9lVdcJ3XWkA==}
+    peerDependencies:
+      '@types/react': '*'
+      react: '>=16.4.0'
+      react-dom: '>=16.4.0'
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
 
   react-hook-form@7.53.2:
     resolution: {integrity: sha512-YVel6fW5sOeedd1524pltpHX+jgU2u3DSDtXEaBORNdqiNrsX/nUI/iGXONegttg0mJVnfrIkiV0cmTU6Oo2xw==}
@@ -5670,6 +5686,8 @@ snapshots:
 
   normalize-range@0.1.2: {}
 
+  normalize-wheel@1.0.1: {}
+
   nuqs@2.8.9(next@16.2.6(@babel/core@7.29.0)(@opentelemetry/api@1.9.1)(@playwright/test@1.60.0)(react-dom@19.0.6(react@19.0.6))(react@19.0.6))(react@19.0.6):
     dependencies:
       '@standard-schema/spec': 1.0.0
@@ -5814,6 +5832,14 @@ snapshots:
       file-selector: 2.1.2
       prop-types: 15.8.1
       react: 19.0.6
+
+  react-easy-crop@6.3.0(@types/react@19.2.14)(react-dom@19.0.6(react@19.0.6))(react@19.0.6):
+    dependencies:
+      normalize-wheel: 1.0.1
+      react: 19.0.6
+      react-dom: 19.0.6(react@19.0.6)
+    optionalDependencies:
+      '@types/react': 19.2.14
 
   react-hook-form@7.53.2(react@19.0.6):
     dependencies:

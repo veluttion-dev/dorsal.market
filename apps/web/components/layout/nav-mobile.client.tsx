@@ -29,7 +29,7 @@ export function NavMobile({
     { href: '/dorsales', label: t('dorsals') },
     { href: '/calendario', label: t('calendar') },
     { href: '/vender', label: t('sell') },
-    { href: '/#como-funciona', label: t('how_it_works') },
+    { href: '/como-funciona', label: t('how_it_works') },
     { href: '/guias/comprar', label: t('how_to_buy') },
     { href: '/guias/vender', label: t('how_to_publish') },
     { href: '/contacto', label: t('contact') },

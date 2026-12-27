@@ -211,7 +211,7 @@ test.describe('disputas y admin contra el back real', () => {
     await signInWithBackendToken(page, seller, SELLER_TOKEN);
     await page.goto(`/compra/${transactionId}`);
 
-    await page.getByRole('button', { name: 'Marcar cambio iniciado' }).click();
+    await page.getByRole('button', { name: 'Aceptar venta' }).click();
     await expect(page.getByText('Cambio marcado como iniciado')).toBeVisible();
     await page.setInputFiles('input[type="file"]', PHOTO_FIXTURE);
     await page.getByRole('button', { name: 'Subir prueba' }).click();

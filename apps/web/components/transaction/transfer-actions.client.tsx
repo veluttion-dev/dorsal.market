@@ -17,7 +17,8 @@ export function TransferActions({
   const t = useTranslations('seller_actions');
   const transfer = useTransferInProgress(transactionId);
   const canStart = status === 'PAYMENT_RECEIVED';
-  const canUpload = status === 'TRANSFER_IN_PROGRESS' || status === 'PAYMENT_RECEIVED';
+  // El back solo admite la prueba con la venta ya aceptada.
+  const canUpload = status === 'TRANSFER_IN_PROGRESS';
 
   // Sin nada que hacer (disputa, operación cerrada…) no se pinta una tarjeta vacía.
   if (!canStart && !canUpload) return null;
@@ -30,6 +31,20 @@ export function TransferActions({
   return (
     <div className="space-y-4 rounded-lg border border-border bg-bg-card p-5">
       <h2 className="font-semibold">{t('title')}</h2>
+      <ol className="list-decimal space-y-1 pl-5 text-sm text-text-secondary">
+        {(['accept', 'change', 'proof'] as const).map((step) => (
+          <li
+            key={step}
+            className={
+              (step === 'accept') === canStart && step !== 'proof'
+                ? 'font-bold text-text-primary'
+                : undefined
+            }
+          >
+            {t(`step_${step}`)}
+          </li>
+        ))}
+      </ol>
       {canStart && (
         <Button type="button" disabled={transfer.isPending} onClick={start}>
           {transfer.isPending ? <Loader2 className="animate-spin" /> : <PlayCircle />}

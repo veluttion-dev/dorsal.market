@@ -12,7 +12,8 @@ test('publishing a dorsal asks to share it and then opens its detail page', asyn
   await page.goto('/vender');
 
   await page.setInputFiles('input[type="file"]', path.join(__dirname, 'fixtures/dorsal.jpg'));
-  // Wait for the upload to resolve (preview replaces the dropzone).
+  // Antes de subirla se encuadra; después la vista previa sustituye al editor.
+  await page.getByRole('button', { name: 'Usar esta foto' }).click();
   await expect(page.getByAltText('Vista previa del dorsal')).toBeVisible();
 
   const next = page.getByRole('button', { name: 'Siguiente' });

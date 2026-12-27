@@ -54,7 +54,7 @@
     "search_label": "Busca la teva cursa",
     "search": "Cerca",
     "sell_mine": "Vendre el meu",
-    "money_link": "I els meus diners? Mira-ho",
+    "money_link": "Com protegim els teus diners",
     "latest": "Busquen relleu",
     "see_all": "Veure tots els dorsals",
     "empty": "Encara no hi ha cap dorsal a la venda. Publica el primer.",
@@ -386,8 +386,11 @@
   },
   "seller_actions": {
     "title": "Et toca",
-    "mark_started": "Marca el canvi com a iniciat",
-    "started_toast": "Canvi marcat com a iniciat"
+    "mark_started": "Accepta la venda",
+    "started_toast": "Venda acceptada. Hem avisat el comprador.",
+    "step_accept": "Accepta la venda.",
+    "step_change": "Canvia el titular amb l’organització fent servir les dades del comprador.",
+    "step_proof": "Puja la prova del canvi."
   },
   "proof": {
     "upload": "Puja la prova",
@@ -438,7 +441,13 @@
     "drop_hint": "Arrossega una foto o fes clic",
     "file_types": "PNG / JPG / WEBP · Màx 4 MB",
     "upload_error": "No s'ha pogut pujar la foto",
-    "rejected": "La foto ha de ser PNG, JPG o WEBP de fins a 4 MB"
+    "rejected": "La foto ha de ser PNG, JPG o WEBP de fins a 4 MB",
+    "adjust_hint": "Arrossega la foto per centrar el dorsal i fes servir el control per apropar-lo.",
+    "zoom": "Zoom",
+    "cancel": "Cancel·la",
+    "use_photo": "Fes servir aquesta foto",
+    "adjust": "Ajusta l’enquadrament",
+    "crop_error": "No s’ha pogut preparar la foto. Prova-ho amb una altra."
   },
   "publish_wizard": {
     "step1_title": "Foto del dorsal",
@@ -581,7 +590,8 @@
     "wallet_body": "Consulta el teu saldo i retira els diners al teu banc.",
     "wallet_cta": "Anar a la cartera",
     "section_wallet": "Cartera",
-    "section_alerts": "Alertes"
+    "section_alerts": "Alertes",
+    "section_listings": "Els meus anuncis"
   },
   "auth": {
     "login_title": "Entra",
@@ -772,11 +782,11 @@
         "seller": "Hi ha una reserva sense pagar."
       },
       "PAYMENT_RECEIVED": {
-        "buyer": "El venedor ha de fer el canvi de titular. Si no envia la prova a temps, se't reemborsa.",
-        "seller": "Has d'enviar la prova del canvi. Si no arriba a temps, es reemborsa al comprador."
+        "buyer": "El venedor ha d’acceptar la venda i fer el canvi de titular. Si no envia la prova a temps, se’t reemborsa.",
+        "seller": "Han comprat el teu dorsal. Accepta la venda i fes el canvi de titular; si la prova no arriba a temps, es reemborsa el comprador."
       },
       "TRANSFER_IN_PROGRESS": {
-        "buyer": "El venedor està fent el canvi. Si no envia la prova a temps, se't reemborsa.",
+        "buyer": "El venedor ha acceptat la venda i està fent el canvi. Si no envia la prova a temps, se’t reemborsa.",
         "seller": "Puja la prova del canvi. Si no arriba a temps, es reemborsa al comprador."
       },
       "TRANSFER_SUBMITTED": {
@@ -799,7 +809,8 @@
         "buyer": "La reserva s'ha cancel·lat.",
         "seller": "La reserva s'ha cancel·lat."
       }
-    }
+    },
+    "s0_title_pending": "Pagament pendent"
   },
   "contact": {
     "title": "Escriu-nos",
@@ -844,12 +855,14 @@
     "about_title": "Sobre KMBIO: què fem i com evitem estafes",
     "about_description": "Què és KMBIO, com protegeix cada compra d'un dorsal amb pagament en custòdia, prova del canvi de titularitat i disputes, i per què ara no cobra comissió.",
     "faq_title": "Preguntes freqüents",
-    "faq_description": "Respostes sobre comprar i vendre dorsals a KMBIO: comissions, diners en custòdia, terminis, disputes i dades que veu el venedor."
+    "faq_description": "Respostes sobre comprar i vendre dorsals a KMBIO: comissions, diners en custòdia, terminis, disputes i dades que veu el venedor.",
+    "how_title": "Com funciona la compravenda de dorsals",
+    "how_description": "El procés complet de KMBIO: pagament en custòdia, canvi de titular, terminis i disputes, per a qui compra i qui ven."
   },
   "status_label": {
     "PENDING_PAYMENT": "Pendent de pagament",
     "PAYMENT_RECEIVED": "Pagament rebut",
-    "TRANSFER_IN_PROGRESS": "Canvi iniciat",
+    "TRANSFER_IN_PROGRESS": "Venda acceptada",
     "TRANSFER_SUBMITTED": "Prova enviada",
     "IN_DISPUTE": "Disputa oberta",
     "RELEASED_TO_SELLER": "Fons alliberats",
@@ -1328,5 +1341,72 @@
     "more": "No trobes el teu dubte?",
     "cta_contact": "Escriu-nos",
     "cta_about": "Sobre KMBIO"
+  },
+  "listings": {
+    "title": "Els meus anuncis",
+    "subtitle": "Els teus dorsals en venda i en quin punt és cadascun. Els venuts són a Compres i vendes.",
+    "loading": "S’estan carregant els teus anuncis…",
+    "load_error": "No s’han pogut carregar els teus anuncis.",
+    "empty": "No tens cap dorsal en venda.",
+    "sell": "Publica un dorsal",
+    "unnamed_race": "Cursa sense nom",
+    "open_sale": "Veure la venda",
+    "view": "Veure l’anunci",
+    "state": {
+      "pending_payment": "Reservat, pagament en curs",
+      "accept": "Venut: et toca acceptar la venda",
+      "upload": "Venda acceptada: puja la prova del canvi",
+      "waiting": "Prova enviada: falta la confirmació",
+      "dispute": "En disputa",
+      "published": "En venda",
+      "expired": "Cursa ja celebrada",
+      "draft": "Esborrany",
+      "cancelled": "Retirat",
+      "reserved": "Reservat"
+    },
+    "hint": {
+      "pending_payment": "Si el pagament no es completa, tornarà a estar en venda.",
+      "accept": "El pagament està retingut. Accepta i fes el canvi de titular dins el termini.",
+      "upload": "Fes el canvi amb l’organització i adjunta el justificant.",
+      "waiting": "Cobraràs quan el comprador confirmi o venci el seu termini.",
+      "dispute": "El nostre equip l’està revisant.",
+      "published": "T’avisarem quan algú el compri.",
+      "expired": "Ja no es pot comprar.",
+      "draft": "Encara no està publicat.",
+      "cancelled": "Ja no està en venda.",
+      "reserved": "Hi ha una operació pendent sobre aquest dorsal."
+    }
+  },
+  "how_it_works": {
+    "eyebrow": "Com funciona",
+    "title": "Del teu dorsal al seu",
+    "intro": "Els diners del comprador queden retinguts fins que el dorsal canvia de titular. Ningú paga per una cosa que no arriba ni canvia un dorsal sense que hi hagi els diners.",
+    "steps_title": "El recorregut, pas a pas",
+    "role_buyer": "Si compres",
+    "role_seller": "Si vens",
+    "s0_buyer": "Completa abans el teu perfil de corredor: el canvi de titular necessita les teves dades reals.",
+    "s0_seller": "Activa els cobraments i publica el dorsal amb foto, preu i què inclou. El veus a «Els meus anuncis».",
+    "s1_buyer": "Segueixes l’operació des de Compres i vendes.",
+    "s1_seller": "Reps un avís i un correu amb les dades del comprador i els passos següents.",
+    "s2_buyer": "Quan el venedor accepta la venda, t’avisem i t’enviem un correu.",
+    "s2_seller": "Accepta la venda, tramita el canvi amb l’organització i puja el justificant.",
+    "s3_buyer": "Revisa la prova i confirma, o obre una disputa si alguna cosa no quadra.",
+    "s3_seller": "Esperes la confirmació. Si hi ha disputa, pots explicar la teva versió al fil.",
+    "s4_buyer": "El dorsal és teu. Pots valorar el venedor.",
+    "s4_seller": "Els diners arriben a la teva cartera i els retires al banc. Pots valorar el comprador.",
+    "cases_title": "Si alguna cosa no surt com esperaves",
+    "case_no_transfer_title": "El venedor no fa el canvi",
+    "case_no_transfer_body": "Té 7 dies per enviar la prova. Si no l’envia, es retornen els diners al comprador.",
+    "case_dispute_title": "El dorsal no està al teu nom",
+    "case_dispute_body": "Obre una disputa abans que passin els 5 dies de confirmació. Els diners segueixen retinguts mentre el nostre equip la revisa.",
+    "case_no_answer_title": "El comprador no respon",
+    "case_no_answer_body": "Al cap de 5 dies d’enviada la prova, sense confirmació ni disputa, el pagament s’allibera sol.",
+    "case_race_forbids_title": "La cursa no permet cedir el dorsal",
+    "case_race_forbids_body": "No totes ho permeten. Consulta el reglament abans de publicar o comprar; si no ho permet, no ho facis.",
+    "cta_buy": "Veure dorsals",
+    "cta_sell": "Vendre el meu",
+    "guide_buy": "Guia de compra",
+    "guide_sell": "Guia de venda",
+    "faq": "Preguntes freqüents"
   }
 }

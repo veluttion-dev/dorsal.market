@@ -54,7 +54,7 @@
     "search_label": "Find your race",
     "search": "Search",
     "sell_mine": "Sell mine",
-    "money_link": "And my money? See how",
+    "money_link": "How we protect your money",
     "latest": "Looking for a runner",
     "see_all": "See all bibs",
     "empty": "There are no bibs for sale yet. List the first one.",
@@ -386,8 +386,11 @@
   },
   "seller_actions": {
     "title": "Your turn",
-    "mark_started": "Mark transfer as started",
-    "started_toast": "Transfer marked as started"
+    "mark_started": "Accept sale",
+    "started_toast": "Sale accepted. We have told the buyer.",
+    "step_accept": "Accept the sale.",
+    "step_change": "Change the registration name with the organiser using the buyer’s details.",
+    "step_proof": "Upload proof of the change."
   },
   "proof": {
     "upload": "Upload proof",
@@ -438,7 +441,13 @@
     "drop_hint": "Drag a photo or click",
     "file_types": "PNG / JPG / WEBP · Max 4 MB",
     "upload_error": "The photo couldn't be uploaded",
-    "rejected": "The photo must be PNG, JPG or WEBP up to 4 MB"
+    "rejected": "The photo must be PNG, JPG or WEBP up to 4 MB",
+    "adjust_hint": "Drag the photo to centre the bib and use the slider to zoom in.",
+    "zoom": "Zoom",
+    "cancel": "Cancel",
+    "use_photo": "Use this photo",
+    "adjust": "Adjust framing",
+    "crop_error": "The photo could not be prepared. Try another one."
   },
   "publish_wizard": {
     "step1_title": "Bib photo",
@@ -581,7 +590,8 @@
     "wallet_body": "Check your balance and withdraw money to your bank.",
     "wallet_cta": "Go to wallet",
     "section_wallet": "Wallet",
-    "section_alerts": "Alerts"
+    "section_alerts": "Alerts",
+    "section_listings": "My listings"
   },
   "auth": {
     "login_title": "Sign in",
@@ -772,11 +782,11 @@
         "seller": "There is an unpaid reservation."
       },
       "PAYMENT_RECEIVED": {
-        "buyer": "The seller has to transfer the bib. If they don't send the proof in time, you are refunded.",
-        "seller": "You have to send the proof of the transfer. If it doesn't arrive in time, the buyer is refunded."
+        "buyer": "The seller has to accept the sale and change the registration name. If they do not send the proof in time, you are refunded.",
+        "seller": "Your bib has been bought. Accept the sale and change the registration name; if the proof does not arrive in time, the buyer is refunded."
       },
       "TRANSFER_IN_PROGRESS": {
-        "buyer": "The seller is making the transfer. If they don't send the proof in time, you are refunded.",
+        "buyer": "The seller accepted the sale and is making the change. If they do not send the proof in time, you are refunded.",
         "seller": "Upload the proof of the transfer. If it doesn't arrive in time, the buyer is refunded."
       },
       "TRANSFER_SUBMITTED": {
@@ -799,7 +809,8 @@
         "buyer": "The reservation has been cancelled.",
         "seller": "The reservation has been cancelled."
       }
-    }
+    },
+    "s0_title_pending": "Payment pending"
   },
   "contact": {
     "title": "Write to us",
@@ -844,12 +855,14 @@
     "about_title": "About KMBIO: what we do and how we prevent scams",
     "about_description": "What KMBIO is, how it protects every bib purchase with custody payment, proof of the name change and disputes, and why it charges no commission right now.",
     "faq_title": "Frequently asked questions",
-    "faq_description": "Answers about buying and selling bibs on KMBIO: fees, money in custody, deadlines, disputes and what data the seller sees."
+    "faq_description": "Answers about buying and selling bibs on KMBIO: fees, money in custody, deadlines, disputes and what data the seller sees.",
+    "how_title": "How buying and selling bibs works",
+    "how_description": "The whole KMBIO process: payment held in escrow, registration change, deadlines and disputes, for buyers and sellers."
   },
   "status_label": {
     "PENDING_PAYMENT": "Payment pending",
     "PAYMENT_RECEIVED": "Payment received",
-    "TRANSFER_IN_PROGRESS": "Transfer started",
+    "TRANSFER_IN_PROGRESS": "Sale accepted",
     "TRANSFER_SUBMITTED": "Proof sent",
     "IN_DISPUTE": "Dispute open",
     "RELEASED_TO_SELLER": "Funds released",
@@ -1328,5 +1341,72 @@
     "more": "Can't find your question?",
     "cta_contact": "Write to us",
     "cta_about": "About KMBIO"
+  },
+  "listings": {
+    "title": "My listings",
+    "subtitle": "Your bibs for sale and where each one stands. Sold ones are under Purchases and sales.",
+    "loading": "Loading your listings…",
+    "load_error": "Your listings could not be loaded.",
+    "empty": "You have no bibs for sale.",
+    "sell": "List a bib",
+    "unnamed_race": "Unnamed race",
+    "open_sale": "View sale",
+    "view": "View listing",
+    "state": {
+      "pending_payment": "Reserved, payment in progress",
+      "accept": "Sold: accept the sale",
+      "upload": "Sale accepted: upload proof of the name change",
+      "waiting": "Proof sent: waiting for confirmation",
+      "dispute": "In dispute",
+      "published": "For sale",
+      "expired": "Race already held",
+      "draft": "Draft",
+      "cancelled": "Withdrawn",
+      "reserved": "Reserved"
+    },
+    "hint": {
+      "pending_payment": "If the payment is not completed it will go back on sale.",
+      "accept": "The payment is held. Accept and change the registration name in time.",
+      "upload": "Make the change with the organiser and attach the receipt.",
+      "waiting": "You get paid when the buyer confirms or their deadline passes.",
+      "dispute": "Our team is reviewing it.",
+      "published": "We will tell you when someone buys it.",
+      "expired": "It can no longer be bought.",
+      "draft": "Not published yet.",
+      "cancelled": "No longer for sale.",
+      "reserved": "There is a pending operation on this bib."
+    }
+  },
+  "how_it_works": {
+    "eyebrow": "How it works",
+    "title": "From your bib to theirs",
+    "intro": "The buyer’s money is held until the bib changes owner. Nobody pays for something that never arrives, and nobody changes a bib without the money being there.",
+    "steps_title": "The route, step by step",
+    "role_buyer": "If you buy",
+    "role_seller": "If you sell",
+    "s0_buyer": "Complete your runner profile first: the name change needs your real details.",
+    "s0_seller": "Set up payouts and list the bib with photo, price and what it includes. You will see it under “My listings”.",
+    "s1_buyer": "You follow the operation under Purchases and sales.",
+    "s1_seller": "You get a notification and an email with the buyer’s details and the next steps.",
+    "s2_buyer": "When the seller accepts the sale, we notify you and email you.",
+    "s2_seller": "Accept the sale, make the change with the organiser and upload the receipt.",
+    "s3_buyer": "Check the proof and confirm, or open a dispute if something is off.",
+    "s3_seller": "You wait for the confirmation. If there is a dispute, you can give your side in the thread.",
+    "s4_buyer": "The bib is yours. You can rate the seller.",
+    "s4_seller": "The money reaches your wallet and you withdraw it to your bank. You can rate the buyer.",
+    "cases_title": "If something goes wrong",
+    "case_no_transfer_title": "The seller does not make the change",
+    "case_no_transfer_body": "They have 7 days to send the proof. If they do not, the buyer gets the money back.",
+    "case_dispute_title": "The bib is not in your name",
+    "case_dispute_body": "Open a dispute before the 5-day confirmation window ends. The money stays held while our team reviews it.",
+    "case_no_answer_title": "The buyer does not answer",
+    "case_no_answer_body": "5 days after the proof is sent, with no confirmation or dispute, the payment is released automatically.",
+    "case_race_forbids_title": "The race does not allow transfers",
+    "case_race_forbids_body": "Not all of them do. Check the rules before listing or buying; if it is not allowed, do not do it.",
+    "cta_buy": "Browse bibs",
+    "cta_sell": "Sell mine",
+    "guide_buy": "Buying guide",
+    "guide_sell": "Selling guide",
+    "faq": "Frequently asked questions"
   }
 }
