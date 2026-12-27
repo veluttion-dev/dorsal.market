@@ -13,6 +13,7 @@ const mocks = vi.hoisted(() => ({
   search: new URLSearchParams(),
   result: {} as unknown,
   queries: [] as unknown[],
+  assign: vi.fn(),
   notFound: vi.fn(() => {
     throw new Error('NEXT_NOT_FOUND');
   }),
@@ -28,6 +29,7 @@ vi.mock('next/navigation', () => ({
 }));
 
 vi.mock('@/features/transactions/hooks/use-admin-disputes', () => ({
+  useAssignDispute: () => ({ mutate: mocks.assign, isPending: false }),
   useAdminDisputes: (query: unknown) => {
     mocks.queries.push(query);
     return mocks.result;
@@ -42,6 +44,8 @@ const openDispute: AdminDisputeSummary = {
   status: 'admin_reviewing',
   created_at: '2026-12-04T11:20:00Z',
   resolved_at: null,
+  assigned_admin_id: null,
+  assigned_admin_name: null,
 };
 
 function loaded(items: AdminDisputeSummary[], totalPages = 1) {
@@ -63,6 +67,7 @@ describe('AdminPage', () => {
     mocks.result = loaded([]);
     mocks.queries = [];
     mocks.notFound.mockClear();
+    mocks.assign.mockReset();
   });
 
   it('renders 404 for a signed-in user without the admin group', () => {
@@ -123,10 +128,15 @@ describe('AdminPage', () => {
     render(<AdminPage />);
 
     expect(
-      ['Abiertas', 'Resueltas', 'Todas'].map((name) =>
+      ['Abiertas', 'Las mías', 'Resueltas', 'Todas'].map((name) =>
         screen.getByRole('link', { name }).getAttribute('href'),
       ),
-    ).toEqual(['/admin?estado=open', '/admin?estado=resolved', '/admin?estado=all']);
+    ).toEqual([
+      '/admin?estado=open',
+      '/admin?estado=mine',
+      '/admin?estado=resolved',
+      '/admin?estado=all',
+    ]);
   });
 
   it('shows resolved dates', () => {
@@ -169,5 +179,38 @@ describe('AdminPage', () => {
 
     expect(mocks.queries.at(-1)).toEqual({ status: 'open', page: 2, page_size: 20 });
     expect(screen.getByRole('button', { name: 'Siguiente' })).toBeDisabled();
+  });
+
+  it('asks only for my open disputes in «Las mías»', () => {
+    mocks.search = new URLSearchParams({ estado: 'mine' });
+
+    render(<AdminPage />);
+
+    expect(mocks.queries.at(-1)).toEqual({ status: 'open', mine: true, page: 1, page_size: 20 });
+    expect(screen.getByText('No tienes disputas asignadas.')).toBeVisible();
+  });
+
+  it('lets me take an unassigned dispute from the list', async () => {
+    mocks.result = loaded([{ ...openDispute, status: 'open' }]);
+    const user = userEvent.setup();
+    render(<AdminPage />);
+
+    await user.click(screen.getByRole('button', { name: 'Asignármela' }));
+
+    expect(mocks.assign).toHaveBeenCalledWith(
+      { disputeId: openDispute.dispute_id, admin_id: 'admin-1', expected_admin_id: null },
+      expect.anything(),
+    );
+  });
+
+  it('shows who is handling an assigned dispute', () => {
+    mocks.result = loaded([
+      { ...openDispute, assigned_admin_id: 'other', assigned_admin_name: 'Marta Ruiz' },
+    ]);
+
+    render(<AdminPage />);
+
+    expect(screen.getByText('La lleva Marta Ruiz')).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Asignármela' })).not.toBeInTheDocument();
   });
 });

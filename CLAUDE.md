@@ -56,7 +56,7 @@ La env var `NEXT_PUBLIC_REAL_API_MODULES` (CSV) decide qué módulos van contra 
 Los componentes **nunca llaman `fetch`** — solo usan hooks de TanStack Query que envuelven los puertos. Migrar de mock a real es cambiar la env var, sin tocar UI.
 
 ### Auth
-Auth.js v5 (`apps/web/lib/auth.ts`, `auth.config.ts`; `proxy.ts` protege `/vender`, `/perfil`, `/compra` y `/admin`, este último solo para el grupo `admin` de Cognito). El HTTP client (`packages/api-client/src/http.ts`) envía `Authorization: Bearer <JWT>` cuando hay sesión. También envía `X-User-Id`, herencia del primer Catalog: el backend actual no la lee.
+Auth.js v5 (`apps/web/lib/auth.ts`, `auth.config.ts`; `proxy.ts` protege `/vender`, `/perfil`, `/compra` y `/admin`, este último solo para el grupo `admin` de Cognito). Una cuenta `admin` solo usa su panel (`app/(admin)`, sin la navegación de la web): cualquier otra página le redirige a `/admin`. Las disputas no se reparten solas: un administrador se la asigna y solo quien la lleva escribe y resuelve. El HTTP client (`packages/api-client/src/http.ts`) envía `Authorization: Bearer <JWT>` cuando hay sesión. También envía `X-User-Id`, herencia del primer Catalog: el backend actual no la lee.
 
 **Cognito es el dueño del auth real.** El backend no expone rutas de registro/login. El front tiene tres vías:
 

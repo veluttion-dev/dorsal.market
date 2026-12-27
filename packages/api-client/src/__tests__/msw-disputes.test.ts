@@ -14,6 +14,7 @@ import { ApiError, NotFoundError, ValidationError } from '../errors';
 import { createHttp } from '../http';
 import { resetStore } from '../msw';
 import { startMockServer } from '../msw/node';
+import { mockStore } from '../msw/store';
 
 const BASE = 'http://localhost:8000';
 const BUYER_ID = '550e8400-e29b-41d4-a716-446655440002';
@@ -60,6 +61,14 @@ async function openDispute(transactionId: string, reason = REASON) {
 async function disputeIdOf(transactionId: string) {
   const res = await call(`/api/v1/transactions/${transactionId}/dispute`, { userId: BUYER_ID });
   return DisputeThread.parse(await res.json()).dispute_id;
+}
+
+// El admin del mock es el usuario demo; solo quien la tiene asignada puede escribir y resolver.
+async function assignToMe(disputeId: string) {
+  await call(`/api/v1/admin/disputes/${disputeId}/assignee`, {
+    body: { admin_id: mockStore.SEED_USER_ID, expected_admin_id: null },
+  });
+  return disputeId;
 }
 
 describe('MSW disputes: opening', () => {
@@ -221,10 +230,10 @@ describe('MSW disputes: messages', () => {
     expect(stranger.status).toBe(403);
   });
 
-  it('moves the dispute to admin_reviewing on the first admin message', async () => {
+  it('lets the assigned admin write while the dispute is in review', async () => {
     const txId = await reserveAsBuyer();
     await openDispute(txId);
-    const disputeId = await disputeIdOf(txId);
+    const disputeId = await assignToMe(await disputeIdOf(txId));
 
     const res = await call(`/api/v1/admin/disputes/${disputeId}/messages`, {
       body: { body: 'Comprador, ¿te ha llegado el email de la organización?' },
@@ -262,7 +271,7 @@ describe('MSW disputes: resolution', () => {
     async (resolution, disputeStatus, txStatus) => {
       const txId = await reserveAsBuyer();
       await openDispute(txId);
-      const disputeId = await disputeIdOf(txId);
+      const disputeId = await assignToMe(await disputeIdOf(txId));
 
       const res = await call(`/api/v1/admin/disputes/${disputeId}/resolve`, {
         body: { resolution, notes: '  Decisión tomada tras revisar la prueba  ' },
@@ -286,7 +295,7 @@ describe('MSW disputes: resolution', () => {
   it('answers 409 to messages and a second resolution after resolving', async () => {
     const txId = await reserveAsBuyer();
     await openDispute(txId);
-    const disputeId = await disputeIdOf(txId);
+    const disputeId = await assignToMe(await disputeIdOf(txId));
     await call(`/api/v1/admin/disputes/${disputeId}/resolve`, {
       body: { resolution: 'buyer', notes: 'Reembolso por falta de prueba' },
     });
@@ -309,7 +318,7 @@ describe('MSW disputes: resolution', () => {
   it('answers 422 for an unknown resolution', async () => {
     const txId = await reserveAsBuyer();
     await openDispute(txId);
-    const disputeId = await disputeIdOf(txId);
+    const disputeId = await assignToMe(await disputeIdOf(txId));
 
     const res = await call(`/api/v1/admin/disputes/${disputeId}/resolve`, {
       body: { resolution: 'split', notes: 'Mitad para cada uno' },
@@ -321,12 +330,43 @@ describe('MSW disputes: resolution', () => {
   it('is consumed by TransactionsHttpAdapter.resolveDispute as void', async () => {
     const txId = await reserveAsBuyer();
     await openDispute(txId);
-    const disputeId = await disputeIdOf(txId);
+    const disputeId = await assignToMe(await disputeIdOf(txId));
     const adapter = new TransactionsHttpAdapter(createHttp({ baseUrl: BASE }));
 
     await expect(
       adapter.resolveDispute(disputeId, { resolution: 'seller', notes: 'Cambio acreditado' }),
     ).resolves.toBeUndefined();
+  });
+});
+
+describe('MSW disputes: assignment', () => {
+  it('refuses to resolve an unassigned dispute and to take it twice', async () => {
+    const txId = await reserveAsBuyer();
+    await openDispute(txId);
+    const disputeId = await disputeIdOf(txId);
+
+    const early = await call(`/api/v1/admin/disputes/${disputeId}/resolve`, {
+      body: { resolution: 'buyer', notes: 'Sin asignar todavía' },
+    });
+    await assignToMe(disputeId);
+    const again = await call(`/api/v1/admin/disputes/${disputeId}/assignee`, {
+      body: { admin_id: STRANGER_ID, expected_admin_id: null },
+    });
+
+    expect(early.status).toBe(403);
+    expect(again.status).toBe(409);
+  });
+
+  it('lists only the disputes assigned to me', async () => {
+    const txId = await reserveAsBuyer();
+    await openDispute(txId);
+    const adapter = new TransactionsHttpAdapter(createHttp({ baseUrl: BASE }));
+
+    expect((await adapter.listAdminDisputes({ mine: true })).total).toBe(0);
+    await assignToMe(await disputeIdOf(txId));
+
+    const mine = await adapter.listAdminDisputes({ mine: true });
+    expect(mine.items[0]?.assigned_admin_id).toBe(mockStore.SEED_USER_ID);
   });
 });
 
@@ -338,7 +378,7 @@ describe('MSW disputes: listings', () => {
       vi.setSystemTime(new Date(`${day}T10:00:00Z`));
       const txId = await reserveAsBuyer();
       await openDispute(txId, `${REASON} (${i + 1})`);
-      ids.push(await disputeIdOf(txId));
+      ids.push(await assignToMe(await disputeIdOf(txId)));
     }
     // La segunda queda resuelta.
     await call(`/api/v1/admin/disputes/${ids[1]}/resolve`, {
@@ -516,7 +556,7 @@ describe('MSW disputes: images', () => {
   it('answers 409 to uploads once the dispute is resolved', async () => {
     const txId = await reserveAsBuyer();
     await openDispute(txId);
-    const disputeId = await disputeIdOf(txId);
+    const disputeId = await assignToMe(await disputeIdOf(txId));
     await call(`/api/v1/admin/disputes/${disputeId}/resolve`, {
       body: { resolution: 'buyer', notes: 'Reembolso por falta de prueba' },
     });
@@ -621,7 +661,7 @@ describe('MSW disputes: images', () => {
   it('lets the admin upload and post images by dispute id', async () => {
     const txId = await reserveAsBuyer();
     await openDispute(txId);
-    const disputeId = await disputeIdOf(txId);
+    const disputeId = await assignToMe(await disputeIdOf(txId));
 
     const uploaded = await upload(
       `/api/v1/admin/disputes/${disputeId}/images`,

@@ -2,11 +2,13 @@
 
 import { MessageSquareHeart } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { FeedbackDialog } from './feedback-dialog.client';
 
 export function FeedbackTab() {
   const t = useTranslations('feedback');
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const tabRef = useRef<HTMLButtonElement>(null);
   const fabRef = useRef<HTMLButtonElement>(null);
@@ -25,6 +27,9 @@ export function FeedbackTab() {
       visible?.focus();
     }
   }, [open]);
+
+  // El panel de administración no lleva sugerencias.
+  if (pathname?.startsWith('/admin')) return null;
 
   return (
     <>

@@ -994,12 +994,14 @@
     "filter": {
       "open": "Irekiak",
       "resolved": "Ebatziak",
-      "all": "Guztiak"
+      "all": "Guztiak",
+      "mine": "Nireak"
     },
     "empty": {
       "open": "Ez dago erreklamazio irekirik.",
       "resolved": "Oraindik ez dago erreklamazio ebatzirik.",
-      "all": "Ez dago erreklamaziorik."
+      "all": "Ez dago erreklamaziorik.",
+      "mine": "Ez duzu eztabaidarik esleituta."
     },
     "operation": "{id} eragiketa",
     "opened_at": "Irekiera: {date}",
@@ -1044,7 +1046,18 @@
     "load_error": "Ezin izan da erreklamazioa kargatu.",
     "thread_title": "Aldeekiko elkarrizketa",
     "thread_empty": "Oraindik ez dago mezurik. Eskatu erosleari edo saltzaileari behar duzun informazioa.",
-    "thread_closed": "Erreklamazioa ebatzita dago: haria itxita geratzen da."
+    "thread_closed": "Erreklamazioa ebatzita dago: haria itxita geratzen da.",
+    "panel": "Administrazio-panela",
+    "unassigned": "Esleitu gabe",
+    "assigned_to_you": "Zuk daramazu",
+    "assigned_to": "{name} arduratzen da",
+    "another_admin": "beste administratzaile bat",
+    "assign_to_me": "Niri esleitu",
+    "take_over": "Nik hartu",
+    "reassign_to": "Berresleitu honi",
+    "choose_admin": "Aukeratu administratzailea",
+    "assignment_title": "Esleipena",
+    "thread_assign_first": "Esleitu eztabaida zure buruari idazteko eta ebazteko."
   },
   "distance": {
     "ultra": "Ultra",

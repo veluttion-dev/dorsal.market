@@ -356,7 +356,8 @@ export function DisputeThread({
           </span>
         </output>
       ) : null}
-      {thread.status === 'admin_reviewing' || thread.status === 'open' ? (
+      {thread.viewer_role !== 'admin' &&
+      (thread.status === 'admin_reviewing' || thread.status === 'open') ? (
         <output
           data-testid="dispute-admin-reviewing"
           className="flex items-center gap-4 rounded-lg border-l-4 border-blue-500 bg-blue-500/15 p-4 shadow-sm ring-1 ring-blue-500/30"

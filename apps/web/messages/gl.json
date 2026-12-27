@@ -994,12 +994,14 @@
     "filter": {
       "open": "Abertas",
       "resolved": "Resoltas",
-      "all": "Todas"
+      "all": "Todas",
+      "mine": "Miñas"
     },
     "empty": {
       "open": "Non hai disputas abertas.",
       "resolved": "Aínda non hai disputas resoltas.",
-      "all": "Non hai disputas."
+      "all": "Non hai disputas.",
+      "mine": "Non tes disputas asignadas."
     },
     "operation": "Operación {id}",
     "opened_at": "Aberta o {date}",
@@ -1044,7 +1046,18 @@
     "load_error": "Non se puido cargar a disputa.",
     "thread_title": "Conversa coas partes",
     "thread_empty": "Aínda non hai mensaxes. Pide ao comprador ou ao vendedor a información que precises.",
-    "thread_closed": "A disputa está resolta: o fío queda pechado."
+    "thread_closed": "A disputa está resolta: o fío queda pechado.",
+    "panel": "Panel de administración",
+    "unassigned": "Sen asignar",
+    "assigned_to_you": "Lévala ti",
+    "assigned_to": "Lévaa {name}",
+    "another_admin": "outro administrador",
+    "assign_to_me": "Asignarma",
+    "take_over": "Quedar con ela",
+    "reassign_to": "Reasignar a",
+    "choose_admin": "Escolle administrador",
+    "assignment_title": "Asignación",
+    "thread_assign_first": "Asígnate a disputa para escribir e resolvela."
   },
   "distance": {
     "ultra": "Ultra",

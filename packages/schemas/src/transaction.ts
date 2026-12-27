@@ -250,6 +250,9 @@ export const DisputeThread = z.object({
   can_post: z.boolean(),
   transaction: DisputeThreadTransaction,
   messages: z.array(DisputeMessage),
+  // Solo llega con valor a los administradores.
+  assigned_admin_id: Uuid.nullable().default(null),
+  assigned_admin_name: z.string().nullable().default(null),
 });
 export type DisputeThread = z.infer<typeof DisputeThread>;
 
@@ -284,8 +287,20 @@ export const AdminDisputeSummary = z.object({
   status: DisputeStatus,
   created_at: IsoDateTime,
   resolved_at: IsoDateTime.nullable().default(null),
+  assigned_admin_id: Uuid.nullable().default(null),
+  assigned_admin_name: z.string().nullable().default(null),
 });
 export type AdminDisputeSummary = z.infer<typeof AdminDisputeSummary>;
+
+export const AdminAccount = z.object({ id: Uuid, name: z.string() });
+export type AdminAccount = z.infer<typeof AdminAccount>;
+
+// `expected_admin_id` es quien se veía al asignar: evita que dos administradores se pisen.
+export const AssignDisputeInput = z.object({
+  admin_id: Uuid,
+  expected_admin_id: Uuid.nullable(),
+});
+export type AssignDisputeInput = z.infer<typeof AssignDisputeInput>;
 
 export const AdminDisputePage = Pagination.extend({ items: z.array(AdminDisputeSummary) });
 export type AdminDisputePage = z.infer<typeof AdminDisputePage>;

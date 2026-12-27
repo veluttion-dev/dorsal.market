@@ -994,12 +994,14 @@
     "filter": {
       "open": "Obertes",
       "resolved": "Resoltes",
-      "all": "Totes"
+      "all": "Totes",
+      "mine": "Les meves"
     },
     "empty": {
       "open": "No hi ha disputes obertes.",
       "resolved": "Encara no hi ha disputes resoltes.",
-      "all": "No hi ha disputes."
+      "all": "No hi ha disputes.",
+      "mine": "No tens disputes assignades."
     },
     "operation": "Operació {id}",
     "opened_at": "Oberta el {date}",
@@ -1044,7 +1046,18 @@
     "load_error": "No s'ha pogut carregar la disputa.",
     "thread_title": "Conversa amb les parts",
     "thread_empty": "Encara no hi ha missatges. Demana al comprador o al venedor la informació que necessitis.",
-    "thread_closed": "La disputa està resolta: el fil queda tancat."
+    "thread_closed": "La disputa està resolta: el fil queda tancat.",
+    "panel": "Tauler d'administració",
+    "unassigned": "Sense assignar",
+    "assigned_to_you": "La portes tu",
+    "assigned_to": "La porta {name}",
+    "another_admin": "un altre administrador",
+    "assign_to_me": "Assignar-me-la",
+    "take_over": "Quedar-me-la",
+    "reassign_to": "Reassignar a",
+    "choose_admin": "Tria administrador",
+    "assignment_title": "Assignació",
+    "thread_assign_first": "Assigna't la disputa per escriure-hi i resoldre-la."
   },
   "distance": {
     "ultra": "Ultra",

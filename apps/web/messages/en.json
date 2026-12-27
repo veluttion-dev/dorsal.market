@@ -994,12 +994,14 @@
     "filter": {
       "open": "Open",
       "resolved": "Resolved",
-      "all": "All"
+      "all": "All",
+      "mine": "Mine"
     },
     "empty": {
       "open": "No open disputes.",
       "resolved": "No resolved disputes yet.",
-      "all": "No disputes."
+      "all": "No disputes.",
+      "mine": "You have no assigned disputes."
     },
     "operation": "Order {id}",
     "opened_at": "Opened on {date}",
@@ -1044,7 +1046,18 @@
     "load_error": "We couldn't load the dispute.",
     "thread_title": "Conversation with both parties",
     "thread_empty": "No messages yet. Ask the buyer or the seller for the information you need.",
-    "thread_closed": "The dispute is resolved: the thread is closed."
+    "thread_closed": "The dispute is resolved: the thread is closed.",
+    "panel": "Admin panel",
+    "unassigned": "Unassigned",
+    "assigned_to_you": "You are handling it",
+    "assigned_to": "{name} is handling it",
+    "another_admin": "another admin",
+    "assign_to_me": "Assign to me",
+    "take_over": "Take over",
+    "reassign_to": "Reassign to",
+    "choose_admin": "Choose an admin",
+    "assignment_title": "Assignment",
+    "thread_assign_first": "Assign the dispute to yourself to write and resolve it."
   },
   "distance": {
     "ultra": "Ultra",

@@ -124,6 +124,16 @@ export function isAdminPath(pathname: string) {
   return pathname === '/admin' || pathname.startsWith('/admin/');
 }
 
+// Lo único de la web que ve un administrador; los ficheros (con extensión) siguen sirviéndose.
+export function isAdminAllowedPath(pathname: string) {
+  return (
+    isAdminPath(pathname) ||
+    pathname === '/login' ||
+    pathname.startsWith('/api/') ||
+    /\.[a-z0-9]+$/i.test(pathname)
+  );
+}
+
 export function isProtectedPath(pathname: string) {
   return (
     pathname.startsWith('/vender') ||
@@ -143,6 +153,10 @@ export const authConfig = {
       // Sin el grupo admin, `/admin` no existe para el usuario: vuelve a la portada.
       if (isAdminPath(nextUrl.pathname) && !auth?.user?.isAdmin) {
         return Response.redirect(new URL('/', nextUrl));
+      }
+      // La cuenta de administrador solo gestiona disputas: el resto de la web le lleva al panel.
+      if (auth?.user?.isAdmin && !isAdminAllowedPath(nextUrl.pathname)) {
+        return Response.redirect(new URL('/admin', nextUrl));
       }
       return true;
     },

@@ -994,12 +994,14 @@
     "filter": {
       "open": "Abiertas",
       "resolved": "Resueltas",
-      "all": "Todas"
+      "all": "Todas",
+      "mine": "Las mías"
     },
     "empty": {
       "open": "No hay disputas abiertas.",
       "resolved": "Aún no hay disputas resueltas.",
-      "all": "No hay disputas."
+      "all": "No hay disputas.",
+      "mine": "No tienes disputas asignadas."
     },
     "operation": "Operación {id}",
     "opened_at": "Abierta el {date}",
@@ -1044,7 +1046,18 @@
     "load_error": "No se pudo cargar la disputa.",
     "thread_title": "Conversación con las partes",
     "thread_empty": "Aún no hay mensajes. Pide a comprador o vendedor la información que necesites.",
-    "thread_closed": "La disputa está resuelta: el hilo queda cerrado."
+    "thread_closed": "La disputa está resuelta: el hilo queda cerrado.",
+    "panel": "Panel de administración",
+    "unassigned": "Sin asignar",
+    "assigned_to_you": "La llevas tú",
+    "assigned_to": "La lleva {name}",
+    "another_admin": "otro administrador",
+    "assign_to_me": "Asignármela",
+    "take_over": "Quedármela",
+    "reassign_to": "Reasignar a",
+    "choose_admin": "Elige administrador",
+    "assignment_title": "Asignación",
+    "thread_assign_first": "Asígnate la disputa para escribir y resolverla."
   },
   "distance": {
     "ultra": "Ultra",

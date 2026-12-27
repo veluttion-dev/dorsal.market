@@ -56,6 +56,10 @@ async function resolveAsAdmin(
   await expect(page.getByRole('heading', { name: 'Prueba del vendedor' })).toBeVisible();
   await expect(page.getByText(disputeTx)).toBeVisible();
 
+  // Puede venir ya asignada del paso anterior.
+  const assign = page.getByRole('button', { name: 'Asignármela' });
+  if (await assign.isVisible()) await assign.click();
+  await expect(page.getByText('La llevas tú')).toBeVisible();
   await page.getByRole('button', { name: action }).click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
@@ -292,8 +296,6 @@ test.describe('disputas y admin contra el back real', () => {
     await signInWithBackendToken(page, admin, ADMIN_TOKEN);
 
     await page.goto('/');
-    await openUserMenu(page);
-    await page.getByRole('menuitem', { name: 'Admin' }).click();
     await expect(page).toHaveURL(/\/admin$/);
 
     const row = page
@@ -301,6 +303,8 @@ test.describe('disputas y admin contra el back real', () => {
       .filter({ hasText: `Operación ${transactionId.slice(0, 8)}` });
     await row.getByRole('link', { name: 'Revisar' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Revisar disputa' })).toBeVisible();
+    await page.getByRole('button', { name: 'Asignármela' }).click();
+    await expect(page.getByText('La llevas tú')).toBeVisible();
     await expect(page.getByText(BUYER_MESSAGE)).toBeVisible();
     await page.getByLabel('Tu respuesta').fill(ADMIN_MESSAGE);
     await page.getByRole('button', { name: 'Enviar mensaje' }).click();

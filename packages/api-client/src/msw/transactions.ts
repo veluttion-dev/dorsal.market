@@ -177,6 +177,7 @@ type MockDispute = {
   resolved_at: string | null;
   created_at: string;
   messages: DisputeMessage[];
+  assigned_admin_id?: string;
 };
 
 // Una disputa por transacción, como la tabla `disputes` del back (clave = transaction_id).
@@ -265,6 +266,12 @@ function toDisputeThread(
       disputed_at: dispute.created_at,
     },
     messages: dispute.messages,
+    // Las partes no saben quién es el administrador.
+    assigned_admin_id: viewerRole === 'admin' ? (dispute.assigned_admin_id ?? null) : null,
+    assigned_admin_name:
+      viewerRole === 'admin' && dispute.assigned_admin_id
+        ? displayName(dispute.assigned_admin_id)
+        : null,
   };
 }
 
@@ -315,12 +322,16 @@ function addDisputeMessage(
   };
   disputes.set(dispute.transaction_id, {
     ...dispute,
-    // El primer mensaje de un administrador pasa la disputa a revisión.
-    status:
-      authorRole === 'admin' && dispute.status === 'open' ? 'admin_reviewing' : dispute.status,
     messages: [...dispute.messages, message],
   });
   return HttpResponse.json(message, { status: 201 });
+}
+
+function notAssigned() {
+  return HttpResponse.json(
+    { detail: 'Asígnate la disputa antes de actuar en ella' },
+    { status: 403 },
+  );
 }
 
 function matchesFilter(status: DisputeStatus, filter: DisputeListFilter) {
@@ -359,6 +370,8 @@ function toAdminSummary(dispute: MockDispute): AdminDisputeSummary {
     status: dispute.status,
     created_at: dispute.created_at,
     resolved_at: dispute.resolved_at,
+    assigned_admin_id: dispute.assigned_admin_id ?? null,
+    assigned_admin_name: dispute.assigned_admin_id ? displayName(dispute.assigned_admin_id) : null,
   };
 }
 
@@ -636,6 +649,32 @@ export const transactionsHandlers = [
   }),
 
   // Rutas de administración: en el mock vale cualquier usuario autenticado del store.
+  // En el mock no hay grupo de Cognito: el único administrador es quien pregunta.
+  http.get(`${BASE}/api/v1/admin/admins`, ({ request }) => {
+    const id = currentUserId(request);
+    return HttpResponse.json([{ id, name: displayName(id) ?? 'Admin' }]);
+  }),
+
+  http.post(`${BASE}/api/v1/admin/disputes/:disputeId/assignee`, async ({ params, request }) => {
+    const dispute = disputeById(params.disputeId as string);
+    if (!dispute) {
+      return HttpResponse.json({ detail: 'Dispute not found' }, { status: 404 });
+    }
+    const body = (await request.json()) as { admin_id: string; expected_admin_id: string | null };
+    if (
+      !OPEN_DISPUTE_STATUSES.includes(dispute.status) ||
+      (dispute.assigned_admin_id ?? null) !== body.expected_admin_id
+    ) {
+      return HttpResponse.json({ detail: 'La asignación ha cambiado' }, { status: 409 });
+    }
+    disputes.set(dispute.transaction_id, {
+      ...dispute,
+      status: 'admin_reviewing',
+      assigned_admin_id: body.admin_id,
+    });
+    return new HttpResponse(null, { status: 204 });
+  }),
+
   http.get(`${BASE}/api/v1/admin/disputes`, ({ request }) => {
     const url = new URL(request.url);
     const raw = url.searchParams.get('status') ?? 'open';
@@ -657,6 +696,11 @@ export const transactionsHandlers = [
     const items = [...disputes.values()]
       .filter((dispute) => mockStore.transactions.has(dispute.transaction_id))
       .filter((dispute) => matchesFilter(dispute.status, filter))
+      .filter(
+        (dispute) =>
+          url.searchParams.get('mine') !== 'true' ||
+          dispute.assigned_admin_id === currentUserId(request),
+      )
       .sort((a, b) => (filter === 'open' ? byCreatedAt(a, b) : byCreatedAt(b, a)))
       .map(toAdminSummary);
     return HttpResponse.json(paged(items, url));
@@ -677,6 +721,7 @@ export const transactionsHandlers = [
       return HttpResponse.json({ detail: 'Dispute not found' }, { status: 404 });
     }
     const body = (await request.json()) as { body?: unknown; image_keys?: unknown };
+    if (dispute.assigned_admin_id !== currentUserId(request)) return notAssigned();
     return addDisputeMessage(dispute, currentUserId(request), 'admin', body);
   }),
 
@@ -685,6 +730,7 @@ export const transactionsHandlers = [
     if (!dispute || !mockStore.transactions.has(dispute.transaction_id)) {
       return HttpResponse.json({ detail: 'Dispute not found' }, { status: 404 });
     }
+    if (dispute.assigned_admin_id !== currentUserId(request)) return notAssigned();
     return uploadDisputeImage(dispute, request);
   }),
 
@@ -699,6 +745,7 @@ export const transactionsHandlers = [
         { status: 409 },
       );
     }
+    if (dispute.assigned_admin_id !== currentUserId(request)) return notAssigned();
     const body = (await request.json()) as { resolution?: unknown; notes?: unknown };
     if (body.resolution !== 'buyer' && body.resolution !== 'seller') {
       return HttpResponse.json(
