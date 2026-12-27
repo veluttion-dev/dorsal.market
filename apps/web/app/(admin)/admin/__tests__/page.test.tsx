@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import AdminPage from '../page';
 
 const mocks = vi.hoisted(() => ({
-  session: { status: 'authenticated', data: { user: { id: 'admin-1', isAdmin: true } } } as {
+  session: { status: 'authenticated', data: { user: { id: 'sub-de-cognito', isAdmin: true } } } as {
     status: string;
     data: { user: { id: string; isAdmin?: boolean } } | null;
   },
@@ -17,6 +17,10 @@ const mocks = vi.hoisted(() => ({
   notFound: vi.fn(() => {
     throw new Error('NEXT_NOT_FOUND');
   }),
+}));
+
+vi.mock('@/features/users/hooks/use-me', () => ({
+  useMe: () => ({ data: { id: 'admin-1' } }),
 }));
 
 vi.mock('next-auth/react', () => ({
@@ -61,7 +65,7 @@ describe('AdminPage', () => {
   beforeEach(() => {
     mocks.session = {
       status: 'authenticated',
-      data: { user: { id: 'admin-1', isAdmin: true } },
+      data: { user: { id: 'sub-de-cognito', isAdmin: true } },
     };
     mocks.search = new URLSearchParams();
     mocks.result = loaded([]);

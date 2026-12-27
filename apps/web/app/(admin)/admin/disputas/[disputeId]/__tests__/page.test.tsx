@@ -37,6 +37,10 @@ vi.mock('next-auth/react', () => ({
   useSession: () => mocks.session,
 }));
 
+vi.mock('@/features/users/hooks/use-me', () => ({
+  useMe: () => ({ data: { id: '44444444-4444-4444-8444-444444444444' } }),
+}));
+
 vi.mock('next/navigation', () => ({
   notFound: mocks.notFound,
 }));
@@ -119,7 +123,10 @@ async function openResolution(name: string) {
 
 describe('AdminDisputePage', () => {
   beforeEach(() => {
-    mocks.session = { status: 'authenticated', data: { user: { id: ADMIN_ID, isAdmin: true } } };
+    mocks.session = {
+      status: 'authenticated',
+      data: { user: { id: 'sub-de-cognito', isAdmin: true } },
+    };
     mocks.dispute = loaded(makeThread());
     mocks.requested = [];
     mocks.postMutateAsync.mockReset();
