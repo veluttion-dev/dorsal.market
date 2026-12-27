@@ -22,6 +22,8 @@ function makeThread(overrides: Partial<DisputeThreadData> = {}): DisputeThreadDa
     created_at: '2026-12-04T11:20:00Z',
     viewer_role: 'buyer',
     can_post: true,
+    assigned_admin_id: null,
+    assigned_admin_name: null,
     transaction: {
       transaction_id: TX_ID,
       status: 'IN_DISPUTE',

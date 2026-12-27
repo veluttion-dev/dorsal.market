@@ -2,6 +2,7 @@
 import { useApi } from '@/lib/api-client';
 import { ForbiddenError, NotFoundError } from '@dorsal/api-client';
 import type {
+  AssignDisputeInput,
   DisputeListFilter,
   PostDisputeMessageInput,
   ResolveDisputeInput,
@@ -9,7 +10,12 @@ import type {
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 
-type AdminDisputesQuery = { status?: DisputeListFilter; page?: number; page_size?: number };
+type AdminDisputesQuery = {
+  status?: DisputeListFilter;
+  mine?: boolean;
+  page?: number;
+  page_size?: number;
+};
 
 export const adminDisputeKeys = {
   all: ['admin', 'disputes'] as const,
@@ -90,5 +96,28 @@ export function useResolveDispute(disputeId: string) {
       void qc.invalidateQueries({ queryKey: adminDisputeKeys.all });
       void qc.invalidateQueries({ queryKey: ['transactions'] });
     },
+  });
+}
+
+/** Administradores a los que se puede pasar una disputa. */
+export function useAdmins() {
+  const api = useApi();
+  const { userId, isAdmin } = useAdminSession();
+  return useQuery({
+    queryKey: ['admin', 'admins', userId ?? ''],
+    queryFn: () => api.transactions.listAdmins(),
+    enabled: Boolean(userId) && isAdmin,
+    retry: retryUnlessDenied,
+  });
+}
+
+export function useAssignDispute() {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ disputeId, ...input }: AssignDisputeInput & { disputeId: string }) =>
+      api.transactions.assignDispute(disputeId, input),
+    // También si falla: un 409 significa que otro se adelantó y hay que ver quién.
+    onSettled: () => qc.invalidateQueries({ queryKey: adminDisputeKeys.all }),
   });
 }

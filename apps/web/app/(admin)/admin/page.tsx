@@ -1,7 +1,10 @@
 'use client';
 import { disputeStatusClass } from '@/components/transaction/dispute-thread.client';
 import { Button } from '@/components/ui/button';
-import { useAdminDisputes } from '@/features/transactions/hooks/use-admin-disputes';
+import {
+  useAdminDisputes,
+  useAssignDispute,
+} from '@/features/transactions/hooks/use-admin-disputes';
 import { useTransactionError } from '@/features/transactions/hooks/use-transaction-error';
 import { formatEventDate } from '@/features/transactions/lib/labels';
 import { cn } from '@/lib/utils';
@@ -11,21 +14,34 @@ import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { notFound, useSearchParams } from 'next/navigation';
 import { Suspense, useState } from 'react';
+import { toast } from 'sonner';
 
 const PAGE_SIZE = 20;
-const DEFAULT_FILTER: DisputeListFilter = 'open';
-
-const FILTERS: DisputeListFilter[] = ['open', 'resolved', 'all'];
+type Filter = DisputeListFilter | 'mine';
+const FILTERS: Filter[] = ['open', 'mine', 'resolved', 'all'];
 const PANEL = 'rounded-lg border-2 border-dashed border-border p-5 text-sm text-text-secondary';
 const ERROR_PANEL = 'rounded-lg border border-red-500/40 bg-red-500/10 p-5 text-sm';
 
-function parseFilter(value: string | null): DisputeListFilter {
+function parseFilter(value: string | null): Filter {
+  if (value === 'mine') return value;
   const parsed = DisputeListFilter.safeParse(value);
-  return parsed.success ? parsed.data : DEFAULT_FILTER;
+  return parsed.success ? parsed.data : 'open';
 }
 
-function AdminDisputeRow({ item }: { item: AdminDisputeSummary }) {
+function AdminDisputeRow({ item, viewerId }: { item: AdminDisputeSummary; viewerId: string }) {
   const t = useTranslations('admin');
+  const transactionError = useTransactionError();
+  const assign = useAssignDispute();
+  const mine = item.assigned_admin_id === viewerId;
+  const unassigned = !item.assigned_admin_id && !item.resolved_at;
+
+  function holder() {
+    if (mine) return t('assigned_to_you');
+    if (item.assigned_admin_id) {
+      return t('assigned_to', { name: item.assigned_admin_name ?? t('another_admin') });
+    }
+    return item.resolved_at ? null : t('unassigned');
+  }
   const tStatus = useTranslations('dispute_thread');
   const locale = useLocale();
 
@@ -58,10 +74,28 @@ function AdminDisputeRow({ item }: { item: AdminDisputeSummary }) {
               ? ` · ${t('resolved_at', { date: formatEventDate(item.resolved_at, locale) })}`
               : null}
           </p>
+          {holder() ? <p className="text-sm font-semibold">{holder()}</p> : null}
         </div>
-        <Button asChild size="sm" className="shrink-0">
-          <Link href={`/admin/disputas/${item.dispute_id}`}>{t('review')}</Link>
-        </Button>
+        <div className="flex shrink-0 flex-wrap gap-2">
+          {unassigned ? (
+            <Button
+              type="button"
+              size="sm"
+              disabled={assign.isPending}
+              onClick={() =>
+                assign.mutate(
+                  { disputeId: item.dispute_id, admin_id: viewerId, expected_admin_id: null },
+                  { onError: (error) => toast.error(transactionError(error)) },
+                )
+              }
+            >
+              {t('assign_to_me')}
+            </Button>
+          ) : null}
+          <Button asChild size="sm" variant={unassigned ? 'outline' : 'default'}>
+            <Link href={`/admin/disputas/${item.dispute_id}`}>{t('review')}</Link>
+          </Button>
+        </div>
       </div>
     </article>
   );
@@ -103,12 +137,18 @@ function AdminDisputesView() {
   );
 }
 
-function AdminDisputesList({ filter }: { filter: DisputeListFilter }) {
+function AdminDisputesList({ filter }: { filter: Filter }) {
   const transactionError = useTransactionError();
   const t = useTranslations('admin');
   const tCommon = useTranslations('common');
   const [page, setPage] = useState(1);
-  const disputes = useAdminDisputes({ status: filter, page, page_size: PAGE_SIZE });
+  const viewerId = useSession().data?.user?.id ?? '';
+  // «Las mías» son las abiertas que tengo asignadas.
+  const disputes = useAdminDisputes({
+    ...(filter === 'mine' ? { status: 'open' as const, mine: true } : { status: filter }),
+    page,
+    page_size: PAGE_SIZE,
+  });
   const items = disputes.data?.items ?? [];
   const totalPages = disputes.data?.total_pages ?? 0;
 
@@ -125,7 +165,9 @@ function AdminDisputesList({ filter }: { filter: DisputeListFilter }) {
       {!disputes.isPending && !disputes.isError ? (
         <div className="space-y-3">
           {items.length > 0 ? (
-            items.map((item) => <AdminDisputeRow key={item.dispute_id} item={item} />)
+            items.map((item) => (
+              <AdminDisputeRow key={item.dispute_id} item={item} viewerId={viewerId} />
+            ))
           ) : (
             <div className={PANEL}>{t(`empty.${filter}`)}</div>
           )}

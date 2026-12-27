@@ -21,6 +21,7 @@ const mocks = vi.hoisted(() => ({
   uploadMutateAsync: vi.fn(),
   resolveMutateAsync: vi.fn(),
   resolvePending: false,
+  assign: vi.fn(),
   toastSuccess: vi.fn(),
   notFound: vi.fn(() => {
     throw new Error('NEXT_NOT_FOUND');
@@ -45,6 +46,13 @@ vi.mock('sonner', () => ({
 }));
 
 vi.mock('@/features/transactions/hooks/use-admin-disputes', () => ({
+  useAssignDispute: () => ({ mutate: mocks.assign, isPending: false }),
+  useAdmins: () => ({
+    data: [
+      { id: '44444444-4444-4444-8444-444444444444', name: 'Yo' },
+      { id: '66666666-6666-4666-8666-666666666666', name: 'Marta Ruiz' },
+    ],
+  }),
   useAdminDispute: (id: string) => {
     mocks.requested.push(id);
     return mocks.dispute;
@@ -69,6 +77,8 @@ function makeThread(overrides: Partial<DisputeThread> = {}): DisputeThread {
     created_at: '2026-12-04T11:20:00Z',
     viewer_role: 'admin',
     can_post: true,
+    assigned_admin_id: ADMIN_ID,
+    assigned_admin_name: 'Yo',
     transaction: {
       transaction_id: TX_ID,
       status: 'IN_DISPUTE',
@@ -118,6 +128,7 @@ describe('AdminDisputePage', () => {
     mocks.resolvePending = false;
     mocks.toastSuccess.mockReset();
     mocks.notFound.mockClear();
+    mocks.assign.mockReset();
   });
 
   it('renders 404 for a signed-in user without the admin group', () => {
@@ -396,5 +407,55 @@ describe('AdminDisputePage', () => {
     renderPage();
 
     expect(screen.getByRole('heading', { name: 'Dictar resolución' })).toBeVisible();
+  });
+
+  it('keeps an unassigned dispute read-only until I take it', async () => {
+    mocks.dispute = loaded(makeThread({ assigned_admin_id: null, assigned_admin_name: null }));
+    const user = userEvent.setup();
+    renderPage();
+
+    expect(screen.getByText('Sin asignar')).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Reembolsar al comprador' })).toBeNull();
+    expect(screen.queryByRole('textbox')).toBeNull();
+
+    await user.click(screen.getByRole('button', { name: 'Asignármela' }));
+
+    expect(mocks.assign).toHaveBeenCalledWith(
+      { disputeId: DISPUTE_ID, admin_id: ADMIN_ID, expected_admin_id: null },
+      expect.anything(),
+    );
+  });
+
+  it('lets me take over the dispute of a colleague', async () => {
+    const other = '66666666-6666-4666-8666-666666666666';
+    mocks.dispute = loaded(
+      makeThread({ assigned_admin_id: other, assigned_admin_name: 'Marta Ruiz' }),
+    );
+    const user = userEvent.setup();
+    renderPage();
+
+    expect(screen.getByText('La lleva Marta Ruiz')).toBeVisible();
+    await user.click(screen.getByRole('button', { name: 'Quedármela' }));
+
+    expect(mocks.assign).toHaveBeenCalledWith(
+      { disputeId: DISPUTE_ID, admin_id: ADMIN_ID, expected_admin_id: other },
+      expect.anything(),
+    );
+  });
+
+  it('lets me pass my dispute to a colleague', async () => {
+    const user = userEvent.setup();
+    renderPage();
+
+    await user.selectOptions(screen.getByLabelText('Reasignar a'), 'Marta Ruiz');
+
+    expect(mocks.assign).toHaveBeenCalledWith(
+      {
+        disputeId: DISPUTE_ID,
+        admin_id: '66666666-6666-4666-8666-666666666666',
+        expected_admin_id: ADMIN_ID,
+      },
+      expect.anything(),
+    );
   });
 });

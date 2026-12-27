@@ -10,6 +10,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
+import { DisputeAssignment } from '@/features/transactions/components/dispute-assignment.client';
 import {
   useAdminDispute,
   usePostAdminDisputeMessage,
@@ -291,22 +292,31 @@ function AdminDisputeDetail({
   }
 
   const resolvable = RESOLVABLE_STATUSES.includes(thread.status);
+  const mine = thread.assigned_admin_id === viewerId;
 
   return (
     <div className="space-y-6">
+      {resolvable && viewerId ? (
+        <DisputeAssignment
+          disputeId={disputeId}
+          assigneeId={thread.assigned_admin_id}
+          assigneeName={thread.assigned_admin_name}
+          viewerId={viewerId}
+        />
+      ) : null}
       <TransactionSummary tx={thread.transaction} />
       <SellerProof proofUrl={thread.transaction.transfer_proof_url} />
       <DisputeThread
-        thread={thread}
+        thread={mine ? thread : { ...thread, can_post: false }}
         onPost={(input) => postMessage.mutateAsync(input)}
         onUploadImage={(file) => uploadImage.mutateAsync(file)}
         isPosting={postMessage.isPending}
         {...(viewerId ? { viewerId } : {})}
         title={t('thread_title')}
         emptyHint={t('thread_empty')}
-        closedHint={t('thread_closed')}
+        closedHint={resolvable ? t('thread_assign_first') : t('thread_closed')}
       />
-      {resolvable ? <ResolvePanel disputeId={disputeId} /> : null}
+      {resolvable && mine ? <ResolvePanel disputeId={disputeId} /> : null}
     </div>
   );
 }

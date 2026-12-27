@@ -1,5 +1,7 @@
 import type {
+  AdminAccount,
   AdminDisputePage,
+  AssignDisputeInput,
   BuyerTransactionDetail,
   Dispute,
   DisputeImageUpload,
@@ -53,8 +55,11 @@ export interface TransactionsPort {
   uploadDisputeImage(transactionId: string, file: File): Promise<DisputeImageUpload>;
   listMyDisputes(query?: { page?: number; page_size?: number }): Promise<MyDisputePage>;
 
+  listAdmins(): Promise<AdminAccount[]>;
+  assignDispute(disputeId: string, input: AssignDisputeInput): Promise<void>;
   listAdminDisputes(query?: {
     status?: DisputeListFilter;
+    mine?: boolean;
     page?: number;
     page_size?: number;
   }): Promise<AdminDisputePage>;

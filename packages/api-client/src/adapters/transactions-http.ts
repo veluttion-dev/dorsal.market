@@ -1,5 +1,7 @@
 import {
+  AdminAccount,
   AdminDisputePage,
+  AssignDisputeInput,
   BuyerTransactionDetail,
   Dispute,
   DisputeImageUpload,
@@ -192,8 +194,19 @@ export class TransactionsHttpAdapter implements TransactionsPort {
     return { ...page, items: page.items.map(normalizeDisputeDates) };
   }
 
+  async listAdmins() {
+    return AdminAccount.array().parse(await this.http.get('api/v1/admin/admins'));
+  }
+
+  async assignDispute(disputeId: string, input: AssignDisputeInput) {
+    await this.http.post(`api/v1/admin/disputes/${disputeId}/assignee`, {
+      body: AssignDisputeInput.parse(input),
+    });
+  }
+
   async listAdminDisputes(query?: {
     status?: DisputeListFilter;
+    mine?: boolean;
     page?: number;
     page_size?: number;
   }) {

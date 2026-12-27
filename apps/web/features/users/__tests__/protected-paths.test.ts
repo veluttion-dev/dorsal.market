@@ -1,4 +1,4 @@
-import { isProtectedPath } from '@/auth.config';
+import { isAdminAllowedPath, isProtectedPath } from '@/auth.config';
 import { describe, expect, it } from 'vitest';
 
 describe('isProtectedPath', () => {
@@ -14,5 +14,32 @@ describe('isProtectedPath', () => {
     expect(isProtectedPath('/perfil/cartera')).toBe(true);
     expect(isProtectedPath('/vender')).toBe(true);
     expect(isProtectedPath('/vender/onboarding')).toBe(true);
+  });
+});
+
+describe('isAdminAllowedPath', () => {
+  it('keeps an admin inside the panel, plus sign-in, the API routes and files', () => {
+    for (const path of [
+      '/admin',
+      '/admin/disputas/1',
+      '/login',
+      '/api/account/logout',
+      '/icon.svg',
+    ]) {
+      expect(isAdminAllowedPath(path)).toBe(true);
+    }
+  });
+
+  it('closes the marketplace to an admin', () => {
+    for (const path of [
+      '/',
+      '/dorsales',
+      '/vender',
+      '/perfil/disputas',
+      '/compra/1',
+      '/administrar',
+    ]) {
+      expect(isAdminAllowedPath(path)).toBe(false);
+    }
   });
 });
