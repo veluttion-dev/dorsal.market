@@ -18,6 +18,7 @@ import {
 import { useSellerTransaction } from '@/features/transactions/hooks/use-seller-transaction';
 import { useTransactionError } from '@/features/transactions/hooks/use-transaction-error';
 import { ReviewPrompt } from '@/features/users/components/review-prompt.client';
+import { useMe } from '@/features/users/hooks/use-me';
 import { NotFoundError } from '@dorsal/api-client';
 import { formatPrice } from '@dorsal/domain';
 import type {
@@ -163,10 +164,11 @@ export default function TransactionTrackingPage({
   const t = useTranslations('tracking');
   const course = useTranslations('course');
   const { transactionId } = use(params);
-  const { data } = useSession();
+  const me = useMe();
   const buyer = useBuyerTransaction(transactionId);
   const seller = useSellerTransaction(transactionId);
-  const userId = data?.user?.id;
+  // Id local (`/me`), el que usan las operaciones y los mensajes; no el `sub` de la sesión.
+  const userId = me.data?.id;
   const buyerTx = buyer.data ?? null;
   const sellerTx =
     seller.data && (!userId || seller.data.buyer_contact.buyer_id !== userId) ? seller.data : null;

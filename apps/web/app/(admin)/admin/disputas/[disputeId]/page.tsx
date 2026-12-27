@@ -19,6 +19,7 @@ import {
 } from '@/features/transactions/hooks/use-admin-disputes';
 import { useTransactionError } from '@/features/transactions/hooks/use-transaction-error';
 import { formatEventDate } from '@/features/transactions/lib/labels';
+import { useMe } from '@/features/users/hooks/use-me';
 import { NotFoundError } from '@dorsal/api-client';
 import { formatPrice } from '@dorsal/domain';
 import {
@@ -329,6 +330,8 @@ export default function AdminDisputePage({
   const { disputeId } = use(params);
   const t = useTranslations('admin');
   const session = useSession();
+  // El id que entiende la API es el local (`/me`), no el de la sesión (el `sub` de Cognito).
+  const me = useMe();
   // El proxy ya redirige sin el grupo admin; esto cubre sesiones que cambian en cliente.
   if (session.status === 'authenticated' && !session.data?.user?.isAdmin) notFound();
 
@@ -345,7 +348,7 @@ export default function AdminDisputePage({
         <p className="text-sm font-medium uppercase text-accent">{t('kicker')}</p>
         <h1 className="display mt-1 text-5xl">{t('review_title')}</h1>
       </header>
-      <AdminDisputeDetail disputeId={disputeId} viewerId={session.data?.user?.id} />
+      <AdminDisputeDetail disputeId={disputeId} viewerId={me.data?.id} />
     </main>
   );
 }

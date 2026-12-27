@@ -37,8 +37,12 @@ const sessionState = vi.hoisted(() => ({ isAdmin: false }));
 
 vi.mock('next-auth/react', () => ({
   useSession: () => ({
-    data: { user: { id: '22222222-2222-4222-8222-222222222222', isAdmin: sessionState.isAdmin } },
+    data: { user: { id: 'sub-de-cognito', isAdmin: sessionState.isAdmin } },
   }),
+}));
+
+vi.mock('@/features/users/hooks/use-me', () => ({
+  useMe: () => ({ data: { id: '22222222-2222-4222-8222-222222222222' } }),
 }));
 
 vi.mock('sonner', () => ({

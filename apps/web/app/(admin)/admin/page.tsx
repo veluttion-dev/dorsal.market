@@ -7,6 +7,7 @@ import {
 } from '@/features/transactions/hooks/use-admin-disputes';
 import { useTransactionError } from '@/features/transactions/hooks/use-transaction-error';
 import { formatEventDate } from '@/features/transactions/lib/labels';
+import { useMe } from '@/features/users/hooks/use-me';
 import { cn } from '@/lib/utils';
 import { type AdminDisputeSummary, DisputeListFilter } from '@dorsal/schemas';
 import { useSession } from 'next-auth/react';
@@ -142,7 +143,8 @@ function AdminDisputesList({ filter }: { filter: Filter }) {
   const t = useTranslations('admin');
   const tCommon = useTranslations('common');
   const [page, setPage] = useState(1);
-  const viewerId = useSession().data?.user?.id ?? '';
+  // Id local (`/me`): el de la sesión es el `sub` de Cognito y no coincide con el asignado.
+  const viewerId = useMe().data?.id ?? '';
   // «Las mías» son las abiertas que tengo asignadas.
   const disputes = useAdminDisputes({
     ...(filter === 'mine' ? { status: 'open' as const, mine: true } : { status: filter }),
