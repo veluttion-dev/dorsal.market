@@ -224,7 +224,8 @@
     "load_error": "Non se puido cargar o seguimento. Comproba que a compra pertence á túa conta ou volve iniciar sesión.",
     "no_events": "Aínda non hai eventos.",
     "history": "Historial",
-    "unknown_race": "Carreira sen nome"
+    "unknown_race": "Carreira sen nome",
+    "back": "Volver a compras e vendas"
   },
   "checkout": {
     "page_title": "Pagamento",
@@ -531,7 +532,8 @@
     "tier_2": "Mellorable",
     "tier_3": "Correcto",
     "tier_4": "Moi ben",
-    "tier_5": "Medalla de ouro!"
+    "tier_5": "Medalla de ouro!",
+    "dialog_description_named": "Que tal con {name}? Puntúa de 1 a 5 medallas."
   },
   "profile": {
     "title": "Perfil",
@@ -1242,7 +1244,7 @@
   },
   "wallet": {
     "title": "A miña carteira",
-    "intro": "Aquí chega o diñeiro das túas vendas. Retíralo á conta bancaria que rexistraches para cobrar. O que leve 60 días sen retirar ingresámosllo automaticamente.",
+    "intro": "Aquí chega o diñeiro das túas vendas. Retírao á conta bancaria que rexistraches. O que leve 60 días sen retirar ingresámoscho automaticamente. As túas compras págaste con tarxeta: veralas nos movementos, pero non cambian este saldo.",
     "balance_label": "Saldo",
     "available": "Saldo dispoñible",
     "pending": "Pendente de liberar",
@@ -1268,7 +1270,10 @@
     "err_amount_available": "Non tes tanto saldo dispoñible.",
     "err_generic": "Non se puido completar a operación. Téntao de novo.",
     "payouts_disabled": "Para retirar diñeiro tes que activar os cobros.",
-    "payouts_setup": "Activar cobros"
+    "payouts_setup": "Activar cobros",
+    "card_note": "Non cambia o teu saldo",
+    "type_PURCHASE": "Compra",
+    "type_REFUND": "Reembolso"
   },
   "alerts": {
     "follow": "Avisarme",

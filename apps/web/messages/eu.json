@@ -224,7 +224,8 @@
     "load_error": "Ezin izan da jarraipena kargatu. Egiaztatu erosketa zure kontukoa dela edo hasi saioa berriro.",
     "no_events": "Oraindik ez dago gertaerarik.",
     "history": "Historia",
-    "unknown_race": "Izenik gabeko lasterketa"
+    "unknown_race": "Izenik gabeko lasterketa",
+    "back": "Itzuli erosketa eta salmentetara"
   },
   "checkout": {
     "page_title": "Ordainketa",
@@ -531,7 +532,8 @@
     "tier_2": "Hobetzeko modukoa",
     "tier_3": "Zuzena",
     "tier_4": "Oso ondo",
-    "tier_5": "Urrezko domina!"
+    "tier_5": "Urrezko domina!",
+    "dialog_description_named": "Zer moduz {name} erabiltzailearekin? Eman 1etik 5era domina."
   },
   "profile": {
     "title": "Profila",
@@ -1242,7 +1244,7 @@
   },
   "wallet": {
     "title": "Nire diru-zorroa",
-    "intro": "Hemen iristen da zure salmenten dirua. Atera ezazu kobratzeko erregistratu zenuen banku-kontura. 60 egunez atera gabe dagoena automatikoki ordaintzen dizugu.",
+    "intro": "Zure salmenten dirua hona iristen da. Atera erregistratu zenuen banku-kontura. 60 egunez atera gabe dagoena automatikoki ordaintzen dizugu. Zure erosketak txartelez ordaintzen dira: mugimenduetan ikusiko dituzu, baina ez dute saldo hau aldatzen.",
     "balance_label": "Saldoa",
     "available": "Saldo erabilgarria",
     "pending": "Askatzeko dagoena",
@@ -1268,7 +1270,10 @@
     "err_amount_available": "Ez duzu hainbeste saldo erabilgarri.",
     "err_generic": "Ezin izan da eragiketa osatu. Saiatu berriro.",
     "payouts_disabled": "Dirua ateratzeko kobrantzak aktibatu behar dituzu.",
-    "payouts_setup": "Aktibatu kobrantzak"
+    "payouts_setup": "Aktibatu kobrantzak",
+    "card_note": "Ez du zure saldoa aldatzen",
+    "type_PURCHASE": "Erosketa",
+    "type_REFUND": "Itzulketa"
   },
   "alerts": {
     "follow": "Abisatu",

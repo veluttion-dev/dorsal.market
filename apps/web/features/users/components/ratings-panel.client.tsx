@@ -97,6 +97,9 @@ export function RatingsPanel() {
                     )}
                   </time>
                 </div>
+                {review.reviewer_name ? (
+                  <p className="mt-2 text-sm font-semibold">{review.reviewer_name}</p>
+                ) : null}
                 {review.reviewer_role ? (
                   <p className="mt-2 font-mono text-xs uppercase text-text-secondary">
                     {review.reviewer_role === 'buyer' ? t('as_seller') : t('as_buyer')}

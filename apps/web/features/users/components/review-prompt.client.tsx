@@ -22,14 +22,18 @@ const promptedKey = (transactionId: string) => `kmbio:review-prompted:${transact
 export function ReviewPrompt({
   transactionId,
   status,
+  counterpartName,
 }: {
   transactionId: string;
   status: TransactionStatus;
+  /** A quién se valora. */
+  counterpartName?: string | null;
 }) {
   const t = useTranslations('review');
   const [open, setOpen] = useState(false);
   const [done, setDone] = useState(false);
   const reviewable = isReviewableStatus(status);
+  const firstName = counterpartName?.trim().split(/\s+/)[0];
 
   useEffect(() => {
     if (!reviewable) return;
@@ -63,7 +67,11 @@ export function ReviewPrompt({
               <Medal aria-hidden="true" className="size-7 text-accent" />
               {t('dialog_title')}
             </DialogTitle>
-            <DialogDescription>{t('dialog_description')}</DialogDescription>
+            <DialogDescription>
+              {firstName
+                ? t('dialog_description_named', { name: firstName })
+                : t('dialog_description')}
+            </DialogDescription>
           </DialogHeader>
           <ReviewForm
             transactionId={transactionId}

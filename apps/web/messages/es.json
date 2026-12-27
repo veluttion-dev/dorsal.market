@@ -224,7 +224,8 @@
     "load_error": "No se pudo cargar el seguimiento. Comprueba que la compra pertenece a tu cuenta o vuelve a iniciar sesión.",
     "no_events": "Aún no hay eventos.",
     "history": "Historial",
-    "unknown_race": "Carrera sin nombre"
+    "unknown_race": "Carrera sin nombre",
+    "back": "Volver a compras y ventas"
   },
   "checkout": {
     "page_title": "Checkout",
@@ -531,7 +532,8 @@
     "tier_2": "Mejorable",
     "tier_3": "Correcto",
     "tier_4": "Muy bien",
-    "tier_5": "¡Medalla de oro!"
+    "tier_5": "¡Medalla de oro!",
+    "dialog_description_named": "¿Qué tal con {name}? Puntúa de 1 a 5 medallas."
   },
   "profile": {
     "title": "Perfil",
@@ -1242,7 +1244,7 @@
   },
   "wallet": {
     "title": "Mi cartera",
-    "intro": "Aquí llega el dinero de tus ventas. Retíralo a la cuenta bancaria que registraste para cobrar. Lo que lleve 60 días sin retirar te lo ingresamos automáticamente.",
+    "intro": "Aquí llega el dinero de tus ventas. Retíralo a la cuenta bancaria que registraste para cobrar. Lo que lleve 60 días sin retirar te lo ingresamos automáticamente. Tus compras se pagan con tarjeta: las verás en los movimientos, pero no cambian este saldo.",
     "balance_label": "Saldo",
     "available": "Saldo disponible",
     "pending": "Pendiente de liberar",
@@ -1268,7 +1270,10 @@
     "err_amount_available": "No tienes tanto saldo disponible.",
     "err_generic": "No se pudo completar la operación. Inténtalo de nuevo.",
     "payouts_disabled": "Para retirar dinero tienes que activar los cobros.",
-    "payouts_setup": "Activar cobros"
+    "payouts_setup": "Activar cobros",
+    "card_note": "No cambia tu saldo",
+    "type_PURCHASE": "Compra",
+    "type_REFUND": "Reembolso"
   },
   "alerts": {
     "follow": "Avisarme",

@@ -5,7 +5,7 @@ import { useWalletMovements, useWalletSummary } from '@/features/wallet/hooks/us
 import { cn } from '@/lib/utils';
 import { formatPrice } from '@dorsal/domain';
 import { WALLET_MIN_WITHDRAWAL_EUR, type WalletMovement } from '@dorsal/schemas';
-import { ArrowDownToLine, ArrowUpFromLine, Trophy, Wallet } from 'lucide-react';
+import { ArrowDownToLine, ArrowUpFromLine, CreditCard, Trophy, Undo2, Wallet } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useState } from 'react';
@@ -13,13 +13,17 @@ import { useState } from 'react';
 const ICONS = {
   SALE_RELEASED: Trophy,
   WITHDRAWAL: ArrowUpFromLine,
+  PURCHASE: CreditCard,
+  REFUND: Undo2,
 } as const;
 
 function MovementRow({ movement }: { movement: WalletMovement }) {
   const t = useTranslations('wallet');
   const locale = useLocale();
   const Icon = ICONS[movement.type];
-  const incoming = movement.amount >= 0;
+  // Los pagos con tarjeta se listan como referencia: no cambian el saldo.
+  const byCard = movement.type === 'PURCHASE' || movement.type === 'REFUND';
+  const incoming = movement.amount >= 0 && !byCard;
 
   return (
     <li className="flex items-center gap-3 py-3">
@@ -41,12 +45,13 @@ function MovementRow({ movement }: { movement: WalletMovement }) {
             new Date(movement.created_at),
           )}
           {movement.status === 'PENDING' ? ` · ${t('status_pending')}` : ''}
+          {byCard ? ` · ${t('card_note')}` : ''}
         </p>
       </div>
       <p
         className={cn('font-mono text-sm font-bold', incoming ? 'text-olive' : 'text-text-primary')}
       >
-        {incoming ? '+' : ''}
+        {movement.amount >= 0 ? '+' : ''}
         {formatPrice(movement.amount)}
       </p>
     </li>
@@ -78,7 +83,7 @@ export function WalletPage() {
           <Wallet aria-hidden="true" className="size-10 text-coral" />
           {t('title')}
         </h2>
-        <p className="mt-2 max-w-2xl text-text-secondary">{t('intro')}</p>
+        <p className="mt-2 text-text-secondary">{t('intro')}</p>
       </header>
 
       <section

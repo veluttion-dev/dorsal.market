@@ -224,7 +224,8 @@
     "load_error": "We couldn't load the tracking. Check that this purchase belongs to your account or sign in again.",
     "no_events": "No events yet.",
     "history": "History",
-    "unknown_race": "Unnamed race"
+    "unknown_race": "Unnamed race",
+    "back": "Back to purchases and sales"
   },
   "checkout": {
     "page_title": "Checkout",
@@ -531,7 +532,8 @@
     "tier_2": "Could be better",
     "tier_3": "Fine",
     "tier_4": "Very good",
-    "tier_5": "Gold medal!"
+    "tier_5": "Gold medal!",
+    "dialog_description_named": "How was it with {name}? Rate from 1 to 5 medals."
   },
   "profile": {
     "title": "Profile",
@@ -1242,7 +1244,7 @@
   },
   "wallet": {
     "title": "Wallet",
-    "intro": "Your sales money lands here. Withdraw it to the bank account you registered for payouts. Anything left for 60 days is paid to you automatically.",
+    "intro": "This is where the money from your sales arrives. Withdraw it to the bank account you registered. Anything left for 60 days is paid out automatically. You pay your purchases by card: they show in the activity, but don't change this balance.",
     "balance_label": "Balance",
     "available": "Available balance",
     "pending": "Pending release",
@@ -1268,7 +1270,10 @@
     "err_amount_available": "You don't have that much available.",
     "err_generic": "The operation could not be completed. Try again.",
     "payouts_disabled": "To withdraw money you need to set up payouts.",
-    "payouts_setup": "Set up payouts"
+    "payouts_setup": "Set up payouts",
+    "card_note": "Does not change your balance",
+    "type_PURCHASE": "Purchase",
+    "type_REFUND": "Refund"
   },
   "alerts": {
     "follow": "Notify me",

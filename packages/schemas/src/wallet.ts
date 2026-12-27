@@ -19,7 +19,7 @@ export const WalletSummary = z.object({
 });
 export type WalletSummary = z.infer<typeof WalletSummary>;
 
-export const WalletMovementType = z.enum(['SALE_RELEASED', 'WITHDRAWAL']);
+export const WalletMovementType = z.enum(['SALE_RELEASED', 'WITHDRAWAL', 'PURCHASE', 'REFUND']);
 export type WalletMovementType = z.infer<typeof WalletMovementType>;
 
 export const WalletMovement = z.object({

@@ -10,6 +10,8 @@ export const Review = z.object({
   reviewer_role: z.enum(['buyer', 'seller']).optional(),
   rating: z.number().int().min(1).max(5),
   comment: z.string().nullable(),
+  // Solo llega al usuario valorado.
+  reviewer_name: z.string().nullable().optional(),
   created_at: IsoDateTime,
 });
 export type Review = z.infer<typeof Review>;
