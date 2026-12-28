@@ -62,7 +62,14 @@ function Row({ item }: { item: MyListing }) {
       )}
     >
       <div className="min-w-0">
-        <p className="font-semibold">{item.race_name ?? t('unnamed_race')}</p>
+        <p className="flex flex-wrap items-center gap-2 font-semibold">
+          {item.race_name || t('unnamed_race')}
+          {state === 'draft' ? (
+            <span className="rounded-full border border-border bg-bg-elevated px-2 py-0.5 text-xs font-bold uppercase text-text-secondary">
+              {t('draft_badge')}
+            </span>
+          ) : null}
+        </p>
         <p className="text-sm text-text-secondary">
           {[
             item.race_date ? formatRaceDate(item.race_date, locale) : null,
@@ -77,11 +84,21 @@ function Row({ item }: { item: MyListing }) {
         </p>
         <p className="text-sm text-text-secondary">{t(`hint.${state}`)}</p>
       </div>
-      {href ? (
-        <Button asChild size="sm" variant={action ? 'default' : 'outline'} className="shrink-0">
-          <Link href={href}>{t(item.transaction_id ? 'open_sale' : 'view')}</Link>
-        </Button>
-      ) : null}
+      <div className="flex shrink-0 flex-wrap gap-2">
+        {/* Con una operación en curso el anuncio ya no se puede cambiar. */}
+        {!item.transaction_id && ['published', 'draft', 'expired'].includes(state) ? (
+          <Button asChild size="sm" variant={state === 'draft' ? 'default' : 'outline'}>
+            <Link href={`/vender?editar=${item.id}`}>
+              {t(state === 'draft' ? 'continue' : 'edit')}
+            </Link>
+          </Button>
+        ) : null}
+        {href ? (
+          <Button asChild size="sm" variant={action ? 'default' : 'outline'}>
+            <Link href={href}>{t(item.transaction_id ? 'open_sale' : 'view')}</Link>
+          </Button>
+        ) : null}
+      </div>
     </li>
   );
 }

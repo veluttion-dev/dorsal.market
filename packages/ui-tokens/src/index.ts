@@ -43,11 +43,11 @@ export const radius = {
 } as const;
 
 export const fonts = {
-  sans: 'var(--font-archivo)',
+  sans: 'var(--font-onest)',
   mono: 'var(--font-space-mono)',
   led: 'var(--font-doto)',
-  /** Logotipo KMBIO: Barlow Condensed ExtraBold. */
-  brand: 'var(--font-barlow-condensed)',
+  /** Titulares de la marca: Anybody al 75 % de ancho. */
+  brand: 'var(--font-anybody)',
 } as const;
 
 export const shadows = {

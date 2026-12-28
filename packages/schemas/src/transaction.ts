@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { IsoDateTime, Pagination, PhoneNumber, Uuid } from './common';
+import { IsoDateTime, Pagination, PhoneNumber, RACE_TIME_REGEX, Uuid } from './common';
 import { ShirtSize } from './user';
 
 // Canonical Transaction status set returned by the backend (Transaction bounded
@@ -135,10 +135,7 @@ export const ReserveListingResponse = z.object({
 export type ReserveListingResponse = z.infer<typeof ReserveListingResponse>;
 
 export const RunnerDataInput = z.object({
-  estimated_time: z
-    .string()
-    .regex(/^\d{2}:\d{2}:\d{2}$/)
-    .optional(),
+  estimated_time: z.string().regex(RACE_TIME_REGEX).optional(),
   t_shirt_size: ShirtSize.optional(),
   emergency_contact: PhoneNumber.optional(),
 });

@@ -3,7 +3,7 @@ import type { CognitoErrorCode } from '@/lib/cognito/api';
 export type AccountAction = 'register' | 'confirm' | 'resend' | 'forgot' | 'reset';
 
 export class AccountError extends Error {
-  constructor(readonly code: CognitoErrorCode | 'invalid_input') {
+  constructor(readonly code: CognitoErrorCode | 'invalid_input' | 'invalid_link') {
     super(code);
     this.name = 'AccountError';
   }
@@ -31,6 +31,8 @@ export function accountErrorKey(code: string) {
   switch (code) {
     case 'email_exists':
       return 'error_email_exists';
+    case 'invalid_link':
+      return 'error_invalid_link';
     case 'invalid_code':
       return 'error_invalid_code';
     case 'expired_code':

@@ -82,8 +82,8 @@ export default function SellerOnboardingPage() {
       setLastResult(result);
       await refreshProfile();
       if (result.onboarding_url) {
-        window.open(result.onboarding_url, '_blank', 'noopener,noreferrer');
-        toast.success(t('opened_stripe'));
+        // En la misma pestaña: una ventana nueva abierta tras esperar a la API la bloquea el navegador.
+        window.location.assign(result.onboarding_url);
         return;
       }
       if (result.charges_enabled) {

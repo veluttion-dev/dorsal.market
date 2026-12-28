@@ -176,17 +176,6 @@ export function createCognitoApi(config: CognitoConfig, fetchFn: typeof fetch = 
       );
       return toTokens(result);
     },
-    async forgotPassword(email: string) {
-      await call('ForgotPassword', { Username: normalizeEmail(email) }, config, fetchFn);
-    },
-    async confirmForgotPassword(email: string, code: string, newPassword: string) {
-      await call(
-        'ConfirmForgotPassword',
-        { Username: normalizeEmail(email), ConfirmationCode: code.trim(), Password: newPassword },
-        config,
-        fetchFn,
-      );
-    },
   };
 }
 

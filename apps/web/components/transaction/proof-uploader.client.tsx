@@ -1,11 +1,13 @@
 'use client';
+import { FilePicker } from '@/components/form/file-picker.client';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { useSubmitProof } from '@/features/transactions/hooks/use-submit-proof';
 import { Upload } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { toast } from 'sonner';
+
+const PROOF_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'application/pdf'] as const;
 
 export function ProofUploader({ transactionId }: { transactionId: string }) {
   const t = useTranslations('proof');
@@ -21,10 +23,11 @@ export function ProofUploader({ transactionId }: { transactionId: string }) {
 
   return (
     <div className="space-y-3">
-      <Input
-        type="file"
-        accept="image/png,image/jpeg,image/webp,application/pdf"
-        onChange={(event) => setFile(event.currentTarget.files?.[0] ?? null)}
+      <FilePicker
+        id="transfer-proof"
+        types={PROOF_TYPES}
+        files={file ? [file] : []}
+        onChange={(files) => setFile(files[0] ?? null)}
       />
       <Button
         type="button"

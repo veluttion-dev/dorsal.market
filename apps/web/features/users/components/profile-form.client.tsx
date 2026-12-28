@@ -1,5 +1,6 @@
 'use client';
 import { FormSection } from '@/components/form/form-section';
+import { PhoneInput } from '@/components/form/phone-input.client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -14,9 +15,9 @@ import { useValidationMessage } from '@/lib/use-validation-message';
 import { ApiError } from '@dorsal/api-client';
 import {
   PHONE_NUMBER_MESSAGE,
-  PHONE_NUMBER_REGEX,
   type PatchUserProfileInput,
   type UserProfile,
+  isPhoneNumber,
 } from '@dorsal/schemas';
 import { FileText, IdCard, Phone, Save } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -194,7 +195,7 @@ function validate(values: ProfileFormValues): Partial<Record<keyof ProfileFormVa
 
   for (const fieldName of PHONE_FIELDS) {
     const phone = values[fieldName].trim();
-    if (!errors[fieldName] && phone && !PHONE_NUMBER_REGEX.test(phone)) {
+    if (!errors[fieldName] && phone && !isPhoneNumber(phone)) {
       errors[fieldName] = PHONE_NUMBER_MESSAGE;
     }
   }
@@ -230,17 +231,28 @@ function field(
         {requirement === 'required' && <span aria-hidden="true"> *</span>}
         {requirement === 'optional' && <Optional />}
       </Label>
-      <ProfileInput
-        id={id}
-        aria-label={label}
-        type={type}
-        inputMode={type === 'tel' ? 'tel' : undefined}
-        value={values[id]}
-        onChange={(event) => setFieldValue(id, event.target.value)}
-        onBlur={() => validateField(id)}
-        aria-invalid={error ? 'true' : undefined}
-        aria-describedby={error ? `${id}-error` : undefined}
-      />
+      {type === 'tel' ? (
+        <PhoneInput
+          id={id}
+          aria-label={label}
+          value={values[id]}
+          onChange={(value) => setFieldValue(id, value)}
+          onBlur={() => validateField(id)}
+          aria-invalid={error ? 'true' : undefined}
+          aria-describedby={error ? `${id}-error` : undefined}
+        />
+      ) : (
+        <ProfileInput
+          id={id}
+          aria-label={label}
+          type={type}
+          value={values[id]}
+          onChange={(event) => setFieldValue(id, event.target.value)}
+          onBlur={() => validateField(id)}
+          aria-invalid={error ? 'true' : undefined}
+          aria-describedby={error ? `${id}-error` : undefined}
+        />
+      )}
       {error && (
         <p id={`${id}-error`} role="alert" className="text-sm text-red-500 dark:text-red-400">
           {error}

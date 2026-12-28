@@ -8,7 +8,7 @@ import {
 } from '@/features/dorsals/lib/share-actions';
 import { type ShareNetwork, buildShareLinks } from '@/features/dorsals/lib/share-links';
 import { cn } from '@/lib/utils';
-import { Check, Copy, Mail, MoreHorizontal } from 'lucide-react';
+import { Check, Copy, ImageDown, Mail, MoreHorizontal } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
@@ -161,6 +161,13 @@ export function ShareOptions({
           </li>
         ) : null}
       </ul>
+
+      <Button asChild variant="outline" className="min-h-11 w-full gap-2">
+        <a href={`/dorsales/${dorsalId}/historia`} download>
+          <ImageDown aria-hidden="true" />
+          {t('download_story')}
+        </a>
+      </Button>
 
       <div className="flex gap-2 rounded-lg border-2 border-border p-1.5">
         <label htmlFor={`share-url-${dorsalId}`} className="sr-only">

@@ -68,8 +68,12 @@ describe('MyListings', () => {
     render(<MyListings />);
 
     expect(screen.getByText('Reservado, pago en curso')).toBeInTheDocument();
-    expect(screen.getByText('Borrador')).toBeInTheDocument();
-    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+    // El borrador lleva etiqueta y se puede terminar; ninguno de los dos tiene ficha pública.
+    expect(screen.getAllByText('Borrador')).toHaveLength(2);
+    expect(screen.getAllByRole('link')).toHaveLength(1);
+    expect(screen.getByRole('link', { name: 'Terminar' }).getAttribute('href')).toMatch(
+      /^\/vender\?editar=/,
+    );
   });
 
   it('invites to sell when there is nothing listed', () => {

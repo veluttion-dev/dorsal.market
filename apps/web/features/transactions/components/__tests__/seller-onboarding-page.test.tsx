@@ -136,8 +136,8 @@ describe('SellerOnboardingPage', () => {
     expect(mocks.mutateAsync).toHaveBeenCalledWith();
   });
 
-  it('opens Stripe in a new tab and refreshes the profile when the button is pressed', async () => {
-    const open = vi.spyOn(window, 'open').mockReturnValue(null);
+  it('sends the seller to Stripe and refreshes the profile when the button is pressed', async () => {
+    const assign = vi.spyOn(window.location, 'assign').mockImplementation(() => undefined);
     mocks.mutateAsync.mockResolvedValue({
       account_id: 'acct_1',
       onboarding_url: 'https://connect.stripe.com/setup/abc',
@@ -149,11 +149,7 @@ describe('SellerOnboardingPage', () => {
     await user.click(screen.getByRole('button', { name: 'Configurar pagos' }));
 
     await waitFor(() =>
-      expect(open).toHaveBeenCalledWith(
-        'https://connect.stripe.com/setup/abc',
-        '_blank',
-        'noopener,noreferrer',
-      ),
+      expect(assign).toHaveBeenCalledWith('https://connect.stripe.com/setup/abc'),
     );
     expect(invalidate).toHaveBeenCalledWith({ queryKey: ['users', 'me'] });
   });

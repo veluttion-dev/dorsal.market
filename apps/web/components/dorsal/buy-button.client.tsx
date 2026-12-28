@@ -1,7 +1,7 @@
 'use client';
 import { Button } from '@/components/ui/button';
 import { useMe } from '@/features/users/hooks/use-me';
-import type { DorsalStatus } from '@dorsal/schemas';
+import { type DorsalStatus, minSaleDate } from '@dorsal/schemas';
 import { ShoppingCart } from 'lucide-react';
 import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
@@ -11,10 +11,12 @@ export function BuyButton({
   dorsalId,
   sellerId,
   status,
+  raceDate,
 }: {
   dorsalId: string;
   sellerId: string;
   status: DorsalStatus;
+  raceDate?: string | null;
 }) {
   const t = useTranslations('buy_button');
   const { data, status: sessionStatus } = useSession();
@@ -25,11 +27,13 @@ export function BuyButton({
   const unavailableReason =
     status !== 'published'
       ? 'not_available'
-      : sessionStatus === 'loading' || (userId && me.isLoading)
-        ? 'checking_profile'
-        : localUserId === sellerId
-          ? 'own_dorsal'
-          : null;
+      : raceDate && raceDate < minSaleDate()
+        ? 'too_late'
+        : sessionStatus === 'loading' || (userId && me.isLoading)
+          ? 'checking_profile'
+          : localUserId === sellerId
+            ? 'own_dorsal'
+            : null;
 
   if (unavailableReason) {
     return (

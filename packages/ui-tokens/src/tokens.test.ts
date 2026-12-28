@@ -35,7 +35,7 @@ describe('design tokens', () => {
   });
 
   it('exposes font family CSS variables', () => {
-    expect(fonts.sans).toBe('var(--font-archivo)');
+    expect(fonts.sans).toBe('var(--font-onest)');
     expect(fonts.mono).toBe('var(--font-space-mono)');
   });
 

@@ -6,7 +6,7 @@ import {
   PhoneNumber,
   Uuid,
   blankToNull,
-  todayIsoDate,
+  minSaleDate,
 } from './common';
 import { TransactionStatus } from './transaction';
 import { ShirtSize } from './user';
@@ -28,7 +28,7 @@ export const Distance = z.enum([
 ]);
 export type Distance = z.infer<typeof Distance>;
 
-export const DorsalStatus = z.enum(['draft', 'published', 'sold', 'cancelled']);
+export const DorsalStatus = z.enum(['draft', 'published', 'reserved', 'sold', 'cancelled']);
 export type DorsalStatus = z.infer<typeof DorsalStatus>;
 
 export const IncludedItems = z.object({
@@ -95,6 +95,31 @@ export const DorsalListResponse = z
   .merge(Pagination);
 export type DorsalListResponse = z.infer<typeof DorsalListResponse>;
 
+/**
+ * `GET /api/v1/me/dorsals/{id}`: el dorsal propio, para editarlo. Un borrador puede estar a medias y
+ * el dueño ve sus datos de contacto aunque estén ocultos a los compradores.
+ */
+export const MyDorsal = z.object({
+  id: Uuid,
+  photo_url: z.string(),
+  race_name: z.string().nullable(),
+  bib_number: z.string().nullable(),
+  race_date: z.string().nullable(),
+  location: z.string().nullable(),
+  distance: z.string().nullable(),
+  start_corral: z.string().nullable(),
+  included_items: IncludedItems,
+  purchase_requirements: PurchaseRequirements,
+  price_amount: z.coerce.number().nullable(),
+  contact_phone: z.string().nullable(),
+  contact_email: z.string().nullable(),
+  phone_visible: z.boolean(),
+  email_visible: z.boolean(),
+  sale_reason: z.string().nullable(),
+  status: DorsalStatus,
+});
+export type MyDorsal = z.infer<typeof MyDorsal>;
+
 /** `GET /api/v1/me/dorsals`: los dorsales propios sin vender, con la operación en curso si la hay. */
 export const MyListing = z.object({
   id: Uuid,
@@ -140,7 +165,14 @@ export const PublishDorsalInput = z
         .regex(BIB_NUMBER_REGEX, 'El dorsal solo admite números (hasta 10 cifras)')
         .optional(),
     ),
-    race_date: z.preprocess(emptyStringToUndefined, IsoDate.optional()),
+    // Vale también para borradores: con menos margen nadie podría llegar a comprarlo.
+    race_date: z.preprocess(
+      emptyStringToUndefined,
+      IsoDate.refine(
+        (date) => date >= minSaleDate(),
+        'La carrera tiene que ser dentro de al menos 3 días',
+      ).optional(),
+    ),
     location: z.preprocess(blankStringToUndefined, z.string().trim().min(1).optional()),
     distance: z.preprocess(emptyStringToUndefined, Distance.optional()),
     start_corral: z.preprocess(emptyStringToNull, z.string().nullable().optional()),
@@ -194,14 +226,6 @@ export const PublishDorsalInput = z
       if (value === undefined || value === null || value === '') {
         ctx.addIssue({ code: z.ZodIssueCode.custom, message, path: [path] });
       }
-    }
-
-    if (v.race_date && v.race_date < todayIsoDate()) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: 'La fecha de la carrera no puede ser anterior a hoy',
-        path: ['race_date'],
-      });
     }
 
     if (!v.contact?.phone?.trim() && !v.contact?.email?.trim()) {

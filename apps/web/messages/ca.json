@@ -14,19 +14,20 @@
     "how_it_works": "Com funciona",
     "contact": "Contacte",
     "language": "Idioma",
-    "home_label": "KMBIO — inici",
+    "home_label": "Kmbio — inici",
     "user_menu": "Menú d'usuari: {name}",
     "purchases": "Les meves compres",
     "disputes": "Les meves disputes",
     "admin": "Admin",
-    "go_home": "KMBIO, ves a la portada",
+    "go_home": "Kmbio, ves a la portada",
     "calendar": "Calendari de curses",
     "wallet": "La meva cartera",
-    "transactions": "Compres i vendes"
+    "transactions": "Compres i vendes",
+    "listings": "Els meus anuncis"
   },
   "footer": {
     "tagline": "Compra i ven dorsals de curses populars amb el pagament en custòdia. Fet per a corredors.",
-    "copyright": "© {year} KMBIO · Desenvolupat per",
+    "copyright": "© {year} Kmbio · Desenvolupat per",
     "trust": "Pagaments amb Stripe · Diners en custòdia",
     "col_platform": "Plataforma",
     "col_guides": "Guies",
@@ -43,7 +44,7 @@
     "link_cookies": "Galetes",
     "link_terms": "Condicions",
     "link_calendar": "Calendari de curses",
-    "link_about": "Sobre KMBIO",
+    "link_about": "Sobre Kmbio",
     "link_faq": "Preguntes freqüents",
     "link_fees": "Comissions i tarifes"
   },
@@ -61,7 +62,7 @@
     "warning_strong": "No totes les curses permeten cedir el dorsal.",
     "warning": "Consulta el reglament abans de publicar o comprar.",
     "closing_title": "Et sobra un dorsal?",
-    "closing_fee": "Ara mateix KMBIO no cobra comissió.",
+    "closing_fee": "Ara mateix Kmbio no cobra comissió.",
     "closing_cta": "Publica un dorsal"
   },
   "dorsals": {
@@ -69,7 +70,8 @@
       "published": "A la venda",
       "sold": "Venut",
       "draft": "Esborrany",
-      "cancelled": "Cancel·lada"
+      "cancelled": "Cancel·lada",
+      "reserved": "Reservat"
     },
     "no_results": "No hi ha dorsals amb aquests filtres.",
     "updating": "Actualitzant…",
@@ -102,7 +104,7 @@
     "button": "Compartir",
     "title": "Compartir aquest dorsal",
     "description": "Tria on compartir-lo o copia l'enllaç per enganxar-lo on vulguis.",
-    "text": "Es ven dorsal per a {race} ({distance}) per {price} a KMBIO, amb pagament protegit.",
+    "text": "Es ven dorsal per a {race} ({distance}) per {price} a Kmbio, amb pagament protegit.",
     "copy_link": "Copiar l'enllaç",
     "copied": "Enllaç copiat al porta-retalls",
     "copy_failed": "No s'ha pogut copiar. Copia l'enllaç a mà:",
@@ -112,7 +114,9 @@
     "published_description": "El teu dorsal ja és a la venda. Com més corredors el vegin, abans es ven: comparteix-lo a les teves xarxes.",
     "published_skip": "Ara no, veure el meu dorsal",
     "dm_copied": "Missatge copiat. Obrim {network}: tria un contacte i enganxa'l al xat.",
-    "dm_open": "Obrim {network}. Copia l'enllaç de sota i enganxa'l al xat del teu contacte."
+    "dm_open": "Obrim {network}. Copia l'enllaç de sota i enganxa'l al xat del teu contacte.",
+    "download_story": "Baixa la imatge per a stories",
+    "story_headline": "Dorsal a la venda"
   },
   "included_items": {
     "chip": "Xip de cronometratge",
@@ -131,7 +135,8 @@
     "checking_profile": "Comprovant el perfil",
     "own_dorsal": "És el teu dorsal",
     "not_available": "No disponible",
-    "buy": "Compra el dorsal"
+    "buy": "Compra el dorsal",
+    "too_late": "Cursa massa propera"
   },
   "filters": {
     "title": "Filtres",
@@ -163,14 +168,16 @@
   "sell": {
     "page_title": "Vendre un dorsal",
     "heading": "Ven el teu dorsal",
-    "subtitle": "Ara mateix KMBIO no cobra comissió.",
+    "subtitle": "Ara mateix Kmbio no cobra comissió.",
     "configure_hint": "Pots configurar els cobraments ara i tornar al formulari sense perdre el que hagis escrit.",
     "configure_link": "Configura els cobraments",
     "transfer_warning": "Comprova que la teva cursa permet cedir el dorsal. Si no ho permet, no el publiquis.",
-    "payout_info": "Quan el comprador confirmi el canvi, els diners arribaran a la teva cartera de KMBIO. Des d'allà els retires al teu compte bancari.",
+    "payout_info": "Quan el comprador confirmi el canvi, els diners arribaran a la teva cartera de Kmbio. Des d'allà els retires al teu compte bancari.",
     "payout_title": "Així cobres",
     "wallet_link": "Veure la meva cartera",
-    "configure_title": "Configura els teus cobraments"
+    "configure_title": "Configura els teus cobraments",
+    "edit_heading": "Edita l'anunci",
+    "edit_subtitle": "Canvia les dades del teu dorsal i desa."
   },
   "onboarding": {
     "eyebrow": "Stripe Connect",
@@ -330,7 +337,7 @@
     "role_seller": "Venedor",
     "role_admin": "Administració",
     "you": "Tu",
-    "no_messages": "Encara no hi ha missatges. L'equip de KMBIO revisarà el cas i podreu parlar aquí.",
+    "no_messages": "Encara no hi ha missatges. L'equip de Kmbio revisarà el cas i podreu parlar aquí.",
     "reply_label": "La teva resposta",
     "reply_placeholder": "Escriu un missatge per a l'altra part i l'equip de suport",
     "send": "Envia el missatge",
@@ -351,11 +358,11 @@
     "image_alt": "Imatge {index} de {count} adjuntada per {author} (s'obre en una pestanya nova)",
     "admin_manage_hint": "Ets administrador: obre el tauler d'admin per respondre com a jutge i resoldre aquesta disputa",
     "admin_reviewing_title": "L'admin està revisant la disputa",
-    "admin_reviewing_body": "La teva disputa ja ha arribat al nostre equip i un administrador de KMBIO l'està revisant. Et pot demanar més informació en aquest xat.",
+    "admin_reviewing_body": "La teva disputa ja ha arribat al nostre equip i un administrador de Kmbio l'està revisant. Et pot demanar més informació en aquest xat.",
     "outcome_won_title": "Disputa resolta a favor teu",
-    "outcome_won_body": "L'equip de KMBIO t'ha donat la raó. Revisa les notes de resolució més avall.",
+    "outcome_won_body": "L'equip de Kmbio t'ha donat la raó. Revisa les notes de resolució més avall.",
     "outcome_lost_title": "Disputa resolta en contra teva",
-    "outcome_lost_body": "L'equip de KMBIO ha donat la raó a l'altra part. Revisa les notes de resolució més avall.",
+    "outcome_lost_body": "L'equip de Kmbio ha donat la raó a l'altra part. Revisa les notes de resolució més avall.",
     "resolution_title": "Resolució",
     "resolution_no_notes": "La disputa s'ha tancat sense notes.",
     "closed_resolved": "La disputa està tancada: ja no es poden enviar missatges.",
@@ -408,13 +415,14 @@
     "message_label": "Descriu el problema",
     "message_placeholder": "Explica què ha passat perquè el suport et pugui ajudar",
     "min_hint": "Escriu com a mínim {min} caràcters per poder enviar l'informe (te'n falten {missing}).",
-    "max_hint": "L'informe admet com a màxim {max} caràcters."
+    "max_hint": "L'informe admet com a màxim {max} caràcters.",
+    "images_only": "Només imatges (JPG, PNG o WebP), fins a 3."
   },
   "feedback": {
     "tab_aria": "Envia comentaris",
     "tab_button": "Ajuda'ns a millorar!",
     "title": "Envia comentaris",
-    "description": "Ajuda'ns a millorar KMBIO amb comentaris concrets: errors que trobis, parts del procés que no s'entenguin, passos que et resultin confusos en comprar o vendre, o idees que facilitin alguna tasca.",
+    "description": "Ajuda'ns a millorar Kmbio amb comentaris concrets: errors que trobis, parts del procés que no s'entenguin, passos que et resultin confusos en comprar o vendre, o idees que facilitin alguna tasca.",
     "message_label": "Missatge",
     "message_placeholder": "Exemple: \"En publicar un dorsal no entenc quines dades veurà el comprador...\"",
     "images_label": "Imatges (opcional)",
@@ -514,7 +522,13 @@
     "ask_time": "Demana el temps estimat",
     "ask_emergency": "Demana el contacte d'emergència",
     "ask_size": "Demana la talla al comprador",
-    "invalid_date": "Introdueix una data vàlida"
+    "invalid_date": "Introdueix una data vàlida",
+    "save_changes": "Desa els canvis",
+    "toast_updated": "Canvis desats",
+    "edit_locked": "Aquest anunci ja no es pot editar perquè està reservat o venut.",
+    "edit_error": "No s'ha pogut carregar l'anunci.",
+    "edit_loading": "Carregant l'anunci…",
+    "back_to_listings": "Torna als meus anuncis"
   },
   "review": {
     "title": "Valora aquesta operació",
@@ -544,7 +558,7 @@
     "saved_toast": "Perfil desat",
     "save": "Desa el perfil",
     "payouts_title": "Cobraments",
-    "payouts_body": "Connecta el teu compte de cobraments per poder vendre dorsals. Quan el comprador confirma el canvi, els diners arriben a la teva cartera de KMBIO.",
+    "payouts_body": "Connecta el teu compte de cobraments per poder vendre dorsals. Quan el comprador confirma el canvi, els diners arriben a la teva cartera de Kmbio.",
     "payouts_cta": "Configura els cobraments",
     "history_title": "Historial i seguiments",
     "history_body": "Revisa les teves compres i vendes, entra al seguiment de cada operació i fes les accions pendents.",
@@ -593,7 +607,9 @@
     "wallet_cta": "Anar a la cartera",
     "section_wallet": "Cartera",
     "section_alerts": "Alertes",
-    "section_listings": "Els meus anuncis"
+    "section_listings": "Els meus anuncis",
+    "sections_previous": "Seccions anteriors",
+    "sections_next": "Més seccions"
   },
   "auth": {
     "login_title": "Entra",
@@ -639,9 +655,7 @@
     "reset_notice": "Contrasenya canviada. Ja pots iniciar la sessió.",
     "login_not_confirmed": "El teu compte encara no està confirmat. T'hem enviat un codi nou.",
     "reset_title": "Recupera la contrasenya",
-    "reset_subtitle": "T'enviarem un codi per correu per triar una contrasenya nova.",
-    "reset_send_code": "Envia el codi",
-    "reset_code_sent": "Si el correu existeix, t'hem enviat un codi. Revisa també la carpeta de correu brossa.",
+    "reset_subtitle": "T'enviarem un enllaç per correu per triar una contrasenya nova.",
     "reset_new_password": "Contrasenya nova",
     "reset_submit": "Canvia la contrasenya",
     "back_to_login": "Torna a l'inici de sessió",
@@ -652,7 +666,11 @@
     "error_too_many": "Massa intents. Espera uns minuts i torna-ho a provar.",
     "error_unknown": "No s'ha pogut completar l'operació. Torna-ho a provar.",
     "or_continue_with": "o continua amb",
-    "login_google": "Continua amb Google"
+    "login_google": "Continua amb Google",
+    "reset_send_link": "Envia l'enllaç",
+    "reset_link_sent": "Si hi ha un compte amb aquest correu, t'hem enviat un enllaç. Caduca en 15 minuts. Revisa també la carpeta de brossa.",
+    "reset_new_link": "Demana un enllaç nou",
+    "error_invalid_link": "L'enllaç ha caducat o ja s'ha fet servir. Demana'n un de nou."
   },
   "error": {
     "title": "Alguna cosa ha anat malament",
@@ -669,7 +687,7 @@
   "guide_sell": {
     "eyebrow": "Guia de venda",
     "title": "Com vendre un dorsal",
-    "intro": "Ven el dorsal que no faràs servir. El comprador paga per avançat i els diners queden en custòdia. Quan confirma el canvi, o 5 dies després d'enviar la prova si no respon, els diners arriben a la teva cartera de KMBIO i des d'allà els retires al teu banc.",
+    "intro": "Ven el dorsal que no faràs servir. El comprador paga per avançat i els diners queden en custòdia. Quan confirma el canvi, o 5 dies després d'enviar la prova si no respon, els diners arriben a la teva cartera de Kmbio i des d'allà els retires al teu banc.",
     "cta_label": "Vendre un dorsal",
     "step1_title": "Crea el teu compte",
     "step1_body": "Registra't i completa les teves dades d'identitat.",
@@ -684,7 +702,7 @@
     "step6_title": "Puja la prova",
     "step6_body": "Adjunta el justificant del canvi perquè el comprador pugui verificar que el dorsal ja és seu.",
     "step7_title": "Rep els diners a la teva cartera",
-    "step7_body": "Quan el comprador confirma el canvi, o si passen 5 dies sense resposta, els diners s'alliberen a la teva cartera de KMBIO. Des de la secció Cartera els retires al teu compte bancari quan vulguis.",
+    "step7_body": "Quan el comprador confirma el canvi, o si passen 5 dies sense resposta, els diners s'alliberen a la teva cartera de Kmbio. Des de la secció Cartera els retires al teu compte bancari quan vulguis.",
     "step0_title": "Comprova el reglament de la cursa",
     "step0_body": "No totes les curses permeten cedir el dorsal. Si la teva no ho permet, no el publiquis."
   },
@@ -843,23 +861,23 @@
     "listing_title": "Dorsals a la venda",
     "listing_description": "Dorsals de curses populars a la venda, amb el pagament en custòdia. Filtra per cursa, distància, ciutat i preu.",
     "sell_title": "Vendre un dorsal",
-    "home_title": "KMBIO — Compra i ven dorsals de curses",
+    "home_title": "Kmbio — Compra i ven dorsals de curses",
     "home_description": "Mercat de dorsals de curses populars a Espanya amb el pagament en custòdia. Troba el teu dorsal o ven el teu.",
     "contact_title": "Contacte",
     "guide_buy_title": "Com comprar un dorsal",
-    "guide_buy_description": "Guia pas a pas per comprar un dorsal a KMBIO amb pagament en custòdia i canvi de titularitat verificat.",
+    "guide_buy_description": "Guia pas a pas per comprar un dorsal a Kmbio amb pagament en custòdia i canvi de titularitat verificat.",
     "guide_sell_title": "Com vendre un dorsal",
-    "guide_sell_description": "Guia pas a pas per vendre el teu dorsal a KMBIO: publica'l, gestiona el canvi de titularitat i rep els diners a la teva cartera per retirar-los al teu banc.",
+    "guide_sell_description": "Guia pas a pas per vendre el teu dorsal a Kmbio: publica'l, gestiona el canvi de titularitat i rep els diners a la teva cartera per retirar-los al teu banc.",
     "calendar_title": "Calendari de curses d'Espanya {year}",
     "calendar_description": "Totes les curses d'Espanya el {year}: cerca per nom, ciutat, província, mes o distància i troba'n el dorsal a la venda.",
     "wallet_title": "La meva cartera",
     "alerts_title": "Alertes de cursa",
-    "about_title": "Sobre KMBIO: què fem i com evitem estafes",
-    "about_description": "Què és KMBIO, com protegeix cada compra d'un dorsal amb pagament en custòdia, prova del canvi de titularitat i disputes, i per què ara no cobra comissió.",
+    "about_title": "Sobre Kmbio: què fem i com evitem estafes",
+    "about_description": "Què és Kmbio, com protegeix cada compra d'un dorsal amb pagament en custòdia, prova del canvi de titularitat i disputes, i per què ara no cobra comissió.",
     "faq_title": "Preguntes freqüents",
-    "faq_description": "Respostes sobre comprar i vendre dorsals a KMBIO: comissions, diners en custòdia, terminis, disputes i dades que veu el venedor.",
+    "faq_description": "Respostes sobre comprar i vendre dorsals a Kmbio: comissions, diners en custòdia, terminis, disputes i dades que veu el venedor.",
     "how_title": "Com funciona la compravenda de dorsals",
-    "how_description": "El procés complet de KMBIO: pagament en custòdia, canvi de titular, terminis i disputes, per a qui compra i qui ven."
+    "how_description": "El procés complet de Kmbio: pagament en custòdia, canvi de titular, terminis i disputes, per a qui compra i qui ven."
   },
   "status_label": {
     "PENDING_PAYMENT": "Pendent de pagament",
@@ -910,7 +928,7 @@
     "seller_deadline": "Termini del venedor",
     "buyer_deadline": "Termini per confirmar",
     "no_dates": "Encara no hi ha dates registrades",
-    "custody_note": "Pagament custodiat per KMBIO fins que es confirma el canvi de titularitat del dorsal.",
+    "custody_note": "Pagament custodiat per Kmbio fins que es confirma el canvi de titularitat del dorsal.",
     "load_error": "No s'ha pogut carregar el rebut d'aquesta compra.",
     "loading": "Carregant el rebut...",
     "back": "Torna a les meves compres",
@@ -1130,9 +1148,9 @@
     "distance": "Selecciona una distància",
     "included_items": "Indica què inclou el dorsal",
     "price": "Introdueix un preu vàlid",
-    "past_date": "La data de la cursa no pot ser anterior a avui",
     "contact": "Introdueix un telèfon o un correu de contacte",
-    "dispute_max": "El missatge admet com a màxim {n} caràcters"
+    "dispute_max": "El missatge admet com a màxim {n} caràcters",
+    "race_too_close": "La cursa ha de ser d'aquí a 3 dies com a mínim"
   },
   "legal": {
     "draft": "Esborrany pendent de revisió legal. Les dades entre claudàtors estan sense omplir.",
@@ -1164,13 +1182,13 @@
   "terms": {
     "title": "Condicions",
     "service_title": "Què és el servei",
-    "service": "KMBIO, de [TITULAR], posa en contacte qui ven un dorsal de cursa amb qui el compra, i reté el pagament mentre es fa el canvi de titular.",
+    "service": "Kmbio, de [TITULAR], posa en contacte qui ven un dorsal de cursa amb qui el compra, i reté el pagament mentre es fa el canvi de titular.",
     "escrow_title": "Custòdia i terminis",
     "reservation": "La reserva per pagar dura 30 minuts.",
     "seller_deadline": "El venedor té 7 dies per enviar la prova del canvi. Si no l'envia, es retornen els diners al comprador.",
     "buyer_deadline": "El comprador té 5 dies des de la prova per confirmar o obrir una disputa. Si no fa cap de les dues coses, el pagament s'allibera al venedor.",
     "disputes_title": "Disputes",
-    "disputes": "Amb una disputa oberta els diners continuen retinguts fins que l'equip de KMBIO la resol a favor del comprador o del venedor. [CRITERIOS DE RESOLUCIÓN]",
+    "disputes": "Amb una disputa oberta els diners continuen retinguts fins que l'equip de Kmbio la resol a favor del comprador o del venedor. [CRITERIOS DE RESOLUCIÓN]",
     "transfer_title": "Cessió del dorsal",
     "transfer": "No totes les curses permeten cedir el dorsal. Abans de publicar o comprar, consulta el reglament de la cursa. [RESPONSABILIDAD SI LA CARRERA NO LO PERMITE]",
     "price_title": "Preu del servei",
@@ -1313,9 +1331,9 @@
     "no_results_body": "T'avisem així que algú en posi un a la venda."
   },
   "about": {
-    "eyebrow": "Sobre KMBIO",
+    "eyebrow": "Sobre Kmbio",
     "title": "Què fem i per què et pots refiar",
-    "intro": "KMBIO és un marketplace de dorsals de curses populars. Posa en contacte qui no correrà amb qui sí, i custodia els diners mentre es fa el canvi de titular.",
+    "intro": "Kmbio és un marketplace de dorsals de curses populars. Posa en contacte qui no correrà amb qui sí, i custodia els diners mentre es fa el canvi de titular.",
     "safety_title": "Com ens assegurem que no hi hagi estafes",
     "safety_intro": "Cap d'aquestes mesures depèn que et fiïs de l'altra persona: formen part del funcionament de la plataforma.",
     "safeguard_custody_title": "Els diners queden en custòdia",
@@ -1327,10 +1345,10 @@
     "safeguard_disputes_title": "Les disputes les revisa una persona",
     "safeguard_disputes_body": "Si alguna cosa no quadra, obres una disputa abans que s'acabi el termini. El nostre equip la revisa i decideix si et reemborsen o es paga al venedor.",
     "safeguard_stripe_title": "Pagaments amb Stripe",
-    "safeguard_stripe_body": "Els pagaments i els cobraments passen per Stripe. KMBIO no desa les dades de la teva targeta.",
-    "limits": "El que no podem garantir: que l'organització d'una cursa permeti cedir el dorsal. KMBIO no organitza les curses, així que comprova'n el reglament abans de publicar o comprar.",
+    "safeguard_stripe_body": "Els pagaments i els cobraments passen per Stripe. Kmbio no desa les dades de la teva targeta.",
+    "limits": "El que no podem garantir: que l'organització d'una cursa permeti cedir el dorsal. Kmbio no organitza les curses, així que comprova'n el reglament abans de publicar o comprar.",
     "fees_title": "Comissions i tarifes",
-    "fees_now": "Ara mateix KMBIO no cobra cap comissió.",
+    "fees_now": "Ara mateix Kmbio no cobra cap comissió.",
     "fees_detail": "Ni a qui ven ni a qui compra. Si alguna cosa canvia, s'indicarà aquí.",
     "cta_faq": "Preguntes freqüents",
     "cta_buy": "Com comprar un dorsal",
@@ -1340,8 +1358,8 @@
     "eyebrow": "Ajuda",
     "title": "Preguntes freqüents",
     "intro": "El que més ens pregunten abans de comprar o vendre un dorsal.",
-    "q_cost": "Quant costa fer servir KMBIO?",
-    "a_cost": "Ara mateix KMBIO no cobra cap comissió, ni a qui compra ni a qui ven.",
+    "q_cost": "Quant costa fer servir Kmbio?",
+    "a_cost": "Ara mateix Kmbio no cobra cap comissió, ni a qui compra ni a qui ven.",
     "q_money": "Què passa amb els meus diners quan compro?",
     "a_money": "Queden en custòdia mentre el venedor canvia la titularitat. S'alliberen quan confirmes el canvi, o als 5 dies de rebre la prova si no respons.",
     "q_seller_no_transfer": "I si el venedor no fa el canvi?",
@@ -1353,12 +1371,12 @@
     "q_seller_data": "Quines dades veu el venedor?",
     "a_seller_data": "Les necessàries per tramitar el canvi de titularitat: el teu nom, DNI, correu, telèfon, talla, temps estimat, contacte d'emergència i les dades mèdiques que hagis omplert.",
     "q_payout": "Com cobro quan venc?",
-    "a_payout": "Primer actives els teus cobraments. Quan el comprador confirma el canvi, o passen 5 dies sense resposta després d'enviar la prova, els diners arriben a la teva cartera de KMBIO.",
+    "a_payout": "Primer actives els teus cobraments. Quan el comprador confirma el canvi, o passen 5 dies sense resposta després d'enviar la prova, els diners arriben a la teva cartera de Kmbio.",
     "q_alerts": "Com m'assabento si surt un dorsal de la meva cursa?",
     "a_alerts": "Prem «Avisa'm» a la cursa del calendari. Quan algú publiqui un dorsal que hi coincideixi, t'avisem a les teves notificacions.",
     "more": "No trobes el teu dubte?",
     "cta_contact": "Escriu-nos",
-    "cta_about": "Sobre KMBIO"
+    "cta_about": "Sobre Kmbio"
   },
   "listings": {
     "title": "Els meus anuncis",
@@ -1393,7 +1411,10 @@
       "draft": "Encara no està publicat.",
       "cancelled": "Ja no està en venda.",
       "reserved": "Hi ha una operació pendent sobre aquest dorsal."
-    }
+    },
+    "edit": "Edita",
+    "continue": "Acaba",
+    "draft_badge": "Esborrany"
   },
   "how_it_works": {
     "eyebrow": "Com funciona",
@@ -1426,5 +1447,13 @@
     "guide_buy": "Guia de compra",
     "guide_sell": "Guia de venda",
     "faq": "Preguntes freqüents"
+  },
+  "phone_input": {
+    "country": "Codi de país"
+  },
+  "file_picker": {
+    "choose": "Tria un fitxer",
+    "none": "No hi ha cap fitxer seleccionat",
+    "rejected": "Aquest tipus de fitxer no s'admet."
   }
 }

@@ -13,6 +13,7 @@ import { BibTransition } from './bib-transition.client';
 
 export const STATUS_BADGE: Record<DorsalStatus, { className: string }> = {
   published: { className: 'bg-olive-subtle text-olive' },
+  reserved: { className: 'bg-bg-elevated text-text-secondary' },
   sold: { className: 'bg-bg-elevated text-text-muted' },
   draft: { className: 'bg-bg-elevated text-text-secondary' },
   cancelled: { className: 'bg-bg-elevated text-text-muted' },

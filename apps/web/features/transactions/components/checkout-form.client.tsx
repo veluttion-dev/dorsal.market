@@ -1,7 +1,8 @@
 'use client';
 import { IncludedItemsList } from '@/components/dorsal/included-items-list';
+import { PhoneInput } from '@/components/form/phone-input.client';
+import { RaceTimeInput } from '@/components/form/race-time-input';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { distanceLabel } from '@/features/dorsals/lib/distances';
 import { BuyerDataNotice } from '@/features/transactions/components/buyer-data-notice.client';
@@ -24,9 +25,10 @@ import { formatPrice } from '@dorsal/domain';
 import {
   type DorsalDetail,
   PHONE_NUMBER_MESSAGE,
-  PHONE_NUMBER_REGEX,
+  RACE_TIME_REGEX,
   type RunnerDataInput,
   ShirtSize,
+  isPhoneNumber,
 } from '@dorsal/schemas';
 import { Elements, PaymentElement, useElements, useStripe } from '@stripe/react-stripe-js';
 import { CreditCard, Loader2 } from 'lucide-react';
@@ -431,7 +433,7 @@ export function CheckoutForm({
 
     if (
       purchaseRequirements.requires_estimated_time &&
-      !/^\d{2}:\d{2}:\d{2}$/.test(runnerData.estimated_time.trim())
+      !RACE_TIME_REGEX.test(runnerData.estimated_time.trim())
     ) {
       errors.estimated_time = t('time_format');
     }
@@ -442,7 +444,7 @@ export function CheckoutForm({
       const emergencyContact = runnerData.emergency_contact.trim();
       if (!emergencyContact) {
         errors.emergency_contact = t('need_emergency');
-      } else if (!PHONE_NUMBER_REGEX.test(emergencyContact)) {
+      } else if (!isPhoneNumber(emergencyContact)) {
         errors.emergency_contact = validation(PHONE_NUMBER_MESSAGE);
       }
     }
@@ -574,16 +576,12 @@ export function CheckoutForm({
             {purchaseRequirements.requires_estimated_time && (
               <div className="space-y-1.5">
                 <Label htmlFor="checkout-estimated-time">{t('estimated_time')}</Label>
-                <Input
+                <RaceTimeInput
                   id="checkout-estimated-time"
                   aria-label={t('estimated_time')}
-                  placeholder="HH:MM:SS"
                   value={runnerData.estimated_time}
-                  onChange={(event) =>
-                    setRunnerData((current) => ({
-                      ...current,
-                      estimated_time: event.target.value,
-                    }))
+                  onValueChange={(value) =>
+                    setRunnerData((current) => ({ ...current, estimated_time: value }))
                   }
                 />
                 {fieldErrors.estimated_time && (
@@ -633,19 +631,13 @@ export function CheckoutForm({
             {purchaseRequirements.requires_emergency_contact && (
               <div className="space-y-1.5 sm:col-span-2">
                 <Label htmlFor="checkout-emergency-contact">{t('emergency_contact')}</Label>
-                <Input
+                <PhoneInput
                   id="checkout-emergency-contact"
                   aria-label={t('emergency_contact')}
-                  type="tel"
-                  inputMode="tel"
-                  placeholder="+34 600 123 456"
                   value={runnerData.emergency_contact}
-                  onChange={(event) => {
+                  onChange={(value) => {
                     emergencyContactEdited.current = true;
-                    setRunnerData((current) => ({
-                      ...current,
-                      emergency_contact: event.target.value,
-                    }));
+                    setRunnerData((current) => ({ ...current, emergency_contact: value }));
                   }}
                 />
                 {fieldErrors.emergency_contact && (

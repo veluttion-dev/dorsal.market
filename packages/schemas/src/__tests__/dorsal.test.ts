@@ -477,22 +477,26 @@ describe('PublishDorsalInput bib number, race date and phone rules', () => {
     ).toHaveLength(1);
   });
 
-  it('accepts today as race date', () => {
-    expect(PublishDorsalInput.safeParse({ ...publishable, race_date: '2026-12-12' }).success).toBe(
+  it('requires three days to change the holder before the race', () => {
+    expect(issuesAt({ ...publishable, race_date: '2026-12-14' }, 'race_date')).toEqual([
+      'La carrera tiene que ser dentro de al menos 3 días',
+    ]);
+    expect(PublishDorsalInput.safeParse({ ...publishable, race_date: '2026-12-15' }).success).toBe(
       true,
     );
   });
 
   it('rejects a past race date when publishing', () => {
     expect(issuesAt({ ...publishable, race_date: '2026-12-11' }, 'race_date')).toEqual([
-      'La fecha de la carrera no puede ser anterior a hoy',
+      'La carrera tiene que ser dentro de al menos 3 días',
     ]);
   });
 
-  it('accepts a past race date in a draft', () => {
-    const draft = { ...publishable, publish: false, race_date: '2025-04-27' };
-
-    expect(PublishDorsalInput.parse(draft).race_date).toBe('2025-04-27');
+  it('applies the race date rule to drafts too', () => {
+    const draft = { publish: false, photo_url: publishable.photo_url };
+    expect(issuesAt({ ...draft, race_date: '2026-12-14' }, 'race_date')).toHaveLength(1);
+    expect(PublishDorsalInput.safeParse({ ...draft, race_date: '2026-12-15' }).success).toBe(true);
+    expect(PublishDorsalInput.safeParse(draft).success).toBe(true);
   });
 
   it('rejects a malformed race date even in a draft', () => {

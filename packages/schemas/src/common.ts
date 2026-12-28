@@ -1,3 +1,4 @@
+import { isValidPhoneNumber } from 'libphonenumber-js';
 import { z } from 'zod';
 
 export const Uuid = z.string().uuid();
@@ -18,11 +19,30 @@ export function todayIsoDate(now: Date = new Date()): string {
 export const PHONE_NUMBER_REGEX = /^\+?(?:[0-9] ?){8,14}[0-9]$/;
 export const PHONE_NUMBER_MESSAGE =
   'Introduce un teléfono válido: de 9 a 15 dígitos, por ejemplo +34 600 123 456';
-export const PhoneNumber = z.string().trim().regex(PHONE_NUMBER_REGEX, PHONE_NUMBER_MESSAGE);
+/** Con prefijo internacional se comprueba además que el número exista en ese país. */
+export function isPhoneNumber(value: string): boolean {
+  const phone = value.trim();
+  return PHONE_NUMBER_REGEX.test(phone) && (!phone.startsWith('+') || isValidPhoneNumber(phone));
+}
+
+export const PhoneNumber = z.string().trim().refine(isPhoneNumber, PHONE_NUMBER_MESSAGE);
 export type PhoneNumber = z.infer<typeof PhoneNumber>;
 
 /** `''` o solo espacios → `null`: permite borrar un telefono opcional. */
 export const blankToNull = (v: unknown) => (typeof v === 'string' && v.trim() === '' ? null : v);
+
+/** `HH:MM:SS` con minutos y segundos por debajo de 60. */
+export const RACE_TIME_REGEX = /^\d{2}:[0-5]\d:[0-5]\d$/;
+
+/** Mismo margen que el back: hay que poder cambiar el titular antes de la carrera. */
+export const MIN_DAYS_TO_RACE = 3;
+
+/** Primera fecha de carrera con la que todavía se puede vender un dorsal. */
+export function minSaleDate(now: Date = new Date()): string {
+  const date = new Date(now);
+  date.setDate(date.getDate() + MIN_DAYS_TO_RACE);
+  return todayIsoDate(date);
+}
 
 export const REVIEW_COMMENT_MAX = 500;
 

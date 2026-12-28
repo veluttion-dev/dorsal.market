@@ -19,6 +19,14 @@ vi.mock('@/features/users/hooks/use-public-profile', () => ({
   usePublicProfile: () => ({ data: undefined }),
 }));
 
+vi.mock('@/features/users/hooks/use-me', () => ({
+  useMe: () => ({ data: undefined }),
+}));
+
+vi.mock('@/features/dorsals/hooks/use-my-dorsal', () => ({
+  useUpdateDorsal: () => ({ mutate: vi.fn(), isPending: false }),
+}));
+
 vi.mock('sonner', () => ({
   toast: { error: vi.fn(), success: vi.fn() },
 }));
@@ -117,7 +125,7 @@ describe('PublishWizard', () => {
           bib_number: '999',
           race_date: '2027-06-01',
           location: 'Madrid, Madrid',
-          contact: expect.objectContaining({ phone: '600000000', email: null }),
+          contact: expect.objectContaining({ phone: '+34600000000', email: null }),
         }),
         expect.any(Object),
       ),
@@ -219,10 +227,10 @@ describe('PublishWizard', () => {
     expect(bib).toHaveAttribute('maxlength', '10');
   });
 
-  it('limits the race date to today or later', () => {
+  it('leaves time to change the holder before the race', () => {
     render(<PublishWizard />);
 
-    expect(screen.getByLabelText('Fecha')).toHaveAttribute('min', '2026-12-12');
+    expect(screen.getByLabelText('Fecha')).toHaveAttribute('min', '2026-12-15');
   });
 
   // happy-dom vacía un `type="date"` con valor menor que `min` (un navegador no), así que
@@ -241,30 +249,30 @@ describe('PublishWizard', () => {
     await publish(user);
 
     expect(
-      await screen.findByText('La fecha de la carrera no puede ser anterior a hoy'),
+      await screen.findByText('La carrera tiene que ser dentro de al menos 3 días'),
     ).toBeInTheDocument();
     expect(mocks.mutate).not.toHaveBeenCalled();
   });
 
-  it('accepts today as race date when publishing', async () => {
+  it('accepts a race three days away when publishing', async () => {
     const user = userEvent.setup();
     render(<PublishWizard />);
     await fillPublishForm();
     const date = screen.getByLabelText('Fecha');
 
     await user.clear(date);
-    await user.type(date, '2026-12-12');
+    await user.type(date, '2026-12-15');
     await publish(user);
 
     await waitFor(() =>
       expect(mocks.mutate).toHaveBeenCalledWith(
-        expect.objectContaining({ publish: true, race_date: '2026-12-12' }),
+        expect.objectContaining({ publish: true, race_date: '2026-12-15' }),
         expect.any(Object),
       ),
     );
   });
 
-  it('saves a draft with a past race date', async () => {
+  it('does not save a draft with a past race date', async () => {
     vi.setSystemTime(new Date(2026, 3, 1, 12, 0, 0));
     const user = userEvent.setup();
     render(<PublishWizard />);
@@ -274,12 +282,10 @@ describe('PublishWizard', () => {
 
     await user.click(screen.getByRole('button', { name: 'Guardar borrador' }));
 
-    await waitFor(() =>
-      expect(mocks.mutate).toHaveBeenCalledWith(
-        expect.objectContaining({ publish: false, race_date: '2026-04-26' }),
-        expect.any(Object),
-      ),
-    );
+    expect(
+      await screen.findByText('La carrera tiene que ser dentro de al menos 3 días'),
+    ).toBeInTheDocument();
+    expect(mocks.mutate).not.toHaveBeenCalled();
   });
 
   it('enables the city only after choosing a province and lists its cities', async () => {
@@ -359,6 +365,7 @@ describe('PublishWizard', () => {
 
     await user.clear(phone);
     await user.type(phone, '600 12');
+    expect(phone).toHaveValue('60012');
     await publish(user);
 
     expect(

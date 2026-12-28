@@ -23,10 +23,17 @@ export type UserAvatarUser = {
 /** Enlaces del menú de usuario, compartidos por la cabecera y el menú móvil. */
 export function userMenuLinks(isAdmin: boolean | undefined) {
   const links: {
-    href: '/perfil' | '/perfil/historial' | '/perfil/disputas' | '/perfil/cartera' | '/admin';
-    labelKey: 'profile' | 'wallet' | 'purchases' | 'disputes' | 'admin';
+    href:
+      | '/perfil'
+      | '/perfil/anuncios'
+      | '/perfil/historial'
+      | '/perfil/disputas'
+      | '/perfil/cartera'
+      | '/admin';
+    labelKey: 'profile' | 'listings' | 'wallet' | 'purchases' | 'disputes' | 'admin';
   }[] = [
     { href: '/perfil', labelKey: 'profile' },
+    { href: '/perfil/anuncios', labelKey: 'listings' },
     { href: '/perfil/cartera', labelKey: 'wallet' },
     { href: '/perfil/historial', labelKey: 'purchases' },
     { href: '/perfil/disputas', labelKey: 'disputes' },

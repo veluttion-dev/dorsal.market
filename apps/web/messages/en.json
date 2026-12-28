@@ -14,19 +14,20 @@
     "how_it_works": "How it works",
     "contact": "Contact",
     "language": "Language",
-    "home_label": "KMBIO — home",
+    "home_label": "Kmbio — home",
     "user_menu": "User menu: {name}",
     "purchases": "My purchases",
     "disputes": "My disputes",
     "admin": "Admin",
-    "go_home": "KMBIO, go to the home page",
+    "go_home": "Kmbio, go to the home page",
     "calendar": "Race calendar",
     "wallet": "Wallet",
-    "transactions": "Purchases & sales"
+    "transactions": "Purchases & sales",
+    "listings": "My listings"
   },
   "footer": {
     "tagline": "Buy and sell bibs for popular races with the payment held in escrow. Made for runners.",
-    "copyright": "© {year} KMBIO · Developed by",
+    "copyright": "© {year} Kmbio · Developed by",
     "trust": "Payments by Stripe · Money held in escrow",
     "col_platform": "Platform",
     "col_guides": "Guides",
@@ -43,7 +44,7 @@
     "link_cookies": "Cookies",
     "link_terms": "Terms",
     "link_calendar": "Race calendar",
-    "link_about": "About KMBIO",
+    "link_about": "About Kmbio",
     "link_faq": "FAQ",
     "link_fees": "Fees and pricing"
   },
@@ -61,7 +62,7 @@
     "warning_strong": "Not every race allows bibs to be transferred.",
     "warning": "Check the race rules before listing or buying.",
     "closing_title": "Got a spare bib?",
-    "closing_fee": "KMBIO is not charging a fee right now.",
+    "closing_fee": "Kmbio is not charging a fee right now.",
     "closing_cta": "List a bib"
   },
   "dorsals": {
@@ -69,7 +70,8 @@
       "published": "For sale",
       "sold": "Sold",
       "draft": "Draft",
-      "cancelled": "Cancelled"
+      "cancelled": "Cancelled",
+      "reserved": "Reserved"
     },
     "no_results": "No bibs match these filters.",
     "updating": "Updating…",
@@ -102,7 +104,7 @@
     "button": "Share",
     "title": "Share this bib",
     "description": "Pick where to share it or copy the link to paste it anywhere.",
-    "text": "Bib for sale for {race} ({distance}) at {price} on KMBIO, with protected payment.",
+    "text": "Bib for sale for {race} ({distance}) at {price} on Kmbio, with protected payment.",
     "copy_link": "Copy link",
     "copied": "Link copied to the clipboard",
     "copy_failed": "Could not copy it. Copy the link by hand:",
@@ -112,7 +114,9 @@
     "published_description": "Your bib is now for sale. The more runners see it, the sooner it sells: share it on your networks.",
     "published_skip": "Not now, view my bib",
     "dm_copied": "Message copied. Opening {network}: pick a contact and paste it in the chat.",
-    "dm_open": "Opening {network}. Copy the link below and paste it in your contact's chat."
+    "dm_open": "Opening {network}. Copy the link below and paste it in your contact's chat.",
+    "download_story": "Download image for stories",
+    "story_headline": "Bib for sale"
   },
   "included_items": {
     "chip": "Timing chip",
@@ -131,7 +135,8 @@
     "checking_profile": "Checking your profile",
     "own_dorsal": "This is your bib",
     "not_available": "Not available",
-    "buy": "Buy bib"
+    "buy": "Buy bib",
+    "too_late": "Race too close"
   },
   "filters": {
     "title": "Filters",
@@ -163,14 +168,16 @@
   "sell": {
     "page_title": "Sell a bib",
     "heading": "Sell your bib",
-    "subtitle": "KMBIO is not charging a fee right now.",
+    "subtitle": "Kmbio is not charging a fee right now.",
     "configure_hint": "You can set up payouts now and come back to the form without losing what you typed.",
     "configure_link": "Set up payouts",
     "transfer_warning": "Check that your race allows the bib to be transferred. If it doesn't, don't list it.",
-    "payout_info": "When the buyer confirms the transfer, the money lands in your KMBIO wallet. From there you withdraw it to your bank account.",
+    "payout_info": "When the buyer confirms the transfer, the money lands in your Kmbio wallet. From there you withdraw it to your bank account.",
     "payout_title": "How you get paid",
     "wallet_link": "View my wallet",
-    "configure_title": "Set up your payouts"
+    "configure_title": "Set up your payouts",
+    "edit_heading": "Edit listing",
+    "edit_subtitle": "Change your bib details and save."
   },
   "onboarding": {
     "eyebrow": "Stripe Connect",
@@ -330,7 +337,7 @@
     "role_seller": "Seller",
     "role_admin": "Administration",
     "you": "You",
-    "no_messages": "No messages yet. The KMBIO team will look at the case and you can talk here.",
+    "no_messages": "No messages yet. The Kmbio team will look at the case and you can talk here.",
     "reply_label": "Your reply",
     "reply_placeholder": "Write a message to the other party and the support team",
     "send": "Send message",
@@ -351,11 +358,11 @@
     "image_alt": "Image {index} of {count} attached by {author} (opens in a new tab)",
     "admin_manage_hint": "You are an administrator: open the admin panel to answer as judge and resolve this dispute",
     "admin_reviewing_title": "Admin reviewing the dispute",
-    "admin_reviewing_body": "Your dispute has reached our team and a KMBIO administrator is reviewing it. They may ask you for more information in this chat.",
+    "admin_reviewing_body": "Your dispute has reached our team and a Kmbio administrator is reviewing it. They may ask you for more information in this chat.",
     "outcome_won_title": "Dispute resolved in your favour",
-    "outcome_won_body": "The KMBIO team has ruled in your favour. See the resolution notes below.",
+    "outcome_won_body": "The Kmbio team has ruled in your favour. See the resolution notes below.",
     "outcome_lost_title": "Dispute resolved against you",
-    "outcome_lost_body": "The KMBIO team has ruled in favour of the other party. See the resolution notes below.",
+    "outcome_lost_body": "The Kmbio team has ruled in favour of the other party. See the resolution notes below.",
     "resolution_title": "Resolution",
     "resolution_no_notes": "The dispute was closed without notes.",
     "closed_resolved": "The dispute is closed: no more messages can be sent.",
@@ -408,13 +415,14 @@
     "message_label": "Describe the problem",
     "message_placeholder": "Explain what happened so support can help you",
     "min_hint": "Write at least {min} characters to send the report ({missing} to go).",
-    "max_hint": "The report can be up to {max} characters."
+    "max_hint": "The report can be up to {max} characters.",
+    "images_only": "Images only (JPG, PNG or WebP), up to 3."
   },
   "feedback": {
     "tab_aria": "Send feedback",
     "tab_button": "Help us improve!",
     "title": "Send feedback",
-    "description": "Help us improve KMBIO with specific feedback: errors you find, parts of the process that aren't clear, steps that confuse you when buying or selling, or ideas that make a task easier.",
+    "description": "Help us improve Kmbio with specific feedback: errors you find, parts of the process that aren't clear, steps that confuse you when buying or selling, or ideas that make a task easier.",
     "message_label": "Message",
     "message_placeholder": "Example: \"When listing a bib I don't understand what data the buyer will see...\"",
     "images_label": "Images (optional)",
@@ -514,7 +522,13 @@
     "ask_time": "Ask for estimated time",
     "ask_emergency": "Ask for emergency contact",
     "ask_size": "Ask the buyer for their size",
-    "invalid_date": "Enter a valid date"
+    "invalid_date": "Enter a valid date",
+    "save_changes": "Save changes",
+    "toast_updated": "Changes saved",
+    "edit_locked": "This listing can't be edited because it is reserved or sold.",
+    "edit_error": "We couldn't load the listing.",
+    "edit_loading": "Loading the listing…",
+    "back_to_listings": "Back to My listings"
   },
   "review": {
     "title": "Rate this deal",
@@ -544,7 +558,7 @@
     "saved_toast": "Profile saved",
     "save": "Save profile",
     "payouts_title": "Payouts",
-    "payouts_body": "Connect your payout account so you can sell bibs. When the buyer confirms the transfer, the money lands in your KMBIO wallet.",
+    "payouts_body": "Connect your payout account so you can sell bibs. When the buyer confirms the transfer, the money lands in your Kmbio wallet.",
     "payouts_cta": "Set up payouts",
     "history_title": "History and tracking",
     "history_body": "Review your purchases and sales, open the tracking of each order and do the pending actions.",
@@ -593,7 +607,9 @@
     "wallet_cta": "Go to wallet",
     "section_wallet": "Wallet",
     "section_alerts": "Alerts",
-    "section_listings": "My listings"
+    "section_listings": "My listings",
+    "sections_previous": "Previous sections",
+    "sections_next": "More sections"
   },
   "auth": {
     "login_title": "Sign in",
@@ -639,9 +655,7 @@
     "reset_notice": "Password changed. You can sign in now.",
     "login_not_confirmed": "Your account isn't confirmed yet. We sent you a new code.",
     "reset_title": "Reset your password",
-    "reset_subtitle": "We'll email you a code to choose a new password.",
-    "reset_send_code": "Send code",
-    "reset_code_sent": "If the email exists, we sent you a code. Check your spam folder too.",
+    "reset_subtitle": "We'll email you a link to choose a new password.",
     "reset_new_password": "New password",
     "reset_submit": "Change password",
     "back_to_login": "Back to sign in",
@@ -652,7 +666,11 @@
     "error_too_many": "Too many attempts. Wait a few minutes and try again.",
     "error_unknown": "The operation couldn't be completed. Try again.",
     "or_continue_with": "or continue with",
-    "login_google": "Continue with Google"
+    "login_google": "Continue with Google",
+    "reset_send_link": "Send link",
+    "reset_link_sent": "If there is an account with that email, we sent you a link. It expires in 15 minutes. Check your spam folder too.",
+    "reset_new_link": "Request a new link",
+    "error_invalid_link": "The link has expired or has already been used. Request a new one."
   },
   "error": {
     "title": "Something went wrong",
@@ -669,7 +687,7 @@
   "guide_sell": {
     "eyebrow": "Selling guide",
     "title": "How to sell a bib",
-    "intro": "Sell the bib you won't use. The buyer pays up front and the money is held in escrow. When they confirm the transfer, or 5 days after you send the proof if they don't reply, the money lands in your KMBIO wallet and you withdraw it from there to your bank.",
+    "intro": "Sell the bib you won't use. The buyer pays up front and the money is held in escrow. When they confirm the transfer, or 5 days after you send the proof if they don't reply, the money lands in your Kmbio wallet and you withdraw it from there to your bank.",
     "cta_label": "Sell a bib",
     "step1_title": "Create your account",
     "step1_body": "Sign up and complete your identity details.",
@@ -684,7 +702,7 @@
     "step6_title": "Upload the proof",
     "step6_body": "Attach the transfer receipt so the buyer can check the bib is now theirs.",
     "step7_title": "Get the money in your wallet",
-    "step7_body": "When the buyer confirms the transfer, or after 5 days without a reply, the money is released to your KMBIO wallet. From the Wallet section you withdraw it to your bank account whenever you like.",
+    "step7_body": "When the buyer confirms the transfer, or after 5 days without a reply, the money is released to your Kmbio wallet. From the Wallet section you withdraw it to your bank account whenever you like.",
     "step0_title": "Check the race rules",
     "step0_body": "Not every race allows bibs to be transferred. If yours doesn't, don't list it."
   },
@@ -843,23 +861,23 @@
     "listing_title": "Bibs for sale",
     "listing_description": "Bibs for popular races on sale, with the payment held in escrow. Filter by race, distance, city and price.",
     "sell_title": "Sell a bib",
-    "home_title": "KMBIO — Buy and sell race bibs",
+    "home_title": "Kmbio — Buy and sell race bibs",
     "home_description": "Marketplace for bibs of popular races in Spain with the payment held in escrow. Find your bib or sell yours.",
     "contact_title": "Contact",
     "guide_buy_title": "How to buy a bib",
-    "guide_buy_description": "Step-by-step guide to buying a bib on KMBIO with escrow payment and a verified transfer.",
+    "guide_buy_description": "Step-by-step guide to buying a bib on Kmbio with escrow payment and a verified transfer.",
     "guide_sell_title": "How to sell a bib",
-    "guide_sell_description": "Step-by-step guide to selling your bib on KMBIO: list it, manage the transfer and get the money in your wallet to withdraw to your bank.",
+    "guide_sell_description": "Step-by-step guide to selling your bib on Kmbio: list it, manage the transfer and get the money in your wallet to withdraw to your bank.",
     "calendar_title": "Spain race calendar {year}",
     "calendar_description": "Every race in Spain in {year}: search by name, city, province, month or distance and find bibs for sale.",
     "wallet_title": "Wallet",
     "alerts_title": "Race alerts",
-    "about_title": "About KMBIO: what we do and how we prevent scams",
-    "about_description": "What KMBIO is, how it protects every bib purchase with custody payment, proof of the name change and disputes, and why it charges no commission right now.",
+    "about_title": "About Kmbio: what we do and how we prevent scams",
+    "about_description": "What Kmbio is, how it protects every bib purchase with custody payment, proof of the name change and disputes, and why it charges no commission right now.",
     "faq_title": "Frequently asked questions",
-    "faq_description": "Answers about buying and selling bibs on KMBIO: fees, money in custody, deadlines, disputes and what data the seller sees.",
+    "faq_description": "Answers about buying and selling bibs on Kmbio: fees, money in custody, deadlines, disputes and what data the seller sees.",
     "how_title": "How buying and selling bibs works",
-    "how_description": "The whole KMBIO process: payment held in escrow, registration change, deadlines and disputes, for buyers and sellers."
+    "how_description": "The whole Kmbio process: payment held in escrow, registration change, deadlines and disputes, for buyers and sellers."
   },
   "status_label": {
     "PENDING_PAYMENT": "Payment pending",
@@ -910,7 +928,7 @@
     "seller_deadline": "Seller's deadline",
     "buyer_deadline": "Deadline to confirm",
     "no_dates": "No dates recorded yet",
-    "custody_note": "Payment held by KMBIO until the bib transfer is confirmed.",
+    "custody_note": "Payment held by Kmbio until the bib transfer is confirmed.",
     "load_error": "We couldn't load the receipt for this purchase.",
     "loading": "Loading receipt...",
     "back": "Back to my purchases",
@@ -1130,9 +1148,9 @@
     "distance": "Choose a distance",
     "included_items": "Say what the bib includes",
     "price": "Enter a valid price",
-    "past_date": "The race date can't be in the past",
     "contact": "Enter a contact phone or email",
-    "dispute_max": "The message can be up to {n} characters"
+    "dispute_max": "The message can be up to {n} characters",
+    "race_too_close": "The race has to be at least 3 days away"
   },
   "legal": {
     "draft": "Draft pending legal review. The details in square brackets are not filled in.",
@@ -1164,13 +1182,13 @@
   "terms": {
     "title": "Terms",
     "service_title": "What the service is",
-    "service": "KMBIO, run by [TITULAR], connects whoever sells a race bib with whoever buys it, and holds the payment while the bib is transferred.",
+    "service": "Kmbio, run by [TITULAR], connects whoever sells a race bib with whoever buys it, and holds the payment while the bib is transferred.",
     "escrow_title": "Escrow and deadlines",
     "reservation": "The reservation to pay lasts 30 minutes.",
     "seller_deadline": "The seller has 7 days to send the proof of the transfer. If they don't, the buyer gets their money back.",
     "buyer_deadline": "The buyer has 5 days from the proof to confirm or open a dispute. If they do neither, the payment is released to the seller.",
     "disputes_title": "Disputes",
-    "disputes": "While a dispute is open the money stays held until the KMBIO team resolves it for the buyer or the seller. [CRITERIOS DE RESOLUCIÓN]",
+    "disputes": "While a dispute is open the money stays held until the Kmbio team resolves it for the buyer or the seller. [CRITERIOS DE RESOLUCIÓN]",
     "transfer_title": "Transferring the bib",
     "transfer": "Not every race allows bibs to be transferred. Before listing or buying, check the race rules. [RESPONSABILIDAD SI LA CARRERA NO LO PERMITE]",
     "price_title": "Price of the service",
@@ -1313,9 +1331,9 @@
     "no_results_body": "We'll notify you as soon as someone lists one."
   },
   "about": {
-    "eyebrow": "About KMBIO",
+    "eyebrow": "About Kmbio",
     "title": "What we do and why you can trust it",
-    "intro": "KMBIO is a marketplace for bibs from popular races. It connects someone who will not run with someone who will, and holds the money while the bib changes hands.",
+    "intro": "Kmbio is a marketplace for bibs from popular races. It connects someone who will not run with someone who will, and holds the money while the bib changes hands.",
     "safety_title": "How we make sure there are no scams",
     "safety_intro": "None of these measures depend on you trusting the other person: they are built into how the platform works.",
     "safeguard_custody_title": "Your money is held in custody",
@@ -1327,10 +1345,10 @@
     "safeguard_disputes_title": "A person reviews the disputes",
     "safeguard_disputes_body": "If something is wrong, you open a dispute before the deadline ends. Our team reviews it and decides whether you are refunded or the seller is paid.",
     "safeguard_stripe_title": "Payments with Stripe",
-    "safeguard_stripe_body": "Payments and payouts go through Stripe. KMBIO does not store your card details.",
-    "limits": "What we cannot guarantee: that a race organiser allows bibs to be transferred. KMBIO does not organise the races, so check the race rules before you list or buy.",
+    "safeguard_stripe_body": "Payments and payouts go through Stripe. Kmbio does not store your card details.",
+    "limits": "What we cannot guarantee: that a race organiser allows bibs to be transferred. Kmbio does not organise the races, so check the race rules before you list or buy.",
     "fees_title": "Fees and pricing",
-    "fees_now": "Right now KMBIO charges no commission.",
+    "fees_now": "Right now Kmbio charges no commission.",
     "fees_detail": "Neither to the seller nor to the buyer. If that changes, it will be stated here.",
     "cta_faq": "Frequently asked questions",
     "cta_buy": "How to buy a bib",
@@ -1340,8 +1358,8 @@
     "eyebrow": "Help",
     "title": "Frequently asked questions",
     "intro": "What people ask us most before buying or selling a bib.",
-    "q_cost": "How much does KMBIO cost?",
-    "a_cost": "Right now KMBIO charges no commission, neither to buyers nor to sellers.",
+    "q_cost": "How much does Kmbio cost?",
+    "a_cost": "Right now Kmbio charges no commission, neither to buyers nor to sellers.",
     "q_money": "What happens to my money when I buy?",
     "a_money": "It is held in custody while the seller changes the name on the bib. It is released when you confirm the change, or 5 days after you receive the proof if you do not reply.",
     "q_seller_no_transfer": "What if the seller does not make the transfer?",
@@ -1353,12 +1371,12 @@
     "q_seller_data": "What data does the seller see?",
     "a_seller_data": "What is needed to process the name change: your name, ID number, email, phone, shirt size, estimated time, emergency contact and any medical details you filled in.",
     "q_payout": "How do I get paid when I sell?",
-    "a_payout": "First you set up your payouts. When the buyer confirms the transfer, or 5 days pass without a reply after you send the proof, the money reaches your KMBIO wallet.",
+    "a_payout": "First you set up your payouts. When the buyer confirms the transfer, or 5 days pass without a reply after you send the proof, the money reaches your Kmbio wallet.",
     "q_alerts": "How do I find out if a bib for my race comes up?",
     "a_alerts": "Tap \"Notify me\" on the race in the calendar. When someone lists a bib that matches it, we tell you in your notifications.",
     "more": "Can't find your question?",
     "cta_contact": "Write to us",
-    "cta_about": "About KMBIO"
+    "cta_about": "About Kmbio"
   },
   "listings": {
     "title": "My listings",
@@ -1393,7 +1411,10 @@
       "draft": "Not published yet.",
       "cancelled": "No longer for sale.",
       "reserved": "There is a pending operation on this bib."
-    }
+    },
+    "edit": "Edit",
+    "continue": "Finish",
+    "draft_badge": "Draft"
   },
   "how_it_works": {
     "eyebrow": "How it works",
@@ -1426,5 +1447,13 @@
     "guide_buy": "Buying guide",
     "guide_sell": "Selling guide",
     "faq": "Frequently asked questions"
+  },
+  "phone_input": {
+    "country": "Country code"
+  },
+  "file_picker": {
+    "choose": "Choose file",
+    "none": "No file selected",
+    "rejected": "That file type is not allowed."
   }
 }
