@@ -20,7 +20,7 @@ const SINGLE_KEYS = [
 type SortBy = NonNullable<SearchDorsalsQueryType['sort_by']>;
 type SortOrder = NonNullable<SearchDorsalsQueryType['sort_order']>;
 
-export interface DorsalQueryState {
+interface DorsalQueryState {
   race_name?: string | null;
   location?: string | null;
   distance?: Distance[] | null;

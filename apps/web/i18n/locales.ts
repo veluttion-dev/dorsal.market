@@ -1,5 +1,5 @@
 export const LOCALES = ['es', 'en', 'ca', 'eu', 'gl'] as const;
-export type Locale = (typeof LOCALES)[number];
+type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = 'es';
 export const LOCALE_COOKIE = 'locale';

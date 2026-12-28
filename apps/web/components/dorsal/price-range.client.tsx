@@ -3,7 +3,7 @@ import { Input } from '@/components/ui/input';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef } from 'react';
 
-export interface PriceRangeValue {
+interface PriceRangeValue {
   min?: number | undefined;
   max?: number | undefined;
 }

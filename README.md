@@ -145,10 +145,6 @@ El reparto por slices sigue siendo útil para no pisarse:
 | Documento | Para qué |
 |---|---|
 | [`docs/superpowers/specs/2026-05-09-frontend-architecture-design.md`](docs/superpowers/specs/2026-05-09-frontend-architecture-design.md) | **Arquitectura completa**: 16 ADRs con decisión + alternativas + por qué + cuándo reconsiderar |
-| [`docs/superpowers/plans/2026-05-09-feat-foundation.md`](docs/superpowers/plans/2026-05-09-feat-foundation.md) | Plan de implementación de la rama foundation (ya ejecutado) |
-| [`docs/superpowers/plans/2026-05-09-feat-dorsales.md`](docs/superpowers/plans/2026-05-09-feat-dorsales.md) | Plan de implementación de feat/dorsales (12 tasks) |
-| [`docs/superpowers/plans/2026-05-09-feat-usuarios.md`](docs/superpowers/plans/2026-05-09-feat-usuarios.md) | Plan de implementación de feat/usuarios (10 tasks) |
-| [`docs/superpowers/plans/2026-05-09-feat-transacciones.md`](docs/superpowers/plans/2026-05-09-feat-transacciones.md) | Plan de implementación de feat/transacciones (13 tasks, contra backend real) |
 | [`docs/branches/feat-*.md`](docs/branches/) | Onboarding por área: UCs, archivos owned/shared (checklists históricas) |
 | [`DESIGN.md`](DESIGN.md) | Guía de diseño: color, tipografía, movimiento, idiomas |
 | [`mockups/*.html`](mockups/) | Diseño visual inicial (histórico; el actual está en `DESIGN.md`) |

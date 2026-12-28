@@ -3,10 +3,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { type APIRequestContext, type APIResponse, type Page, expect } from '@playwright/test';
 
-export const BACKEND_API_URL = (process.env.BACKEND_API_URL ?? 'http://localhost:8000').replace(
-  /\/$/,
-  '',
-);
+const BACKEND_API_URL = (process.env.BACKEND_API_URL ?? 'http://localhost:8000').replace(/\/$/, '');
 export const REAL_API_MODULES = 'dorsals,users,transactions,reviews';
 export const PHOTO_FIXTURE = path.join(__dirname, '../fixtures/dorsal.jpg');
 
@@ -20,7 +17,7 @@ export interface BackendUser {
   profile_complete: boolean;
 }
 
-export interface ReviewsPage {
+interface ReviewsPage {
   items: Array<{
     id: string;
     transaction_id: string;
@@ -51,7 +48,7 @@ interface PublishDorsalInput {
   contactEmail: string;
 }
 
-export interface DisputeThreadResponse {
+interface DisputeThreadResponse {
   dispute_id: string;
   transaction_id: string;
   status: string;
@@ -60,7 +57,7 @@ export interface DisputeThreadResponse {
   messages: Array<{ id: string; author_role: string; body: string }>;
 }
 
-export interface NotificationItem {
+interface NotificationItem {
   id: string;
   type: string;
   title: string;
@@ -68,7 +65,7 @@ export interface NotificationItem {
   href: string;
 }
 
-export function bearer(token: string): Record<string, string> {
+function bearer(token: string): Record<string, string> {
   return { Authorization: `Bearer ${token}` };
 }
 
@@ -208,7 +205,7 @@ export async function getTransactionStatus(
  * Id del PaymentIntent que crea la pasarela falsa del back (`PAYMENT_GATEWAY=fake`) para una
  * transacción: `pi_fake_` + sha256 de la clave de idempotencia `pi-<transaction_id>`.
  */
-export function fakePaymentIntentId(transactionId: string): string {
+function fakePaymentIntentId(transactionId: string): string {
   const digest = createHash('sha256').update(`pi-${transactionId}`).digest('hex');
   return `pi_fake_${digest.slice(0, FAKE_PAYMENT_ID_HEX_LENGTH)}`;
 }
@@ -251,7 +248,7 @@ export async function sendFakePaymentSucceeded(
   await expectStatus(res, 'POST', apiPath, 200);
 }
 
-export async function reserveDorsal(
+async function reserveDorsal(
   request: APIRequestContext,
   buyerToken: string,
   dorsalId: string,
@@ -266,7 +263,7 @@ export async function reserveDorsal(
   return transaction_id;
 }
 
-export async function markTransferInProgress(
+async function markTransferInProgress(
   request: APIRequestContext,
   sellerToken: string,
   transactionId: string,
@@ -276,7 +273,7 @@ export async function markTransferInProgress(
   await expectStatus(res, 'POST', apiPath, 200);
 }
 
-export async function uploadTransferProof(
+async function uploadTransferProof(
   request: APIRequestContext,
   sellerToken: string,
   transactionId: string,

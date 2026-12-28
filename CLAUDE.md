@@ -75,7 +75,7 @@ PATCH /api/v1/me                       # update parcial; solo campos presentes; 
 GET   /api/v1/users/{user_id}/public   # perfil público + reputación, sin auth
 ```
 
-Perfil **plano** (sin objetos anidados) en `packages/schemas/src/user.ts` (`UserProfile`, `PatchUserProfileInput`, `PublicUserProfile`). El backend devuelve los flags `profile_complete` y `runner_data_complete`; **`profile_complete` es el gate de compra** (checkout, `canBuyWithProfile`). El front vive en `features/users` (UC-01/09/10/11) y los planes en `docs/superpowers/plans/2026-05-30-feat-usuarios-backend-sync.md`. Reviews (UC-11) tienen contrato real.
+Perfil **plano** (sin objetos anidados) en `packages/schemas/src/user.ts` (`UserProfile`, `PatchUserProfileInput`, `PublicUserProfile`). El backend devuelve los flags `profile_complete` y `runner_data_complete`; **`profile_complete` es el gate de compra** (checkout, `canBuyWithProfile`). El front vive en `features/users` (UC-01/09/10/11). Reviews (UC-11) tienen contrato real.
 
 ### Transaction (estados de la operación)
 Contrato real (ver `postman/transaction_bounded_context.postman_collection.json`). El detalle expone `status` (técnico) y `lifecycle_state`; el listado de historial expone `technical_status`, `ui_status` y `ui_status_label`.
@@ -95,8 +95,6 @@ Contrato real (ver `postman/transaction_bounded_context.postman_collection.json`
 `main` es la rama de integración: las ramas de trabajo salen de `main` y abren PR contra `main`. Vercel solo construye `main`.
 
 El modelo inicial (ADR-012: `feat/foundation` y tres ramas de features en paralelo) ya no se usa: esas ramas están integradas. `docs/branches/feat-*.md` sigue sirviendo como mapa de qué archivos pertenecen a cada área. Antes de tocar una zona compartida (`components/layout/nav.tsx`, `providers.tsx`, `api-client/src/http.ts`, `factory.ts`, `packages/domain/**`), coordina o hazlo en un PR aparte.
-
-Los planes de `docs/superpowers/plans/` son históricos.
 
 ## Convenciones
 

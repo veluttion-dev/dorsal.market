@@ -8,7 +8,7 @@ import { NavMobile } from './nav-mobile.client';
 import { TransactionsLink } from './transactions-link';
 import { type UserAvatarUser, UserMenu } from './user-avatar';
 
-export async function Brand() {
+async function Brand() {
   const t = await getTranslations('nav');
   return (
     <Link href="/" className="inline-flex min-h-11 items-center" aria-label={t('home_label')}>

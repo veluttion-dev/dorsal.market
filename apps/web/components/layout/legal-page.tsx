@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 
-export interface LegalSection {
+interface LegalSection {
   id: string;
   title: string;
   body: ReactNode;

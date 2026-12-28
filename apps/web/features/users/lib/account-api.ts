@@ -1,6 +1,6 @@
 import type { CognitoErrorCode } from '@/lib/cognito/api';
 
-export type AccountAction = 'register' | 'confirm' | 'resend' | 'forgot' | 'reset';
+type AccountAction = 'register' | 'confirm' | 'resend' | 'forgot' | 'reset';
 
 export class AccountError extends Error {
   constructor(readonly code: CognitoErrorCode | 'invalid_input' | 'invalid_link') {
