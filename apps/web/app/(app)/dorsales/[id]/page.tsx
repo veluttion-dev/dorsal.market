@@ -175,7 +175,12 @@ export default async function DorsalDetailPage({ params }: { params: Promise<Par
             <div className="flex items-center gap-4">
               <span className="display text-3xl lg:hidden">{formatPrice(d.price_amount)}</span>
               <div className="flex-1">
-                <BuyButton dorsalId={d.id} sellerId={d.seller_id} status={d.status} />
+                <BuyButton
+                  dorsalId={d.id}
+                  sellerId={d.seller_id}
+                  status={d.status}
+                  raceDate={d.race_date}
+                />
               </div>
             </div>
             <p className="mt-2 text-center font-mono text-xs text-text-muted">

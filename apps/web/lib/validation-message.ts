@@ -25,7 +25,7 @@ export const VALIDATION_SOURCES = {
   distance: 'Selecciona una distancia',
   included_items: 'Indica que incluye el dorsal',
   price: 'Introduce un precio valido',
-  past_date: 'La fecha de la carrera no puede ser anterior a hoy',
+  race_too_close: 'La carrera tiene que ser dentro de al menos 3 días',
   contact: 'Introduce un telefono o un email de contacto',
   dispute_max: 'El mensaje admite como máximo {n} caracteres',
 } as const;

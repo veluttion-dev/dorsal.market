@@ -1,4 +1,3 @@
-import { DorsalCard } from '@/components/dorsal/dorsal-card';
 import { DorsalGrid } from '@/components/dorsal/dorsal-grid';
 import { Button } from '@/components/ui/button';
 import { type RawSearchParams, toSearchParams } from '@/features/dorsals/lib/search-params';
@@ -29,10 +28,8 @@ export default async function Home({
   if (query) redirect(`/dorsales?${query}`);
 
   const t = await getTranslations('home');
-  const latest = await searchDorsals({ page_size: 4 }).catch(() => null);
-  // El más reciente cuelga junto al titular; los demás, debajo.
-  const [featured, ...others] = latest?.items ?? [];
-  const listed = others.length > 0 ? others : featured ? [featured] : [];
+  const latest = await searchDorsals({ page_size: 3 }).catch(() => null);
+  const listed = latest?.items ?? [];
 
   return (
     <main>
@@ -77,11 +74,13 @@ export default async function Home({
             </Link>
           </p>
         </div>
-        {featured ? (
-          <div className="hidden w-full max-w-sm justify-self-end lg:block">
-            <DorsalCard dorsal={featured} transition={false} />
-          </div>
-        ) : null}
+        <img
+          src="/brand/kmbio-logo-dorsal.svg"
+          alt="Kmbio"
+          width={480}
+          height={246}
+          className="hidden h-auto w-full max-w-md justify-self-end lg:block"
+        />
       </header>
 
       <EscrowGuide />

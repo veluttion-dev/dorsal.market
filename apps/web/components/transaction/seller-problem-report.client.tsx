@@ -1,7 +1,7 @@
 'use client';
 import { CharCounter } from '@/components/form/char-counter';
+import { FilePicker } from '@/components/form/file-picker.client';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
   Select,
@@ -21,6 +21,8 @@ import { Send } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { toast } from 'sonner';
+
+const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp'] as const;
 
 export function SellerProblemReport({ transactionId }: { transactionId: string }) {
   const transactionError = useTransactionError();
@@ -125,12 +127,16 @@ export function SellerProblemReport({ transactionId }: { transactionId: string }
           </p>
         ) : null}
       </div>
-      <Input
-        type="file"
-        multiple
-        accept="image/png,image/jpeg,image/webp,application/pdf"
-        onChange={(event) => setFiles(Array.from(event.currentTarget.files ?? []).slice(0, 3))}
-      />
+      <div className="space-y-1">
+        <FilePicker
+          id="seller-problem-files"
+          types={IMAGE_TYPES}
+          max={3}
+          files={files}
+          onChange={setFiles}
+        />
+        <p className="text-xs text-text-muted">{t('images_only')}</p>
+      </div>
       <Button type="button" disabled={!valid || report.isPending} onClick={submit}>
         <Send />
         {t('submit')}

@@ -2,20 +2,16 @@ import { Providers } from '@/components/providers';
 import type { Metadata, Viewport } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages, getTranslations } from 'next-intl/server';
-import { Archivo, Barlow_Condensed, Doto, Space_Mono } from 'next/font/google';
+import { Anybody, Doto, Onest, Space_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
 import './globals.css';
 
-const archivo = Archivo({
+const onest = Onest({ subsets: ['latin'], variable: '--font-onest', display: 'swap' });
+// El eje de ancho hace falta: los titulares van al 75 %.
+const anybody = Anybody({
   subsets: ['latin'],
   axes: ['wdth'],
-  variable: '--font-archivo',
-  display: 'swap',
-});
-const barlowCondensed = Barlow_Condensed({
-  subsets: ['latin'],
-  weight: '800',
-  variable: '--font-barlow-condensed',
+  variable: '--font-anybody',
   display: 'swap',
 });
 const doto = Doto({ subsets: ['latin'], variable: '--font-doto', display: 'swap' });
@@ -28,7 +24,7 @@ const spaceMono = Space_Mono({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f4f4f2' },
+    { media: '(prefers-color-scheme: light)', color: '#fef7f5' },
     { media: '(prefers-color-scheme: dark)', color: '#111111' },
   ],
   colorScheme: 'light dark',
@@ -37,8 +33,8 @@ export const viewport: Viewport = {
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('meta');
   return {
-    title: { default: 'KMBIO', template: '%s · KMBIO' },
-    applicationName: 'KMBIO',
+    title: { default: 'Kmbio', template: '%s · Kmbio' },
+    applicationName: 'Kmbio',
     description: t('site_description'),
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
   };
@@ -50,7 +46,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     <html
       data-scroll-behavior="smooth"
       lang={locale}
-      className={`${archivo.variable} ${spaceMono.variable} ${doto.variable} ${barlowCondensed.variable}`}
+      className={`${onest.variable} ${spaceMono.variable} ${doto.variable} ${anybody.variable}`}
       suppressHydrationWarning
     >
       <body>

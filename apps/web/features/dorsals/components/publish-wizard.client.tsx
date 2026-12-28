@@ -3,11 +3,13 @@ import { DorsalCard } from '@/components/dorsal/dorsal-card';
 import { SharePublishedDialog } from '@/components/dorsal/share-published.client';
 import type { PublishedDorsal } from '@/components/dorsal/share-published.client';
 import { FormSection } from '@/components/form/form-section';
+import { PhoneInput } from '@/components/form/phone-input.client';
 import { PhotoUpload } from '@/components/form/photo-upload.client';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useUpdateDorsal } from '@/features/dorsals/hooks/use-my-dorsal';
 import { usePublishDorsal } from '@/features/dorsals/hooks/use-publish-dorsal';
 import { distanceLabel } from '@/features/dorsals/lib/distances';
 import {
@@ -23,11 +25,18 @@ import {
 } from '@/features/dorsals/lib/spain-locations';
 import { useTransactionError } from '@/features/transactions/hooks/use-transaction-error';
 import { isSellerOnboardingRequiredError } from '@/features/transactions/lib/errors';
+import { useMe } from '@/features/users/hooks/use-me';
 import { usePublicProfile } from '@/features/users/hooks/use-public-profile';
 import { useValidationMessage } from '@/lib/use-validation-message';
 import { cn } from '@/lib/utils';
 import { formatPrice } from '@dorsal/domain';
-import { Distance, PublishDorsalInput, ShirtSize, todayIsoDate } from '@dorsal/schemas';
+import {
+  Distance,
+  type MyDorsal,
+  PublishDorsalInput,
+  ShirtSize,
+  minSaleDate,
+} from '@dorsal/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Camera, CreditCard, MapPin, Phone, Trophy, Wallet } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -72,15 +81,51 @@ function draftLocation(location: unknown): string {
   return typeof location === 'string' && parseSpainLocation(location) ? location : '';
 }
 
-export function PublishWizard({ draftOwnerId }: { draftOwnerId?: string | null } = {}) {
+/** Los datos guardados de un anuncio propio, como valores del formulario. */
+function listingValues(listing: MyDorsal): Partial<FormInput> {
+  return {
+    publish: listing.status === 'published',
+    photo_url: listing.photo_url,
+    race_name: listing.race_name ?? '',
+    bib_number: listing.bib_number ?? '',
+    race_date: listing.race_date ?? '',
+    location: listing.location ?? '',
+    distance: (listing.distance ?? '') as Distance,
+    start_corral: listing.start_corral ?? '',
+    included_items: listing.included_items,
+    purchase_requirements: listing.purchase_requirements,
+    ...(listing.price_amount === null ? {} : { price_amount: listing.price_amount }),
+    contact: {
+      phone: listing.contact_phone ?? '',
+      email: listing.contact_email ?? '',
+      phone_visible: listing.phone_visible,
+      email_visible: listing.email_visible,
+    },
+    sale_reason: listing.sale_reason ?? '',
+  };
+}
+
+export function PublishWizard({
+  draftOwnerId,
+  listing,
+}: {
+  draftOwnerId?: string | null;
+  /** Anuncio propio que se está editando; sin él se publica uno nuevo. */
+  listing?: MyDorsal;
+} = {}) {
   const transactionError = useTransactionError();
   const t = useTranslations('publish_wizard');
   const tSell = useTranslations('sell');
-  const ownProfile = usePublicProfile(draftOwnerId);
+  const me = useMe();
+  const ownProfile = usePublicProfile(me.data?.id ?? draftOwnerId);
   const tDistance = useTranslations('distance');
   const router = useRouter();
-  const publish = usePublishDorsal();
-  const persistedDraft = loadPublishDraft(draftOwnerId);
+  const create = usePublishDorsal();
+  const update = useUpdateDorsal(listing?.id ?? '');
+  const publish = listing ? update : create;
+  const editingPublished = listing?.status === 'published';
+  // Al editar mandan los datos guardados: el autoguardado del formulario nuevo no se toca.
+  const persistedDraft = listing ? listingValues(listing) : loadPublishDraft(draftOwnerId);
   const form = useForm<FormInput, unknown, FormValues>({
     resolver: zodResolver(PublishDorsalInput),
     mode: 'all',
@@ -111,31 +156,57 @@ export function PublishWizard({ draftOwnerId }: { draftOwnerId?: string | null }
   const values = form.watch();
   const bibNumberField = form.register('bib_number');
 
+  // Contacto del perfil como punto de partida, sin pisar lo ya escrito.
+  const profilePhone = me.data?.phone_number;
+  const profileEmail = me.data?.email;
   useEffect(() => {
+    if (listing) return;
+    if (profilePhone && !form.getValues('contact.phone')) {
+      form.setValue('contact.phone', profilePhone.replace(/\s/g, ''));
+    }
+    if (profileEmail && !form.getValues('contact.email')) {
+      form.setValue('contact.email', profileEmail);
+    }
+  }, [form, listing, profilePhone, profileEmail]);
+
+  // Un borrador guardado hace tiempo puede traer una fecha que ya no sirve: se avisa al abrirlo.
+  useEffect(() => {
+    if (listing?.race_date) void form.trigger('race_date');
+  }, [form, listing]);
+
+  useEffect(() => {
+    if (listing) return;
     const subscription = form.watch((value) => {
       savePublishDraft(value, draftOwnerId);
     });
     return () => subscription.unsubscribe();
-  }, [form, draftOwnerId]);
+  }, [form, draftOwnerId, listing]);
 
   function publishValues(values: FormValues, publishMode: boolean) {
     const payload = { ...values, publish: publishMode };
-    publish.mutate(payload, {
-      onSuccess: ({ dorsal_id }) => {
-        clearPublishDraft(draftOwnerId);
-        toast.success(publishMode ? t('toast_published') : t('toast_draft'));
-        if (!publishMode) {
-          router.push(`/dorsales/${dorsal_id}`);
+    const callbacks = {
+      onSuccess: (saved: { dorsal_id: string } | MyDorsal) => {
+        if (!listing) clearPublishDraft(draftOwnerId);
+        toast.success(
+          editingPublished
+            ? t('toast_updated')
+            : publishMode
+              ? t('toast_published')
+              : t('toast_draft'),
+        );
+        // Un borrador no tiene ficha pública: se vuelve a «Mis anuncios».
+        if (!publishMode || editingPublished) {
+          router.push('/perfil/anuncios');
           return;
         }
         setPublished({
-          id: dorsal_id,
+          id: 'dorsal_id' in saved ? saved.dorsal_id : saved.id,
           race: values.race_name ?? '',
           distance: values.distance ? distanceLabel(values.distance, tDistance) : '',
           price: formatPrice(values.price_amount ?? 0),
         });
       },
-      onError: (e) => {
+      onError: (e: unknown) => {
         if (isSellerOnboardingRequiredError(e)) {
           toast.error(t('onboarding_required_error'), {
             action: {
@@ -147,7 +218,9 @@ export function PublishWizard({ draftOwnerId }: { draftOwnerId?: string | null }
         }
         toast.error(transactionError(e));
       },
-    });
+    };
+    if (listing) update.mutate(payload, callbacks);
+    else create.mutate(payload, callbacks);
   }
 
   // Un error en un paso que no se ve no sirve de nada: se vuelve a él.
@@ -305,7 +378,7 @@ export function PublishWizard({ draftOwnerId }: { draftOwnerId?: string | null }
                 <Input
                   id="race_date"
                   type="date"
-                  min={todayIsoDate()}
+                  min={minSaleDate()}
                   {...form.register('race_date')}
                 />
                 <FieldError
@@ -555,7 +628,13 @@ export function PublishWizard({ draftOwnerId }: { draftOwnerId?: string | null }
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor="contact_phone">{t('label_phone')}</Label>
-                <Input id="contact_phone" {...form.register('contact.phone')} />
+                <PhoneInput
+                  id="contact_phone"
+                  value={String(values.contact?.phone ?? '')}
+                  onChange={(phone) =>
+                    form.setValue('contact.phone', phone, { shouldValidate: true })
+                  }
+                />
                 <FieldError message={form.formState.errors.contact?.phone?.message} />
               </div>
               <div className="space-y-1.5">
@@ -608,19 +687,25 @@ export function PublishWizard({ draftOwnerId }: { draftOwnerId?: string | null }
             {t('back')}
           </Button>
           <div className="flex flex-wrap gap-3">
-            <Button
-              type="button"
-              variant="outline"
-              disabled={publish.isPending}
-              onClick={() => submit(false)}
-            >
-              {t('save_draft')}
-            </Button>
+            {editingPublished ? (
+              <Button type="button" disabled={publish.isPending} onClick={() => submit(true)}>
+                {t('save_changes')}
+              </Button>
+            ) : (
+              <Button
+                type="button"
+                variant="outline"
+                disabled={publish.isPending}
+                onClick={() => submit(false)}
+              >
+                {t('save_draft')}
+              </Button>
+            )}
             {step < LAST_STEP ? (
               <Button key="next" type="button" onClick={() => void next()}>
                 {t('next')}
               </Button>
-            ) : (
+            ) : editingPublished ? null : (
               <Button
                 key="publish"
                 type="button"

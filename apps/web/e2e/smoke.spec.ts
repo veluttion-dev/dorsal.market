@@ -26,11 +26,11 @@ test('theme is light by default and follows the browser when it asks for dark', 
   // No hay interruptor de tema: solo manda la preferencia del navegador.
   await expect(page.getByRole('button', { name: /tema/i })).toHaveCount(0);
   const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  expect(await background()).toBe('rgb(244, 244, 242)');
+  expect(await background()).toBe('rgb(254, 247, 245)');
 
   await page.emulateMedia({ colorScheme: 'dark' });
   expect(await background()).toBe('rgb(17, 17, 17)');
 
   await page.emulateMedia({ colorScheme: 'no-preference' });
-  expect(await background()).toBe('rgb(244, 244, 242)');
+  expect(await background()).toBe('rgb(254, 247, 245)');
 });

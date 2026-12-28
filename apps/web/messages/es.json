@@ -14,19 +14,20 @@
     "how_it_works": "Cómo funciona",
     "contact": "Contacto",
     "language": "Idioma",
-    "home_label": "KMBIO — inicio",
+    "home_label": "Kmbio — inicio",
     "user_menu": "Menú de usuario: {name}",
     "purchases": "Mis compras",
     "disputes": "Mis disputas",
     "admin": "Admin",
-    "go_home": "KMBIO, ir a la portada",
+    "go_home": "Kmbio, ir a la portada",
     "calendar": "Calendario de carreras",
     "wallet": "Mi cartera",
-    "transactions": "Compras y ventas"
+    "transactions": "Compras y ventas",
+    "listings": "Mis anuncios"
   },
   "footer": {
     "tagline": "Compra y vende dorsales de carreras populares con pago en custodia. Hecho para corredores.",
-    "copyright": "© {year} KMBIO · Desarrollado por",
+    "copyright": "© {year} Kmbio · Desarrollado por",
     "trust": "Pagos con Stripe · Dinero en custodia",
     "col_platform": "Plataforma",
     "col_guides": "Guías",
@@ -43,7 +44,7 @@
     "link_cookies": "Cookies",
     "link_terms": "Términos",
     "link_calendar": "Calendario de carreras",
-    "link_about": "Sobre KMBIO",
+    "link_about": "Sobre Kmbio",
     "link_faq": "Preguntas frecuentes",
     "link_fees": "Comisiones y tarifas"
   },
@@ -61,7 +62,7 @@
     "warning_strong": "No todas las carreras dejan ceder el dorsal.",
     "warning": "Consulta el reglamento antes de publicar o comprar.",
     "closing_title": "¿Te sobra un dorsal?",
-    "closing_fee": "Ahora mismo KMBIO no cobra comisión.",
+    "closing_fee": "Ahora mismo Kmbio no cobra comisión.",
     "closing_cta": "Publicar dorsal"
   },
   "dorsals": {
@@ -69,7 +70,8 @@
       "published": "En venta",
       "sold": "Vendido",
       "draft": "Borrador",
-      "cancelled": "Cancelada"
+      "cancelled": "Cancelada",
+      "reserved": "Reservado"
     },
     "no_results": "No hay dorsales con esos filtros.",
     "updating": "Actualizando…",
@@ -102,7 +104,7 @@
     "button": "Compartir",
     "title": "Compartir este dorsal",
     "description": "Elige dónde compartirlo o copia el enlace para pegarlo donde quieras.",
-    "text": "Se vende dorsal para {race} ({distance}) por {price} en KMBIO, con pago protegido.",
+    "text": "Se vende dorsal para {race} ({distance}) por {price} en Kmbio, con pago protegido.",
     "copy_link": "Copiar enlace",
     "copied": "Enlace copiado al portapapeles",
     "copy_failed": "No se ha podido copiar. Copia el enlace a mano:",
@@ -112,7 +114,9 @@
     "published_description": "Tu dorsal ya está a la venta. Cuantos más corredores lo vean, antes se vende: compártelo en tus redes.",
     "published_skip": "Ahora no, ver mi dorsal",
     "dm_copied": "Mensaje copiado. Abrimos {network}: elige un contacto y pégalo en el chat.",
-    "dm_open": "Abrimos {network}. Copia el enlace de abajo y pégalo en el chat de tu contacto."
+    "dm_open": "Abrimos {network}. Copia el enlace de abajo y pégalo en el chat de tu contacto.",
+    "download_story": "Descargar imagen para stories",
+    "story_headline": "Dorsal a la venta"
   },
   "included_items": {
     "chip": "Chip cronometraje",
@@ -131,7 +135,8 @@
     "checking_profile": "Comprobando perfil",
     "own_dorsal": "Es tu dorsal",
     "not_available": "No disponible",
-    "buy": "Comprar dorsal"
+    "buy": "Comprar dorsal",
+    "too_late": "Carrera demasiado próxima"
   },
   "filters": {
     "title": "Filtros",
@@ -163,14 +168,16 @@
   "sell": {
     "page_title": "Vender dorsal",
     "heading": "Vende tu dorsal",
-    "subtitle": "Ahora mismo KMBIO no cobra comisión.",
+    "subtitle": "Ahora mismo Kmbio no cobra comisión.",
     "configure_hint": "Puedes configurar cobros ahora y volver al formulario sin perder lo que hayas escrito.",
     "configure_link": "Configurar cobros",
     "transfer_warning": "Comprueba que tu carrera permite ceder el dorsal. Si no lo permite, no lo publiques.",
-    "payout_info": "Cuando el comprador confirme el cambio, el dinero llegará a tu cartera de KMBIO. Desde allí lo retiras a tu cuenta bancaria.",
+    "payout_info": "Cuando el comprador confirme el cambio, el dinero llegará a tu cartera de Kmbio. Desde allí lo retiras a tu cuenta bancaria.",
     "payout_title": "Así cobras",
     "wallet_link": "Ver mi cartera",
-    "configure_title": "Configura tus cobros"
+    "configure_title": "Configura tus cobros",
+    "edit_heading": "Editar anuncio",
+    "edit_subtitle": "Cambia los datos de tu dorsal y guarda."
   },
   "onboarding": {
     "eyebrow": "Stripe Connect",
@@ -330,7 +337,7 @@
     "role_seller": "Vendedor",
     "role_admin": "Administración",
     "you": "Tú",
-    "no_messages": "Aún no hay mensajes. El equipo de KMBIO revisará el caso y podréis hablar aquí.",
+    "no_messages": "Aún no hay mensajes. El equipo de Kmbio revisará el caso y podréis hablar aquí.",
     "reply_label": "Tu respuesta",
     "reply_placeholder": "Escribe un mensaje para la otra parte y el equipo de soporte",
     "send": "Enviar mensaje",
@@ -351,11 +358,11 @@
     "image_alt": "Imagen {index} de {count} adjunta por {author} (se abre en una pestaña nueva)",
     "admin_manage_hint": "Eres administrador: abre el panel de admin para responder como juez y resolver esta disputa",
     "admin_reviewing_title": "Admin revisando la disputa",
-    "admin_reviewing_body": "Tu disputa ya ha llegado a nuestro equipo y un administrador de KMBIO la está revisando. Puede pedirte más información en este chat.",
+    "admin_reviewing_body": "Tu disputa ya ha llegado a nuestro equipo y un administrador de Kmbio la está revisando. Puede pedirte más información en este chat.",
     "outcome_won_title": "Disputa resuelta a tu favor",
-    "outcome_won_body": "El equipo de KMBIO ha dado la razón a tu parte. Revisa las notas de resolución más abajo.",
+    "outcome_won_body": "El equipo de Kmbio ha dado la razón a tu parte. Revisa las notas de resolución más abajo.",
     "outcome_lost_title": "Disputa resuelta en tu contra",
-    "outcome_lost_body": "El equipo de KMBIO ha dado la razón a la otra parte. Revisa las notas de resolución más abajo.",
+    "outcome_lost_body": "El equipo de Kmbio ha dado la razón a la otra parte. Revisa las notas de resolución más abajo.",
     "resolution_title": "Resolución",
     "resolution_no_notes": "La disputa se ha cerrado sin notas.",
     "closed_resolved": "La disputa está cerrada: ya no se pueden enviar mensajes.",
@@ -408,13 +415,14 @@
     "message_label": "Describe el problema",
     "message_placeholder": "Explica qué ha pasado para que soporte pueda ayudarte",
     "min_hint": "Escribe al menos {min} caracteres para poder enviar el reporte (te faltan {missing}).",
-    "max_hint": "El reporte admite como máximo {max} caracteres."
+    "max_hint": "El reporte admite como máximo {max} caracteres.",
+    "images_only": "Solo imágenes (JPG, PNG o WebP), hasta 3."
   },
   "feedback": {
     "tab_aria": "Enviar feedback",
     "tab_button": "¡Ayúdanos a mejorar!",
     "title": "Enviar feedback",
-    "description": "Ayudanos a mejorar KMBIO con feedback concreto: errores que encuentres, partes del proceso que no se entienden, pasos que te resulten confusos al comprar o vender, o ideas que faciliten completar una tarea.",
+    "description": "Ayudanos a mejorar Kmbio con feedback concreto: errores que encuentres, partes del proceso que no se entienden, pasos que te resulten confusos al comprar o vender, o ideas que faciliten completar una tarea.",
     "message_label": "Mensaje",
     "message_placeholder": "Ejemplo: \"Al publicar un dorsal no entiendo que datos vera el comprador...\"",
     "images_label": "Imágenes (opcional)",
@@ -514,7 +522,13 @@
     "ask_time": "Solicitar tiempo estimado",
     "ask_emergency": "Solicitar contacto de emergencia",
     "ask_size": "Solicitar talla al comprador",
-    "invalid_date": "Introduce una fecha válida"
+    "invalid_date": "Introduce una fecha válida",
+    "save_changes": "Guardar cambios",
+    "toast_updated": "Cambios guardados",
+    "edit_locked": "Este anuncio ya no se puede editar porque está reservado o vendido.",
+    "edit_error": "No se ha podido cargar el anuncio.",
+    "edit_loading": "Cargando el anuncio…",
+    "back_to_listings": "Volver a Mis anuncios"
   },
   "review": {
     "title": "Valora esta operación",
@@ -544,7 +558,7 @@
     "saved_toast": "Perfil guardado",
     "save": "Guardar perfil",
     "payouts_title": "Cobros",
-    "payouts_body": "Conecta tu cuenta de cobros para poder vender dorsales. Cuando el comprador confirma el cambio, el dinero llega a tu cartera de KMBIO.",
+    "payouts_body": "Conecta tu cuenta de cobros para poder vender dorsales. Cuando el comprador confirma el cambio, el dinero llega a tu cartera de Kmbio.",
     "payouts_cta": "Configurar cobros",
     "history_title": "Historial y seguimientos",
     "history_body": "Revisa tus compras y ventas, entra al seguimiento de cada operacion y ejecuta las acciones pendientes.",
@@ -593,7 +607,9 @@
     "wallet_cta": "Ir a la cartera",
     "section_wallet": "Cartera",
     "section_alerts": "Alertas",
-    "section_listings": "Mis anuncios"
+    "section_listings": "Mis anuncios",
+    "sections_previous": "Secciones anteriores",
+    "sections_next": "Más secciones"
   },
   "auth": {
     "login_title": "Entrar",
@@ -639,9 +655,7 @@
     "reset_notice": "Contraseña cambiada. Ya puedes iniciar sesión.",
     "login_not_confirmed": "Tu cuenta aún no está confirmada. Te hemos enviado un código nuevo.",
     "reset_title": "Recupera tu contraseña",
-    "reset_subtitle": "Te enviaremos un código por correo para elegir una contraseña nueva.",
-    "reset_send_code": "Enviar código",
-    "reset_code_sent": "Si el correo existe, te hemos enviado un código. Revisa también la carpeta de spam.",
+    "reset_subtitle": "Te enviaremos un enlace por correo para elegir una contraseña nueva.",
     "reset_new_password": "Nueva contraseña",
     "reset_submit": "Cambiar contraseña",
     "back_to_login": "Volver a iniciar sesión",
@@ -652,7 +666,11 @@
     "error_too_many": "Demasiados intentos. Espera unos minutos e inténtalo de nuevo.",
     "error_unknown": "No se pudo completar la operación. Inténtalo de nuevo.",
     "or_continue_with": "o continúa con",
-    "login_google": "Continuar con Google"
+    "login_google": "Continuar con Google",
+    "reset_send_link": "Enviar enlace",
+    "reset_link_sent": "Si hay una cuenta con ese correo, te hemos enviado un enlace. Caduca en 15 minutos. Revisa también la carpeta de spam.",
+    "reset_new_link": "Pedir un enlace nuevo",
+    "error_invalid_link": "El enlace ha caducado o ya se ha usado. Pide uno nuevo."
   },
   "error": {
     "title": "Algo salió mal",
@@ -669,7 +687,7 @@
   "guide_sell": {
     "eyebrow": "Guía de venta",
     "title": "Cómo vender un dorsal",
-    "intro": "Vende el dorsal que no vas a usar. El comprador paga por adelantado y el dinero queda en custodia. Cuando confirma el cambio, o a los 5 días de enviar la prueba si no responde, el dinero llega a tu cartera de KMBIO y desde ahí lo retiras a tu banco.",
+    "intro": "Vende el dorsal que no vas a usar. El comprador paga por adelantado y el dinero queda en custodia. Cuando confirma el cambio, o a los 5 días de enviar la prueba si no responde, el dinero llega a tu cartera de Kmbio y desde ahí lo retiras a tu banco.",
     "cta_label": "Vender un dorsal",
     "step1_title": "Crea tu cuenta",
     "step1_body": "Regístrate y completa tus datos de identidad.",
@@ -684,7 +702,7 @@
     "step6_title": "Sube la prueba",
     "step6_body": "Adjunta el justificante del cambio para que el comprador pueda verificar que el dorsal ya es suyo.",
     "step7_title": "Recibe el dinero en tu cartera",
-    "step7_body": "Cuando el comprador confirma el cambio, o si pasan 5 días sin respuesta, el dinero se libera a tu cartera de KMBIO. Desde la sección Cartera lo retiras a tu cuenta bancaria cuando quieras.",
+    "step7_body": "Cuando el comprador confirma el cambio, o si pasan 5 días sin respuesta, el dinero se libera a tu cartera de Kmbio. Desde la sección Cartera lo retiras a tu cuenta bancaria cuando quieras.",
     "step0_title": "Comprueba el reglamento de la carrera",
     "step0_body": "No todas las carreras dejan ceder el dorsal. Si la tuya no lo permite, no lo publiques."
   },
@@ -843,23 +861,23 @@
     "listing_title": "Dorsales en venta",
     "listing_description": "Dorsales de carreras populares en venta, con pago en custodia. Filtra por carrera, distancia, ciudad y precio.",
     "sell_title": "Vender dorsal",
-    "home_title": "KMBIO — Compra y vende dorsales de carreras",
+    "home_title": "Kmbio — Compra y vende dorsales de carreras",
     "home_description": "Marketplace de dorsales de carreras populares en España con pago en custodia. Encuentra tu dorsal o vende el tuyo.",
     "contact_title": "Contacto",
     "guide_buy_title": "Cómo comprar un dorsal",
-    "guide_buy_description": "Guía paso a paso para comprar un dorsal en KMBIO con pago en custodia y cambio de titularidad verificado.",
+    "guide_buy_description": "Guía paso a paso para comprar un dorsal en Kmbio con pago en custodia y cambio de titularidad verificado.",
     "guide_sell_title": "Cómo vender un dorsal",
-    "guide_sell_description": "Guía paso a paso para vender tu dorsal en KMBIO: publícalo, gestiona el cambio de titularidad y recibe el dinero en tu cartera para retirarlo a tu banco.",
+    "guide_sell_description": "Guía paso a paso para vender tu dorsal en Kmbio: publícalo, gestiona el cambio de titularidad y recibe el dinero en tu cartera para retirarlo a tu banco.",
     "calendar_title": "Calendario de carreras de España {year}",
     "calendar_description": "Todas las carreras de España en {year}: busca por nombre, ciudad, provincia, mes o distancia y encuentra su dorsal a la venta.",
     "wallet_title": "Mi cartera",
     "alerts_title": "Alertas de carrera",
-    "about_title": "Sobre KMBIO: qué hacemos y cómo evitamos estafas",
-    "about_description": "Qué es KMBIO, cómo protege cada compra de un dorsal con pago en custodia, prueba del cambio de titularidad y disputas, y por qué ahora no cobra comisión.",
+    "about_title": "Sobre Kmbio: qué hacemos y cómo evitamos estafas",
+    "about_description": "Qué es Kmbio, cómo protege cada compra de un dorsal con pago en custodia, prueba del cambio de titularidad y disputas, y por qué ahora no cobra comisión.",
     "faq_title": "Preguntas frecuentes",
-    "faq_description": "Respuestas sobre comprar y vender dorsales en KMBIO: comisiones, dinero en custodia, plazos, disputas y datos que ve el vendedor.",
+    "faq_description": "Respuestas sobre comprar y vender dorsales en Kmbio: comisiones, dinero en custodia, plazos, disputas y datos que ve el vendedor.",
     "how_title": "Cómo funciona la compraventa de dorsales",
-    "how_description": "El proceso completo de KMBIO: pago en custodia, cambio de titular, plazos y disputas, para quien compra y para quien vende."
+    "how_description": "El proceso completo de Kmbio: pago en custodia, cambio de titular, plazos y disputas, para quien compra y para quien vende."
   },
   "status_label": {
     "PENDING_PAYMENT": "Pendiente de pago",
@@ -910,7 +928,7 @@
     "seller_deadline": "Plazo del vendedor",
     "buyer_deadline": "Plazo para confirmar",
     "no_dates": "Sin fechas registradas todavía",
-    "custody_note": "Pago custodiado por KMBIO hasta que se confirma el cambio de titularidad del dorsal.",
+    "custody_note": "Pago custodiado por Kmbio hasta que se confirma el cambio de titularidad del dorsal.",
     "load_error": "No se pudo cargar el recibo de esta compra.",
     "loading": "Cargando recibo...",
     "back": "Volver a mis compras",
@@ -1130,9 +1148,9 @@
     "distance": "Selecciona una distancia",
     "included_items": "Indica que incluye el dorsal",
     "price": "Introduce un precio valido",
-    "past_date": "La fecha de la carrera no puede ser anterior a hoy",
     "contact": "Introduce un telefono o un email de contacto",
-    "dispute_max": "El mensaje admite como máximo {n} caracteres"
+    "dispute_max": "El mensaje admite como máximo {n} caracteres",
+    "race_too_close": "La carrera tiene que ser dentro de al menos 3 días"
   },
   "legal": {
     "draft": "Borrador pendiente de revisión legal. Los datos entre corchetes están sin rellenar.",
@@ -1164,13 +1182,13 @@
   "terms": {
     "title": "Términos",
     "service_title": "Qué es el servicio",
-    "service": "KMBIO, de [TITULAR], pone en contacto a quien vende un dorsal de carrera con quien lo compra, y retiene el pago mientras se hace el cambio de titular.",
+    "service": "Kmbio, de [TITULAR], pone en contacto a quien vende un dorsal de carrera con quien lo compra, y retiene el pago mientras se hace el cambio de titular.",
     "escrow_title": "Custodia y plazos",
     "reservation": "La reserva para pagar dura 30 minutos.",
     "seller_deadline": "El vendedor tiene 7 días para enviar la prueba del cambio. Si no la envía, se devuelve el dinero al comprador.",
     "buyer_deadline": "El comprador tiene 5 días desde la prueba para confirmar o abrir una disputa. Si no hace ninguna de las dos cosas, el pago se libera al vendedor.",
     "disputes_title": "Disputas",
-    "disputes": "Con una disputa abierta el dinero sigue retenido hasta que el equipo de KMBIO la resuelve a favor del comprador o del vendedor. [CRITERIOS DE RESOLUCIÓN]",
+    "disputes": "Con una disputa abierta el dinero sigue retenido hasta que el equipo de Kmbio la resuelve a favor del comprador o del vendedor. [CRITERIOS DE RESOLUCIÓN]",
     "transfer_title": "Cesión del dorsal",
     "transfer": "No todas las carreras permiten ceder el dorsal. Antes de publicar o comprar, consulta el reglamento de la carrera. [RESPONSABILIDAD SI LA CARRERA NO LO PERMITE]",
     "price_title": "Precio del servicio",
@@ -1313,9 +1331,9 @@
     "no_results_body": "Te avisamos en cuanto alguien ponga uno a la venta."
   },
   "about": {
-    "eyebrow": "Sobre KMBIO",
+    "eyebrow": "Sobre Kmbio",
     "title": "Qué hacemos y por qué puedes fiarte",
-    "intro": "KMBIO es un marketplace de dorsales de carreras populares. Pone en contacto a quien no va a correr con quien sí, y custodia el dinero mientras se hace el cambio de titular.",
+    "intro": "Kmbio es un marketplace de dorsales de carreras populares. Pone en contacto a quien no va a correr con quien sí, y custodia el dinero mientras se hace el cambio de titular.",
     "safety_title": "Cómo nos aseguramos de que no haya estafas",
     "safety_intro": "Ninguna de estas medidas depende de que te fíes del otro: están en el funcionamiento de la plataforma.",
     "safeguard_custody_title": "El dinero queda en custodia",
@@ -1327,10 +1345,10 @@
     "safeguard_disputes_title": "Las disputas las revisa una persona",
     "safeguard_disputes_body": "Si algo no cuadra, abres una disputa antes de que acabe el plazo. Nuestro equipo la revisa y decide si se te reembolsa o se paga al vendedor.",
     "safeguard_stripe_title": "Pagos con Stripe",
-    "safeguard_stripe_body": "Los pagos y los cobros pasan por Stripe. KMBIO no guarda los datos de tu tarjeta.",
-    "limits": "Lo que no podemos garantizar: que la organización de una carrera permita ceder el dorsal. KMBIO no organiza las carreras, así que comprueba su reglamento antes de publicar o comprar.",
+    "safeguard_stripe_body": "Los pagos y los cobros pasan por Stripe. Kmbio no guarda los datos de tu tarjeta.",
+    "limits": "Lo que no podemos garantizar: que la organización de una carrera permita ceder el dorsal. Kmbio no organiza las carreras, así que comprueba su reglamento antes de publicar o comprar.",
     "fees_title": "Comisiones y tarifas",
-    "fees_now": "Ahora mismo KMBIO no cobra comisión.",
+    "fees_now": "Ahora mismo Kmbio no cobra comisión.",
     "fees_detail": "Ni a quien vende ni a quien compra. Si algo cambia, se indicará aquí.",
     "cta_faq": "Preguntas frecuentes",
     "cta_buy": "Cómo comprar un dorsal",
@@ -1340,8 +1358,8 @@
     "eyebrow": "Ayuda",
     "title": "Preguntas frecuentes",
     "intro": "Lo que más nos preguntan antes de comprar o vender un dorsal.",
-    "q_cost": "¿Cuánto cuesta usar KMBIO?",
-    "a_cost": "Ahora mismo KMBIO no cobra comisión, ni a quien compra ni a quien vende.",
+    "q_cost": "¿Cuánto cuesta usar Kmbio?",
+    "a_cost": "Ahora mismo Kmbio no cobra comisión, ni a quien compra ni a quien vende.",
     "q_money": "¿Qué pasa con mi dinero cuando compro?",
     "a_money": "Queda en custodia mientras el vendedor cambia la titularidad. Se libera cuando confirmas el cambio, o a los 5 días de recibir la prueba si no respondes.",
     "q_seller_no_transfer": "¿Y si el vendedor no hace el cambio?",
@@ -1353,12 +1371,12 @@
     "q_seller_data": "¿Qué datos ve el vendedor?",
     "a_seller_data": "Los necesarios para tramitar el cambio de titularidad: tu nombre, DNI, correo, teléfono, talla, tiempo estimado, contacto de emergencia y los datos médicos que hayas rellenado.",
     "q_payout": "¿Cómo cobro cuando vendo?",
-    "a_payout": "Primero activas tus cobros. Cuando el comprador confirma el cambio, o pasan 5 días sin respuesta tras enviar la prueba, el dinero llega a tu cartera de KMBIO.",
+    "a_payout": "Primero activas tus cobros. Cuando el comprador confirma el cambio, o pasan 5 días sin respuesta tras enviar la prueba, el dinero llega a tu cartera de Kmbio.",
     "q_alerts": "¿Cómo me entero si sale un dorsal de mi carrera?",
     "a_alerts": "Pulsa «Avisarme» en la carrera del calendario. Cuando alguien publique un dorsal que case con ella, te avisamos en tus notificaciones.",
     "more": "¿No encuentras tu duda?",
     "cta_contact": "Escríbenos",
-    "cta_about": "Sobre KMBIO"
+    "cta_about": "Sobre Kmbio"
   },
   "listings": {
     "title": "Mis anuncios",
@@ -1393,7 +1411,10 @@
       "draft": "Todavía no está publicado.",
       "cancelled": "Ya no está a la venta.",
       "reserved": "Hay una operación pendiente sobre este dorsal."
-    }
+    },
+    "edit": "Editar",
+    "continue": "Terminar",
+    "draft_badge": "Borrador"
   },
   "how_it_works": {
     "eyebrow": "Cómo funciona",
@@ -1426,5 +1447,13 @@
     "guide_buy": "Guía de compra",
     "guide_sell": "Guía de venta",
     "faq": "Preguntas frecuentes"
+  },
+  "phone_input": {
+    "country": "Código de país"
+  },
+  "file_picker": {
+    "choose": "Elegir archivo",
+    "none": "Ningún archivo seleccionado",
+    "rejected": "Ese tipo de archivo no se admite."
   }
 }

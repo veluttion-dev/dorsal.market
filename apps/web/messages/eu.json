@@ -14,19 +14,20 @@
     "how_it_works": "Nola dabilen",
     "contact": "Kontaktua",
     "language": "Hizkuntza",
-    "home_label": "KMBIO — hasiera",
+    "home_label": "Kmbio — hasiera",
     "user_menu": "Erabiltzaile-menua: {name}",
     "purchases": "Nire erosketak",
     "disputes": "Nire erreklamazioak",
     "admin": "Admin",
-    "go_home": "KMBIO, joan hasierako orrira",
+    "go_home": "Kmbio, joan hasierako orrira",
     "calendar": "Lasterketen egutegia",
     "wallet": "Nire diru-zorroa",
-    "transactions": "Erosketak eta salmentak"
+    "transactions": "Erosketak eta salmentak",
+    "listings": "Nire iragarkiak"
   },
   "footer": {
     "tagline": "Erosi eta saldu herri-lasterketetako dortsalak, ordainketa gordailuan dela. Korrikalarientzat egina.",
-    "copyright": "© {year} KMBIO · Garatzailea:",
+    "copyright": "© {year} Kmbio · Garatzailea:",
     "trust": "Ordainketak Stripe bidez · Dirua gordailuan",
     "col_platform": "Plataforma",
     "col_guides": "Gidak",
@@ -43,7 +44,7 @@
     "link_cookies": "Cookieak",
     "link_terms": "Baldintzak",
     "link_calendar": "Lasterketen egutegia",
-    "link_about": "KMBIOri buruz",
+    "link_about": "Kmbiori buruz",
     "link_faq": "Ohiko galderak",
     "link_fees": "Komisioak eta tarifak"
   },
@@ -61,7 +62,7 @@
     "warning_strong": "Lasterketa guztiek ez dute uzten dortsala lagatzen.",
     "warning": "Begiratu araudia argitaratu edo erosi aurretik.",
     "closing_title": "Dortsal bat soberan?",
-    "closing_fee": "Une honetan KMBIO ez du komisiorik kobratzen.",
+    "closing_fee": "Une honetan Kmbio ez du komisiorik kobratzen.",
     "closing_cta": "Argitaratu dortsala"
   },
   "dorsals": {
@@ -69,7 +70,8 @@
       "published": "Salgai",
       "sold": "Salduta",
       "draft": "Zirriborroa",
-      "cancelled": "Bertan behera"
+      "cancelled": "Bertan behera",
+      "reserved": "Erreserbatuta"
     },
     "no_results": "Ez dago iragazki horiekin bat datorren dortsalik.",
     "updating": "Eguneratzen…",
@@ -102,7 +104,7 @@
     "button": "Partekatu",
     "title": "Partekatu dortsal hau",
     "description": "Aukeratu non partekatu edo kopiatu esteka nahi duzun lekuan itsasteko.",
-    "text": "{race} lasterketako dortsala salgai ({distance}), {price}, KMBIO-n, ordainketa babestuarekin.",
+    "text": "{race} lasterketako dortsala salgai ({distance}), {price}, Kmbio-n, ordainketa babestuarekin.",
     "copy_link": "Kopiatu esteka",
     "copied": "Esteka arbelean kopiatu da",
     "copy_failed": "Ezin izan da kopiatu. Kopiatu esteka eskuz:",
@@ -112,7 +114,9 @@
     "published_description": "Zure dortsala salgai dago. Zenbat eta korrikalari gehiagok ikusi, orduan eta lehenago saltzen da: partekatu zure sareetan.",
     "published_skip": "Orain ez, ikusi nire dortsala",
     "dm_copied": "Mezua kopiatuta. {network} irekitzen: aukeratu kontaktu bat eta itsatsi txatean.",
-    "dm_open": "{network} irekitzen. Kopiatu beheko esteka eta itsatsi zure kontaktuaren txatean."
+    "dm_open": "{network} irekitzen. Kopiatu beheko esteka eta itsatsi zure kontaktuaren txatean.",
+    "download_story": "Deskargatu storyetarako irudia",
+    "story_headline": "Dortsala salgai"
   },
   "included_items": {
     "chip": "Kronometraje-txipa",
@@ -131,7 +135,8 @@
     "checking_profile": "Profila egiaztatzen",
     "own_dorsal": "Zure dortsala da",
     "not_available": "Ez dago eskuragarri",
-    "buy": "Erosi dortsala"
+    "buy": "Erosi dortsala",
+    "too_late": "Lasterketa hurbilegi dago"
   },
   "filters": {
     "title": "Iragazkiak",
@@ -163,14 +168,16 @@
   "sell": {
     "page_title": "Saldu dortsala",
     "heading": "Saldu zure dortsala",
-    "subtitle": "Une honetan KMBIO ez du komisiorik kobratzen.",
+    "subtitle": "Une honetan Kmbio ez du komisiorik kobratzen.",
     "configure_hint": "Kobrantzak orain konfigura ditzakezu eta formulariora itzuli idatzitakoa galdu gabe.",
     "configure_link": "Konfiguratu kobrantzak",
     "transfer_warning": "Egiaztatu zure lasterketak dortsala lagatzen uzten duela. Uzten ez badu, ez argitaratu.",
-    "payout_info": "Erosleak aldaketa berresten duenean, dirua zure KMBIO diru-zorrora iritsiko da. Handik zure banku-kontura aterako duzu.",
+    "payout_info": "Erosleak aldaketa berresten duenean, dirua zure Kmbio diru-zorrora iritsiko da. Handik zure banku-kontura aterako duzu.",
     "payout_title": "Honela kobratzen duzu",
     "wallet_link": "Ikusi nire diru-zorroa",
-    "configure_title": "Konfiguratu zure kobrantzak"
+    "configure_title": "Konfiguratu zure kobrantzak",
+    "edit_heading": "Editatu iragarkia",
+    "edit_subtitle": "Aldatu zure dortsalaren datuak eta gorde."
   },
   "onboarding": {
     "eyebrow": "Stripe Connect",
@@ -330,7 +337,7 @@
     "role_seller": "Saltzailea",
     "role_admin": "Administrazioa",
     "you": "Zu",
-    "no_messages": "Oraindik ez dago mezurik. KMBIO taldeak kasua berrikusiko du eta hemen hitz egin ahal izango duzue.",
+    "no_messages": "Oraindik ez dago mezurik. Kmbio taldeak kasua berrikusiko du eta hemen hitz egin ahal izango duzue.",
     "reply_label": "Zure erantzuna",
     "reply_placeholder": "Idatzi mezu bat beste aldearentzat eta laguntza-taldearentzat",
     "send": "Bidali mezua",
@@ -351,11 +358,11 @@
     "image_alt": "{author} erabiltzaileak erantsitako {count} irudietatik {index}.a (fitxa berri batean irekitzen da)",
     "admin_manage_hint": "Administratzailea zara: ireki admin panela epaile gisa erantzun eta erreklamazio hau ebazteko",
     "admin_reviewing_title": "Admina erreklamazioa berrikusten ari da",
-    "admin_reviewing_body": "Zure erreklamazioa gure taldera iritsi da eta KMBIO-ko administratzaile bat berrikusten ari da. Informazio gehiago eska diezazuke txat honetan.",
+    "admin_reviewing_body": "Zure erreklamazioa gure taldera iritsi da eta Kmbio-ko administratzaile bat berrikusten ari da. Informazio gehiago eska diezazuke txat honetan.",
     "outcome_won_title": "Erreklamazioa zure alde ebatzi da",
-    "outcome_won_body": "KMBIO taldeak arrazoia eman dizu. Ikusi beherago ebazpenaren oharrak.",
+    "outcome_won_body": "Kmbio taldeak arrazoia eman dizu. Ikusi beherago ebazpenaren oharrak.",
     "outcome_lost_title": "Erreklamazioa zure aurka ebatzi da",
-    "outcome_lost_body": "KMBIO taldeak beste aldeari eman dio arrazoia. Ikusi beherago ebazpenaren oharrak.",
+    "outcome_lost_body": "Kmbio taldeak beste aldeari eman dio arrazoia. Ikusi beherago ebazpenaren oharrak.",
     "resolution_title": "Ebazpena",
     "resolution_no_notes": "Erreklamazioa oharrik gabe itxi da.",
     "closed_resolved": "Erreklamazioa itxita dago: ezin da mezu gehiago bidali.",
@@ -408,13 +415,14 @@
     "message_label": "Azaldu arazoa",
     "message_placeholder": "Azaldu zer gertatu den laguntza-taldeak lagun diezazun",
     "min_hint": "Idatzi gutxienez {min} karaktere txostena bidaltzeko ({missing} falta dira).",
-    "max_hint": "Txostenak gehienez {max} karaktere izan ditzake."
+    "max_hint": "Txostenak gehienez {max} karaktere izan ditzake.",
+    "images_only": "Irudiak soilik (JPG, PNG edo WebP), 3 gehienez."
   },
   "feedback": {
     "tab_aria": "Bidali iritzia",
     "tab_button": "Lagundu hobetzen!",
     "title": "Bidali iritzia",
-    "description": "Lagundu KMBIO hobetzen iritzi zehatzekin: aurkitzen dituzun erroreak, ulertzen ez diren zatiak, erostean edo saltzean nahasgarriak zaizkizun urratsak edo zeregin bat errazteko ideiak.",
+    "description": "Lagundu Kmbio hobetzen iritzi zehatzekin: aurkitzen dituzun erroreak, ulertzen ez diren zatiak, erostean edo saltzean nahasgarriak zaizkizun urratsak edo zeregin bat errazteko ideiak.",
     "message_label": "Mezua",
     "message_placeholder": "Adibidea: \"Dortsal bat argitaratzean ez dut ulertzen erosleak zer datu ikusiko dituen...\"",
     "images_label": "Irudiak (aukerakoa)",
@@ -514,7 +522,13 @@
     "ask_time": "Eskatu aurreikusitako denbora",
     "ask_emergency": "Eskatu larrialdietarako kontaktua",
     "ask_size": "Eskatu neurria erosleari",
-    "invalid_date": "Sartu data baliozko bat"
+    "invalid_date": "Sartu data baliozko bat",
+    "save_changes": "Gorde aldaketak",
+    "toast_updated": "Aldaketak gorde dira",
+    "edit_locked": "Iragarki hau ezin da editatu, erreserbatuta edo salduta dagoelako.",
+    "edit_error": "Ezin izan da iragarkia kargatu.",
+    "edit_loading": "Iragarkia kargatzen…",
+    "back_to_listings": "Itzuli nire iragarkietara"
   },
   "review": {
     "title": "Baloratu eragiketa hau",
@@ -544,7 +558,7 @@
     "saved_toast": "Profila gordeta",
     "save": "Gorde profila",
     "payouts_title": "Kobrantzak",
-    "payouts_body": "Konektatu zure kobrantza-kontua dortsalak saltzeko. Erosleak aldaketa berresten duenean, dirua zure KMBIO diru-zorrora iristen da.",
+    "payouts_body": "Konektatu zure kobrantza-kontua dortsalak saltzeko. Erosleak aldaketa berresten duenean, dirua zure Kmbio diru-zorrora iristen da.",
     "payouts_cta": "Konfiguratu kobrantzak",
     "history_title": "Historia eta jarraipenak",
     "history_body": "Berrikusi zure erosketak eta salmentak, sartu eragiketa bakoitzaren jarraipenean eta egin egiteke dauden ekintzak.",
@@ -593,7 +607,9 @@
     "wallet_cta": "Joan diru-zorrora",
     "section_wallet": "Diru-zorroa",
     "section_alerts": "Alertak",
-    "section_listings": "Nire iragarkiak"
+    "section_listings": "Nire iragarkiak",
+    "sections_previous": "Aurreko atalak",
+    "sections_next": "Atal gehiago"
   },
   "auth": {
     "login_title": "Sartu",
@@ -639,9 +655,7 @@
     "reset_notice": "Pasahitza aldatuta. Saioa has dezakezu.",
     "login_not_confirmed": "Zure kontua ez dago berretsita oraindik. Kode berri bat bidali dizugu.",
     "reset_title": "Berreskuratu pasahitza",
-    "reset_subtitle": "Kode bat bidaliko dizugu postaz pasahitz berria aukeratzeko.",
-    "reset_send_code": "Bidali kodea",
-    "reset_code_sent": "Posta hori badago, kode bat bidali dizugu. Begiratu spam karpeta ere.",
+    "reset_subtitle": "Pasahitz berria aukeratzeko esteka bat bidaliko dizugu posta elektronikoz.",
     "reset_new_password": "Pasahitz berria",
     "reset_submit": "Aldatu pasahitza",
     "back_to_login": "Itzuli saio-hasierara",
@@ -652,7 +666,11 @@
     "error_too_many": "Saiakera gehiegi. Itxaron minutu batzuk eta saiatu berriro.",
     "error_unknown": "Ezin izan da eragiketa osatu. Saiatu berriro.",
     "or_continue_with": "edo jarraitu honekin",
-    "login_google": "Jarraitu Google-rekin"
+    "login_google": "Jarraitu Google-rekin",
+    "reset_send_link": "Bidali esteka",
+    "reset_link_sent": "Posta horrekin konturik badago, esteka bat bidali dizugu. 15 minututan iraungiko da. Begiratu spam karpeta ere.",
+    "reset_new_link": "Eskatu esteka berria",
+    "error_invalid_link": "Esteka iraungi da edo dagoeneko erabili da. Eskatu berri bat."
   },
   "error": {
     "title": "Zerbait gaizki joan da",
@@ -669,7 +687,7 @@
   "guide_sell": {
     "eyebrow": "Salmenta-gida",
     "title": "Nola saldu dortsal bat",
-    "intro": "Saldu erabiliko ez duzun dortsala. Erosleak aurrez ordaintzen du eta dirua gordailuan geratzen da. Aldaketa berresten duenean, edo froga bidali eta 5 egunera erantzuten ez badu, dirua zure KMBIO diru-zorrora iristen da eta handik zure bankura aterako duzu.",
+    "intro": "Saldu erabiliko ez duzun dortsala. Erosleak aurrez ordaintzen du eta dirua gordailuan geratzen da. Aldaketa berresten duenean, edo froga bidali eta 5 egunera erantzuten ez badu, dirua zure Kmbio diru-zorrora iristen da eta handik zure bankura aterako duzu.",
     "cta_label": "Saldu dortsal bat",
     "step1_title": "Sortu zure kontua",
     "step1_body": "Erregistratu eta osatu zure nortasun-datuak.",
@@ -684,7 +702,7 @@
     "step6_title": "Igo froga",
     "step6_body": "Erantsi aldaketaren egiaztagiria erosleak dortsala berea dela egiazta dezan.",
     "step7_title": "Jaso dirua zure diru-zorroan",
-    "step7_body": "Erosleak aldaketa berresten duenean, edo 5 egun erantzunik gabe igarotzen badira, dirua zure KMBIO diru-zorrora askatzen da. Diru-zorroa atalean, nahi duzunean atera dezakezu zure banku-kontura.",
+    "step7_body": "Erosleak aldaketa berresten duenean, edo 5 egun erantzunik gabe igarotzen badira, dirua zure Kmbio diru-zorrora askatzen da. Diru-zorroa atalean, nahi duzunean atera dezakezu zure banku-kontura.",
     "step0_title": "Egiaztatu lasterketaren araudia",
     "step0_body": "Lasterketa guztiek ez dute uzten dortsala lagatzen. Zureak uzten ez badu, ez argitaratu."
   },
@@ -843,23 +861,23 @@
     "listing_title": "Salgai dauden dortsalak",
     "listing_description": "Herri-lasterketetako dortsalak salgai, ordainketa gordailuan dela. Iragazi lasterketa, distantzia, herri eta prezioaren arabera.",
     "sell_title": "Saldu dortsala",
-    "home_title": "KMBIO — Erosi eta saldu lasterketetako dortsalak",
+    "home_title": "Kmbio — Erosi eta saldu lasterketetako dortsalak",
     "home_description": "Espainiako herri-lasterketetako dortsalen merkatua, ordainketa gordailuan dela. Aurkitu zure dortsala edo saldu zurea.",
     "contact_title": "Kontaktua",
     "guide_buy_title": "Nola erosi dortsal bat",
-    "guide_buy_description": "Urratsez urratseko gida KMBIO-n dortsal bat erosteko, ordainketa gordailuan eta titulartasun-aldaketa egiaztatuta.",
+    "guide_buy_description": "Urratsez urratseko gida Kmbio-n dortsal bat erosteko, ordainketa gordailuan eta titulartasun-aldaketa egiaztatuta.",
     "guide_sell_title": "Nola saldu dortsal bat",
-    "guide_sell_description": "Urratsez urratseko gida zure dortsala KMBIO-n saltzeko: argitaratu, kudeatu titulartasun-aldaketa eta jaso dirua zure diru-zorroan zure bankura ateratzeko.",
+    "guide_sell_description": "Urratsez urratseko gida zure dortsala Kmbio-n saltzeko: argitaratu, kudeatu titulartasun-aldaketa eta jaso dirua zure diru-zorroan zure bankura ateratzeko.",
     "calendar_title": "Espainiako lasterketen egutegia {year}",
     "calendar_description": "Espainiako lasterketa guztiak {year}an: bilatu izenaren, hiriaren, probintziaren, hilabetearen edo distantziaren arabera eta aurkitu salgai dauden dortsalak.",
     "wallet_title": "Nire diru-zorroa",
     "alerts_title": "Lasterketa-alertak",
-    "about_title": "KMBIOri buruz: zer egiten dugun eta nola saihesten ditugun iruzurrak",
-    "about_description": "Zer den KMBIO, nola babesten duen dortsal bakoitzaren erosketa zainpeko ordainketarekin, titulartasun-aldaketaren frogarekin eta eztabaidekin, eta zergatik ez duen oraingoz komisiorik kobratzen.",
+    "about_title": "Kmbiori buruz: zer egiten dugun eta nola saihesten ditugun iruzurrak",
+    "about_description": "Zer den Kmbio, nola babesten duen dortsal bakoitzaren erosketa zainpeko ordainketarekin, titulartasun-aldaketaren frogarekin eta eztabaidekin, eta zergatik ez duen oraingoz komisiorik kobratzen.",
     "faq_title": "Ohiko galderak",
-    "faq_description": "KMBIOn dortsalak erosi eta saltzeari buruzko erantzunak: komisioak, zainpeko dirua, epeak, eztabaidak eta saltzaileak ikusten dituen datuak.",
+    "faq_description": "Kmbion dortsalak erosi eta saltzeari buruzko erantzunak: komisioak, zainpeko dirua, epeak, eztabaidak eta saltzaileak ikusten dituen datuak.",
     "how_title": "Nola funtzionatzen duen dortsalen salerosketak",
-    "how_description": "KMBIOren prozesu osoa: ordainketa zaindua, titular-aldaketa, epeak eta erreklamazioak, erosle eta saltzaileentzat."
+    "how_description": "Kmbioren prozesu osoa: ordainketa zaindua, titular-aldaketa, epeak eta erreklamazioak, erosle eta saltzaileentzat."
   },
   "status_label": {
     "PENDING_PAYMENT": "Ordainketa egiteke",
@@ -910,7 +928,7 @@
     "seller_deadline": "Saltzailearen epea",
     "buyer_deadline": "Berresteko epea",
     "no_dates": "Oraindik ez dago datarik erregistratuta",
-    "custody_note": "KMBIO-k ordainketa gordetzen du dortsalaren titulartasun-aldaketa berretsi arte.",
+    "custody_note": "Kmbio-k ordainketa gordetzen du dortsalaren titulartasun-aldaketa berretsi arte.",
     "load_error": "Ezin izan da erosketa honen ordainagiria kargatu.",
     "loading": "Ordainagiria kargatzen...",
     "back": "Itzuli nire erosketetara",
@@ -1130,9 +1148,9 @@
     "distance": "Aukeratu distantzia",
     "included_items": "Adierazi dortsalak zer dakarren",
     "price": "Sartu baliozko prezio bat",
-    "past_date": "Lasterketaren data ezin da gaur baino lehenagokoa izan",
     "contact": "Sartu harremanetarako telefonoa edo posta",
-    "dispute_max": "Mezuak gehienez {n} karaktere izan ditzake"
+    "dispute_max": "Mezuak gehienez {n} karaktere izan ditzake",
+    "race_too_close": "Lasterketak gutxienez 3 egun barru izan behar du"
   },
   "legal": {
     "draft": "Lege-berrikuspenaren zain dagoen zirriborroa. Kortxete arteko datuak bete gabe daude.",
@@ -1164,13 +1182,13 @@
   "terms": {
     "title": "Baldintzak",
     "service_title": "Zer den zerbitzua",
-    "service": "KMBIO ([TITULAR]) zerbitzuak lasterketa-dortsal bat saltzen duena eta erosten duena harremanetan jartzen ditu, eta ordainketa atxikitzen du titularra aldatzen den bitartean.",
+    "service": "Kmbio ([TITULAR]) zerbitzuak lasterketa-dortsal bat saltzen duena eta erosten duena harremanetan jartzen ditu, eta ordainketa atxikitzen du titularra aldatzen den bitartean.",
     "escrow_title": "Gordailua eta epeak",
     "reservation": "Ordaintzeko erreserbak 30 minutu irauten du.",
     "seller_deadline": "Saltzaileak 7 egun ditu aldaketaren froga bidaltzeko. Bidaltzen ez badu, erosleari dirua itzultzen zaio.",
     "buyer_deadline": "Erosleak 5 egun ditu frogatik berresteko edo erreklamazioa irekitzeko. Bietako bat ere egiten ez badu, ordainketa saltzaileari askatzen zaio.",
     "disputes_title": "Erreklamazioak",
-    "disputes": "Erreklamazio bat irekita dagoen bitartean dirua atxikita dago, KMBIO taldeak eroslearen edo saltzailearen alde ebatzi arte. [CRITERIOS DE RESOLUCIÓN]",
+    "disputes": "Erreklamazio bat irekita dagoen bitartean dirua atxikita dago, Kmbio taldeak eroslearen edo saltzailearen alde ebatzi arte. [CRITERIOS DE RESOLUCIÓN]",
     "transfer_title": "Dortsala lagatzea",
     "transfer": "Lasterketa guztiek ez dute uzten dortsala lagatzen. Argitaratu edo erosi aurretik, begiratu lasterketaren araudia. [RESPONSABILIDAD SI LA CARRERA NO LO PERMITE]",
     "price_title": "Zerbitzuaren prezioa",
@@ -1313,9 +1331,9 @@
     "no_results_body": "Norbaitek salgai jartzen duenean abisatuko dizugu."
   },
   "about": {
-    "eyebrow": "KMBIOri buruz",
+    "eyebrow": "Kmbiori buruz",
     "title": "Zer egiten dugun eta zergatik fida zaitezkeen",
-    "intro": "KMBIO herri-lasterketen dortsalen merkatua da. Korritu ez duenak eta korrituko duenak harremanetan jartzen ditu, eta titularra aldatzen den bitartean dirua zainpean mantentzen du.",
+    "intro": "Kmbio herri-lasterketen dortsalen merkatua da. Korritu ez duenak eta korrituko duenak harremanetan jartzen ditu, eta titularra aldatzen den bitartean dirua zainpean mantentzen du.",
     "safety_title": "Nola ziurtatzen dugun iruzurrik ez egotea",
     "safety_intro": "Neurri hauetako bakar batek ere ez du besteaz fidatzea eskatzen: plataformaren funtzionamenduan txertatuta daude.",
     "safeguard_custody_title": "Dirua zainpean geratzen da",
@@ -1327,10 +1345,10 @@
     "safeguard_disputes_title": "Eztabaidak pertsona batek berrikusten ditu",
     "safeguard_disputes_body": "Zerbait ez badator bat, eztabaida bat irekitzen duzu epea amaitu aurretik. Gure taldeak berrikusten du eta erabakitzen du itzuli egingo zaizun ala saltzaileari ordainduko zaion.",
     "safeguard_stripe_title": "Stripe bidezko ordainketak",
-    "safeguard_stripe_body": "Ordainketak eta kobrantzak Stripe bidez egiten dira. KMBIOk ez ditu zure txartelaren datuak gordetzen.",
-    "limits": "Ezin dugun bermatu: lasterketaren antolakuntzak dortsala lagatzea onartzea. KMBIOk ez ditu lasterketak antolatzen; beraz, begiratu araudia argitaratu edo erosi aurretik.",
+    "safeguard_stripe_body": "Ordainketak eta kobrantzak Stripe bidez egiten dira. Kmbiok ez ditu zure txartelaren datuak gordetzen.",
+    "limits": "Ezin dugun bermatu: lasterketaren antolakuntzak dortsala lagatzea onartzea. Kmbiok ez ditu lasterketak antolatzen; beraz, begiratu araudia argitaratu edo erosi aurretik.",
     "fees_title": "Komisioak eta tarifak",
-    "fees_now": "Oraingoz KMBIOk ez du komisiorik kobratzen.",
+    "fees_now": "Oraingoz Kmbiok ez du komisiorik kobratzen.",
     "fees_detail": "Ez saltzaileari, ez erosleari. Zerbait aldatzen bada, hemen adieraziko da.",
     "cta_faq": "Ohiko galderak",
     "cta_buy": "Nola erosi dortsal bat",
@@ -1340,8 +1358,8 @@
     "eyebrow": "Laguntza",
     "title": "Ohiko galderak",
     "intro": "Dortsal bat erosi edo saldu aurretik gehien galdetzen dizkiguten gauzak.",
-    "q_cost": "Zenbat balio du KMBIO erabiltzeak?",
-    "a_cost": "Oraingoz KMBIOk ez du komisiorik kobratzen, ez erosleei ez saltzaileei.",
+    "q_cost": "Zenbat balio du Kmbio erabiltzeak?",
+    "a_cost": "Oraingoz Kmbiok ez du komisiorik kobratzen, ez erosleei ez saltzaileei.",
     "q_money": "Zer gertatzen da nire dirua erosten dudanean?",
     "a_money": "Zainpean geratzen da saltzaileak titulartasuna aldatzen duen bitartean. Aldaketa berresten duzunean askatzen da, edo froga jaso eta 5 egunera, erantzuten ez baduzu.",
     "q_seller_no_transfer": "Eta saltzaileak aldaketa egiten ez badu?",
@@ -1353,12 +1371,12 @@
     "q_seller_data": "Zer datu ikusten ditu saltzaileak?",
     "a_seller_data": "Titulartasun-aldaketa izapidetzeko beharrezkoak: zure izena, NAN, posta elektronikoa, telefonoa, tailla, aurreikusitako denbora, larrialdietarako kontaktua eta bete dituzun datu medikoak.",
     "q_payout": "Nola kobratzen dut saltzen dudanean?",
-    "a_payout": "Lehenengo, zure kobrantzak aktibatzen dituzu. Erosleak aldaketa berresten duenean, edo froga bidali eta 5 egun erantzunik gabe igarotzen direnean, dirua zure KMBIO zorroan sartzen da.",
+    "a_payout": "Lehenengo, zure kobrantzak aktibatzen dituzu. Erosleak aldaketa berresten duenean, edo froga bidali eta 5 egun erantzunik gabe igarotzen direnean, dirua zure Kmbio zorroan sartzen da.",
     "q_alerts": "Nola jakingo dut nire lasterketaren dortsal bat ateratzen bada?",
     "a_alerts": "Sakatu egutegiko lasterketaren «Abisatu» botoia. Norbaitek horrekin bat datorren dortsal bat argitaratzen duenean, zure jakinarazpenetan abisatzen dizugu.",
     "more": "Ez duzu zure zalantza aurkitzen?",
     "cta_contact": "Idatzi iezaguzu",
-    "cta_about": "KMBIOri buruz"
+    "cta_about": "Kmbiori buruz"
   },
   "listings": {
     "title": "Nire iragarkiak",
@@ -1393,7 +1411,10 @@
       "draft": "Oraindik ez dago argitaratuta.",
       "cancelled": "Jada ez dago salgai.",
       "reserved": "Dortsal honen gaineko eragiketa bat dago zain."
-    }
+    },
+    "edit": "Editatu",
+    "continue": "Amaitu",
+    "draft_badge": "Zirriborroa"
   },
   "how_it_works": {
     "eyebrow": "Nola funtzionatzen du",
@@ -1426,5 +1447,13 @@
     "guide_buy": "Erosteko gida",
     "guide_sell": "Saltzeko gida",
     "faq": "Ohiko galderak"
+  },
+  "phone_input": {
+    "country": "Herrialdearen aurrezenbakia"
+  },
+  "file_picker": {
+    "choose": "Aukeratu fitxategia",
+    "none": "Ez da fitxategirik aukeratu",
+    "rejected": "Fitxategi mota hori ez da onartzen."
   }
 }

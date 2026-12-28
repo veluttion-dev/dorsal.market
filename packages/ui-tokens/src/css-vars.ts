@@ -1,19 +1,19 @@
 export const cssVarsLight = `
-  --bg-primary: #f4f4f2;
+  --bg-primary: #fef7f5;
   --bg-secondary: #ffffff;
   --bg-card: #ffffff;
-  --bg-elevated: #e9e9e6;
+  --bg-elevated: #ede6e5;
   --text-primary: #111111;
-  --text-secondary: #3f3f3c;
-  --text-muted: #5a5a56;
+  --text-secondary: #4a4544;
+  --text-muted: #686261;
   --coral: #e63b2e;
   --coral-hover: #ef5a4e;
   --coral-glow: rgba(230, 59, 46, 0.2);
   --coral-subtle: rgba(230, 59, 46, 0.1);
-  --accent: #b3261e;
-  --olive: #33572b;
-  --olive-dark: #2c4a25;
-  --olive-subtle: rgba(74, 124, 63, 0.14);
+  --accent: #a7281e;
+  --olive: #00704f;
+  --olive-dark: #005c41;
+  --olive-subtle: rgba(0, 155, 115, 0.14);
   --border: rgba(17, 17, 17, 0.2);
   --border-hover: rgba(17, 17, 17, 0.4);
   --shadow-card: 0 1px 0 rgba(17, 17, 17, 0.12);

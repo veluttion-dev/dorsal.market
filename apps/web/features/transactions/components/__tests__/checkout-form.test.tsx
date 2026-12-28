@@ -201,7 +201,7 @@ describe('CheckoutForm', () => {
 
     expect(screen.getByLabelText('Tiempo estimado')).toBeVisible();
     expect(screen.queryByLabelText('Talla')).not.toBeInTheDocument();
-    expect(screen.getByLabelText('Contacto de emergencia')).toHaveValue('+34 600 000 001');
+    expect(screen.getByLabelText('Contacto de emergencia')).toHaveValue('600000001');
   });
 
   it('explains when Stripe is not configured locally', () => {
@@ -322,7 +322,7 @@ describe('CheckoutForm', () => {
         transactionId: '11111111-1111-4111-8111-111111111111',
         runnerData: {
           estimated_time: '01:45:00',
-          emergency_contact: '612 345 678',
+          emergency_contact: '+34612345678',
         },
       }),
     );
@@ -330,10 +330,8 @@ describe('CheckoutForm', () => {
   });
 
   it.each([
-    ['letters', 'Pedro 600000001'],
     ['8 digits', '60000000'],
-    ['double space', '600  000 001'],
-    ['plus in the middle', '600+000001'],
+    ['too few digits', '600'],
   ])('rejects an emergency contact with %s before payment', async (_label, value) => {
     process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY = 'pk_test_123';
     mocks.mutateAsync.mockResolvedValueOnce({
@@ -416,14 +414,14 @@ describe('CheckoutForm', () => {
     await user.type(screen.getByLabelText('Tiempo estimado'), '01:45:00');
     await user.selectOptions(screen.getByLabelText('Talla'), 'M');
     await user.clear(screen.getByLabelText('Contacto de emergencia'));
-    await user.type(screen.getByLabelText('Contacto de emergencia'), 'Solo esta compra');
+    await user.type(screen.getByLabelText('Contacto de emergencia'), '699888777');
 
     unmount();
     render(<CheckoutForm {...props} />);
 
     expect(screen.getByLabelText('Tiempo estimado')).toHaveValue('01:45:00');
     expect(screen.getByLabelText('Talla')).toHaveValue('M');
-    expect(screen.getByLabelText('Contacto de emergencia')).toHaveValue('Solo esta compra');
+    expect(screen.getByLabelText('Contacto de emergencia')).toHaveValue('699888777');
   });
 
   it('shows a detailed pre-payment review with missing buyer data fields', () => {
