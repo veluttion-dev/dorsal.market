@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 
-export interface GuideStep {
+interface GuideStep {
   title: string;
   body: string;
 }

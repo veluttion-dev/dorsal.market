@@ -47,9 +47,6 @@ importers:
       '@radix-ui/react-label':
         specifier: 2.1.0
         version: 2.1.0(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.0.6(react@19.0.6))(react@19.0.6)
-      '@radix-ui/react-popover':
-        specifier: 1.1.2
-        version: 1.1.2(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.0.6(react@19.0.6))(react@19.0.6)
       '@radix-ui/react-select':
         specifier: 2.1.2
         version: 2.1.2(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.0.6(react@19.0.6))(react@19.0.6)
@@ -202,9 +199,6 @@ importers:
       '@dorsal/tsconfig':
         specifier: workspace:*
         version: link:../tsconfig
-      '@testing-library/react':
-        specifier: 16.0.1
-        version: 16.0.1(@testing-library/dom@10.4.1)(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.0.6(react@19.0.6))(react@19.0.6)
       '@types/node':
         specifier: 22.9.0
         version: 22.9.0
@@ -222,10 +216,6 @@ importers:
         version: 2.1.5(@types/node@22.9.0)(happy-dom@15.11.7)(msw@2.6.6(@types/node@22.9.0)(typescript@5.6.3))(terser@5.48.0)
 
   packages/domain:
-    dependencies:
-      '@dorsal/schemas':
-        specifier: workspace:*
-        version: link:../schemas
     devDependencies:
       '@dorsal/tsconfig':
         specifier: workspace:*
@@ -1202,19 +1192,6 @@ packages:
 
   '@radix-ui/react-menu@2.1.2':
     resolution: {integrity: sha512-lZ0R4qR2Al6fZ4yCCZzu/ReTFrylHFxIqy7OezIpWF4bL0o9biKo0pFIvkaew3TyZ9Fy5gYVrR5zCGZBVbO1zg==}
-    peerDependencies:
-      '@types/react': '*'
-      '@types/react-dom': '*'
-      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
-      react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-      '@types/react-dom':
-        optional: true
-
-  '@radix-ui/react-popover@1.1.2':
-    resolution: {integrity: sha512-u2HRUyWW+lOiA2g0Le0tMmT55FGOEWHwPFt1EPfbLly7uXQExFo5duNKqG2DzmFXIdqOeNd+TpE8baHWJCyP9w==}
     peerDependencies:
       '@types/react': '*'
       '@types/react-dom': '*'
@@ -4256,29 +4233,6 @@ snapshots:
       '@radix-ui/react-roving-focus': 1.1.0(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.0.6(react@19.0.6))(react@19.0.6)
       '@radix-ui/react-slot': 1.1.0(@types/react@19.2.14)(react@19.0.6)
       '@radix-ui/react-use-callback-ref': 1.1.0(@types/react@19.2.14)(react@19.0.6)
-      aria-hidden: 1.2.6
-      react: 19.0.6
-      react-dom: 19.0.6(react@19.0.6)
-      react-remove-scroll: 2.6.0(@types/react@19.2.14)(react@19.0.6)
-    optionalDependencies:
-      '@types/react': 19.2.14
-      '@types/react-dom': 19.2.3(@types/react@19.2.14)
-
-  '@radix-ui/react-popover@1.1.2(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.0.6(react@19.0.6))(react@19.0.6)':
-    dependencies:
-      '@radix-ui/primitive': 1.1.0
-      '@radix-ui/react-compose-refs': 1.1.0(@types/react@19.2.14)(react@19.0.6)
-      '@radix-ui/react-context': 1.1.1(@types/react@19.2.14)(react@19.0.6)
-      '@radix-ui/react-dismissable-layer': 1.1.1(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.0.6(react@19.0.6))(react@19.0.6)
-      '@radix-ui/react-focus-guards': 1.1.1(@types/react@19.2.14)(react@19.0.6)
-      '@radix-ui/react-focus-scope': 1.1.0(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.0.6(react@19.0.6))(react@19.0.6)
-      '@radix-ui/react-id': 1.1.0(@types/react@19.2.14)(react@19.0.6)
-      '@radix-ui/react-popper': 1.2.0(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.0.6(react@19.0.6))(react@19.0.6)
-      '@radix-ui/react-portal': 1.1.2(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.0.6(react@19.0.6))(react@19.0.6)
-      '@radix-ui/react-presence': 1.1.1(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.0.6(react@19.0.6))(react@19.0.6)
-      '@radix-ui/react-primitive': 2.0.0(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.0.6(react@19.0.6))(react@19.0.6)
-      '@radix-ui/react-slot': 1.1.0(@types/react@19.2.14)(react@19.0.6)
-      '@radix-ui/react-use-controllable-state': 1.1.0(@types/react@19.2.14)(react@19.0.6)
       aria-hidden: 1.2.6
       react: 19.0.6
       react-dom: 19.0.6(react@19.0.6)

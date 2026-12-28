@@ -106,9 +106,6 @@ export const PublicUserProfile = z.object({
 });
 export type PublicUserProfile = z.infer<typeof PublicUserProfile>;
 
-export const User = UserProfile;
-export type User = UserProfile;
-
 export const SessionUser = z.object({
   id: Uuid,
   email: z.string().email(),

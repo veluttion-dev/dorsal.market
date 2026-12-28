@@ -23,7 +23,7 @@ const IMAGE_MAX_MB = DISPUTE_IMAGE_MAX_BYTES / (1024 * 1024);
 
 const RESOLVED_STATUSES: DisputeStatus[] = ['resolved_seller', 'resolved_buyer', 'auto_resolved'];
 
-export type DisputeThreadProps = {
+type DisputeThreadProps = {
   thread: DisputeThreadData;
   /**
    * Envía un mensaje (texto recortado y claves de las imágenes ya subidas). Si falla, el
@@ -45,7 +45,7 @@ export type DisputeThreadProps = {
   className?: string;
 };
 
-export type DisputeMessageDraft = { body: string; image_keys: string[] };
+type DisputeMessageDraft = { body: string; image_keys: string[] };
 
 type Bubble = {
   key: string;

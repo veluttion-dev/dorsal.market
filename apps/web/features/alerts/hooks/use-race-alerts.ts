@@ -7,7 +7,7 @@ import { useSession } from 'next-auth/react';
 // Con las alertas simuladas (MSW) la primera petición puede salir antes de que arranque el worker: se reintenta.
 const RETRY = { retry: 3, retryDelay: 400 } as const;
 
-export const alertKeys = {
+const alertKeys = {
   all: ['alerts'] as const,
   list: (userId: string) => ['alerts', userId] as const,
 };
@@ -53,7 +53,7 @@ export function useDeleteAlert() {
   });
 }
 
-export type FollowState =
+type FollowState =
   /** No hay ninguna alerta activa que cubra la carrera. */
   | { kind: 'idle' }
   /** El usuario tiene una alerta activa con este mismo nombre. */

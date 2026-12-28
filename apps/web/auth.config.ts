@@ -24,7 +24,7 @@ export function selectAccountAuthToken(account: AccountAuthToken | null | undefi
   return account?.id_token ?? account?.access_token ?? null;
 }
 
-export function getAccountTokenExpiresAt(
+function getAccountTokenExpiresAt(
   account: AccountAuthToken | null | undefined,
   nowSeconds = Math.floor(Date.now() / 1000),
 ) {

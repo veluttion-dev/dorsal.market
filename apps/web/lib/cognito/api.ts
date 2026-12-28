@@ -27,7 +27,7 @@ export class CognitoApiError extends Error {
 
 export type CognitoConfig = { clientId: string; region: string };
 
-export type CognitoTokens = {
+type CognitoTokens = {
   idToken: string;
   accessToken: string;
   refreshToken?: string;

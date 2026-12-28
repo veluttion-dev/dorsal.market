@@ -2,7 +2,7 @@
 import { useApi } from '@/lib/api-client';
 import { useMutation } from '@tanstack/react-query';
 
-export interface PresignedPhoto {
+interface PresignedPhoto {
   /** URL stored on the dorsal, sent to the backend as `photo_url`. */
   finalUrl: string;
   /** Local object URL for immediate preview; revoke it when no longer needed. */

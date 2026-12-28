@@ -19,7 +19,7 @@ export function normalize(value: string): string {
     .trim();
 }
 
-export function monthOf(date: string): number {
+function monthOf(date: string): number {
   return Number(date.slice(5, 7));
 }
 

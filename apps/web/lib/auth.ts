@@ -148,7 +148,7 @@ if (env.FACEBOOK_CLIENT_ID && env.FACEBOOK_CLIENT_SECRET) {
   );
 }
 
-export const { auth, handlers, signIn, signOut } = NextAuth({
+export const { auth, handlers } = NextAuth({
   ...authConfig,
   providers,
   session: { strategy: 'jwt' },

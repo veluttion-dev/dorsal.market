@@ -38,7 +38,7 @@ export const DISTANCE_TONE: Record<Distance, { bg: string; fg: string }> = {
   other: { bg: BRAND.neutral100, fg: BRAND.ink },
 };
 
-export function distanceTone(distance: Distance | undefined) {
+function distanceTone(distance: Distance | undefined) {
   return DISTANCE_TONE[distance ?? 'other'];
 }
 

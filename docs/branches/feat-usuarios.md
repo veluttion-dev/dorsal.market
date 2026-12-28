@@ -8,10 +8,6 @@
 
 **AWS PRE:** región `eu-north-1`, Cognito pool `eu-north-1_jOMl3gQ2e`, Hosted UI domain `dorsales-pre`; client id y URL de la API con `terraform output` en `infra/` del backend.
 
-**Plan actualizado:** [`docs/superpowers/plans/2026-05-30-feat-usuarios-backend-sync.md`](../superpowers/plans/2026-05-30-feat-usuarios-backend-sync.md).
-
-**Plan anterior:** [`docs/superpowers/plans/2026-05-09-feat-usuarios.md`](../superpowers/plans/2026-05-09-feat-usuarios.md) queda como referencia historica; no ejecutar sin aplicar el sync del 2026-05-30.
-
 ---
 
 ## Casos De Uso Cubiertos

@@ -6,8 +6,6 @@
 
 **Backend status:** ✅ **Vivo** (lecturas públicas; publicar y subir fotos requieren Bearer). Endpoints en `http://localhost:8000`. Contrato en [`postman/dorsales-api.postman_collection.json`](../../postman/dorsales-api.postman_collection.json).
 
-**Plan de implementación detallado:** [`docs/superpowers/plans/2026-05-09-feat-dorsales.md`](../superpowers/plans/2026-05-09-feat-dorsales.md) — 12 tasks.
-
 ---
 
 ## Casos de uso cubiertos

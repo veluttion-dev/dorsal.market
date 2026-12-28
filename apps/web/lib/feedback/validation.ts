@@ -12,7 +12,7 @@ export const FEEDBACK_ATTACHMENT_TYPES = [
 // base64 ocupa ~4/3 del original
 const MAX_BASE64_LENGTH = Math.ceil((FEEDBACK_MAX_ATTACHMENT_BYTES * 4) / 3) + 4;
 
-export const FeedbackAttachmentSchema = z.object({
+const FeedbackAttachmentSchema = z.object({
   filename: z.string().trim().min(1).max(200),
   contentType: z.enum(FEEDBACK_ATTACHMENT_TYPES),
   content: z

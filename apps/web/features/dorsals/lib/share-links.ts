@@ -1,7 +1,7 @@
 /** Redes con enlace de compartir por URL. Instagram y TikTok no tienen: van por imagen. */
 export type ShareNetwork = 'whatsapp' | 'facebook' | 'x' | 'telegram' | 'email';
 
-export type ShareContent = {
+type ShareContent = {
   /** Enlace absoluto a la ficha del dorsal. */
   url: string;
   /** Frase que acompaña al enlace. */

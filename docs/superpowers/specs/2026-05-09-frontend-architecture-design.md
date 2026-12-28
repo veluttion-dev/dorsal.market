@@ -605,4 +605,3 @@ UCs 03, 06, 07, 08 contra backend Transaction **real** (`localhost:8000`). El ba
 
 ## 11. Próximo paso
 
-Tras la aprobación de este spec, se invoca `superpowers:writing-plans` para producir el plan de implementación detallado. Habrá un plan por rama (`feat/foundation`, `feat/dorsales`, `feat/usuarios`, `feat/transacciones`), guardados en `docs/superpowers/plans/`.

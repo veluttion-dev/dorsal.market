@@ -4,7 +4,7 @@
  * El campo `location` del dorsal se guarda como `"Ciudad, Provincia"`.
  */
 
-export interface SpainProvince {
+interface SpainProvince {
   name: string;
   cities: readonly string[];
 }
