@@ -22,7 +22,6 @@
     "go_home": "Kmbio, ir a la portada",
     "calendar": "Calendario de carreras",
     "wallet": "Mi cartera",
-    "transactions": "Compras y ventas",
     "listings": "Mis anuncios"
   },
   "footer": {
@@ -129,7 +128,8 @@
   "seller_card": {
     "label": "Vendedor",
     "sales": "{count} ventas",
-    "fallback": "Vendedor"
+    "fallback": "Vendedor",
+    "see_reviews": "Ver comentarios"
   },
   "buy_button": {
     "checking_profile": "Comprobando perfil",
@@ -155,7 +155,9 @@
     "from": "desde {value} €",
     "to": "hasta {value} €",
     "min_price": "Mín €",
-    "max_price": "Máx €"
+    "max_price": "Máx €",
+    "scroll_previous": "Anteriores",
+    "scroll_next": "Ver más"
   },
   "pagination": {
     "previous": "Anterior",
@@ -193,7 +195,9 @@
     "checking_stripe": "Has vuelto de Stripe. Estamos comprobando el estado de tu cuenta…",
     "charges_in_progress": "Configuración empezada: Stripe aún necesita datos",
     "cta_continue": "Continuar configuración",
-    "ready_cta": "Publicar un dorsal"
+    "ready_cta": "Publicar un dorsal",
+    "country_label": "País de tu cuenta bancaria",
+    "country_hint": "No se podrá cambiar después. De momento, solo países de la zona euro."
   },
   "history": {
     "title": "Historial",
@@ -285,7 +289,7 @@
   },
   "buyer_data": {
     "title": "Datos para la transferencia",
-    "description": "Qué verá el vendedor: nombre, DNI, correo, teléfono, talla, tiempo estimado, contacto de emergencia y datos médicos que hayas rellenado. Los necesita para el cambio de titular.",
+    "description": "Qué verá el vendedor: nombre, documento de identidad, correo, teléfono, talla, tiempo estimado, contacto de emergencia y datos médicos que hayas rellenado. Los necesita para el cambio de titular.",
     "need_login": "Inicia sesion para validar tu perfil antes del pago.",
     "checking": "Comprobando tu perfil...",
     "complete_pending": "Completa los datos pendientes antes de reservar.",
@@ -503,7 +507,7 @@
     "label_city": "Ciudad",
     "city_placeholder": "Selecciona una ciudad",
     "city_needs_province": "Selecciona primero la provincia",
-    "location_required": "Selecciona la provincia y la ciudad de la carrera",
+    "location_required": "Selecciona la ubicación de la carrera: provincia y ciudad en España, o país y ciudad fuera",
     "buyer_data_title": "Datos que debe aportar el comprador",
     "buyer_data_note": "El checkout solo solicitará los datos que actives aquí.",
     "no_fixed_size": "Sin talla fija",
@@ -517,7 +521,8 @@
     "edit_locked": "Este anuncio ya no se puede editar porque está reservado o vendido.",
     "edit_error": "No se ha podido cargar el anuncio.",
     "edit_loading": "Cargando el anuncio…",
-    "back_to_listings": "Volver a Mis anuncios"
+    "back_to_listings": "Volver a Mis anuncios",
+    "label_country": "País"
   },
   "review": {
     "title": "Valora esta operación",
@@ -529,14 +534,14 @@
     "prompt_cta": "Valorar",
     "dialog_title": "¿Cómo fue?",
     "dialog_description": "Puntúa de 1 a 5 medallas a la otra persona de la operación.",
-    "private_note": "Tu comentario es privado: solo lo verá la otra persona en su perfil. El resto de usuarios solo ve la media de medallas.",
     "skip": "Ahora no",
     "tier_1": "Salió mal",
     "tier_2": "Mejorable",
     "tier_3": "Correcto",
     "tier_4": "Muy bien",
     "tier_5": "¡Medalla de oro!",
-    "dialog_description_named": "¿Qué tal con {name}? Puntúa de 1 a 5 medallas."
+    "dialog_description_named": "¿Qué tal con {name}? Puntúa de 1 a 5 medallas.",
+    "public_note": "Tu comentario es público: cualquiera podrá leerlo junto a tu nombre y la inicial de tu apellido."
   },
   "profile": {
     "title": "Perfil",
@@ -557,7 +562,7 @@
     "section_additional": "Informacion adicional",
     "label_first_name": "Nombre",
     "label_last_name": "Apellidos",
-    "label_dni": "DNI",
+    "label_dni": "Documento de identidad",
     "label_gender": "Genero",
     "label_gender_select": "Selecciona una opcion",
     "label_age": "Edad",
@@ -609,7 +614,7 @@
     "enter_link": "Entrar",
     "label_full_name": "Nombre completo",
     "label_email": "Email",
-    "label_dni": "DNI",
+    "label_dni": "Documento de identidad",
     "label_gender": "Genero",
     "label_birth_date": "Fecha de nacimiento",
     "label_password": "Password",
@@ -692,13 +697,13 @@
     "intro": "Tu dinero queda en custodia mientras el vendedor cambia la titularidad. Se libera cuando confirmas el cambio, o a los 5 días de recibir la prueba si no respondes.",
     "cta_label": "Explorar dorsales",
     "step1_title": "Crea tu cuenta y completa tus datos de corredor",
-    "step1_body": "El cambio de titularidad requiere tus datos reales (nombre, DNI, talla, tiempo estimado…). Sin el perfil de corredor completo no podrás comprar.",
+    "step1_body": "El cambio de titularidad requiere tus datos reales (nombre, documento de identidad, talla, tiempo estimado…). Sin el perfil de corredor completo no podrás comprar.",
     "step2_title": "Explora y filtra dorsales",
     "step2_body": "Busca por carrera, distancia, precio o ubicación. Los filtros se aplican al instante.",
     "step3_title": "Reserva y paga",
     "step3_body": "Al comprar, el importe se retiene en custodia (escrow). El vendedor todavía no recibe el dinero.",
     "step4_title": "El vendedor realiza el cambio",
-    "step4_body": "Con tus datos, el vendedor tramita el cambio de titularidad con la organización de la carrera y sube la prueba. Tiene 7 días: si no la envía, se te devuelve el dinero. El vendedor ve tu nombre, DNI, correo, teléfono, talla, tiempo estimado, contacto de emergencia y los datos médicos que hayas rellenado.",
+    "step4_body": "Con tus datos, el vendedor tramita el cambio de titularidad con la organización de la carrera y sube la prueba. Tiene 7 días: si no la envía, se te devuelve el dinero. El vendedor ve tu nombre, documento de identidad, correo, teléfono, talla, tiempo estimado, contacto de emergencia y los datos médicos que hayas rellenado.",
     "step5_title": "Confirma el cambio",
     "step5_body": "Revisa que el dorsal ya está a tu nombre y confírmalo. Tienes 5 días desde que se envía la prueba para confirmar o abrir una disputa.",
     "step6_title": "Se liberan los fondos y valoras",
@@ -718,38 +723,35 @@
     "title": "Datos para el cambio de titularidad",
     "use_only": "Úsalos solo para cambiar el dorsal de nombre con la organización de la carrera.",
     "full_name": "Nombre",
-    "dni": "DNI",
+    "dni": "Documento de identidad",
     "email": "Correo",
     "phone": "Teléfono",
     "shirt_size": "Talla de camiseta",
     "estimated_time": "Tiempo estimado",
     "emergency_contact": "Contacto de emergencia",
-    "medical_info": "Información médica"
+    "medical_info": "Información médica",
+    "passport": "Pasaporte"
   },
   "escrow": {
-    "title": "Tu dinero, parcial a parcial",
+    "title": "Tu dinero, paso a paso",
     "pause": "Pausar",
-    "hint": "Toca un parcial y pulsa «Más detalles» para ver ese paso explicado.",
+    "hint": "Toca un paso y pulsa «Más detalles» para verlo explicado.",
     "you": "Tú",
     "vault": "Custodia",
     "seller": "Vendedor",
     "example": "Ejemplo ilustrativo",
-    "s0_km": "SALIDA",
+    "step": "Paso {n}",
     "s0_title": "Pagas",
     "s0_body": "Con tarjeta, a través de Stripe.",
-    "s1_km": "5K",
     "s1_title": "Retenido",
     "s1_body": "El vendedor todavía no cobra.",
-    "s2_km": "10K",
     "s2_title": "Cambio de titular",
     "s2_body": "7 días de plazo. Si no llega, reembolso.",
-    "s3_km": "21K",
     "s3_title": "Confirmas",
     "s3_body": "Compruebas que el dorsal está a tu nombre.",
-    "s4_km": "META",
     "s4_title": "Liberado",
     "s4_body": "Si no respondes ni abres disputa en 5 días, se libera solo.",
-    "s0_detail": "Reservas el dorsal y pagas con tarjeta a través de Stripe. La reserva dura 30 minutos y, mientras tanto, nadie más puede comprarlo.",
+    "s0_detail": "Reservas el dorsal y pagas con tarjeta a través de Stripe. La reserva dura 10 minutos y, mientras tanto, nadie más puede comprarlo.",
     "s1_detail": "El dinero no llega al vendedor: queda en custodia. El vendedor recibe tus datos, también los médicos si los has rellenado, para hacer el cambio de titular.",
     "s2_detail": "El vendedor pone el dorsal a tu nombre con la organización de la carrera y sube una prueba. Tiene 7 días; si no llega, se te devuelve el dinero.",
     "s3_detail": "Compruebas con la carrera que el dorsal está a tu nombre y lo confirmas. Si algo no cuadra, abres una disputa y el dinero sigue retenido.",
@@ -933,7 +935,7 @@
       "race_date": "Fecha de la carrera",
       "price": "Precio",
       "email": "Email",
-      "dni": "DNI",
+      "dni": "Documento de identidad",
       "age": "Edad"
     },
     "known": {
@@ -1082,10 +1084,10 @@
     "additional_info": "Cualquier informacion que quieras compartir..."
   },
   "profile_errors": {
-    "dni_format": "El DNI debe tener 8 numeros y una letra",
+    "dni_format": "Revisa el documento: DNI (12345678Z), NIE (X1234567L) o pasaporte con su país",
     "first_name_required": "El nombre es obligatorio",
     "last_name_required": "Los apellidos son obligatorios",
-    "dni_required": "El DNI es obligatorio",
+    "dni_required": "El documento de identidad es obligatorio",
     "gender_required": "Selecciona un genero",
     "age_required": "La edad es obligatoria",
     "first_name_max": "El nombre no puede superar 100 caracteres",
@@ -1141,11 +1143,11 @@
     "owner_title": "Quién trata tus datos",
     "owner": "[TITULAR], con NIF [NIF] y domicilio en [DOMICILIO]. Contacto: [CORREO].",
     "data_title": "Qué datos se piden",
-    "data": "Nombre, DNI, correo, teléfono, dirección, edad, género, talla, tiempo estimado, contacto de emergencia y, si quieres rellenarlos, club, licencia federativa y datos médicos.",
+    "data": "Nombre, documento de identidad, correo, teléfono, dirección, edad, género, talla, tiempo estimado, contacto de emergencia y, si quieres rellenarlos, club, licencia federativa y datos médicos.",
     "purpose_title": "Para qué",
     "purpose": "Para crear tu cuenta, cobrar y pagar las compras y que el vendedor pueda poner el dorsal a nombre del comprador. [BASE JURÍDICA]",
     "recipients_title": "Quién los recibe",
-    "runner_data": "DNI, teléfono, talla, tiempo estimado y contacto de emergencia",
+    "runner_data": "Documento de identidad, teléfono, talla, tiempo estimado y contacto de emergencia",
     "to_seller": "El vendedor, tras la compra",
     "medical": "Datos médicos que hayas rellenado",
     "card": "Datos de la tarjeta",
@@ -1164,7 +1166,7 @@
     "service_title": "Qué es el servicio",
     "service": "Kmbio, de [TITULAR], pone en contacto a quien vende un dorsal de carrera con quien lo compra, y retiene el pago mientras se hace el cambio de titular.",
     "escrow_title": "Custodia y plazos",
-    "reservation": "La reserva para pagar dura 30 minutos.",
+    "reservation": "La reserva para pagar dura 10 minutos.",
     "seller_deadline": "El vendedor tiene 7 días para enviar la prueba del cambio. Si no la envía, se devuelve el dinero al comprador.",
     "buyer_deadline": "El comprador tiene 5 días desde la prueba para confirmar o abrir una disputa. Si no hace ninguna de las dos cosas, el pago se libera al vendedor.",
     "disputes_title": "Disputas",
@@ -1230,15 +1232,15 @@
     "none": "Sin valoraciones todavía",
     "sales": "{count, plural, =0 {sin ventas} one {# venta} other {# ventas}}",
     "loading": "Cargando valoraciones...",
-    "panel_intro": "Así te ven los demás: solo la media de medallas. Los comentarios que te dejan los ves únicamente tú.",
+    "panel_intro": "Así te ven los demás: tu media de medallas y los comentarios que te dejan.",
     "as_seller": "Como vendedor",
     "as_buyer": "Como comprador",
     "purchases": "{count, plural, =0 {sin compras} one {# compra} other {# compras}}",
-    "private_title": "Comentarios recibidos",
-    "private_body": "Privados: solo los ves tú.",
     "empty": "Todavía nadie te ha valorado. Tras cada operación terminada, comprador y vendedor se valoran.",
     "no_comment": "Sin comentario",
-    "load_error": "No se pudieron cargar las valoraciones."
+    "load_error": "No se pudieron cargar las valoraciones.",
+    "comments_title": "Comentarios recibidos",
+    "comments_body": "Son públicos. Solo tú ves el nombre completo de quien comentó."
   },
   "wallet": {
     "title": "Mi cartera",
@@ -1349,7 +1351,7 @@
     "q_race_allows": "¿Puedo vender el dorsal de cualquier carrera?",
     "a_race_allows": "No. No todas las carreras dejan ceder el dorsal. Consulta su reglamento antes de publicar o comprar; si no lo permite, no lo hagas.",
     "q_seller_data": "¿Qué datos ve el vendedor?",
-    "a_seller_data": "Los necesarios para tramitar el cambio de titularidad: tu nombre, DNI, correo, teléfono, talla, tiempo estimado, contacto de emergencia y los datos médicos que hayas rellenado.",
+    "a_seller_data": "Los necesarios para tramitar el cambio de titularidad: tu nombre, documento de identidad, correo, teléfono, talla, tiempo estimado, contacto de emergencia y los datos médicos que hayas rellenado.",
     "q_payout": "¿Cómo cobro cuando vendo?",
     "a_payout": "Primero activas tus cobros. Cuando el comprador confirma el cambio, o pasan 5 días sin respuesta tras enviar la prueba, el dinero llega a tu cartera de Kmbio.",
     "q_alerts": "¿Cómo me entero si sale un dorsal de mi carrera?",
@@ -1435,5 +1437,47 @@
     "choose": "Elegir archivo",
     "none": "Ningún archivo seleccionado",
     "rejected": "Ese tipo de archivo no se admite."
+  },
+  "avatar": {
+    "title": "Foto de perfil",
+    "hint": "La verán otros usuarios junto a tu nombre. Puedes cambiarla cuando quieras.",
+    "choose": "Subir foto",
+    "change": "Cambiar foto",
+    "remove": "Quitar",
+    "saved": "Foto de perfil actualizada",
+    "error": "No se pudo guardar la foto. Inténtalo de nuevo.",
+    "rejected": "Elige una imagen JPG, PNG o WebP de menos de 15 MB."
+  },
+  "public_profile": {
+    "as_seller": "Como vendedor",
+    "as_buyer": "Como comprador",
+    "comments_title": "Comentarios recibidos",
+    "fallback": "Usuario de Kmbio",
+    "not_found": "No encontramos a este usuario.",
+    "see_user": "Ver valoraciones de {name}"
+  },
+  "nearby": {
+    "cta": "Buscar carreras cerca de mí",
+    "title": "Carreras cerca de ti",
+    "subtitle": "Localidades con dorsales a la venta ahora mismo.",
+    "back": "Volver al calendario",
+    "locating": "Buscando tu ubicación…",
+    "ready": "Ordenadas por cercanía. Tu ubicación no sale de tu navegador.",
+    "denied": "Sin acceso a tu ubicación: te enseñamos el mapa de España.",
+    "retry": "Volver a intentarlo",
+    "map_label": "Mapa de carreras con dorsales a la venta",
+    "you": "Estás aquí",
+    "distance": "A {km} km",
+    "on_sale": "{count, plural, one {# dorsal} other {# dorsales}}",
+    "empty": "Ahora mismo no hay dorsales a la venta.",
+    "unplaced": "Sin situar en el mapa"
+  },
+  "document": {
+    "label": "Documento de identidad",
+    "type": "Tipo de documento",
+    "dni": "DNI o NIE",
+    "passport": "Pasaporte",
+    "country": "País del pasaporte",
+    "passport_number": "Número de pasaporte"
   }
 }

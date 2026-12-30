@@ -14,6 +14,7 @@ import type {
   ReserveListingResponse,
   ResolveDisputeInput,
   RunnerDataInput,
+  SellerCountry,
   SellerOnboardingResponse,
   SellerProblemCategory,
   SellerProblemReportCreated,
@@ -22,7 +23,8 @@ import type {
 } from '@dorsal/schemas';
 
 export interface TransactionsPort {
-  onboardSeller(): Promise<SellerOnboardingResponse>;
+  /** `country` solo cuenta al crear la cuenta de cobros: después Stripe no deja cambiarlo. */
+  onboardSeller(country?: SellerCountry): Promise<SellerOnboardingResponse>;
 
   reserveListing(input: {
     dorsalId: string;

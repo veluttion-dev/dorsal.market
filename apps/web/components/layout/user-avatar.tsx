@@ -6,6 +6,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { useMe } from '@/features/users/hooks/use-me';
 import { buildLocalCognitoLogoutPath } from '@/lib/cognito-logout';
 import { cn } from '@/lib/utils';
 import { LogOut } from 'lucide-react';
@@ -88,6 +89,7 @@ export function UserAvatar({
 export function UserMenu({ user }: { user: UserAvatarUser }) {
   const t = useTranslations('nav');
   const label = user.name ?? user.email ?? t('profile');
+  const picture = useMe().data?.avatar_url;
 
   return (
     <DropdownMenu>
@@ -95,7 +97,7 @@ export function UserMenu({ user }: { user: UserAvatarUser }) {
         aria-label={t('user_menu', { name: label })}
         className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2"
       >
-        <UserAvatar user={user} className="h-9 w-9" />
+        <UserAvatar user={picture ? { ...user, image: picture } : user} className="h-9 w-9" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
         <p className="truncate px-2 py-1.5 text-sm font-medium">{label}</p>

@@ -34,6 +34,16 @@ export class UsersHttpAdapter implements UsersPort {
     );
   }
 
+  async uploadAvatar(file: File): Promise<UserProfile> {
+    const body = new FormData();
+    body.append('file', file);
+    return UserProfile.parse(await this.http.post('api/v1/me/avatar', { body }));
+  }
+
+  async removeAvatar(): Promise<UserProfile> {
+    return UserProfile.parse(await this.http.delete('api/v1/me/avatar'));
+  }
+
   async getPublicProfile(id: string): Promise<PublicUserProfile> {
     return PublicUserProfile.parse(await this.http.get(`api/v1/users/${id}/public`));
   }

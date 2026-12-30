@@ -13,5 +13,7 @@ export interface UsersPort {
   login(email: string, password: string): Promise<SessionUser>;
   getMe(): Promise<UserProfile>;
   patchMe(input: PatchUserProfileInput): Promise<UserProfile>;
+  uploadAvatar(file: File): Promise<UserProfile>;
+  removeAvatar(): Promise<UserProfile>;
   getPublicProfile(id: string): Promise<PublicUserProfile>;
 }

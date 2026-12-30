@@ -108,7 +108,7 @@ describe('RegisterForm', () => {
     render(<RegisterForm cognitoEnabled={false} mockEnabled />);
     await user.type(screen.getByLabelText(/nombre completo/i), 'Ana Garcia');
     await user.type(screen.getByLabelText(/email/i), 'ana@example.com');
-    await user.type(screen.getByLabelText(/^dni/i), '12345678Z');
+    await user.type(screen.getByLabelText('Documento de identidad'), '12345678Z');
     await user.selectOptions(screen.getByLabelText(/genero/i), 'female');
     await user.type(screen.getByLabelText(/fecha de nacimiento/i), '1990-01-02');
     await user.type(screen.getByLabelText(/password/i), 'password123');

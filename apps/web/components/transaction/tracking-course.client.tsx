@@ -27,7 +27,7 @@ function Marker({ state }: { state: 'done' | 'current' | 'todo' | 'stopped' }) {
         'relative z-10 flex size-8 shrink-0 items-center justify-center rounded-full bg-bg-primary',
         state === 'todo' && 'border-[3px] border-border-strong',
         state === 'current' && 'border-[9px] border-coral',
-        state === 'done' && 'bg-coral text-on-coral',
+        state === 'done' && 'bg-coral-button text-on-coral',
         state === 'stopped' && 'bg-text-primary text-bg-primary',
       )}
     >
@@ -83,14 +83,16 @@ export function TrackingCourse({
               )}
             >
               <div>
-                <p className="font-led text-sm font-black text-accent">{escrow(`s${index}_km`)}</p>
+                <p className="font-led text-sm font-black text-accent">
+                  {escrow('step', { n: index + 1 })}
+                </p>
                 <p className="text-lg font-bold">
                   {index === 0 && status === 'PENDING_PAYMENT'
                     ? t('s0_title_pending')
                     : t(`s${index}_title`)}
                 </p>
                 {state === 'current' ? (
-                  <p className="mt-1 inline-block rounded-sm bg-coral px-2 font-mono text-xs font-bold text-on-coral">
+                  <p className="mt-1 inline-block rounded-sm bg-coral-button px-2 font-mono text-xs font-bold text-on-coral">
                     {won ? t('finished') : t('here')}
                   </p>
                 ) : (

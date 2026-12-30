@@ -1,6 +1,7 @@
 'use client';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { ScrollRow } from '@/components/ui/scroll-row.client';
 import { FILTER_PARSERS } from '@/features/dorsals/lib/filter-parsers.client';
 import { useTypedBeforeHydration } from '@/lib/use-typed-before-hydration';
 import { cn } from '@/lib/utils';
@@ -79,12 +80,18 @@ export function DorsalSearch() {
           <SlidersHorizontal aria-hidden="true" className="size-4" />
           <span className="hidden sm:inline">{t('title')}</span>
           {applied.length > 0 ? (
-            <span className="rounded-full bg-coral px-2 text-on-coral">{applied.length}</span>
+            <span className="rounded-full bg-coral-button px-2 text-on-coral">
+              {applied.length}
+            </span>
           ) : null}
         </button>
       </div>
 
-      <div className="-mx-1 flex items-center gap-2 overflow-x-auto p-1 lg:flex-wrap lg:overflow-visible">
+      <ScrollRow
+        className="-mx-1 flex items-center gap-2 p-1 lg:flex-wrap lg:overflow-visible"
+        previousLabel={t('scroll_previous')}
+        nextLabel={t('scroll_next')}
+      >
         <fieldset className="contents">
           <legend className="sr-only">{t('sort_label')}</legend>
           {SORTS.map((sort) => {
@@ -115,7 +122,7 @@ export function DorsalSearch() {
             onChange={(next) => void setQ({ distance: next.length ? next : null, page: null })}
           />
         </fieldset>
-      </div>
+      </ScrollRow>
 
       {open ? (
         <div

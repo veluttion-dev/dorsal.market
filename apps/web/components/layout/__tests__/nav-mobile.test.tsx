@@ -11,6 +11,10 @@ vi.mock('next/navigation', () => ({
   useRouter: () => ({ refresh: vi.fn() }),
 }));
 
+vi.mock('@/features/users/hooks/use-me', () => ({
+  useMe: () => ({ data: undefined }),
+}));
+
 describe('NavMobile', () => {
   it('exposes an accessible trigger and keeps the menu closed initially', () => {
     render(<NavMobile session={null} />);

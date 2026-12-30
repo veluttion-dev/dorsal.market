@@ -10,7 +10,8 @@
       "**/.turbo",
       "mockups/**",
       "postman/**",
-      "**/mockServiceWorker.js"
+      "**/mockServiceWorker.js",
+      "**/features/dorsals/data/*.json"
     ]
   },
   "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },

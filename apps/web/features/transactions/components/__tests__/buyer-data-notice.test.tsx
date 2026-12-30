@@ -30,7 +30,9 @@ describe('BuyerDataNotice', () => {
   it('says which buyer data the seller will see, medical data included', () => {
     render(<BuyerDataNotice isAuthenticated profile={completeProfile} />);
 
-    expect(screen.getByText(/qué verá el vendedor.*DNI.*datos médicos/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/qué verá el vendedor.*documento de identidad.*datos médicos/i),
+    ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Revisar perfil/i })).toHaveAttribute(
       'href',
       '/perfil',

@@ -13,8 +13,8 @@ vi.mock('@/features/users/hooks/use-me', () => ({
 vi.mock('@/features/users/hooks/use-public-profile', () => ({
   usePublicProfile: () => ({ data: mocks.profile, isLoading: false }),
 }));
-vi.mock('@/features/users/hooks/use-my-reviews', () => ({
-  useMyReviews: () => ({ data: mocks.reviews, isError: false }),
+vi.mock('@/features/users/hooks/use-user-reviews', () => ({
+  useUserReviews: () => ({ data: mocks.reviews, isError: false, isPending: false }),
 }));
 
 describe('RatingsPanel', () => {
@@ -38,7 +38,7 @@ describe('RatingsPanel', () => {
     expect(within(buyer as HTMLElement).getByText('Sin valoraciones todavía')).toBeVisible();
   });
 
-  it('lists the private comments only here, and tells so', () => {
+  it('lists the comments received and says they are public', () => {
     mocks.reviews = [
       {
         id: '1',
@@ -63,7 +63,7 @@ describe('RatingsPanel', () => {
 
     expect(screen.getByText('Muy rápido con el cambio')).toBeVisible();
     expect(screen.getByText('Sin comentario')).toBeVisible();
-    expect(screen.getByText(/privados: solo los ves tú/i)).toBeVisible();
+    expect(screen.getByText(/son públicos/i)).toBeVisible();
   });
 
   it('explains how ratings arrive when there are none', () => {

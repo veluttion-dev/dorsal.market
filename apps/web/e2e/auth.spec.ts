@@ -14,7 +14,7 @@ test('local mock registration creates a user and lands on profile completion', a
   await waitForMock(page);
   await page.getByLabel(/nombre completo/i).fill('Ana Garcia');
   await page.getByLabel(/email/i).fill(email);
-  await page.getByLabel(/^dni/i).fill('12345678Z');
+  await page.getByLabel('Documento de identidad', { exact: true }).fill('12345678Z');
   await page.getByLabel(/genero/i).selectOption('female');
   await page.getByLabel(/fecha de nacimiento/i).fill('1990-01-02');
   await page.getByLabel(/password/i).fill('password123');
@@ -24,13 +24,17 @@ test('local mock registration creates a user and lands on profile completion', a
   await expect(page.getByRole('heading', { name: /completar perfil/i })).toBeVisible();
 });
 
-test('a signed-in user reaches the purchases and sales history from the header in one click', async ({
+test('a signed-in user reaches the purchases and sales history from the user menu', async ({
   page,
 }) => {
   await signInThroughLoginPage(page);
   await gotoWithMock(page, '/dorsales');
-  const shortcut = page.getByRole('link', { name: 'Compras y ventas' }).first();
-  await expect(shortcut).toBeVisible();
-  await shortcut.click();
+  const item = page.getByRole('menuitem', { name: 'Mis compras' });
+  // Un clic anterior a la hidratación no abre el menú: se repite hasta que se ve.
+  await expect(async () => {
+    await page.getByRole('button', { name: /Menú\ de\ usuario:/i }).click();
+    await expect(item).toBeVisible({ timeout: 2_000 });
+  }).toPass();
+  await item.click();
   await expect(page).toHaveURL(/\/perfil\/historial$/);
 });

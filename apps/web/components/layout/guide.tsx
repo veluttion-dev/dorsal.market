@@ -39,7 +39,9 @@ export async function Guide({
             <span
               className={cn(
                 'relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full font-led text-sm font-black',
-                i === 0 ? 'bg-coral text-on-coral' : 'border-[3px] border-coral bg-bg-primary',
+                i === 0
+                  ? 'bg-coral-button text-on-coral'
+                  : 'border-[3px] border-coral bg-bg-primary',
               )}
             >
               {i}

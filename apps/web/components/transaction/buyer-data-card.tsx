@@ -1,4 +1,4 @@
-import type { BuyerContact, BuyerTransferProfile } from '@dorsal/schemas';
+import { type BuyerContact, type BuyerTransferProfile, passportParts } from '@dorsal/schemas';
 import { useTranslations } from 'next-intl';
 
 /**
@@ -13,9 +13,10 @@ export function BuyerDataCard({
   profile: BuyerTransferProfile;
 }) {
   const t = useTranslations('seller_buyer_data');
+  const passport = passportParts(profile.dni ?? '');
   const rows = [
     ['full_name', profile.full_name],
-    ['dni', profile.dni],
+    ['dni', passport ? `${t('passport')} ${passport.number} (${passport.country})` : profile.dni],
     ['email', contact.email],
     ['phone', profile.phone_number ?? contact.phone_number],
     ['shirt_size', profile.t_shirt_size],

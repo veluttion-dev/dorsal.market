@@ -1,7 +1,7 @@
 'use client';
 import { MedalRating, formatRating } from '@/components/rating/medal-rating';
+import { ReviewList } from '@/features/users/components/review-list.client';
 import { useMe } from '@/features/users/hooks/use-me';
-import { useMyReviews } from '@/features/users/hooks/use-my-reviews';
 import { usePublicProfile } from '@/features/users/hooks/use-public-profile';
 import { useLocale, useTranslations } from 'next-intl';
 
@@ -34,22 +34,15 @@ function Summary({
   );
 }
 
-/**
- * Las valoraciones del propio usuario. Los comentarios solo se enseñan aquí: en el resto de la web
- * (ficha del dorsal, tarjetas) se ve únicamente la media de medallas.
- */
+/** Las valoraciones del propio usuario. */
 export function RatingsPanel() {
   const t = useTranslations('rating');
-  const locale = useLocale();
   const me = useMe();
   const profile = usePublicProfile(me.data?.id);
-  const reviews = useMyReviews(me.data?.id);
 
   if (me.isLoading || profile.isLoading) {
     return <p className="text-sm text-text-secondary">{t('loading')}</p>;
   }
-
-  const items = reviews.data ?? [];
 
   return (
     <div className="space-y-6">
@@ -68,54 +61,9 @@ export function RatingsPanel() {
       </div>
 
       <section>
-        <h2 className="display text-3xl">{t('private_title')}</h2>
-        <p className="mt-1 text-sm text-text-secondary">{t('private_body')}</p>
-        {reviews.isError ? (
-          <p role="alert" className="mt-4 text-sm text-red-500 dark:text-red-400">
-            {t('load_error')}
-          </p>
-        ) : items.length === 0 ? (
-          <p className="mt-4 rounded-lg border-2 border-dashed border-border p-6 text-center text-text-secondary">
-            {t('empty')}
-          </p>
-        ) : (
-          <ul className="mt-4 space-y-3">
-            {items.map((review) => (
-              <li key={review.id} className="rounded-lg border border-border bg-bg-card p-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <MedalRating
-                    value={review.rating}
-                    label={t('aria', { value: review.rating })}
-                    size="md"
-                  />
-                  <time
-                    dateTime={review.created_at}
-                    className="font-mono text-xs text-text-secondary"
-                  >
-                    {new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(
-                      new Date(review.created_at),
-                    )}
-                  </time>
-                </div>
-                {review.reviewer_name ? (
-                  <p className="mt-2 text-sm font-semibold">{review.reviewer_name}</p>
-                ) : null}
-                {review.reviewer_role ? (
-                  <p className="mt-2 font-mono text-xs uppercase text-text-secondary">
-                    {review.reviewer_role === 'buyer' ? t('as_seller') : t('as_buyer')}
-                  </p>
-                ) : null}
-                <p className="mt-2 text-sm">
-                  {review.comment ? (
-                    review.comment
-                  ) : (
-                    <span className="text-text-muted">{t('no_comment')}</span>
-                  )}
-                </p>
-              </li>
-            ))}
-          </ul>
-        )}
+        <h2 className="display text-3xl">{t('comments_title')}</h2>
+        <p className="mt-1 text-sm text-text-secondary">{t('comments_body')}</p>
+        <ReviewList userId={me.data?.id} />
       </section>
     </div>
   );

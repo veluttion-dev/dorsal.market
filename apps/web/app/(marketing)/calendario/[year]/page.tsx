@@ -1,6 +1,8 @@
+import { Button } from '@/components/ui/button';
 import { RaceCalendar } from '@/features/calendar/components/race-calendar.client';
 import { getCalendarYears, getRaces } from '@/features/calendar/server/get-races';
 import { cn } from '@/lib/utils';
+import { MapPin } from 'lucide-react';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
@@ -32,6 +34,7 @@ export default async function CalendarioYearPage({ params }: Params) {
   if (!races) notFound();
 
   const t = await getTranslations('calendar');
+  const tNearby = await getTranslations('nearby');
   const years = getCalendarYears();
 
   return (
@@ -40,6 +43,12 @@ export default async function CalendarioYearPage({ params }: Params) {
         <p className="text-xs font-semibold uppercase tracking-wider text-accent">{t('eyebrow')}</p>
         <h1 className="display mt-2 text-5xl sm:text-6xl">{t('title', { year })}</h1>
         <p className="mt-3 text-lg text-text-secondary">{t('intro')}</p>
+        <Button asChild className="mt-4">
+          <Link href="/calendario/cerca">
+            <MapPin aria-hidden="true" />
+            {tNearby('cta')}
+          </Link>
+        </Button>
         {years.length > 1 ? (
           <nav aria-label={t('years_label')} className="mt-4 flex gap-2">
             {years.map((value) => (

@@ -22,7 +22,6 @@
     "go_home": "Kmbio, go to the home page",
     "calendar": "Race calendar",
     "wallet": "Wallet",
-    "transactions": "Purchases & sales",
     "listings": "My listings"
   },
   "footer": {
@@ -129,7 +128,8 @@
   "seller_card": {
     "label": "Seller",
     "sales": "{count} sales",
-    "fallback": "Seller"
+    "fallback": "Seller",
+    "see_reviews": "See comments"
   },
   "buy_button": {
     "checking_profile": "Checking your profile",
@@ -155,7 +155,9 @@
     "from": "from {value} €",
     "to": "up to {value} €",
     "min_price": "Min €",
-    "max_price": "Max €"
+    "max_price": "Max €",
+    "scroll_previous": "Previous",
+    "scroll_next": "See more"
   },
   "pagination": {
     "previous": "Previous",
@@ -193,7 +195,9 @@
     "checking_stripe": "You're back from Stripe. We're checking your account status…",
     "charges_in_progress": "Setup started: Stripe still needs some details",
     "cta_continue": "Continue setup",
-    "ready_cta": "Publish a bib"
+    "ready_cta": "Publish a bib",
+    "country_label": "Country of your bank account",
+    "country_hint": "It can’t be changed later. For now, euro area countries only."
   },
   "history": {
     "title": "History",
@@ -503,7 +507,7 @@
     "label_city": "City",
     "city_placeholder": "Choose a city",
     "city_needs_province": "Choose the province first",
-    "location_required": "Choose the province and city of the race",
+    "location_required": "Choose where the race is: province and city in Spain, or country and city elsewhere",
     "buyer_data_title": "Details the buyer must provide",
     "buyer_data_note": "Checkout will only ask for what you enable here.",
     "no_fixed_size": "No fixed size",
@@ -517,7 +521,8 @@
     "edit_locked": "This listing can't be edited because it is reserved or sold.",
     "edit_error": "We couldn't load the listing.",
     "edit_loading": "Loading the listing…",
-    "back_to_listings": "Back to My listings"
+    "back_to_listings": "Back to My listings",
+    "label_country": "Country"
   },
   "review": {
     "title": "Rate this deal",
@@ -529,14 +534,14 @@
     "prompt_cta": "Rate",
     "dialog_title": "How did it go?",
     "dialog_description": "Give the other person in this deal 1 to 5 medals.",
-    "private_note": "Your comment is private: only the other person sees it in their profile. Everyone else only sees the medal average.",
     "skip": "Not now",
     "tier_1": "It went badly",
     "tier_2": "Could be better",
     "tier_3": "Fine",
     "tier_4": "Very good",
     "tier_5": "Gold medal!",
-    "dialog_description_named": "How was it with {name}? Rate from 1 to 5 medals."
+    "dialog_description_named": "How was it with {name}? Rate from 1 to 5 medals.",
+    "public_note": "Your comment is public: anyone can read it next to your first name and surname initial."
   },
   "profile": {
     "title": "Profile",
@@ -557,7 +562,7 @@
     "section_additional": "Additional information",
     "label_first_name": "First name",
     "label_last_name": "Last name",
-    "label_dni": "National ID (DNI)",
+    "label_dni": "Identity document",
     "label_gender": "Gender",
     "label_gender_select": "Choose an option",
     "label_age": "Age",
@@ -609,7 +614,7 @@
     "enter_link": "Sign in",
     "label_full_name": "Full name",
     "label_email": "Email",
-    "label_dni": "National ID (DNI)",
+    "label_dni": "Identity document",
     "label_gender": "Gender",
     "label_birth_date": "Date of birth",
     "label_password": "Password",
@@ -718,38 +723,35 @@
     "title": "Details for the transfer",
     "use_only": "Use them only to change the name on the bib with the race organiser.",
     "full_name": "Name",
-    "dni": "National ID (DNI)",
+    "dni": "Identity document",
     "email": "Email",
     "phone": "Phone",
     "shirt_size": "T-shirt size",
     "estimated_time": "Estimated time",
     "emergency_contact": "Emergency contact",
-    "medical_info": "Medical information"
+    "medical_info": "Medical information",
+    "passport": "Passport"
   },
   "escrow": {
-    "title": "Your money, split by split",
+    "title": "Your money, step by step",
     "pause": "Pause",
-    "hint": "Tap a split and hit “More details” to see that step explained.",
+    "hint": "Tap a step and press “More details” to read it.",
     "you": "You",
     "vault": "Escrow",
     "seller": "Seller",
     "example": "Illustrative example",
-    "s0_km": "START",
+    "step": "Step {n}",
     "s0_title": "You pay",
     "s0_body": "By card, through Stripe.",
-    "s1_km": "5K",
     "s1_title": "Held",
     "s1_body": "The seller is not paid yet.",
-    "s2_km": "10K",
     "s2_title": "Bib transfer",
     "s2_body": "7-day limit. If it doesn't arrive, refund.",
-    "s3_km": "21K",
     "s3_title": "You confirm",
     "s3_body": "You check the bib is in your name.",
-    "s4_km": "FINISH",
     "s4_title": "Released",
     "s4_body": "If you neither reply nor open a dispute in 5 days, it is released automatically.",
-    "s0_detail": "You reserve the bib and pay by card through Stripe. The reservation lasts 30 minutes and meanwhile nobody else can buy it.",
+    "s0_detail": "You reserve the bib and pay by card through Stripe. The reservation lasts 10 minutes and meanwhile nobody else can buy it.",
     "s1_detail": "The money doesn't reach the seller: it stays in escrow. The seller gets your details, including medical ones if you filled them in, to transfer the bib.",
     "s2_detail": "The seller puts the bib in your name with the race organiser and uploads a proof. They have 7 days; if it doesn't arrive, you get your money back.",
     "s3_detail": "You check with the race that the bib is in your name and confirm it. If something doesn't add up, you open a dispute and the money stays held.",
@@ -933,7 +935,7 @@
       "race_date": "Race date",
       "price": "Price",
       "email": "Email",
-      "dni": "National ID (DNI)",
+      "dni": "Identity document",
       "age": "Age"
     },
     "known": {
@@ -1082,10 +1084,10 @@
     "additional_info": "Anything you want to share..."
   },
   "profile_errors": {
-    "dni_format": "The DNI must be 8 digits and a letter",
+    "dni_format": "Check the document: DNI (12345678Z), NIE (X1234567L) or passport with its country",
     "first_name_required": "First name is required",
     "last_name_required": "Last name is required",
-    "dni_required": "DNI is required",
+    "dni_required": "The identity document is required",
     "gender_required": "Choose a gender",
     "age_required": "Age is required",
     "first_name_max": "First name can be up to 100 characters",
@@ -1164,7 +1166,7 @@
     "service_title": "What the service is",
     "service": "Kmbio, run by [TITULAR], connects whoever sells a race bib with whoever buys it, and holds the payment while the bib is transferred.",
     "escrow_title": "Escrow and deadlines",
-    "reservation": "The reservation to pay lasts 30 minutes.",
+    "reservation": "The reservation to pay lasts 10 minutes.",
     "seller_deadline": "The seller has 7 days to send the proof of the transfer. If they don't, the buyer gets their money back.",
     "buyer_deadline": "The buyer has 5 days from the proof to confirm or open a dispute. If they do neither, the payment is released to the seller.",
     "disputes_title": "Disputes",
@@ -1230,15 +1232,15 @@
     "none": "No ratings yet",
     "sales": "{count, plural, =0 {no sales} one {# sale} other {# sales}}",
     "loading": "Loading ratings...",
-    "panel_intro": "This is how others see you: just the medal average. Only you can see the comments left for you.",
+    "panel_intro": "This is how others see you: your medal average and the comments you get.",
     "as_seller": "As a seller",
     "as_buyer": "As a buyer",
     "purchases": "{count, plural, =0 {no purchases} one {# purchase} other {# purchases}}",
-    "private_title": "Comments received",
-    "private_body": "Private: only you can see them.",
     "empty": "Nobody has rated you yet. After each finished deal, buyer and seller rate each other.",
     "no_comment": "No comment",
-    "load_error": "Could not load ratings."
+    "load_error": "Could not load ratings.",
+    "comments_title": "Comments received",
+    "comments_body": "They are public. Only you see the full name of whoever wrote them."
   },
   "wallet": {
     "title": "Wallet",
@@ -1349,7 +1351,7 @@
     "q_race_allows": "Can I sell the bib of any race?",
     "a_race_allows": "No. Not every race lets you transfer a bib. Check its rules before you list or buy; if it does not allow it, do not.",
     "q_seller_data": "What data does the seller see?",
-    "a_seller_data": "What is needed to process the name change: your name, ID number, email, phone, shirt size, estimated time, emergency contact and any medical details you filled in.",
+    "a_seller_data": "What is needed to process the name change: your name, ID or passport number, email, phone, shirt size, estimated time, emergency contact and any medical details you filled in.",
     "q_payout": "How do I get paid when I sell?",
     "a_payout": "First you set up your payouts. When the buyer confirms the transfer, or 5 days pass without a reply after you send the proof, the money reaches your Kmbio wallet.",
     "q_alerts": "How do I find out if a bib for my race comes up?",
@@ -1435,5 +1437,47 @@
     "choose": "Choose file",
     "none": "No file selected",
     "rejected": "That file type is not allowed."
+  },
+  "avatar": {
+    "title": "Profile picture",
+    "hint": "Other users see it next to your name. You can change it any time.",
+    "choose": "Upload photo",
+    "change": "Change photo",
+    "remove": "Remove",
+    "saved": "Profile picture updated",
+    "error": "We couldn't save the photo. Try again.",
+    "rejected": "Choose a JPG, PNG or WebP image under 15 MB."
+  },
+  "public_profile": {
+    "as_seller": "As a seller",
+    "as_buyer": "As a buyer",
+    "comments_title": "Comments received",
+    "fallback": "Kmbio user",
+    "not_found": "We couldn't find this user.",
+    "see_user": "See {name}'s ratings"
+  },
+  "nearby": {
+    "cta": "Find races near me",
+    "title": "Races near you",
+    "subtitle": "Places with bibs on sale right now.",
+    "back": "Back to the calendar",
+    "locating": "Finding your location…",
+    "ready": "Sorted by distance. Your location never leaves your browser.",
+    "denied": "We can't access your location: here is the map of Spain.",
+    "retry": "Try again",
+    "map_label": "Map of races with bibs on sale",
+    "you": "You are here",
+    "distance": "{km} km away",
+    "on_sale": "{count, plural, one {# bib} other {# bibs}}",
+    "empty": "There are no bibs on sale right now.",
+    "unplaced": "Not on the map"
+  },
+  "document": {
+    "label": "Identity document",
+    "type": "Document type",
+    "dni": "Spanish DNI or NIE",
+    "passport": "Passport",
+    "country": "Passport country",
+    "passport_number": "Passport number"
   }
 }

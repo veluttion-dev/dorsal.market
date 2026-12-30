@@ -33,7 +33,7 @@ export default async function Home({
 
   return (
     <main>
-      <header className="container mx-auto grid items-center gap-12 px-4 py-10 sm:py-14 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+      <header className="container mx-auto grid grid-cols-1 items-center gap-12 px-4 py-10 sm:py-14 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div className="space-y-6">
           {/* «testimoni» o «testemuña» no caben al cuerpo de «testigo». */}
           <h1

@@ -17,7 +17,7 @@ export default function GlobalError({ error, reset }: { error: Error; reset: () 
         <button
           type="button"
           onClick={reset}
-          className="rounded-md bg-coral px-4 py-2 font-bold text-on-coral"
+          className="rounded-md bg-coral-button px-4 py-2 font-bold text-on-coral"
         >
           {t('retry')}
         </button>

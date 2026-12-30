@@ -1,6 +1,7 @@
 import { MedalRating, formatRating } from '@/components/rating/medal-rating';
 import type { PublicUserProfile } from '@dorsal/schemas';
 import { getLocale, getTranslations } from 'next-intl/server';
+import Link from 'next/link';
 
 export async function SellerCard({
   seller,
@@ -18,8 +19,12 @@ export async function SellerCard({
     <div className="rounded-lg border border-border bg-bg-card p-5">
       <h3 className="mb-3 text-sm font-semibold text-text-secondary">{t('label')}</h3>
       <div className="flex items-center gap-3">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-bg-elevated text-lg font-bold">
-          {displayName.slice(0, 1).toUpperCase()}
+        <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-full bg-bg-elevated text-lg font-bold">
+          {seller?.avatar_url ? (
+            <img src={seller.avatar_url} alt="" className="h-full w-full object-cover" />
+          ) : (
+            displayName.slice(0, 1).toUpperCase()
+          )}
         </div>
         <div>
           <p className="font-semibold">{displayName}</p>
@@ -44,6 +49,14 @@ export async function SellerCard({
           )}
         </div>
       </div>
+      {seller ? (
+        <Link
+          href={`/usuarios/${seller.id}`}
+          className="mt-3 inline-flex min-h-11 items-center text-sm font-bold underline underline-offset-4"
+        >
+          {t('see_reviews')}
+        </Link>
+      ) : null}
     </div>
   );
 }

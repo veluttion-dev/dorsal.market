@@ -1,4 +1,5 @@
 'use client';
+import { DocumentField } from '@/components/form/document-field.client';
 import { FormSection } from '@/components/form/form-section';
 import { PhoneInput } from '@/components/form/phone-input.client';
 import { Button } from '@/components/ui/button';
@@ -14,6 +15,7 @@ import {
 import { useValidationMessage } from '@/lib/use-validation-message';
 import { ApiError } from '@dorsal/api-client';
 import {
+  IDENTITY_DOCUMENT_PATTERN,
   PHONE_NUMBER_MESSAGE,
   type PatchUserProfileInput,
   type UserProfile,
@@ -63,7 +65,6 @@ const TEXT_FIELDS = [
 type TextField = (typeof TEXT_FIELDS)[number];
 
 const PHONE_FIELDS = ['phone_number', 'emergency_contact'] as const;
-const DNI_PATTERN = /^\d{8}[A-Za-z]$/;
 const DNI_FORMAT_ERROR = 'dni_format';
 const REQUIRED_ERROR: Partial<Record<keyof ProfileFormValues, string>> = {
   first_name: 'first_name_required',
@@ -169,13 +170,15 @@ function buildPatch(initial: ProfileFormValues, current: ProfileFormValues): Pat
 function validate(values: ProfileFormValues): Partial<Record<keyof ProfileFormValues, string>> {
   const errors: Partial<Record<keyof ProfileFormValues, string>> = {};
   for (const fieldName of REQUIRED_FIELDS) {
-    if (!values[fieldName].trim()) {
+    // En un pasaporte lo obligatorio es el número, no el prefijo del país.
+    const value = fieldName === 'dni' ? values.dni.replace(/^[A-Z]*:/, '') : values[fieldName];
+    if (!value.trim()) {
       errors[fieldName] = REQUIRED_ERROR[fieldName] ?? 'required';
     }
   }
 
   const dni = values.dni.trim();
-  if (!errors.dni && dni && !DNI_PATTERN.test(dni)) {
+  if (!errors.dni && dni && !IDENTITY_DOCUMENT_PATTERN.test(dni)) {
     errors.dni = DNI_FORMAT_ERROR;
   }
 
@@ -409,16 +412,12 @@ export function ProfileForm({
             'text',
             'required',
           )}
-          {field(
-            'dni',
-            t('label_dni'),
-            values,
-            setFieldValue,
-            validateField,
-            shownErrors,
-            'text',
-            'required',
-          )}
+          <DocumentField
+            value={values.dni}
+            onChange={(value) => setFieldValue('dni', value)}
+            onBlur={() => validateField('dni')}
+            error={shownErrors.dni}
+          />
           {selectField(
             'gender',
             t('label_gender'),
