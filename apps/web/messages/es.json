@@ -22,7 +22,8 @@
     "go_home": "Kmbio, ir a la portada",
     "calendar": "Calendario de carreras",
     "wallet": "Mi cartera",
-    "listings": "Mis anuncios"
+    "listings": "Mis anuncios",
+    "feedback": "Enviar sugerencias"
   },
   "footer": {
     "tagline": "Compra y vende dorsales de carreras populares con pago en custodia. Hecho para corredores.",
@@ -78,7 +79,6 @@
     "includes": "¿Qué incluye?",
     "price": "Precio",
     "payment_escrow": "Pago en custodia",
-    "contact": "Contacto",
     "bib": "Dorsal #{number}",
     "corral": "Cajón {name}",
     "not_found": "Dorsal no encontrado",
@@ -97,7 +97,9 @@
     "shirt_size": "Talla {size}",
     "photo_alt": "Foto del dorsal de {race}",
     "transfer_warning": "Antes de pagar, comprueba que la carrera permite ceder el dorsal.",
-    "custody_note": "El dinero queda en custodia. El vendedor no cobra todavía."
+    "custody_note": "El dinero queda en custodia. El vendedor no cobra todavía.",
+    "photo_enlarge": "Ver la foto entera",
+    "results_heading": "Resultados"
   },
   "share": {
     "button": "Compartir",
@@ -179,19 +181,19 @@
   "onboarding": {
     "eyebrow": "Stripe Connect",
     "title": "Configura tus cobros",
-    "need_login": "Inicia sesion para configurar pagos",
+    "need_login": "Inicia sesión para configurar pagos",
     "checking_profile": "Estamos comprobando tu perfil",
-    "local_user_error": "No se pudo identificar tu usuario local. Vuelve a iniciar sesion.",
+    "local_user_error": "No se pudo identificar tu usuario local. Vuelve a iniciar sesión.",
     "account_ready": "Cuenta de cobros lista",
     "bank_title": "Cuenta bancaria para vender",
     "bank_desc": "Antes de publicar o transferir fondos, conecta tu cuenta de cobros.",
     "status_label": "Estado Stripe Connect",
     "charges_enabled": "Cuenta lista para cobrar",
     "charges_pending": "Pendiente de configurar",
-    "mock_notice": "Modo local: Transaction esta mockeado, asi que Stripe no abrira una URL real.",
+    "mock_notice": "Modo local: Transaction está mockeado, así que Stripe no abrirá una URL real.",
     "cta": "Configurar pagos",
     "complete_banner": "Has vuelto de Stripe. Aquí tienes el estado actualizado de tu cuenta.",
-    "refresh_banner": "El enlace de Stripe caduco. Pulsa \"Configurar pagos\" para reanudar.",
+    "refresh_banner": "El enlace de Stripe ha caducado. Pulsa \"Configurar pagos\" para reanudar.",
     "checking_stripe": "Has vuelto de Stripe. Estamos comprobando el estado de tu cuenta…",
     "charges_in_progress": "Configuración empezada: Stripe aún necesita datos",
     "cta_continue": "Continuar configuración",
@@ -200,14 +202,15 @@
     "country_hint": "No se podrá cambiar después. De momento, solo países de la zona euro."
   },
   "history": {
-    "title": "Historial",
+    "title": "Compras y ventas",
     "purchases": "Compras",
     "sales": "Ventas",
     "no_items": "Sin movimientos.",
     "loading": "Cargando historial...",
     "load_error": "No se pudo cargar el historial.",
     "unnamed_race": "Carrera sin nombre",
-    "view_receipt": "Ver recibo"
+    "view_receipt": "Ver recibo",
+    "open": "Ver seguimiento"
   },
   "notifications": {
     "title": "Notificaciones",
@@ -238,17 +241,17 @@
     "pay": "Pagar",
     "continue": "Continuar al pago",
     "simulate": "Simular pago",
-    "need_login": "Inicia sesion para comprar",
+    "need_login": "Inicia sesión para comprar",
     "checking_profile": "Estamos comprobando tu perfil",
     "payment_failed": "No se pudo confirmar el pago",
-    "profile_check_failed": "No se pudo comprobar tu perfil. Intentalo de nuevo en unos minutos.",
-    "no_local_user": "No se pudo identificar tu usuario local. Vuelve a iniciar sesion.",
+    "profile_check_failed": "No se pudo comprobar tu perfil. Inténtalo de nuevo en unos minutos.",
+    "no_local_user": "No se pudo identificar tu usuario local. Vuelve a iniciar sesión.",
     "complete_identity": "Completa tus datos de identidad antes de comprar",
-    "already_reserved": "Este dorsal ya esta reservado por otra persona. Te devolvemos al catalogo.",
+    "already_reserved": "Este dorsal ya está reservado por otra persona. Te devolvemos al catálogo.",
     "time_format": "Introduce el tiempo en formato HH:MM:SS",
     "pick_size": "Selecciona una talla",
     "need_emergency": "Introduce un contacto de emergencia",
-    "not_ready": "La reserva aun no esta lista. Espera unos segundos e intentalo de nuevo.",
+    "not_ready": "La reserva aún no está lista. Espera unos segundos e inténtalo de nuevo.",
     "active_reservation": "Reserva activa",
     "pay_before_zero": "Paga antes de que llegue a cero o el dorsal vuelve a estar en venta.",
     "date": "Fecha",
@@ -257,7 +260,6 @@
     "bib_number": "Número de dorsal",
     "corral": "Cajón",
     "includes": "Incluye",
-    "seller_contact": "Contacto del vendedor",
     "sale_reason": "Motivo de venta",
     "missing_title": "Datos que faltan para esta compra",
     "missing_note": "Se guardarán solo en esta compra y no modificarán tu perfil.",
@@ -269,10 +271,11 @@
     "nothing_missing": "Este dorsal no requiere datos adicionales antes del pago.",
     "secure_payment": "Pago seguro con Stripe",
     "stripe_hint": "Tu reserva se activa al entrar en esta pantalla. Completa los datos pendientes y paga antes de que termine el contador.",
-    "stripe_missing": "Stripe no esta configurado en local. Esta opcion solo sirve para desarrollo con Transaction mockeado. Configura NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY para mostrar el formulario real de pago.",
+    "stripe_missing": "Stripe no está configurado en local. Esta opción solo sirve para desarrollo con Transaction mockeado. Configura NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY para mostrar el formulario real de pago.",
     "preparing_reservation": "Preparando reserva",
     "retry_reservation": "Reintentar reserva",
-    "session_expired": "Tu sesion ha caducado. Vuelve a iniciar sesion para continuar."
+    "session_expired": "Tu sesión ha caducado. Vuelve a iniciar sesión para continuar.",
+    "contact_after_payment": "Verás los datos de contacto del vendedor cuando tu pago quede retenido."
   },
   "confirmation": {
     "title": "Compra confirmada",
@@ -289,8 +292,8 @@
   },
   "buyer_data": {
     "title": "Datos para la transferencia",
-    "description": "Qué verá el vendedor: nombre, documento de identidad, correo, teléfono, talla, tiempo estimado, contacto de emergencia y datos médicos que hayas rellenado. Los necesita para el cambio de titular.",
-    "need_login": "Inicia sesion para validar tu perfil antes del pago.",
+    "description": "Qué verá el vendedor cuando pagues: todos los datos que hayas guardado en tu perfil (nombre, documento de identidad, género, edad, correo, teléfono, dirección, club, licencia, datos médicos e información adicional) y la talla, el tiempo estimado y el contacto de emergencia de esta compra. Los necesita para el cambio de titular.",
+    "need_login": "Inicia sesión para validar tu perfil antes del pago.",
     "checking": "Comprobando tu perfil...",
     "complete_pending": "Completa los datos pendientes antes de reservar.",
     "complete_with_fields": "Completa los datos pendientes antes de reservar: {fields}.",
@@ -417,7 +420,7 @@
     "tab_aria": "Enviar feedback",
     "tab_button": "¡Ayúdanos a mejorar!",
     "title": "Enviar feedback",
-    "description": "Ayudanos a mejorar Kmbio con feedback concreto: errores que encuentres, partes del proceso que no se entienden, pasos que te resulten confusos al comprar o vender, o ideas que faciliten completar una tarea.",
+    "description": "Ayúdanos a mejorar Kmbio con feedback concreto: errores que encuentres, partes del proceso que no se entienden, pasos que te resulten confusos al comprar o vender, o ideas que faciliten completar una tarea.",
     "message_label": "Mensaje",
     "message_placeholder": "Ejemplo: \"Al publicar un dorsal no entiendo que datos vera el comprador...\"",
     "images_label": "Imágenes (opcional)",
@@ -432,10 +435,11 @@
     "email_helper": "Solo lo usaremos si necesitamos entender mejor tu feedback o responderte.",
     "submit": "Enviar feedback",
     "submitting": "Enviando...",
-    "min_length_error": "Escribe al menos 20 caracteres para que el feedback sea util.",
-    "rate_limited": "Ahora mismo no podemos recibir mas feedback. Intentalo mas tarde.",
-    "error": "No se pudo enviar el feedback. Intentalo de nuevo.",
-    "success": "Gracias, hemos recibido tu feedback"
+    "min_length_error": "Escribe al menos 20 caracteres para que el feedback sea útil.",
+    "rate_limited": "Ahora mismo no podemos recibir más feedback. Inténtalo más tarde.",
+    "error": "No se pudo enviar el feedback. Inténtalo de nuevo.",
+    "success": "Gracias, hemos recibido tu feedback",
+    "header_button": "Ayúdanos"
   },
   "photo_upload": {
     "preview_alt": "Vista previa del dorsal",
@@ -498,7 +502,7 @@
     "back": "Atrás",
     "next": "Siguiente",
     "photo_required": "Sube una foto del dorsal para continuar.",
-    "visibility_notice": "Si marcas «Mostrar», lo verá cualquiera que visite la ficha, sin iniciar sesión.",
+    "visibility_notice": "Si marcas «Mostrar», solo lo verá quien te compre el dorsal, cuando su pago ya esté retenido.",
     "preview_title": "Así se verá en el listado",
     "preview_race": "Tu carrera",
     "preview_city": "Ciudad",
@@ -529,7 +533,7 @@
     "comment_label": "Comentario",
     "save": "Guardar valoracion",
     "saved_toast": "Valoracion guardada",
-    "already_reviewed_toast": "Ya habias valorado esta operacion",
+    "already_reviewed_toast": "Ya habías valorado esta operación",
     "prompt_body": "Tu valoración ayuda a otros corredores a fiarse de este perfil.",
     "prompt_cta": "Valorar",
     "dialog_title": "¿Cómo fue?",
@@ -546,7 +550,7 @@
   "profile": {
     "title": "Perfil",
     "complete_title": "Completar perfil",
-    "subtitle": "Guarda aqui tus datos personales. Los datos especificos de cada carrera se pediran al comprar.",
+    "subtitle": "Guarda aquí tus datos personales. Los datos específicos de cada carrera se pedirán al comprar.",
     "loading": "Cargando perfil...",
     "load_error": "No se pudo cargar el perfil.",
     "saved_toast": "Perfil guardado",
@@ -554,32 +558,31 @@
     "payouts_title": "Cobros",
     "payouts_body": "Conecta tu cuenta de cobros para poder vender dorsales. Cuando el comprador confirma el cambio, el dinero llega a tu cartera de Kmbio.",
     "payouts_cta": "Configurar cobros",
-    "session_expired_title": "Tu sesion ha caducado",
-    "session_expired_body": "Vuelve a iniciar sesion para cargar tu perfil con un token valido.",
-    "session_expired_cta": "Volver a iniciar sesion",
+    "session_expired_title": "Tu sesión ha caducado",
+    "session_expired_body": "Vuelve a iniciar sesión para cargar tu perfil con un token válido.",
+    "session_expired_cta": "Volver a iniciar sesión",
     "section_identity": "Identidad",
     "section_contact": "Contacto",
-    "section_additional": "Informacion adicional",
+    "section_additional": "Información adicional",
     "label_first_name": "Nombre",
     "label_last_name": "Apellidos",
     "label_dni": "Documento de identidad",
-    "label_gender": "Genero",
-    "label_gender_select": "Selecciona una opcion",
+    "label_gender": "Género",
+    "label_gender_select": "Selecciona una opción",
     "label_age": "Edad",
     "label_email": "Email",
-    "label_phone": "Telefono",
-    "label_postal_code": "Codigo postal",
-    "label_address": "Direccion",
+    "label_phone": "Teléfono",
+    "label_postal_code": "Código postal",
+    "label_address": "Dirección",
     "label_club": "Club",
     "label_federation_license": "Licencia federativa",
-    "label_medical_info": "Informacion medica",
+    "label_medical_info": "Información médica",
     "label_emergency_contact": "Contacto de emergencia",
-    "label_additional_info": "Informacion adicional",
+    "label_additional_info": "Información adicional",
     "gender_male": "Masculino",
     "gender_female": "Femenino",
     "gender_other": "Otro",
     "gender_prefer_not": "Prefiero no indicarlo",
-    "required_note": "* Campos obligatorios",
     "optional": "(opcional)",
     "sections_label": "Secciones del perfil",
     "section_data": "Mis datos",
@@ -594,8 +597,15 @@
     "section_wallet": "Cartera",
     "section_alerts": "Alertas",
     "section_listings": "Mis anuncios",
-    "sections_previous": "Secciones anteriores",
-    "sections_next": "Más secciones"
+    "group_account": "Cuenta",
+    "group_activity": "Actividad",
+    "group_money": "Dinero",
+    "group_news": "Avisos",
+    "sharing_note": "Lo que no marca «(opcional)» es obligatorio para comprar. Cuando compras un dorsal y el pago queda retenido, el vendedor ve estos datos para hacer el cambio de titular. Antes de eso no los ve nadie.",
+    "saving": "Guardando…",
+    "saved": "Guardado",
+    "unsaved": "Tienes cambios sin guardar",
+    "unsaved_warning": "Tienes cambios sin guardar. ¿Salir de todos modos?"
   },
   "auth": {
     "login_title": "Entrar",
@@ -615,7 +625,7 @@
     "label_full_name": "Nombre completo",
     "label_email": "Email",
     "label_dni": "Documento de identidad",
-    "label_gender": "Genero",
+    "label_gender": "Género",
     "label_birth_date": "Fecha de nacimiento",
     "label_password": "Password",
     "gender_female": "Mujer",
@@ -681,7 +691,7 @@
     "step3_title": "Publica el dorsal",
     "step3_body": "Sube una foto y completa los datos: carrera, fecha, distancia, precio y qué incluye (chip, camiseta, medalla…).",
     "step4_title": "Recibe una reserva",
-    "step4_body": "Cuando alguien compra, su pago queda retenido en custodia y recibes sus datos para el cambio. Tienes 7 días para enviar la prueba; si no, se reembolsa al comprador.",
+    "step4_body": "Cuando alguien compra, su pago queda retenido en custodia y recibes sus datos para el cambio. Tienes 7 días para enviar la prueba; si no, se reembolsa al comprador. El vendedor ve también el resto de lo que hayas guardado en tu perfil.",
     "step5_title": "Realiza el cambio de titularidad",
     "step5_body": "Tramita el cambio con la organización de la carrera usando los datos del comprador.",
     "step6_title": "Sube la prueba",
@@ -703,7 +713,7 @@
     "step3_title": "Reserva y paga",
     "step3_body": "Al comprar, el importe se retiene en custodia (escrow). El vendedor todavía no recibe el dinero.",
     "step4_title": "El vendedor realiza el cambio",
-    "step4_body": "Con tus datos, el vendedor tramita el cambio de titularidad con la organización de la carrera y sube la prueba. Tiene 7 días: si no la envía, se te devuelve el dinero. El vendedor ve tu nombre, documento de identidad, correo, teléfono, talla, tiempo estimado, contacto de emergencia y los datos médicos que hayas rellenado.",
+    "step4_body": "Con tus datos, el vendedor tramita el cambio de titularidad con la organización de la carrera y sube la prueba. Tiene 7 días: si no la envía, se te devuelve el dinero. El vendedor ve tu nombre, documento de identidad, correo, teléfono, talla, tiempo estimado, contacto de emergencia y los datos médicos que hayas rellenado. El vendedor ve también el resto de lo que hayas guardado en tu perfil.",
     "step5_title": "Confirma el cambio",
     "step5_body": "Revisa que el dorsal ya está a tu nombre y confírmalo. Tienes 5 días desde que se envía la prueba para confirmar o abrir una disputa.",
     "step6_title": "Se liberan los fondos y valoras",
@@ -730,12 +740,19 @@
     "estimated_time": "Tiempo estimado",
     "emergency_contact": "Contacto de emergencia",
     "medical_info": "Información médica",
-    "passport": "Pasaporte"
+    "passport": "Pasaporte",
+    "gender": "Género",
+    "age": "Edad",
+    "address": "Dirección",
+    "postal_code": "Código postal",
+    "club": "Club",
+    "federation_license": "Licencia federativa",
+    "additional_info": "Información adicional"
   },
   "escrow": {
     "title": "Tu dinero, paso a paso",
     "pause": "Pausar",
-    "hint": "Toca un paso y pulsa «Más detalles» para verlo explicado.",
+    "hint": "Toca un paso para verlo explicado.",
     "you": "Tú",
     "vault": "Custodia",
     "seller": "Vendedor",
@@ -758,7 +775,6 @@
     "s4_detail": "Al confirmar, el vendedor cobra. Si desde que envía la prueba pasan 5 días sin que confirmes ni abras disputa, el pago se libera solo.",
     "resume": "Reanudar animación",
     "replay": "Repetir paso",
-    "more_details": "Más detalles",
     "looping": "En bucle"
   },
   "course": {
@@ -986,7 +1002,7 @@
       "other": "No se pudo completar la operación ({status})."
     },
     "network": "No se pudo conectar con el modulo de transacciones. Revisa que el backend este levantado o usa el modo mock.",
-    "unknown": "No se pudo completar la operacion. Intentalo de nuevo en unos minutos."
+    "unknown": "No se pudo completar la operación. Inténtalo de nuevo en unos minutos."
   },
   "admin": {
     "kicker": "Administración",
@@ -1059,7 +1075,8 @@
     "reassign_to": "Reasignar a",
     "choose_admin": "Elige administrador",
     "assignment_title": "Asignación",
-    "thread_assign_first": "Asígnate la disputa para escribir y resolverla."
+    "thread_assign_first": "Asígnate la disputa para escribir y resolverla.",
+    "usage_link": "Uso"
   },
   "distance": {
     "ultra": "Ultra",
@@ -1081,29 +1098,30 @@
     "federation_license": "Ej: RFEA-123456",
     "emergency_contact": "+34 600 123 456",
     "medical_info": "Ej: alergias, medicacion habitual...",
-    "additional_info": "Cualquier informacion que quieras compartir..."
+    "additional_info": "Cualquier información que quieras compartir...",
+    "age": "34"
   },
   "profile_errors": {
     "dni_format": "Revisa el documento: DNI (12345678Z), NIE (X1234567L) o pasaporte con su país",
     "first_name_required": "El nombre es obligatorio",
     "last_name_required": "Los apellidos son obligatorios",
     "dni_required": "El documento de identidad es obligatorio",
-    "gender_required": "Selecciona un genero",
+    "gender_required": "Selecciona un género",
     "age_required": "La edad es obligatoria",
     "first_name_max": "El nombre no puede superar 100 caracteres",
     "last_name_max": "Los apellidos no pueden superar 100 caracteres",
-    "phone_number_max": "El telefono no puede superar 32 caracteres",
-    "postal_code_max": "El codigo postal no puede superar 20 caracteres",
-    "address_max": "La direccion no puede superar 255 caracteres",
+    "phone_number_max": "El teléfono no puede superar 32 caracteres",
+    "postal_code_max": "El código postal no puede superar 20 caracteres",
+    "address_max": "La dirección no puede superar 255 caracteres",
     "club_max": "El club no puede superar 120 caracteres",
     "federation_license_max": "La licencia federativa no puede superar 120 caracteres",
-    "medical_info_max": "La informacion medica no puede superar 500 caracteres",
+    "medical_info_max": "La información médica no puede superar 500 caracteres",
     "emergency_contact_max": "El contacto de emergencia no puede superar 120 caracteres",
-    "additional_info_max": "La informacion adicional no puede superar 500 caracteres",
+    "additional_info_max": "La información adicional no puede superar 500 caracteres",
     "required": "Campo obligatorio",
     "age_range": "La edad debe estar entre 14 y 120",
-    "rejected": "El backend rechazo la operacion ({status}).",
-    "save_failed": "No se pudo guardar el perfil. Intentalo de nuevo."
+    "rejected": "El backend rechazó la operación ({status}).",
+    "save_failed": "No se pudo guardar el perfil. Inténtalo de nuevo."
   },
   "validation": {
     "required": "Este campo es obligatorio",
@@ -1119,18 +1137,18 @@
     "option": "Selecciona una opción válida",
     "phone": "Introduce un teléfono válido: de 9 a 15 dígitos, por ejemplo +34 600 123 456",
     "bib_digits": "El dorsal solo admite números (hasta 10 cifras)",
-    "price_min": "El precio minimo es 0,50 €",
-    "price_max": "El precio maximo es 999.999,99 €",
+    "price_min": "El precio mínimo es 0,50 €",
+    "price_max": "El precio máximo es 999.999,99 €",
     "price_decimals": "El precio admite como mucho dos decimales",
     "shirt_conflict": "No puedes usar una talla fija y solicitar talla al comprador",
     "shirt_missing": "La talla fija requiere que el dorsal incluya camiseta",
     "race_name": "Introduce el nombre de la carrera",
     "race_date": "Introduce la fecha de la carrera",
-    "location": "Introduce la ubicacion",
+    "location": "Introduce la ubicación",
     "distance": "Selecciona una distancia",
     "included_items": "Indica que incluye el dorsal",
-    "price": "Introduce un precio valido",
-    "contact": "Introduce un telefono o un email de contacto",
+    "price": "Introduce un precio válido",
+    "contact": "Introduce un teléfono o un email de contacto",
     "dispute_max": "El mensaje admite como máximo {n} caracteres",
     "race_too_close": "La carrera tiene que ser dentro de al menos 3 días"
   },
@@ -1147,7 +1165,7 @@
     "purpose_title": "Para qué",
     "purpose": "Para crear tu cuenta, cobrar y pagar las compras y que el vendedor pueda poner el dorsal a nombre del comprador. [BASE JURÍDICA]",
     "recipients_title": "Quién los recibe",
-    "runner_data": "Documento de identidad, teléfono, talla, tiempo estimado y contacto de emergencia",
+    "runner_data": "Documento de identidad, teléfono, talla, tiempo estimado, contacto de emergencia y lo que hayas guardado en tu perfil (género, edad, dirección, código postal, club, licencia e información adicional)",
     "to_seller": "El vendedor, tras la compra",
     "medical": "Datos médicos que hayas rellenado",
     "card": "Datos de la tarjeta",
@@ -1190,7 +1208,7 @@
     "draft": "El borrador de un dorsal que estás publicando.",
     "intro": "Que ya has visto la animación de entrada.",
     "analytics_title": "Analítica y publicidad",
-    "analytics": "No se usa ninguna."
+    "analytics": "No se usan cookies de analítica ni de publicidad. Contamos de forma anónima cuántas veces se da cada paso de una compra o una publicación, sin guardar quién eres ni desde dónde entras."
   },
   "calendar": {
     "eyebrow": "Calendario",
@@ -1225,7 +1243,8 @@
       "10": "Octubre",
       "11": "Noviembre",
       "12": "Diciembre"
-    }
+    },
+    "show_month": "Ver las carreras de {month}"
   },
   "rating": {
     "aria": "{value} de 5 medallas",
@@ -1244,7 +1263,7 @@
   },
   "wallet": {
     "title": "Mi cartera",
-    "intro": "Aquí llega el dinero de tus ventas. Retíralo a la cuenta bancaria que registraste para cobrar. Lo que lleve 60 días sin retirar te lo ingresamos automáticamente. Tus compras se pagan con tarjeta: las verás en los movimientos, pero no cambian este saldo.",
+    "intro": "El dinero de tus ventas. Retíralo a tu banco cuando quieras; a los 60 días te lo ingresamos solos.",
     "balance_label": "Saldo",
     "available": "Saldo disponible",
     "pending": "Pendiente de liberar",
@@ -1271,9 +1290,9 @@
     "err_generic": "No se pudo completar la operación. Inténtalo de nuevo.",
     "payouts_disabled": "Para retirar dinero tienes que activar los cobros.",
     "payouts_setup": "Activar cobros",
-    "card_note": "No cambia tu saldo",
     "type_PURCHASE": "Compra",
-    "type_REFUND": "Reembolso"
+    "type_REFUND": "Reembolso",
+    "withdraw_min": "Para retirar necesitas al menos {min}."
   },
   "alerts": {
     "follow": "Avisarme",
@@ -1351,7 +1370,7 @@
     "q_race_allows": "¿Puedo vender el dorsal de cualquier carrera?",
     "a_race_allows": "No. No todas las carreras dejan ceder el dorsal. Consulta su reglamento antes de publicar o comprar; si no lo permite, no lo hagas.",
     "q_seller_data": "¿Qué datos ve el vendedor?",
-    "a_seller_data": "Los necesarios para tramitar el cambio de titularidad: tu nombre, documento de identidad, correo, teléfono, talla, tiempo estimado, contacto de emergencia y los datos médicos que hayas rellenado.",
+    "a_seller_data": "Cuando tu pago queda retenido, para tramitar el cambio de titularidad: tu nombre, documento de identidad, correo, teléfono, talla, tiempo estimado, contacto de emergencia, datos médicos y el resto de lo que hayas guardado en tu perfil (género, edad, dirección, club, licencia e información adicional).",
     "q_payout": "¿Cómo cobro cuando vendo?",
     "a_payout": "Primero activas tus cobros. Cuando el comprador confirma el cambio, o pasan 5 días sin respuesta tras enviar la prueba, el dinero llega a tu cartera de Kmbio.",
     "q_alerts": "¿Cómo me entero si sale un dorsal de mi carrera?",
@@ -1371,11 +1390,6 @@
     "open_sale": "Ver la venta",
     "view": "Ver anuncio",
     "state": {
-      "pending_payment": "Reservado, pago en curso",
-      "accept": "Vendido: te toca aceptar la venta",
-      "upload": "Venta aceptada: sube la prueba del cambio",
-      "waiting": "Prueba enviada: falta la confirmación",
-      "dispute": "En disputa",
       "published": "A la venta",
       "expired": "Carrera ya celebrada",
       "draft": "Borrador",
@@ -1396,7 +1410,26 @@
     },
     "edit": "Editar",
     "continue": "Terminar",
-    "draft_badge": "Borrador"
+    "draft_badge": "Borrador",
+    "withdraw": {
+      "cancel": "Cancelar",
+      "undo": "Deshacer",
+      "error": "No se ha podido retirar. Inténtalo de nuevo.",
+      "restored": "Anuncio recuperado",
+      "restore_error": "No se ha podido recuperar el anuncio.",
+      "published": {
+        "action": "Retirar de la venta",
+        "title": "¿Retirar el anuncio?",
+        "body": "«{race}» dejará de estar a la venta.",
+        "done": "Anuncio retirado"
+      },
+      "draft": {
+        "action": "Borrar borrador",
+        "title": "¿Borrar el borrador?",
+        "body": "Se borrará el borrador de «{race}».",
+        "done": "Borrador borrado"
+      }
+    }
   },
   "how_it_works": {
     "eyebrow": "Cómo funciona",
@@ -1479,5 +1512,91 @@
     "passport": "Pasaporte",
     "country": "País del pasaporte",
     "passport_number": "Número de pasaporte"
+  },
+  "copy": {
+    "copy": "Copiar {label}",
+    "copied": "{label}: copiado",
+    "failed": "No se pudo copiar"
+  },
+  "seller_contact": {
+    "title": "Contacto del vendedor",
+    "use_only": "Úsalo solo para resolver dudas sobre esta compra.",
+    "name": "Nombre",
+    "phone": "Teléfono",
+    "email": "Correo"
+  },
+  "next_step": {
+    "seller": {
+      "PENDING_PAYMENT": "Reservado, pago en curso",
+      "PAYMENT_RECEIVED": "Te toca aceptar la venta",
+      "TRANSFER_IN_PROGRESS": "Te toca subir la prueba",
+      "TRANSFER_SUBMITTED": "Esperando al comprador",
+      "IN_DISPUTE": "En disputa",
+      "RELEASED_TO_SELLER": "Venta cobrada",
+      "REFUNDED_TO_BUYER": "Reembolsada al comprador",
+      "CANCELLED": "Cancelada"
+    },
+    "buyer": {
+      "PENDING_PAYMENT": "Te falta pagar",
+      "PAYMENT_RECEIVED": "Esperando al vendedor",
+      "TRANSFER_IN_PROGRESS": "Esperando la prueba del vendedor",
+      "TRANSFER_SUBMITTED": "Te toca confirmar el cambio",
+      "IN_DISPUTE": "En disputa",
+      "RELEASED_TO_SELLER": "Compra completada",
+      "REFUNDED_TO_BUYER": "Te hemos reembolsado",
+      "CANCELLED": "Cancelada"
+    }
+  },
+  "released": {
+    "buyer_title": "¡El dorsal es tuyo!",
+    "buyer_body": "A entrenar. El vendedor ya ha cobrado.",
+    "seller_title": "¡Venta cerrada!",
+    "seller_body": "El dinero ya está en tu cartera."
+  },
+  "page_title": {
+    "login": "Entrar",
+    "register": "Crear cuenta",
+    "recover": "Recuperar contraseña",
+    "profile": "Mis datos",
+    "complete_profile": "Completar perfil",
+    "listings": "Mis anuncios",
+    "history": "Compras y ventas",
+    "ratings": "Valoraciones",
+    "payouts": "Cobros",
+    "disputes": "Mis disputas",
+    "notifications": "Notificaciones",
+    "tracking": "Seguimiento",
+    "receipt": "Recibo",
+    "confirmation": "Confirmación del pago",
+    "onboarding": "Configurar cobros",
+    "admin": "Disputas · Administración",
+    "usage": "Uso de la web",
+    "public_profile": "Perfil del corredor",
+    "not_found": "Página no encontrada"
+  },
+  "usage": {
+    "back": "Volver a las disputas",
+    "title": "Uso de la web",
+    "subtitle": "Veces que se ha dado cada paso en los últimos {days} días. Son contadores anónimos: no guardan quién.",
+    "loading": "Cargando…",
+    "load_error": "No se pudieron cargar los datos.",
+    "funnel_buy": "Comprar",
+    "funnel_publish": "Publicar",
+    "median_accept": "Mediana entre el pago y la aceptación del vendedor: {hours, number} h.",
+    "no_accepts": "Aún no hay ventas aceptadas en este periodo.",
+    "event": {
+      "dorsal_viewed": "Fichas de dorsal vistas",
+      "buy_clicked": "Pulsaron «Comprar»",
+      "checkout_profile_missing": "Les faltaba completar el perfil",
+      "profile_saved": "Perfiles guardados",
+      "checkout_started": "Llegaron al pago",
+      "payment_confirmed": "Pagos confirmados",
+      "publish_started": "Empezaron a publicar",
+      "publish_step_photo": "Pasaron la foto",
+      "publish_step_race": "Pasaron los datos de la carrera",
+      "publish_step_items": "Pasaron lo que incluye",
+      "publish_step_price": "Pasaron el precio",
+      "published": "Dorsales publicados"
+    }
   }
 }

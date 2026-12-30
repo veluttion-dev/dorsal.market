@@ -71,6 +71,7 @@ export function DorsalSearch() {
           type="button"
           aria-expanded={open}
           aria-controls="dorsal-more-filters"
+          aria-label={t('title')}
           onClick={() => setOpen((current) => !current)}
           className={cn(
             'flex min-h-12 flex-none items-center gap-2 rounded-lg border-2 px-4 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral',

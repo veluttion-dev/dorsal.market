@@ -1,5 +1,6 @@
 'use client';
 import { Button } from '@/components/ui/button';
+import { WithdrawListing } from '@/features/dorsals/components/withdraw-listing.client';
 import { useMyListings } from '@/features/dorsals/hooks/use-my-listings';
 import { formatRaceDate } from '@/i18n/format-date';
 import { cn } from '@/lib/utils';
@@ -43,6 +44,7 @@ function listingState({ status, transaction_status, race_date }: MyListing): Sta
 
 function Row({ item }: { item: MyListing }) {
   const t = useTranslations('listings');
+  const steps = useTranslations('next_step.seller');
   const locale = useLocale();
   const state = listingState(item);
   const action = NEEDS_ACTION.includes(state);
@@ -80,7 +82,7 @@ function Row({ item }: { item: MyListing }) {
             .join(' · ')}
         </p>
         <p className={cn('mt-2 text-sm font-bold', action && 'text-accent')}>
-          {t(`state.${state}`)}
+          {item.transaction_status ? steps(item.transaction_status) : t(`state.${state}`)}
         </p>
         <p className="text-sm text-text-secondary">{t(`hint.${state}`)}</p>
       </div>
@@ -92,6 +94,13 @@ function Row({ item }: { item: MyListing }) {
               {t(state === 'draft' ? 'continue' : 'edit')}
             </Link>
           </Button>
+        ) : null}
+        {!item.transaction_id && ['published', 'draft', 'expired'].includes(state) ? (
+          <WithdrawListing
+            id={item.id}
+            raceName={item.race_name || t('unnamed_race')}
+            draft={state === 'draft'}
+          />
         ) : null}
         {href ? (
           <Button asChild size="sm" variant={action ? 'default' : 'outline'}>

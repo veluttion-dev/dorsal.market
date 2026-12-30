@@ -51,20 +51,6 @@ describe('EscrowGuide', () => {
     expect(currentStep()).toHaveTextContent('Paso 5');
   });
 
-  it('invites to open every split with a visible «Más detalles» label', () => {
-    render(<EscrowGuide />);
-    const steps = screen.getAllByRole('button', { name: /Más detalles/ });
-    expect(steps).toHaveLength(5);
-    expect(steps.map((step) => step.getAttribute('aria-controls'))).toEqual(
-      Array(5).fill('escrow-detail'),
-    );
-    expect(screen.getByRole('button', { name: /^Paso 1/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^Paso 2/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^Paso 3/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^Paso 4/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^Paso 5/ })).toBeInTheDocument();
-  });
-
   it('pauses and resumes the chain from the same button', () => {
     render(<EscrowGuide />);
     fireEvent.click(screen.getByRole('button', { name: 'Pausar' }));

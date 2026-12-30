@@ -49,7 +49,10 @@ export function DorsalsListClient({
           {q.race_name?.trim() ? <NoResultsAlert raceName={q.race_name.trim()} /> : null}
         </div>
       ) : (
-        <DorsalGrid items={data?.items ?? []} />
+        <>
+          <h2 className="sr-only">{t('results_heading')}</h2>
+          <DorsalGrid items={data?.items ?? []} />
+        </>
       )}
       {data && data.total_pages > 1 && (
         <Pagination page={data.page} totalPages={data.total_pages} />

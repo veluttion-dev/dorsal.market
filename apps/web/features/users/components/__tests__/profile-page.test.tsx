@@ -62,8 +62,8 @@ describe('ProfilePage', () => {
 
     render(<ProfilePage />);
 
-    expect(screen.getByText(/tu sesion ha caducado/i)).toBeVisible();
-    await user.click(screen.getByRole('button', { name: /volver a iniciar sesion/i }));
+    expect(screen.getByText(/tu sesión ha caducado/i)).toBeVisible();
+    await user.click(screen.getByRole('button', { name: /volver a iniciar sesión/i }));
 
     await waitFor(() =>
       expect(mocks.signOut).toHaveBeenCalledWith({ callbackUrl: '/login?callbackUrl=%2Fperfil' }),

@@ -17,15 +17,18 @@ export default async function Page() {
   const { places, unplaced } = await getPlacesWithDorsals();
 
   return (
-    <div className="container mx-auto space-y-6 px-4 py-8">
+    <main className="container mx-auto space-y-6 px-4 py-8">
       <div>
-        <Link href="/calendario" className="text-sm font-bold underline underline-offset-4">
+        <Link
+          href="/calendario"
+          className="inline-flex min-h-11 items-center text-sm font-bold underline underline-offset-4"
+        >
           {t('back')}
         </Link>
         <h1 className="display mt-3 text-5xl sm:text-6xl">{t('title')}</h1>
         <p className="mt-2 text-text-secondary">{t('subtitle')}</p>
       </div>
       <NearbyRaces places={places} unplaced={unplaced} />
-    </div>
+    </main>
   );
 }

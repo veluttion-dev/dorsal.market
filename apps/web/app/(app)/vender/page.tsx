@@ -1,9 +1,9 @@
 import { EditDorsal } from '@/features/dorsals/components/edit-dorsal.client';
 import { PublishWizard } from '@/features/dorsals/components/publish-wizard.client';
+import { PayoutsSetupCard } from '@/features/wallet/components/payouts-setup-card.client';
 import { auth } from '@/lib/auth';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import Link from 'next/link';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('meta');
@@ -32,16 +32,7 @@ export default async function VenderPage({
       ) : (
         <PublishWizard draftOwnerId={session?.user?.id ?? null} />
       )}
-      <section className="mt-10 rounded-lg border border-border bg-bg-card p-5">
-        <h2 className="font-semibold">{t('configure_title')}</h2>
-        <p className="mt-1 text-sm text-text-secondary">{t('configure_hint')}</p>
-        <Link
-          href="/vender/onboarding"
-          className="mt-3 inline-flex rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-bg-elevated"
-        >
-          {t('configure_link')}
-        </Link>
-      </section>
+      <PayoutsSetupCard />
     </main>
   );
 }

@@ -22,6 +22,9 @@ const listing = (over: Record<string, unknown>) => ({
   ...over,
 });
 
+// Retirar el anuncio tiene sus propios tests.
+vi.mock('../withdraw-listing.client', () => ({ WithdrawListing: () => null }));
+
 describe('MyListings', () => {
   beforeEach(() => mocks.useMyListings.mockReset());
 
@@ -43,7 +46,7 @@ describe('MyListings', () => {
     render(<MyListings />);
 
     const [first, second] = screen.getAllByRole('listitem');
-    expect(first).toHaveTextContent('Vendido: te toca aceptar la venta');
+    expect(first).toHaveTextContent('Te toca aceptar la venta');
     expect(second).toHaveTextContent('A la venta');
     expect(screen.getByRole('link', { name: 'Ver la venta' })).toHaveAttribute(
       'href',

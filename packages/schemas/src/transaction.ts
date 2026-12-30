@@ -84,6 +84,13 @@ export const BuyerTransferProfile = z.object({
   estimated_time: z.string().nullable(),
   medical_info: z.string().nullable(),
   emergency_contact: z.string().nullable(),
+  gender: z.string().nullable().default(null),
+  age: z.number().int().nullable().default(null),
+  postal_code: z.string().nullable().default(null),
+  address: z.string().nullable().default(null),
+  club: z.string().nullable().default(null),
+  federation_license: z.string().nullable().default(null),
+  additional_info: z.string().nullable().default(null),
 });
 export type BuyerTransferProfile = z.infer<typeof BuyerTransferProfile>;
 

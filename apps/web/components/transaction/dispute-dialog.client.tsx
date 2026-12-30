@@ -13,7 +13,7 @@ import { Label } from '@/components/ui/label';
 import { useOpenDispute } from '@/features/transactions/hooks/use-open-dispute';
 import { useTransactionError } from '@/features/transactions/hooks/use-transaction-error';
 import { DISPUTE_REASON_MAX, DISPUTE_REASON_MIN } from '@dorsal/schemas';
-import { AlertTriangle } from 'lucide-react';
+import { AlertTriangle, Loader2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { toast } from 'sonner';
@@ -112,6 +112,7 @@ export function DisputeDialog({ transactionId }: { transactionId: string }) {
           ) : null}
         </div>
         <Button type="button" disabled={!valid || dispute.isPending} onClick={submit}>
+          {dispute.isPending ? <Loader2 className="animate-spin" /> : null}
           {t('submit')}
         </Button>
         {helper ? (

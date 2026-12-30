@@ -11,7 +11,8 @@ describe('ProfileShell', () => {
     mocks.pathname = '/perfil';
   });
 
-  it('shows the profile sections as a submenu, each one a different route', () => {
+  it('groups the sections in four and shows the pages of the current group', () => {
+    mocks.pathname = '/perfil/historial';
     render(
       <ProfileShell>
         <p>contenido</p>
@@ -24,21 +25,19 @@ describe('ProfileShell', () => {
       a.getAttribute('href'),
     ]);
     expect(links).toEqual([
-      ['Mis datos', '/perfil'],
+      ['Cuenta', '/perfil'],
+      ['Actividad', '/perfil/anuncios'],
+      ['Dinero', '/perfil/cartera'],
+      ['Avisos', '/perfil/notificaciones'],
       ['Mis anuncios', '/perfil/anuncios'],
       ['Compras y ventas', '/perfil/historial'],
-      ['Valoraciones', '/perfil/valoraciones'],
-      ['Cobros', '/perfil/cobros'],
-      ['Cartera', '/perfil/cartera'],
-      ['Alertas', '/perfil/alertas'],
       ['Disputas', '/perfil/disputas'],
-      ['Notificaciones', '/perfil/notificaciones'],
     ]);
     expect(screen.getByRole('heading', { level: 1, name: 'Perfil' })).toBeVisible();
     expect(screen.getByText('contenido')).toBeVisible();
   });
 
-  it('marks only the current section', () => {
+  it('marks only the current section and its group', () => {
     mocks.pathname = '/perfil/valoraciones';
     render(<ProfileShell>x</ProfileShell>);
 
@@ -46,6 +45,7 @@ describe('ProfileShell', () => {
       'aria-current',
       'page',
     );
+    expect(screen.getByRole('link', { name: 'Cuenta' })).toHaveAttribute('aria-current', 'true');
     expect(screen.getByRole('link', { name: 'Mis datos' })).not.toHaveAttribute('aria-current');
   });
 

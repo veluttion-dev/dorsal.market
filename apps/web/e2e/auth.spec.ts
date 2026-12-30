@@ -15,7 +15,7 @@ test('local mock registration creates a user and lands on profile completion', a
   await page.getByLabel(/nombre completo/i).fill('Ana Garcia');
   await page.getByLabel(/email/i).fill(email);
   await page.getByLabel('Documento de identidad', { exact: true }).fill('12345678Z');
-  await page.getByLabel(/genero/i).selectOption('female');
+  await page.getByLabel(/género/i).selectOption('female');
   await page.getByLabel(/fecha de nacimiento/i).fill('1990-01-02');
   await page.getByLabel(/password/i).fill('password123');
   await page.getByRole('button', { name: /crear cuenta demo/i }).click();

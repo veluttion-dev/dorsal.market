@@ -35,7 +35,7 @@ export default async function HowItWorksPage() {
         <ol className="mt-8 space-y-8">
           {STEPS.map((index) => (
             <li key={index} className="border-l-4 border-coral pl-5">
-              <p className="font-led text-sm font-black text-accent">
+              <p className="font-mono text-xs font-bold text-accent">
                 {escrow('step', { n: index + 1 })}
               </p>
               <h3 className="text-xl font-bold">{escrow(`s${index}_title`)}</h3>

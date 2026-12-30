@@ -20,6 +20,7 @@ import { useMe } from '@/features/users/hooks/use-me';
 import { canBuyWithProfile } from '@/features/users/lib/profile-completion';
 import { isSessionAuthError } from '@/features/users/lib/session-errors';
 import { formatRaceDate } from '@/i18n/format-date';
+import { trackEvent } from '@/lib/track';
 import { useValidationMessage } from '@/lib/use-validation-message';
 import { formatPrice } from '@dorsal/domain';
 import {
@@ -358,6 +359,7 @@ export function CheckoutForm({
     }
     if (!canBuyWithProfile(me.data)) {
       toast.error(t('complete_identity'));
+      trackEvent('checkout_profile_missing');
       router.push(
         `/perfil/completar?callbackUrl=${encodeURIComponent(`/compra/checkout/${dorsalId}`)}`,
       );
@@ -372,6 +374,7 @@ export function CheckoutForm({
         reservationExpiresAt: result.reservation_expires_at,
       };
       checkoutCompletedRef.current = false;
+      trackEvent('checkout_started');
       saveCheckoutReservation(dorsalId, { ...reservation, dorsal });
       setActiveReservation(reservation);
       return true;
@@ -535,17 +538,7 @@ export function CheckoutForm({
             <IncludedItemsList items={dorsal.included_items} />
           </section>
           <section className="space-y-4">
-            {(dorsal.contact_phone || dorsal.contact_email) && (
-              <div>
-                <h3 className="mb-2 text-sm font-semibold text-text-secondary">
-                  {t('seller_contact')}
-                </h3>
-                <div className="space-y-1 text-sm">
-                  {dorsal.contact_phone && <p>{dorsal.contact_phone}</p>}
-                  {dorsal.contact_email && <p>{dorsal.contact_email}</p>}
-                </div>
-              </div>
-            )}
+            <p className="text-sm text-text-secondary">{t('contact_after_payment')}</p>
           </section>
         </div>
 

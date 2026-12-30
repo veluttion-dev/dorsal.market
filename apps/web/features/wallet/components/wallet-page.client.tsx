@@ -17,13 +17,14 @@ const ICONS = {
   REFUND: Undo2,
 } as const;
 
+// Las compras y sus reembolsos van a la tarjeta: no tocan el saldo y están en «Compras y ventas».
+const OUTSIDE_BALANCE: readonly string[] = ['PURCHASE', 'REFUND'];
+
 function MovementRow({ movement }: { movement: WalletMovement }) {
   const t = useTranslations('wallet');
   const locale = useLocale();
   const Icon = ICONS[movement.type];
-  // Los pagos con tarjeta se listan como referencia: no cambian el saldo.
-  const byCard = movement.type === 'PURCHASE' || movement.type === 'REFUND';
-  const incoming = movement.amount >= 0 && !byCard;
+  const incoming = movement.amount >= 0;
 
   return (
     <li className="flex items-center gap-3 py-3">
@@ -45,7 +46,6 @@ function MovementRow({ movement }: { movement: WalletMovement }) {
             new Date(movement.created_at),
           )}
           {movement.status === 'PENDING' ? ` · ${t('status_pending')}` : ''}
-          {byCard ? ` · ${t('card_note')}` : ''}
         </p>
       </div>
       <p
@@ -74,7 +74,9 @@ export function WalletPage() {
   }
 
   const available = summary.data?.available_amount ?? 0;
-  const items = movements.data?.items ?? [];
+  const items = (movements.data?.items ?? []).filter(
+    (movement) => !OUTSIDE_BALANCE.includes(movement.type),
+  );
 
   return (
     <div className="space-y-8">
@@ -106,6 +108,11 @@ export function WalletPage() {
               {t('withdraw')}
             </Button>
           </div>
+          {summary.data?.payouts_enabled && available < WALLET_MIN_WITHDRAWAL_EUR ? (
+            <p className="mt-3 text-sm">
+              {t('withdraw_min', { min: formatPrice(WALLET_MIN_WITHDRAWAL_EUR) })}
+            </p>
+          ) : null}
           {summary.data && !summary.data.payouts_enabled ? (
             <p className="mt-3 text-sm">
               {t('payouts_disabled')}{' '}

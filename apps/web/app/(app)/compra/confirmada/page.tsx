@@ -1,4 +1,5 @@
 'use client';
+import { TrackEvent } from '@/components/track-event.client';
 import { Button } from '@/components/ui/button';
 import { useBuyerTransaction } from '@/features/transactions/hooks/use-buyer-transaction';
 import { CheckCircle2, Clock, ListChecks, XCircle } from 'lucide-react';
@@ -48,6 +49,7 @@ export default function ConfirmationPage() {
           )}
         </div>
         <div className="flex flex-wrap gap-3">
+          {paid && <TrackEvent event="payment_confirmed" />}
           {transactionId && (
             <Button asChild>
               <Link href={`/compra/${transactionId}`}>

@@ -1,4 +1,5 @@
 export * from './dorsals-http';
+export * from './usage-http';
 export * from './users-http';
 export * from './transactions-http';
 export * from './reviews-http';

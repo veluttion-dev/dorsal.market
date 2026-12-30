@@ -2,39 +2,43 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useMyPurchases } from '@/features/transactions/hooks/use-my-purchases';
 import { useMySales } from '@/features/transactions/hooks/use-my-sales';
+import { type Role, needsAction } from '@/features/transactions/lib/needs-action';
+import { cn } from '@/lib/utils';
 import { formatPrice } from '@dorsal/domain';
-import type { TransactionListItem } from '@dorsal/schemas';
-import { useLocale, useTranslations } from 'next-intl';
+import type { TransactionListItem, TransactionStatus } from '@dorsal/schemas';
+import { ChevronRight } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
-function TransactionRow({
-  item,
-  showReceipt,
-}: { item: TransactionListItem; showReceipt: boolean }) {
+function TransactionRow({ item, role }: { item: TransactionListItem; role: Role }) {
   const t = useTranslations('history');
-  const statusNames = useTranslations('status_label');
-  // La etiqueta del back solo existe en español.
-  const status = useLocale() === 'es' ? item.ui_status_label : statusNames(item.technical_status);
+  const steps = useTranslations(`next_step.${role}`);
+  const pending = needsAction(role, item.technical_status);
   return (
-    <div className="rounded-lg border border-border bg-bg-card hover:bg-bg-elevated">
-      <Link
-        href={`/compra/${item.transaction_id}`}
-        className="grid gap-1 p-4 sm:grid-cols-[1fr_auto]"
-      >
-        <div>
+    <div
+      className={cn(
+        'rounded-lg border border-l-4 border-border bg-bg-card hover:bg-bg-elevated',
+        pending && 'border-l-coral',
+      )}
+    >
+      <Link href={`/compra/${item.transaction_id}`} className="flex items-center gap-3 p-4">
+        <div className="min-w-0 flex-1">
           <p className="font-semibold">{item.race_name ?? t('unnamed_race')}</p>
-          <p className="text-sm text-text-secondary">{item.location ?? item.payment_method}</p>
+          <p className="text-sm text-text-secondary">
+            {[item.location, formatPrice(item.price)].filter(Boolean).join(' · ')}
+          </p>
+          <p className={cn('mt-1 text-sm font-bold', pending && 'text-accent')}>
+            {steps(item.technical_status as TransactionStatus)}
+          </p>
         </div>
-        <div className="text-left sm:text-right">
-          <p className="font-semibold">{formatPrice(item.price)}</p>
-          <p className="text-sm text-text-secondary">{status}</p>
-        </div>
+        <span className="hidden text-sm font-medium sm:inline">{t('open')}</span>
+        <ChevronRight className="size-5 shrink-0 text-text-secondary" aria-hidden="true" />
       </Link>
-      {showReceipt && item.technical_status !== 'PENDING_PAYMENT' && (
-        <div className="border-t border-border px-4 py-2 text-right">
+      {role === 'buyer' && item.technical_status !== 'PENDING_PAYMENT' && (
+        <div className="border-t border-border px-4 text-right">
           <Link
             href={`/compra/${item.transaction_id}/recibo`}
-            className="text-sm font-medium text-accent hover:underline"
+            className="inline-flex min-h-11 items-center text-sm font-medium text-accent hover:underline"
           >
             {t('view_receipt')}
           </Link>
@@ -49,7 +53,7 @@ function List({
   emptyLabel,
   loadingLabel,
   errorLabel,
-  showReceipt = false,
+  side,
 }: {
   query: {
     isLoading: boolean;
@@ -59,7 +63,7 @@ function List({
   emptyLabel: string;
   loadingLabel: string;
   errorLabel: string;
-  showReceipt?: boolean;
+  side: Role;
 }) {
   if (query.isLoading) {
     return (
@@ -78,7 +82,11 @@ function List({
       </div>
     );
   }
-  const items = query.data?.items ?? [];
+  // Arriba lo que espera algo de ti.
+  const items = [...(query.data?.items ?? [])].sort(
+    (a, b) =>
+      Number(needsAction(side, b.technical_status)) - Number(needsAction(side, a.technical_status)),
+  );
   if (!items.length) {
     return (
       <div className="rounded-lg border border-border bg-bg-card p-5 text-sm text-text-secondary">
@@ -89,7 +97,7 @@ function List({
   return (
     <div className="space-y-3">
       {items.map((item) => (
-        <TransactionRow key={item.transaction_id} item={item} showReceipt={showReceipt} />
+        <TransactionRow key={item.transaction_id} item={item} role={side} />
       ))}
     </div>
   );
@@ -116,7 +124,7 @@ export default function HistoryPage() {
             emptyLabel={t('no_items')}
             loadingLabel={t('loading')}
             errorLabel={t('load_error')}
-            showReceipt
+            side="buyer"
           />
         </TabsContent>
         <TabsContent value="sales" className="mt-5">
@@ -125,6 +133,7 @@ export default function HistoryPage() {
             emptyLabel={t('no_items')}
             loadingLabel={t('loading')}
             errorLabel={t('load_error')}
+            side="seller"
           />
         </TabsContent>
       </Tabs>

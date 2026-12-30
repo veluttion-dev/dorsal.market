@@ -75,10 +75,9 @@ describe('HistoryPage', () => {
 
     expect(screen.getByRole('tab', { name: 'Compras', selected: true })).toBeVisible();
     expect(screen.getByText('Maratón de Valencia')).toBeVisible();
-    expect(screen.getByText('Valencia, Valencia')).toBeVisible();
-    expect(screen.getAllByText('Completada')).toHaveLength(2);
+    expect(screen.getByText(/^Valencia, Valencia · 45/)).toBeVisible();
+    expect(screen.getAllByText('Compra completada')).toHaveLength(2);
     expect(screen.getByText('Carrera sin nombre')).toBeVisible();
-    expect(screen.getByText('stripe')).toBeVisible();
     expect(
       screen.getAllByRole('link', { name: 'Ver recibo' }).map((a) => a.getAttribute('href')),
     ).toEqual([
@@ -88,6 +87,28 @@ describe('HistoryPage', () => {
     expect(screen.getByRole('link', { name: /Maratón de Valencia/ }).getAttribute('href')).toBe(
       '/compra/11111111-1111-4111-8111-111111111111',
     );
+  });
+
+  it('puts first what is waiting for the user', () => {
+    mocks.purchases = {
+      isLoading: false,
+      isError: false,
+      data: {
+        items: [
+          item(),
+          item({
+            transaction_id: '12121212-1212-4121-8121-121212121212',
+            race_name: 'Behobia',
+            technical_status: 'TRANSFER_SUBMITTED',
+          }),
+        ],
+      },
+    };
+
+    render(<HistoryPage />);
+
+    const [first] = screen.getAllByRole('link', { name: /Valencia|Behobia/ });
+    expect(first).toHaveTextContent('Te toca confirmar el cambio');
   });
 
   it('does not offer receipts for sales', async () => {

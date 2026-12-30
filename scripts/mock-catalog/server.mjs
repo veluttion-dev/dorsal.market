@@ -266,7 +266,7 @@ function search(params) {
 const CORS = {
   'access-control-allow-origin': '*',
   'access-control-allow-headers': '*',
-  'access-control-allow-methods': 'GET,POST,OPTIONS',
+  'access-control-allow-methods': 'GET,POST,PUT,DELETE,OPTIONS',
 };
 
 function send(res, status, body, headers = {}) {
@@ -312,7 +312,9 @@ createServer(async (req, res) => {
 
   if (path === '/api/v1/me/dorsals' && req.method === 'GET') {
     const seller = req.headers['x-user-id'] ?? DEMO_USER_ID;
-    const mine = dorsals.filter((d) => d.seller_id === seller && d.status !== 'sold');
+    const mine = dorsals.filter(
+      (d) => d.seller_id === seller && d.status !== 'sold' && d.status !== 'cancelled',
+    );
     return send(res, 200, {
       items: mine.map((d) => ({
         ...pick(d, SUMMARY_KEYS),
@@ -321,6 +323,17 @@ createServer(async (req, res) => {
       })),
     });
   }
+
+  const own = path.match(/^\/api\/v1\/me\/dorsals\/([\w-]+?)(\/restore)?$/);
+  if (own && (req.method === 'DELETE' || (req.method === 'POST' && own[2]))) {
+    const dorsal = dorsals.find((d) => d.id === own[1]);
+    if (!dorsal) return send(res, 404, { detail: 'Dorsal no encontrado' });
+    const published = url.searchParams.get('publish') === 'true';
+    dorsal.status = req.method === 'DELETE' ? 'cancelled' : published ? 'published' : 'draft';
+    return send(res, 204);
+  }
+
+  if (path === '/api/v1/events' && req.method === 'POST') return send(res, 204, '');
 
   if (path === '/api/v1/dorsals/photos' && req.method === 'POST') {
     await readBody(req);
@@ -362,7 +375,10 @@ createServer(async (req, res) => {
   const detail = path.match(/^\/api\/v1\/dorsals\/([\w-]+)$/);
   if (detail && req.method === 'GET') {
     const d = dorsals.find((x) => x.id === detail[1]);
-    return d ? send(res, 200, d) : send(res, 404, { detail: 'Dorsal no encontrado' });
+    if (!d) return send(res, 404, { detail: 'Dorsal no encontrado' });
+    // La ficha pública no lleva el contacto del vendedor.
+    const { contact_phone, contact_email, ...shown } = d;
+    return send(res, 200, shown);
   }
 
   send(res, 404, { detail: `Mock Catalog: ${req.method} ${path} no implementado` });

@@ -1,7 +1,9 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
+import { FeedbackHeaderButton } from '../feedback-header-button.client';
 import { FeedbackTab } from '../feedback-tab.client';
+import { openFeedback } from '../open-feedback';
 
 describe('FeedbackTab', () => {
   it('renders a side tab with an accessible name', () => {
@@ -13,13 +15,28 @@ describe('FeedbackTab', () => {
     expect(tab).toHaveClass('h-11');
   });
 
-  it('shows the full label on the mobile button too, not just «Feedback»', () => {
+  it('opens from elsewhere, as the mobile menu does', async () => {
     render(<FeedbackTab />);
 
-    const mobile = screen.getByRole('button', { name: '¡Ayúdanos a mejorar!' });
+    act(() => openFeedback());
 
-    expect(mobile).toHaveClass('md:hidden');
-    expect(mobile).not.toHaveTextContent(/^feedback$/i);
+    expect(await screen.findByRole('dialog')).toBeInTheDocument();
+  });
+
+  it('opens from the mobile header button and gives it the focus back', async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <FeedbackHeaderButton />
+        <FeedbackTab />
+      </>,
+    );
+    const header = screen.getAllByRole('button', { name: /enviar feedback/i })[0] as HTMLElement;
+
+    await user.click(header);
+    await user.click(screen.getByRole('button', { name: /cerrar/i }));
+
+    expect(header).toHaveFocus();
   });
 
   it('opens the feedback dialog', async () => {

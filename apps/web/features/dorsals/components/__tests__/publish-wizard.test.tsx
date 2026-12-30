@@ -65,7 +65,7 @@ async function fillPublishForm() {
   await user.selectOptions(screen.getByLabelText('Ciudad'), 'Madrid, Madrid');
   await user.selectOptions(screen.getByLabelText('Distancia'), '10k');
   await user.type(screen.getByLabelText(/Precio/), '40');
-  await user.type(screen.getByLabelText(/Telefono|Teléfono/), '600000000');
+  await user.type(screen.getByLabelText(/Teléfono|Teléfono/), '600000000');
 }
 
 describe('PublishWizard', () => {

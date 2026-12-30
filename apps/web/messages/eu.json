@@ -22,7 +22,8 @@
     "go_home": "Kmbio, joan hasierako orrira",
     "calendar": "Lasterketen egutegia",
     "wallet": "Nire diru-zorroa",
-    "listings": "Nire iragarkiak"
+    "listings": "Nire iragarkiak",
+    "feedback": "Bidali iradokizunak"
   },
   "footer": {
     "tagline": "Erosi eta saldu herri-lasterketetako dortsalak, ordainketa gordailuan dela. Korrikalarientzat egina.",
@@ -78,7 +79,6 @@
     "includes": "Zer dakar?",
     "price": "Prezioa",
     "payment_escrow": "Ordainketa gordailuan",
-    "contact": "Kontaktua",
     "bib": "#{number} dortsala",
     "corral": "{name} kaxoia",
     "not_found": "Ez da dortsala aurkitu",
@@ -97,7 +97,9 @@
     "shirt_size": "{size} neurria",
     "photo_alt": "{race} lasterketako dortsalaren argazkia",
     "transfer_warning": "Ordaindu aurretik, egiaztatu lasterketak dortsala lagatzen uzten duela.",
-    "custody_note": "Dirua gordailuan geratzen da. Saltzaileak oraindik ez du kobratzen."
+    "custody_note": "Dirua gordailuan geratzen da. Saltzaileak oraindik ez du kobratzen.",
+    "photo_enlarge": "Ikusi argazki osoa",
+    "results_heading": "Emaitzak"
   },
   "share": {
     "button": "Partekatu",
@@ -200,14 +202,15 @@
     "country_hint": "Gero ezin da aldatu. Oraingoz, euroguneko herrialdeak soilik."
   },
   "history": {
-    "title": "Historia",
+    "title": "Erosketak eta salmentak",
     "purchases": "Erosketak",
     "sales": "Salmentak",
     "no_items": "Ez dago mugimendurik.",
     "loading": "Historia kargatzen...",
     "load_error": "Ezin izan da historia kargatu.",
     "unnamed_race": "Izenik gabeko lasterketa",
-    "view_receipt": "Ikusi ordainagiria"
+    "view_receipt": "Ikusi ordainagiria",
+    "open": "Ikusi jarraipena"
   },
   "notifications": {
     "title": "Jakinarazpenak",
@@ -257,7 +260,6 @@
     "bib_number": "Dortsal-zenbakia",
     "corral": "Kaxoia",
     "includes": "Barne",
-    "seller_contact": "Saltzailearen kontaktua",
     "sale_reason": "Saltzeko arrazoia",
     "missing_title": "Erosketa honetarako falta diren datuak",
     "missing_note": "Erosketa honetan bakarrik gordeko dira eta ez dute zure profila aldatuko.",
@@ -272,7 +274,8 @@
     "stripe_missing": "Stripe ez dago modu lokalean konfiguratuta. Aukera hau Transaction simulatuta duen garapenerako baino ez da. Konfiguratu NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY benetako ordainketa-formularioa erakusteko.",
     "preparing_reservation": "Erreserba prestatzen",
     "retry_reservation": "Saiatu berriro erreserbatzen",
-    "session_expired": "Zure saioa iraungi da. Hasi saioa berriro jarraitzeko."
+    "session_expired": "Zure saioa iraungi da. Hasi saioa berriro jarraitzeko.",
+    "contact_after_payment": "Saltzailearen harremanetarako datuak zure ordainketa atxikita geratzen denean ikusiko dituzu."
   },
   "confirmation": {
     "title": "Erosketa berretsita",
@@ -289,7 +292,7 @@
   },
   "buyer_data": {
     "title": "Transferentziarako datuak",
-    "description": "Saltzaileak zer ikusiko duen: izena, nortasun-agiria, posta elektronikoa, telefonoa, neurria, aurreikusitako denbora, larrialdietarako kontaktua eta bete dituzun datu medikoak. Titularra aldatzeko behar ditu.",
+    "description": "Ordaintzen duzunean saltzaileak ikusiko duena: profilean gordetako datu guztiak (izena, nortasun-agiria, generoa, adina, posta, telefonoa, helbidea, kluba, lizentzia, datu medikoak eta informazio gehigarria) eta erosketa honetako neurria, aurreikusitako denbora eta larrialdietarako kontaktua. Titularra aldatzeko behar ditu.",
     "need_login": "Hasi saioa ordaindu aurretik zure profila egiaztatzeko.",
     "checking": "Zure profila egiaztatzen...",
     "complete_pending": "Osatu falta diren datuak erreserbatu aurretik.",
@@ -435,7 +438,8 @@
     "min_length_error": "Idatzi gutxienez 20 karaktere iritzia baliagarria izan dadin.",
     "rate_limited": "Une honetan ezin dugu iritzi gehiago jaso. Saiatu geroago.",
     "error": "Ezin izan da iritzia bidali. Saiatu berriro.",
-    "success": "Eskerrik asko, zure iritzia jaso dugu"
+    "success": "Eskerrik asko, zure iritzia jaso dugu",
+    "header_button": "Lagundu"
   },
   "photo_upload": {
     "preview_alt": "Dortsalaren aurrebista",
@@ -498,7 +502,7 @@
     "back": "Atzera",
     "next": "Hurrengoa",
     "photo_required": "Igo dortsalaren argazki bat jarraitzeko.",
-    "visibility_notice": "«Erakutsi» markatzen baduzu, fitxa bisitatzen duen edonork ikusiko du, saiorik hasi gabe.",
+    "visibility_notice": "«Erakutsi» markatzen baduzu, dortsala erosten dizunak bakarrik ikusiko du, ordainketa atxikita dagoenean.",
     "preview_title": "Horrela ikusiko da zerrendan",
     "preview_race": "Zure lasterketa",
     "preview_city": "Herria",
@@ -579,7 +583,6 @@
     "gender_female": "Emakumezkoa",
     "gender_other": "Bestelakoa",
     "gender_prefer_not": "Nahiago dut ez esan",
-    "required_note": "* Nahitaezko eremuak",
     "optional": "(aukerakoa)",
     "sections_label": "Profilaren ataalak",
     "section_data": "Nire datuak",
@@ -594,8 +597,15 @@
     "section_wallet": "Diru-zorroa",
     "section_alerts": "Alertak",
     "section_listings": "Nire iragarkiak",
-    "sections_previous": "Aurreko atalak",
-    "sections_next": "Atal gehiago"
+    "group_account": "Kontua",
+    "group_activity": "Jarduera",
+    "group_money": "Dirua",
+    "group_news": "Abisuak",
+    "sharing_note": "«(aukerakoa)» ez duena nahitaezkoa da erosteko. Dortsala erosi eta ordainketa atxikita geratzen denean, saltzaileak datu hauek ikusten ditu titularra aldatzeko. Lehenago ez ditu inork ikusten.",
+    "saving": "Gordetzen…",
+    "saved": "Gordeta",
+    "unsaved": "Gorde gabeko aldaketak dituzu",
+    "unsaved_warning": "Gorde gabeko aldaketak dituzu. Irten hala ere?"
   },
   "auth": {
     "login_title": "Sartu",
@@ -681,7 +691,7 @@
     "step3_title": "Argitaratu dortsala",
     "step3_body": "Igo argazki bat eta osatu datuak: lasterketa, data, distantzia, prezioa eta zer dakarren (txipa, kamiseta, domina…).",
     "step4_title": "Jaso erreserba bat",
-    "step4_body": "Norbaitek erosten duenean, haren ordainketa gordailuan atxikitzen da eta aldaketarako datuak jasotzen dituzu. 7 egun dituzu froga bidaltzeko; bestela, erosleari dirua itzultzen zaio.",
+    "step4_body": "Norbaitek erosten duenean, haren ordainketa gordailuan atxikitzen da eta aldaketarako datuak jasotzen dituzu. 7 egun dituzu froga bidaltzeko; bestela, erosleari dirua itzultzen zaio. Saltzaileak profilean gordetako gainerakoa ere ikusten du.",
     "step5_title": "Egin titulartasun-aldaketa",
     "step5_body": "Izapidetu aldaketa lasterketaren antolatzaileekin, eroslearen datuak erabiliz.",
     "step6_title": "Igo froga",
@@ -703,7 +713,7 @@
     "step3_title": "Erreserbatu eta ordaindu",
     "step3_body": "Erostean, zenbatekoa gordailuan atxikitzen da (escrow). Saltzaileak ez du oraindik dirua jasotzen.",
     "step4_title": "Saltzaileak aldaketa egiten du",
-    "step4_body": "Zure datuekin, saltzaileak titulartasun-aldaketa izapidetzen du lasterketaren antolatzaileekin eta froga igotzen du. 7 egun ditu: bidaltzen ez badu, dirua itzultzen zaizu. Saltzaileak zure izena, nortasun-agiria, posta, telefonoa, neurria, aurreikusitako denbora, larrialdietarako kontaktua eta bete dituzun datu medikoak ikusten ditu.",
+    "step4_body": "Zure datuekin, saltzaileak titulartasun-aldaketa izapidetzen du lasterketaren antolatzaileekin eta froga igotzen du. 7 egun ditu: bidaltzen ez badu, dirua itzultzen zaizu. Saltzaileak zure izena, nortasun-agiria, posta, telefonoa, neurria, aurreikusitako denbora, larrialdietarako kontaktua eta bete dituzun datu medikoak ikusten ditu. Saltzaileak profilean gordetako gainerakoa ere ikusten du.",
     "step5_title": "Berretsi aldaketa",
     "step5_body": "Egiaztatu dortsala zure izenean dagoela eta berretsi. Froga bidaltzen denetik 5 egun dituzu berresteko edo erreklamazioa irekitzeko.",
     "step6_title": "Funtsak askatzen dira eta baloratzen duzu",
@@ -730,12 +740,19 @@
     "estimated_time": "Aurreikusitako denbora",
     "emergency_contact": "Larrialdietarako kontaktua",
     "medical_info": "Informazio medikoa",
-    "passport": "Pasaportea"
+    "passport": "Pasaportea",
+    "gender": "Generoa",
+    "age": "Adina",
+    "address": "Helbidea",
+    "postal_code": "Posta-kodea",
+    "club": "Kluba",
+    "federation_license": "Federazio-lizentzia",
+    "additional_info": "Informazio gehigarria"
   },
   "escrow": {
     "title": "Zure dirua, urratsez urrats",
     "pause": "Pausatu",
-    "hint": "Ukitu urrats bat eta sakatu «Xehetasun gehiago» azalpena ikusteko.",
+    "hint": "Ukitu urrats bat azalpena ikusteko.",
     "you": "Zu",
     "vault": "Gordailua",
     "seller": "Saltzailea",
@@ -758,7 +775,6 @@
     "s4_detail": "Berrestean, saltzaileak kobratzen du. Froga bidaltzen duenetik 5 egun igarotzen badira zuk berretsi edo erreklamaziorik ireki gabe, ordainketa berez askatzen da.",
     "resume": "Jarraitu animazioa",
     "replay": "Errepikatu urratsa",
-    "more_details": "Xehetasun gehiago",
     "looping": "Begiztan"
   },
   "course": {
@@ -1059,7 +1075,8 @@
     "reassign_to": "Berresleitu honi",
     "choose_admin": "Aukeratu administratzailea",
     "assignment_title": "Esleipena",
-    "thread_assign_first": "Esleitu eztabaida zure buruari idazteko eta ebazteko."
+    "thread_assign_first": "Esleitu eztabaida zure buruari idazteko eta ebazteko.",
+    "usage_link": "Erabilera"
   },
   "distance": {
     "ultra": "Ultra",
@@ -1081,7 +1098,8 @@
     "federation_license": "Adib.: RFEA-123456",
     "emergency_contact": "+34 600 123 456",
     "medical_info": "Adib.: alergiak, ohiko medikazioa...",
-    "additional_info": "Partekatu nahi duzun edozein informazio..."
+    "additional_info": "Partekatu nahi duzun edozein informazio...",
+    "age": "34"
   },
   "profile_errors": {
     "dni_format": "Egiaztatu agiria: NAN (12345678Z), AIZ (X1234567L) edo pasaportea bere herrialdearekin",
@@ -1147,7 +1165,7 @@
     "purpose_title": "Zertarako",
     "purpose": "Zure kontua sortzeko, erosketak kobratu eta ordaintzeko, eta saltzaileak dortsala eroslearen izenean jar dezan. [BASE JURÍDICA]",
     "recipients_title": "Nork jasotzen dituen",
-    "runner_data": "Nortasun-agiria, telefonoa, neurria, aurreikusitako denbora eta larrialdietarako kontaktua",
+    "runner_data": "Nortasun-agiria, telefonoa, neurria, aurreikusitako denbora, larrialdietarako kontaktua eta profilean gordetakoa (generoa, adina, helbidea, posta-kodea, kluba, lizentzia eta informazio gehigarria)",
     "to_seller": "Saltzailea, erosi ondoren",
     "medical": "Bete dituzun datu medikoak",
     "card": "Txartelaren datuak",
@@ -1190,7 +1208,7 @@
     "draft": "Argitaratzen ari zaren dortsal baten zirriborroa.",
     "intro": "Sarrerako animazioa ikusi duzula.",
     "analytics_title": "Analitika eta publizitatea",
-    "analytics": "Ez da bat ere erabiltzen."
+    "analytics": "Ez da analitika- edo publizitate-cookierik erabiltzen. Erosketa edo argitalpen baten urrats bakoitza zenbat aldiz egiten den modu anonimoan zenbatzen dugu, nor zaren edo nondik sartzen zaren gorde gabe."
   },
   "calendar": {
     "eyebrow": "Egutegia",
@@ -1225,7 +1243,8 @@
       "10": "Urria",
       "11": "Azaroa",
       "12": "Abendua"
-    }
+    },
+    "show_month": "Ikusi {month} hileko lasterketak"
   },
   "rating": {
     "aria": "5 dominatik {value}",
@@ -1244,7 +1263,7 @@
   },
   "wallet": {
     "title": "Nire diru-zorroa",
-    "intro": "Zure salmenten dirua hona iristen da. Atera erregistratu zenuen banku-kontura. 60 egunez atera gabe dagoena automatikoki ordaintzen dizugu. Zure erosketak txartelez ordaintzen dira: mugimenduetan ikusiko dituzu, baina ez dute saldo hau aldatzen.",
+    "intro": "Zure salmenten dirua. Atera bankura nahi duzunean; 60 egunera automatikoki sartuko dizugu.",
     "balance_label": "Saldoa",
     "available": "Saldo erabilgarria",
     "pending": "Askatzeko dagoena",
@@ -1271,9 +1290,9 @@
     "err_generic": "Ezin izan da eragiketa osatu. Saiatu berriro.",
     "payouts_disabled": "Dirua ateratzeko kobrantzak aktibatu behar dituzu.",
     "payouts_setup": "Aktibatu kobrantzak",
-    "card_note": "Ez du zure saldoa aldatzen",
     "type_PURCHASE": "Erosketa",
-    "type_REFUND": "Itzulketa"
+    "type_REFUND": "Itzulketa",
+    "withdraw_min": "Ateratzeko gutxienez {min} behar dituzu."
   },
   "alerts": {
     "follow": "Abisatu",
@@ -1351,7 +1370,7 @@
     "q_race_allows": "Edozein lasterketaren dortsala sal dezaket?",
     "a_race_allows": "Ez. Lasterketa guztiek ez dute dortsala lagatzen uzten. Begiratu araudia argitaratu edo erosi aurretik; onartzen ez badu, ez egin.",
     "q_seller_data": "Zer datu ikusten ditu saltzaileak?",
-    "a_seller_data": "Titulartasun-aldaketa izapidetzeko beharrezkoak: zure izena, nortasun-agiria, posta elektronikoa, telefonoa, tailla, aurreikusitako denbora, larrialdietarako kontaktua eta bete dituzun datu medikoak.",
+    "a_seller_data": "Ordainketa atxikita geratzen denean, titulartasun-aldaketa egiteko: izena, nortasun-agiria, posta, telefonoa, neurria, aurreikusitako denbora, larrialdietarako kontaktua, datu medikoak eta profilean gordetako gainerakoa (generoa, adina, helbidea, kluba, lizentzia eta informazio gehigarria).",
     "q_payout": "Nola kobratzen dut saltzen dudanean?",
     "a_payout": "Lehenengo, zure kobrantzak aktibatzen dituzu. Erosleak aldaketa berresten duenean, edo froga bidali eta 5 egun erantzunik gabe igarotzen direnean, dirua zure Kmbio zorroan sartzen da.",
     "q_alerts": "Nola jakingo dut nire lasterketaren dortsal bat ateratzen bada?",
@@ -1371,11 +1390,6 @@
     "open_sale": "Ikusi salmenta",
     "view": "Ikusi iragarkia",
     "state": {
-      "pending_payment": "Erreserbatuta, ordainketa bidean",
-      "accept": "Salduta: salmenta onartzea dagokizu",
-      "upload": "Salmenta onartuta: igo aldaketaren froga",
-      "waiting": "Froga bidalita: baieztapenaren zain",
-      "dispute": "Erreklamazioan",
       "published": "Salgai",
       "expired": "Lasterketa egina",
       "draft": "Zirriborroa",
@@ -1396,7 +1410,26 @@
     },
     "edit": "Editatu",
     "continue": "Amaitu",
-    "draft_badge": "Zirriborroa"
+    "draft_badge": "Zirriborroa",
+    "withdraw": {
+      "cancel": "Utzi",
+      "undo": "Desegin",
+      "error": "Ezin izan da kendu. Saiatu berriro.",
+      "restored": "Iragarkia berreskuratuta",
+      "restore_error": "Ezin izan da iragarkia berreskuratu.",
+      "published": {
+        "action": "Salmentatik kendu",
+        "title": "Iragarkia kendu?",
+        "body": "«{race}» ez da gehiago salgai egongo.",
+        "done": "Iragarkia kenduta"
+      },
+      "draft": {
+        "action": "Ezabatu zirriborroa",
+        "title": "Zirriborroa ezabatu?",
+        "body": "«{race}» zirriborroa ezabatuko da.",
+        "done": "Zirriborroa ezabatuta"
+      }
+    }
   },
   "how_it_works": {
     "eyebrow": "Nola funtzionatzen du",
@@ -1479,5 +1512,91 @@
     "passport": "Pasaportea",
     "country": "Pasaportearen herrialdea",
     "passport_number": "Pasaporte-zenbakia"
+  },
+  "copy": {
+    "copy": "Kopiatu: {label}",
+    "copied": "{label}: kopiatuta",
+    "failed": "Ezin izan da kopiatu"
+  },
+  "seller_contact": {
+    "title": "Saltzailearen kontaktua",
+    "use_only": "Erabili erosketa honi buruzko zalantzak argitzeko bakarrik.",
+    "name": "Izena",
+    "phone": "Telefonoa",
+    "email": "Posta"
+  },
+  "next_step": {
+    "seller": {
+      "PENDING_PAYMENT": "Erreserbatuta, ordainketa bidean",
+      "PAYMENT_RECEIVED": "Salmenta onartzea dagokizu",
+      "TRANSFER_IN_PROGRESS": "Froga igotzea dagokizu",
+      "TRANSFER_SUBMITTED": "Eroslearen zain",
+      "IN_DISPUTE": "Gatazkan",
+      "RELEASED_TO_SELLER": "Salmenta kobratuta",
+      "REFUNDED_TO_BUYER": "Erosleari itzulita",
+      "CANCELLED": "Bertan behera"
+    },
+    "buyer": {
+      "PENDING_PAYMENT": "Ordaintzea falta zaizu",
+      "PAYMENT_RECEIVED": "Saltzailearen zain",
+      "TRANSFER_IN_PROGRESS": "Saltzailearen frogaren zain",
+      "TRANSFER_SUBMITTED": "Aldaketa berrestea dagokizu",
+      "IN_DISPUTE": "Gatazkan",
+      "RELEASED_TO_SELLER": "Erosketa osatuta",
+      "REFUNDED_TO_BUYER": "Dirua itzuli dizugu",
+      "CANCELLED": "Bertan behera"
+    }
+  },
+  "released": {
+    "buyer_title": "Dortsala zurea da!",
+    "buyer_body": "Entrenatzera. Saltzaileak kobratu du.",
+    "seller_title": "Salmenta itxita!",
+    "seller_body": "Dirua zure zorroan dago."
+  },
+  "page_title": {
+    "login": "Sartu",
+    "register": "Sortu kontua",
+    "recover": "Berreskuratu pasahitza",
+    "profile": "Nire datuak",
+    "complete_profile": "Osatu profila",
+    "listings": "Nire iragarkiak",
+    "history": "Erosketak eta salmentak",
+    "ratings": "Balorazioak",
+    "payouts": "Kobrantzak",
+    "disputes": "Nire gatazkak",
+    "notifications": "Jakinarazpenak",
+    "tracking": "Jarraipena",
+    "receipt": "Ordainagiria",
+    "confirmation": "Ordainketaren berrespena",
+    "onboarding": "Konfiguratu kobrantzak",
+    "admin": "Gatazkak · Administrazioa",
+    "usage": "Webaren erabilera",
+    "public_profile": "Korrikalariaren profila",
+    "not_found": "Ez da orria aurkitu"
+  },
+  "usage": {
+    "back": "Itzuli gatazketara",
+    "title": "Webaren erabilera",
+    "subtitle": "Azken {days} egunetan urrats bakoitza zenbat aldiz egin den. Kontagailu anonimoak dira: ez dute nor gordetzen.",
+    "loading": "Kargatzen…",
+    "load_error": "Ezin izan dira datuak kargatu.",
+    "funnel_buy": "Erosi",
+    "funnel_publish": "Argitaratu",
+    "median_accept": "Ordainketatik saltzaileak onartu arteko mediana: {hours, number} h.",
+    "no_accepts": "Aldi honetan ez dago oraindik onartutako salmentarik.",
+    "event": {
+      "dorsal_viewed": "Ikusitako dortsal-fitxak",
+      "buy_clicked": "«Erosi» sakatu dute",
+      "checkout_profile_missing": "Profila osatzea falta zitzaien",
+      "profile_saved": "Gordetako profilak",
+      "checkout_started": "Ordainketara iritsi dira",
+      "payment_confirmed": "Berretsitako ordainketak",
+      "publish_started": "Argitaratzen hasi dira",
+      "publish_step_photo": "Argazkia gainditu dute",
+      "publish_step_race": "Lasterketaren datuak gainditu dituzte",
+      "publish_step_items": "Barne duena gainditu dute",
+      "publish_step_price": "Prezioa gainditu dute",
+      "published": "Argitaratutako dortsalak"
+    }
   }
 }

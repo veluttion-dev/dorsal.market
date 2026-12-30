@@ -46,7 +46,7 @@ describe('getTransactionErrorMessage', () => {
 
   it('falls back to a generic message for unknown errors', () => {
     expect(message(new Error('boom'))).toBe(
-      'No se pudo completar la operacion. Intentalo de nuevo en unos minutos.',
+      'No se pudo completar la operación. Inténtalo de nuevo en unos minutos.',
     );
   });
 

@@ -17,7 +17,7 @@ import {
   SELLER_PROBLEM_MESSAGE_MIN,
   type SellerProblemCategory,
 } from '@dorsal/schemas';
-import { Send } from 'lucide-react';
+import { Loader2, Send } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { toast } from 'sonner';
@@ -138,7 +138,7 @@ export function SellerProblemReport({ transactionId }: { transactionId: string }
         <p className="text-xs text-text-muted">{t('images_only')}</p>
       </div>
       <Button type="button" disabled={!valid || report.isPending} onClick={submit}>
-        <Send />
+        {report.isPending ? <Loader2 className="animate-spin" /> : <Send />}
         {t('submit')}
       </Button>
       {helper ? (

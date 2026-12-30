@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
+import { FeedbackHeaderButton } from '../feedback/feedback-header-button.client';
 import { NotificationBell } from '../notifications/notification-bell.client';
 import { Wordmark } from './brand-mark';
 import { LanguageSelect } from './language-select.client';
@@ -63,6 +64,7 @@ export async function Nav({
         </div>
 
         <div className="flex items-center gap-1 md:hidden">
+          <FeedbackHeaderButton />
           <NavMobile session={session} />
         </div>
       </div>

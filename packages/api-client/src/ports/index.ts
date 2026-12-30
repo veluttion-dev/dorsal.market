@@ -1,4 +1,5 @@
 export * from './dorsals';
+export * from './usage';
 export * from './users';
 export * from './transactions';
 export * from './reviews';

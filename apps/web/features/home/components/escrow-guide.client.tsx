@@ -1,6 +1,6 @@
 'use client';
 import { cn } from '@/lib/utils';
-import { Check, ChevronRight, Lock, Repeat } from 'lucide-react';
+import { Check, Lock, Repeat } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 
@@ -134,7 +134,7 @@ export function EscrowGuide() {
             style={{ left: COLUMN[shown >= 2 ? 0 : 2] }}
           >
             <span className="display block text-3xl">1204</span>
-            <span className="font-mono text-[11px] font-bold">
+            <span className="font-mono text-xs font-bold">
               {shown >= 2 ? t('you') : t('seller')}
             </span>
             <Check
@@ -158,37 +158,24 @@ export function EscrowGuide() {
                 onClick={() => goTo(index, true)}
                 className={cn(
                   'group flex h-full min-h-11 w-full cursor-pointer flex-col gap-1 rounded-md text-left transition hover:bg-paper/10 sm:-mx-1.5 sm:w-[calc(100%+0.75rem)] sm:px-1.5 sm:pb-1.5',
-                  index === step
-                    ? 'opacity-100'
-                    : 'opacity-60 hover:opacity-100 focus-visible:opacity-100',
+                  index === step && 'bg-paper/10',
                 )}
               >
                 <span
                   className={cn('h-1.5 w-full', index <= step ? 'bg-coral' : 'bg-paper/20')}
                   aria-hidden="true"
                 />
-                <span className="whitespace-nowrap font-mono text-xs font-bold text-led sm:font-led sm:text-2xl sm:font-black">
+                <span className="whitespace-nowrap font-mono text-xs font-bold text-led sm:text-base">
                   {t('step', { n: index + 1 })}
                 </span>
                 <span className="hidden font-bold sm:block">{t(`s${index}_title`)}</span>
                 <span className="hidden text-sm text-paper/75 sm:block">{t(`s${index}_body`)}</span>
-                {/* Siempre a la vista, también en móvil: deja claro que cada parcial se abre. */}
-                <span className="mt-auto flex items-center gap-1 pt-1 text-[10px] font-bold leading-tight text-led underline-offset-2 group-hover:underline sm:pt-2 sm:text-xs">
-                  {looping && index === step ? (
-                    <>
-                      <Repeat aria-hidden="true" className="hidden size-4 shrink-0 sm:block" />
-                      {t('looping')}
-                    </>
-                  ) : (
-                    <>
-                      {t('more_details')}
-                      <ChevronRight
-                        aria-hidden="true"
-                        className="hidden size-4 shrink-0 sm:block"
-                      />
-                    </>
-                  )}
-                </span>
+                {looping && index === step ? (
+                  <span className="mt-auto flex items-center gap-1 pt-1 text-xs font-bold text-led">
+                    <Repeat aria-hidden="true" className="hidden size-4 shrink-0 sm:block" />
+                    {t('looping')}
+                  </span>
+                ) : null}
               </button>
             </li>
           ))}
@@ -202,7 +189,7 @@ export function EscrowGuide() {
           <span className="block font-bold sm:hidden">{t(`s${step}_title`)}</span>
           <span className="block text-base sm:text-lg">{t(`s${step}_detail`)}</span>
         </p>
-        <p className="font-mono text-xs text-paper/60">
+        <p className="font-mono text-xs text-paper/70">
           {t('hint')} {t('example')}.
         </p>
       </div>

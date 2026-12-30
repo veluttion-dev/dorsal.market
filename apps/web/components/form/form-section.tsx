@@ -19,7 +19,7 @@ export function FormSection({
         </span>
         <h2 className="text-base font-semibold">{title}</h2>
         {badge && (
-          <span className="ml-auto rounded-full bg-bg-elevated px-3 py-0.5 text-[11px] font-bold uppercase tracking-wide text-text-muted">
+          <span className="ml-auto rounded-full bg-bg-elevated px-3 py-0.5 text-xs font-bold uppercase tracking-wide text-text-muted">
             {badge}
           </span>
         )}

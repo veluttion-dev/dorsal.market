@@ -78,8 +78,6 @@ export const DorsalDetail = DorsalSummary.extend({
     requires_emergency_contact: false,
     fixed_shirt_size: null,
   }),
-  contact_phone: z.string().nullable(),
-  contact_email: z.string().email().nullable(),
   sale_reason: z.string().nullable(),
   seller_id: Uuid,
   seller_name: z.string().nullable().default(null),
@@ -187,8 +185,8 @@ export const PublishDorsalInput = z
       emptyNumberToUndefined,
       z.coerce
         .number()
-        .min(MIN_PRICE_EUR, 'El precio minimo es 0,50 €')
-        .max(MAX_PRICE_EUR, 'El precio maximo es 999.999,99 €')
+        .min(MIN_PRICE_EUR, 'El precio mínimo es 0,50 €')
+        .max(MAX_PRICE_EUR, 'El precio máximo es 999.999,99 €')
         .refine(hasAtMostTwoDecimals, 'El precio admite como mucho dos decimales')
         .optional(),
     ),
@@ -216,10 +214,10 @@ export const PublishDorsalInput = z
     const required = [
       ['race_name', v.race_name, 'Introduce el nombre de la carrera'],
       ['race_date', v.race_date, 'Introduce la fecha de la carrera'],
-      ['location', v.location, 'Introduce la ubicacion'],
+      ['location', v.location, 'Introduce la ubicación'],
       ['distance', v.distance, 'Selecciona una distancia'],
       ['included_items', v.included_items, 'Indica que incluye el dorsal'],
-      ['price_amount', v.price_amount, 'Introduce un precio valido'],
+      ['price_amount', v.price_amount, 'Introduce un precio válido'],
     ] as const;
 
     for (const [path, value, message] of required) {
@@ -231,7 +229,7 @@ export const PublishDorsalInput = z
     if (!v.contact?.phone?.trim() && !v.contact?.email?.trim()) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: 'Introduce un telefono o un email de contacto',
+        message: 'Introduce un teléfono o un email de contacto',
         path: ['contact', 'phone'],
       });
     }

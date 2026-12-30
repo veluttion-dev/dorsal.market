@@ -2,7 +2,7 @@
 import { FilePicker } from '@/components/form/file-picker.client';
 import { Button } from '@/components/ui/button';
 import { useSubmitProof } from '@/features/transactions/hooks/use-submit-proof';
-import { Upload } from 'lucide-react';
+import { Loader2, Upload } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { toast } from 'sonner';
@@ -35,7 +35,7 @@ export function ProofUploader({ transactionId }: { transactionId: string }) {
         disabled={!file || submitProof.isPending}
         onClick={submit}
       >
-        <Upload />
+        {submitProof.isPending ? <Loader2 className="animate-spin" /> : <Upload />}
         {t('upload')}
       </Button>
     </div>

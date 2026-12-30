@@ -42,7 +42,7 @@ describe('BuyerDataNotice', () => {
   it('asks anonymous users to sign in before paying', () => {
     render(<BuyerDataNotice isAuthenticated={false} />);
 
-    expect(screen.getByText(/inicia sesion/i)).toBeInTheDocument();
+    expect(screen.getByText(/inicia sesión/i)).toBeInTheDocument();
   });
 
   it('does not block complete identity profiles on runner data', () => {

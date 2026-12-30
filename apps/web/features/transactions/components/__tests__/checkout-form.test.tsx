@@ -99,8 +99,6 @@ function makeDorsal(overrides: Partial<DorsalDetail> = {}): DorsalDetail {
       fixed_shirt_size: null,
     },
     price_amount: 35,
-    contact_phone: '612345678',
-    contact_email: 'ana.runner@example.com',
     sale_reason: 'Lesion muscular, no puedo correr',
     status: 'published',
     seller_name: 'Lucia Martin',
@@ -157,7 +155,7 @@ describe('CheckoutForm', () => {
 
     await waitFor(() =>
       expect(mocks.toastError).toHaveBeenCalledWith(
-        'Este dorsal ya esta reservado por otra persona. Te devolvemos al catalogo.',
+        'Este dorsal ya está reservado por otra persona. Te devolvemos al catálogo.',
       ),
     );
     expect(mocks.push).toHaveBeenCalledWith('/dorsales');
@@ -208,7 +206,7 @@ describe('CheckoutForm', () => {
     render(<CheckoutForm dorsal={makeDorsal({ race_name: 'Madrid' })} />);
 
     expect(screen.getByText(/pago seguro con stripe/i)).toBeVisible();
-    expect(screen.getByText(/stripe no esta configurado/i)).toBeVisible();
+    expect(screen.getByText(/stripe no está configurado/i)).toBeVisible();
     expect(screen.getByText(/NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY/i)).toBeVisible();
   });
 
@@ -220,7 +218,7 @@ describe('CheckoutForm', () => {
 
     await waitFor(() =>
       expect(mocks.toastError).toHaveBeenCalledWith(
-        'Tu sesion ha caducado. Vuelve a iniciar sesion para continuar.',
+        'Tu sesión ha caducado. Vuelve a iniciar sesión para continuar.',
       ),
     );
     expect(mocks.mutateAsync).not.toHaveBeenCalled();
@@ -268,7 +266,7 @@ describe('CheckoutForm', () => {
         '/login?callbackUrl=%2Fcompra%2Fcheckout%2F55555555-5555-4555-8555-555555555555',
       ),
     );
-    expect(mocks.toastError).toHaveBeenCalledWith('Inicia sesion para comprar');
+    expect(mocks.toastError).toHaveBeenCalledWith('Inicia sesión para comprar');
     expect(mocks.mutateAsync).not.toHaveBeenCalled();
   });
 
@@ -445,8 +443,7 @@ describe('CheckoutForm', () => {
     expect(screen.getByText('A-1234')).toBeVisible();
     expect(screen.getByText('B')).toBeVisible();
     expect(screen.getByText('Lesion muscular, no puedo correr')).toBeVisible();
-    expect(screen.getByText('612345678')).toBeVisible();
-    expect(screen.getByText('ana.runner@example.com')).toBeVisible();
+    expect(screen.getByText(/datos de contacto del vendedor cuando tu pago/i)).toBeVisible();
     expect(screen.getByText(/pago seguro con stripe/i)).toBeVisible();
     expect(screen.getByText('Camiseta')).toBeVisible();
     expect(screen.getByLabelText('Tiempo estimado')).toBeVisible();

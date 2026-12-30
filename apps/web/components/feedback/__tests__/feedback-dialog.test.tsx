@@ -104,7 +104,7 @@ describe('FeedbackDialog', () => {
 
     await waitFor(() =>
       expect(mocks.toastError).toHaveBeenCalledWith(
-        'Ahora mismo no podemos recibir mas feedback. Intentalo mas tarde.',
+        'Ahora mismo no podemos recibir más feedback. Inténtalo más tarde.',
       ),
     );
   });
@@ -125,7 +125,7 @@ describe('FeedbackDialog', () => {
 
     await waitFor(() =>
       expect(mocks.toastError).toHaveBeenCalledWith(
-        'No se pudo enviar el feedback. Intentalo de nuevo.',
+        'No se pudo enviar el feedback. Inténtalo de nuevo.',
       ),
     );
   });
@@ -144,7 +144,7 @@ describe('FeedbackDialog', () => {
 
     await waitFor(() =>
       expect(mocks.toastError).toHaveBeenCalledWith(
-        'No se pudo enviar el feedback. Intentalo de nuevo.',
+        'No se pudo enviar el feedback. Inténtalo de nuevo.',
       ),
     );
   });

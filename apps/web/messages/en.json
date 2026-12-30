@@ -22,7 +22,8 @@
     "go_home": "Kmbio, go to the home page",
     "calendar": "Race calendar",
     "wallet": "Wallet",
-    "listings": "My listings"
+    "listings": "My listings",
+    "feedback": "Send feedback"
   },
   "footer": {
     "tagline": "Buy and sell bibs for popular races with the payment held in escrow. Made for runners.",
@@ -78,7 +79,6 @@
     "includes": "What's included?",
     "price": "Price",
     "payment_escrow": "Payment held in escrow",
-    "contact": "Contact",
     "bib": "Bib #{number}",
     "corral": "Corral {name}",
     "not_found": "Bib not found",
@@ -97,7 +97,9 @@
     "shirt_size": "Size {size}",
     "photo_alt": "Photo of the {race} bib",
     "transfer_warning": "Before paying, check that the race allows the bib to be transferred.",
-    "custody_note": "The money is held in escrow. The seller is not paid yet."
+    "custody_note": "The money is held in escrow. The seller is not paid yet.",
+    "photo_enlarge": "View the full photo",
+    "results_heading": "Results"
   },
   "share": {
     "button": "Share",
@@ -200,14 +202,15 @@
     "country_hint": "It can’t be changed later. For now, euro area countries only."
   },
   "history": {
-    "title": "History",
+    "title": "Purchases and sales",
     "purchases": "Purchases",
     "sales": "Sales",
     "no_items": "No activity.",
     "loading": "Loading history...",
     "load_error": "We couldn't load your history.",
     "unnamed_race": "Unnamed race",
-    "view_receipt": "View receipt"
+    "view_receipt": "View receipt",
+    "open": "Track"
   },
   "notifications": {
     "title": "Notifications",
@@ -257,7 +260,6 @@
     "bib_number": "Bib number",
     "corral": "Corral",
     "includes": "Included",
-    "seller_contact": "Seller contact",
     "sale_reason": "Reason for selling",
     "missing_title": "Details still needed for this purchase",
     "missing_note": "They are saved only for this purchase and won't change your profile.",
@@ -272,7 +274,8 @@
     "stripe_missing": "Stripe isn't configured locally. This option is only for development with a mocked Transaction. Set NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY to show the real payment form.",
     "preparing_reservation": "Preparing reservation",
     "retry_reservation": "Retry reservation",
-    "session_expired": "Your session has expired. Sign in again to continue."
+    "session_expired": "Your session has expired. Sign in again to continue.",
+    "contact_after_payment": "You will see the seller's contact details once your payment is held."
   },
   "confirmation": {
     "title": "Purchase confirmed",
@@ -289,7 +292,7 @@
   },
   "buyer_data": {
     "title": "Details for the transfer",
-    "description": "What the seller will see: name, national ID, email, phone, T-shirt size, estimated time, emergency contact and any medical details you filled in. They need them to change the bib holder.",
+    "description": "What the seller will see once you pay: everything saved in your profile (name, ID document, gender, age, email, phone, address, club, licence, medical and additional information) plus the size, estimated time and emergency contact of this purchase. They need it to change the holder.",
     "need_login": "Sign in to check your profile before paying.",
     "checking": "Checking your profile...",
     "complete_pending": "Complete the pending details before reserving.",
@@ -435,7 +438,8 @@
     "min_length_error": "Write at least 20 characters so the feedback is useful.",
     "rate_limited": "We can't receive more feedback right now. Try again later.",
     "error": "The feedback couldn't be sent. Try again.",
-    "success": "Thanks, we have received your feedback"
+    "success": "Thanks, we have received your feedback",
+    "header_button": "Help us"
   },
   "photo_upload": {
     "preview_alt": "Bib preview",
@@ -498,7 +502,7 @@
     "back": "Back",
     "next": "Next",
     "photo_required": "Upload a photo of the bib to continue.",
-    "visibility_notice": "If you tick «Show», anyone visiting the listing will see it, without signing in.",
+    "visibility_notice": "If you tick “Show”, only the buyer of your bib will see it, once their payment is held.",
     "preview_title": "How it will look in the list",
     "preview_race": "Your race",
     "preview_city": "City",
@@ -579,7 +583,6 @@
     "gender_female": "Female",
     "gender_other": "Other",
     "gender_prefer_not": "Prefer not to say",
-    "required_note": "* Required fields",
     "optional": "(optional)",
     "sections_label": "Profile sections",
     "section_data": "My details",
@@ -594,8 +597,15 @@
     "section_wallet": "Wallet",
     "section_alerts": "Alerts",
     "section_listings": "My listings",
-    "sections_previous": "Previous sections",
-    "sections_next": "More sections"
+    "group_account": "Account",
+    "group_activity": "Activity",
+    "group_money": "Money",
+    "group_news": "Alerts",
+    "sharing_note": "Anything not marked “(optional)” is required to buy. When you buy a bib and the payment is held, the seller sees this data to change the holder. Nobody sees it before that.",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "unsaved": "You have unsaved changes",
+    "unsaved_warning": "You have unsaved changes. Leave anyway?"
   },
   "auth": {
     "login_title": "Sign in",
@@ -681,7 +691,7 @@
     "step3_title": "List the bib",
     "step3_body": "Upload a photo and fill in the details: race, date, distance, price and what's included (chip, T-shirt, medal…).",
     "step4_title": "Get a reservation",
-    "step4_body": "When someone buys, their payment is held in escrow and you get their details for the transfer. You have 7 days to send the proof; otherwise the buyer is refunded.",
+    "step4_body": "When someone buys, their payment is held in escrow and you get their details for the transfer. You have 7 days to send the proof; otherwise the buyer is refunded. The seller also sees the rest of what you saved in your profile.",
     "step5_title": "Transfer the bib",
     "step5_body": "Arrange the transfer with the race organiser using the buyer's details.",
     "step6_title": "Upload the proof",
@@ -703,7 +713,7 @@
     "step3_title": "Reserve and pay",
     "step3_body": "When you buy, the amount is held in escrow. The seller doesn't get the money yet.",
     "step4_title": "The seller transfers the bib",
-    "step4_body": "With your details, the seller arranges the transfer with the race organiser and uploads the proof. They have 7 days: if they don't send it, you get your money back. The seller sees your name, national ID, email, phone, size, estimated time, emergency contact and any medical details you filled in.",
+    "step4_body": "With your details, the seller arranges the transfer with the race organiser and uploads the proof. They have 7 days: if they don't send it, you get your money back. The seller sees your name, national ID, email, phone, size, estimated time, emergency contact and any medical details you filled in. The seller also sees the rest of what you saved in your profile.",
     "step5_title": "Confirm the transfer",
     "step5_body": "Check the bib is in your name and confirm it. You have 5 days from when the proof is sent to confirm or open a dispute.",
     "step6_title": "The money is released and you rate",
@@ -730,12 +740,19 @@
     "estimated_time": "Estimated time",
     "emergency_contact": "Emergency contact",
     "medical_info": "Medical information",
-    "passport": "Passport"
+    "passport": "Passport",
+    "gender": "Gender",
+    "age": "Age",
+    "address": "Address",
+    "postal_code": "Postcode",
+    "club": "Club",
+    "federation_license": "Federation licence",
+    "additional_info": "Additional information"
   },
   "escrow": {
     "title": "Your money, step by step",
     "pause": "Pause",
-    "hint": "Tap a step and press “More details” to read it.",
+    "hint": "Tap a step to read about it.",
     "you": "You",
     "vault": "Escrow",
     "seller": "Seller",
@@ -758,7 +775,6 @@
     "s4_detail": "When you confirm, the seller is paid. If 5 days pass from the proof without you confirming or opening a dispute, the payment is released automatically.",
     "resume": "Resume animation",
     "replay": "Repeat step",
-    "more_details": "More details",
     "looping": "Looping"
   },
   "course": {
@@ -1059,7 +1075,8 @@
     "reassign_to": "Reassign to",
     "choose_admin": "Choose an admin",
     "assignment_title": "Assignment",
-    "thread_assign_first": "Assign the dispute to yourself to write and resolve it."
+    "thread_assign_first": "Assign the dispute to yourself to write and resolve it.",
+    "usage_link": "Usage"
   },
   "distance": {
     "ultra": "Ultra",
@@ -1081,7 +1098,8 @@
     "federation_license": "E.g. RFEA-123456",
     "emergency_contact": "+34 600 123 456",
     "medical_info": "E.g. allergies, regular medication...",
-    "additional_info": "Anything you want to share..."
+    "additional_info": "Anything you want to share...",
+    "age": "34"
   },
   "profile_errors": {
     "dni_format": "Check the document: DNI (12345678Z), NIE (X1234567L) or passport with its country",
@@ -1147,7 +1165,7 @@
     "purpose_title": "What for",
     "purpose": "To create your account, charge and pay purchases and let the seller put the bib in the buyer's name. [BASE JURÍDICA]",
     "recipients_title": "Who receives it",
-    "runner_data": "National ID, phone, size, estimated time and emergency contact",
+    "runner_data": "ID document, phone, size, estimated time, emergency contact and whatever you saved in your profile (gender, age, address, postcode, club, licence and additional information)",
     "to_seller": "The seller, after the purchase",
     "medical": "Medical details you have filled in",
     "card": "Card details",
@@ -1190,7 +1208,7 @@
     "draft": "The draft of a bib you are listing.",
     "intro": "That you have already seen the opening animation.",
     "analytics_title": "Analytics and advertising",
-    "analytics": "None is used."
+    "analytics": "No analytics or advertising cookies are used. We anonymously count how many times each step of a purchase or listing happens, without storing who you are or where you connect from."
   },
   "calendar": {
     "eyebrow": "Calendar",
@@ -1225,7 +1243,8 @@
       "10": "October",
       "11": "November",
       "12": "December"
-    }
+    },
+    "show_month": "Show {month} races"
   },
   "rating": {
     "aria": "{value} out of 5 medals",
@@ -1244,7 +1263,7 @@
   },
   "wallet": {
     "title": "Wallet",
-    "intro": "This is where the money from your sales arrives. Withdraw it to the bank account you registered. Anything left for 60 days is paid out automatically. You pay your purchases by card: they show in the activity, but don't change this balance.",
+    "intro": "The money from your sales. Withdraw it to your bank whenever you like; after 60 days we send it automatically.",
     "balance_label": "Balance",
     "available": "Available balance",
     "pending": "Pending release",
@@ -1271,9 +1290,9 @@
     "err_generic": "The operation could not be completed. Try again.",
     "payouts_disabled": "To withdraw money you need to set up payouts.",
     "payouts_setup": "Set up payouts",
-    "card_note": "Does not change your balance",
     "type_PURCHASE": "Purchase",
-    "type_REFUND": "Refund"
+    "type_REFUND": "Refund",
+    "withdraw_min": "You need at least {min} to withdraw."
   },
   "alerts": {
     "follow": "Notify me",
@@ -1351,7 +1370,7 @@
     "q_race_allows": "Can I sell the bib of any race?",
     "a_race_allows": "No. Not every race lets you transfer a bib. Check its rules before you list or buy; if it does not allow it, do not.",
     "q_seller_data": "What data does the seller see?",
-    "a_seller_data": "What is needed to process the name change: your name, ID or passport number, email, phone, shirt size, estimated time, emergency contact and any medical details you filled in.",
+    "a_seller_data": "Once your payment is held, to process the name change: your name, ID document, email, phone, size, estimated time, emergency contact, medical details and the rest of what you saved in your profile (gender, age, address, club, licence and additional information).",
     "q_payout": "How do I get paid when I sell?",
     "a_payout": "First you set up your payouts. When the buyer confirms the transfer, or 5 days pass without a reply after you send the proof, the money reaches your Kmbio wallet.",
     "q_alerts": "How do I find out if a bib for my race comes up?",
@@ -1371,11 +1390,6 @@
     "open_sale": "View sale",
     "view": "View listing",
     "state": {
-      "pending_payment": "Reserved, payment in progress",
-      "accept": "Sold: accept the sale",
-      "upload": "Sale accepted: upload proof of the name change",
-      "waiting": "Proof sent: waiting for confirmation",
-      "dispute": "In dispute",
       "published": "For sale",
       "expired": "Race already held",
       "draft": "Draft",
@@ -1396,7 +1410,26 @@
     },
     "edit": "Edit",
     "continue": "Finish",
-    "draft_badge": "Draft"
+    "draft_badge": "Draft",
+    "withdraw": {
+      "cancel": "Cancel",
+      "undo": "Undo",
+      "error": "It could not be removed. Try again.",
+      "restored": "Listing restored",
+      "restore_error": "The listing could not be restored.",
+      "published": {
+        "action": "Remove from sale",
+        "title": "Remove the listing?",
+        "body": "“{race}” will no longer be on sale.",
+        "done": "Listing removed"
+      },
+      "draft": {
+        "action": "Delete draft",
+        "title": "Delete the draft?",
+        "body": "The draft of “{race}” will be deleted.",
+        "done": "Draft deleted"
+      }
+    }
   },
   "how_it_works": {
     "eyebrow": "How it works",
@@ -1479,5 +1512,91 @@
     "passport": "Passport",
     "country": "Passport country",
     "passport_number": "Passport number"
+  },
+  "copy": {
+    "copy": "Copy {label}",
+    "copied": "{label}: copied",
+    "failed": "Could not copy"
+  },
+  "seller_contact": {
+    "title": "Seller's contact",
+    "use_only": "Use it only for questions about this purchase.",
+    "name": "Name",
+    "phone": "Phone",
+    "email": "Email"
+  },
+  "next_step": {
+    "seller": {
+      "PENDING_PAYMENT": "Reserved, payment in progress",
+      "PAYMENT_RECEIVED": "Your turn: accept the sale",
+      "TRANSFER_IN_PROGRESS": "Your turn: upload the proof",
+      "TRANSFER_SUBMITTED": "Waiting for the buyer",
+      "IN_DISPUTE": "In dispute",
+      "RELEASED_TO_SELLER": "Sale paid out",
+      "REFUNDED_TO_BUYER": "Refunded to the buyer",
+      "CANCELLED": "Cancelled"
+    },
+    "buyer": {
+      "PENDING_PAYMENT": "Payment pending",
+      "PAYMENT_RECEIVED": "Waiting for the seller",
+      "TRANSFER_IN_PROGRESS": "Waiting for the seller's proof",
+      "TRANSFER_SUBMITTED": "Your turn: confirm the change",
+      "IN_DISPUTE": "In dispute",
+      "RELEASED_TO_SELLER": "Purchase completed",
+      "REFUNDED_TO_BUYER": "Refunded to you",
+      "CANCELLED": "Cancelled"
+    }
+  },
+  "released": {
+    "buyer_title": "The bib is yours!",
+    "buyer_body": "Time to train. The seller has been paid.",
+    "seller_title": "Sale closed!",
+    "seller_body": "The money is in your wallet."
+  },
+  "page_title": {
+    "login": "Sign in",
+    "register": "Create account",
+    "recover": "Reset password",
+    "profile": "My details",
+    "complete_profile": "Complete profile",
+    "listings": "My listings",
+    "history": "Purchases and sales",
+    "ratings": "Ratings",
+    "payouts": "Payouts",
+    "disputes": "My disputes",
+    "notifications": "Notifications",
+    "tracking": "Tracking",
+    "receipt": "Receipt",
+    "confirmation": "Payment confirmation",
+    "onboarding": "Set up payouts",
+    "admin": "Disputes · Admin",
+    "usage": "Site usage",
+    "public_profile": "Runner profile",
+    "not_found": "Page not found"
+  },
+  "usage": {
+    "back": "Back to disputes",
+    "title": "Site usage",
+    "subtitle": "Times each step happened in the last {days} days. Anonymous counters: they do not record who.",
+    "loading": "Loading…",
+    "load_error": "The data could not be loaded.",
+    "funnel_buy": "Buying",
+    "funnel_publish": "Publishing",
+    "median_accept": "Median time between payment and the seller accepting: {hours, number} h.",
+    "no_accepts": "No sales accepted in this period yet.",
+    "event": {
+      "dorsal_viewed": "Bib pages viewed",
+      "buy_clicked": "Pressed “Buy”",
+      "checkout_profile_missing": "Still had to complete the profile",
+      "profile_saved": "Profiles saved",
+      "checkout_started": "Reached payment",
+      "payment_confirmed": "Payments confirmed",
+      "publish_started": "Started publishing",
+      "publish_step_photo": "Passed the photo",
+      "publish_step_race": "Passed the race details",
+      "publish_step_items": "Passed what is included",
+      "publish_step_price": "Passed the price",
+      "published": "Bibs published"
+    }
   }
 }

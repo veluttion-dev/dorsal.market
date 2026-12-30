@@ -39,6 +39,14 @@ export class DorsalsHttpAdapter implements DorsalsPort {
     return MyDorsal.parse(raw);
   }
 
+  async withdraw(id: string): Promise<void> {
+    await this.http.delete(`api/v1/me/dorsals/${id}`);
+  }
+
+  async restore(id: string, publish: boolean): Promise<void> {
+    await this.http.post(`api/v1/me/dorsals/${id}/restore`, { query: { publish } });
+  }
+
   async publish(input: PublishDorsalInput): Promise<PublishDorsalResponse> {
     const validated = PublishDorsalInput.parse(input);
     const raw = await this.http.post<unknown>('api/v1/dorsals', { body: validated });
