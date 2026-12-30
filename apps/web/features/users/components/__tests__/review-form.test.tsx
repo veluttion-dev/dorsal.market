@@ -66,7 +66,7 @@ describe('ReviewForm', () => {
     await user.click(screen.getByRole('button', { name: /guardar valoracion/i }));
 
     await waitFor(() =>
-      expect(mocks.toastError).toHaveBeenCalledWith('Ya habias valorado esta operacion'),
+      expect(mocks.toastError).toHaveBeenCalledWith('Ya habías valorado esta operación'),
     );
     expect(screen.queryByRole('button', { name: /guardar valoracion/i })).not.toBeInTheDocument();
   });

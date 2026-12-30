@@ -107,6 +107,13 @@ function toSellerDetail(tx: MockTransaction): SellerTransactionDetail {
           estimated_time: tx.estimated_time,
           medical_info: buyer.medical_info,
           emergency_contact: tx.emergency_contact,
+          gender: buyer.gender,
+          age: buyer.age,
+          postal_code: buyer.postal_code,
+          address: buyer.address,
+          club: buyer.club,
+          federation_license: buyer.federation_license,
+          additional_info: buyer.additional_info,
         }
       : null,
     order_summary: {

@@ -308,10 +308,10 @@ describe('PublishDorsalInput price and contact invariants', () => {
   );
 
   it.each([
-    [0.49, 'El precio minimo es 0,50 €'],
-    [0, 'El precio minimo es 0,50 €'],
-    [-5, 'El precio minimo es 0,50 €'],
-    [1_000_000, 'El precio maximo es 999.999,99 €'],
+    [0.49, 'El precio mínimo es 0,50 €'],
+    [0, 'El precio mínimo es 0,50 €'],
+    [-5, 'El precio mínimo es 0,50 €'],
+    [1_000_000, 'El precio máximo es 999.999,99 €'],
     [19.999, 'El precio admite como mucho dos decimales'],
     [0.505, 'El precio admite como mucho dos decimales'],
   ])('rejects price %s with "%s"', (price_amount, message) => {
@@ -326,7 +326,7 @@ describe('PublishDorsalInput price and contact invariants', () => {
 
     expect(issuesOf(draft)).toContainEqual({
       path: 'price_amount',
-      message: 'El precio minimo es 0,50 €',
+      message: 'El precio mínimo es 0,50 €',
     });
     expect(PublishDorsalInput.safeParse({ ...draft, price_amount: 0.5 }).success).toBe(true);
   });
@@ -344,7 +344,7 @@ describe('PublishDorsalInput price and contact invariants', () => {
     };
 
     expect(issuesOf(input)).toEqual([
-      { path: 'contact.phone', message: 'Introduce un telefono o un email de contacto' },
+      { path: 'contact.phone', message: 'Introduce un teléfono o un email de contacto' },
     ]);
   });
 
@@ -389,7 +389,7 @@ describe('PublishDorsalInput price and contact invariants', () => {
 
   it.each([
     ['race_name', 'Introduce el nombre de la carrera'],
-    ['location', 'Introduce la ubicacion'],
+    ['location', 'Introduce la ubicación'],
   ])('treats a blank %s as missing when publishing', (field, message) => {
     expect(issuesOf({ ...publishable, [field]: '   ' })).toContainEqual({ path: field, message });
   });

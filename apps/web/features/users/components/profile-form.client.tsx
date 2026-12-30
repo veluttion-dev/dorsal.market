@@ -12,6 +12,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { trackEvent } from '@/lib/track';
+import { useUnsavedWarning } from '@/lib/use-unsaved-warning';
 import { useValidationMessage } from '@/lib/use-validation-message';
 import { ApiError } from '@dorsal/api-client';
 import {
@@ -21,16 +23,10 @@ import {
   type UserProfile,
   isPhoneNumber,
 } from '@dorsal/schemas';
-import { FileText, IdCard, Phone, Save } from 'lucide-react';
+import { Check, FileText, IdCard, Phone, Save } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { ComponentProps } from 'react';
 import { useState } from 'react';
-
-const MIN_AGE = 14;
-const MAX_AGE = 120;
-const AGE_OPTIONS = Array.from({ length: MAX_AGE - MIN_AGE + 1 }, (_, i) =>
-  (MIN_AGE + i).toString(),
-);
 
 interface ProfileFormValues {
   first_name: string;
@@ -231,7 +227,6 @@ function field(
     <div className="space-y-1.5">
       <Label htmlFor={id}>
         {label}
-        {requirement === 'required' && <span aria-hidden="true"> *</span>}
         {requirement === 'optional' && <Optional />}
       </Label>
       {type === 'tel' ? (
@@ -248,7 +243,8 @@ function field(
         <ProfileInput
           id={id}
           aria-label={label}
-          type={type}
+          type={type === 'number' ? 'text' : type}
+          inputMode={type === 'number' ? 'numeric' : undefined}
           value={values[id]}
           onChange={(event) => setFieldValue(id, event.target.value)}
           onBlur={() => validateField(id)}
@@ -280,7 +276,6 @@ function selectField(
     <div className="space-y-1.5">
       <Label htmlFor={id}>
         {label}
-        {requirement === 'required' && <span aria-hidden="true"> *</span>}
         {requirement === 'optional' && <Optional />}
       </Label>
       <Select value={values[id]} onValueChange={(value) => setFieldValue(id, value)}>
@@ -321,7 +316,11 @@ export function ProfileForm({
   const validation = useValidationMessage();
   const initial = valuesFromUser(user);
   const [values, setValues] = useState(initial);
+  const [saved, setSaved] = useState(false);
+  const dirty = Object.keys(buildPatch(initial, values)).length > 0;
+
   const [saving, setSaving] = useState(false);
+  useUnsavedWarning(dirty && !saving, t('unsaved_warning'));
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof ProfileFormValues, string>>>(
     {},
@@ -380,6 +379,15 @@ export function ProfileForm({
     setSubmitError(null);
     try {
       await onSubmit(buildPatch(initial, values));
+      // El back guarda sin los espacios sobrantes: se iguala para no dar el formulario por cambiado.
+      setValues(
+        (current) =>
+          Object.fromEntries(
+            Object.entries(current).map(([key, value]) => [key, value.trim()]),
+          ) as unknown as ProfileFormValues,
+      );
+      setSaved(true);
+      trackEvent('profile_saved');
     } catch (error) {
       setSubmitError(profileSubmitErrorMessage(error, tErrors));
     } finally {
@@ -390,8 +398,8 @@ export function ProfileForm({
   return (
     <form className="space-y-6" onSubmit={submit}>
       <FormSection icon={<IdCard className="h-4 w-4" />} title={t('section_identity')}>
-        <p className="text-sm text-text-muted">{t('required_note')}</p>
-        <div className="grid gap-5 md:grid-cols-2">
+        <p className="max-w-xl text-sm text-text-muted">{t('sharing_note')}</p>
+        <div className="max-w-xl space-y-5">
           {field(
             'first_name',
             t('label_first_name'),
@@ -428,14 +436,14 @@ export function ProfileForm({
             genderOptions,
             'required',
           )}
-          {selectField(
+          {field(
             'age',
             t('label_age'),
             values,
             setFieldValue,
+            validateField,
             shownErrors,
-            t('label_gender_select'),
-            AGE_OPTIONS.map((age) => ({ value: age, label: age })),
+            'number',
             'required',
           )}
           <div className="space-y-1.5">
@@ -446,7 +454,7 @@ export function ProfileForm({
       </FormSection>
 
       <FormSection icon={<Phone className="h-4 w-4" />} title={t('section_contact')}>
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="max-w-xl space-y-5">
           {field(
             'phone_number',
             t('label_phone'),
@@ -491,7 +499,7 @@ export function ProfileForm({
       </FormSection>
 
       <FormSection icon={<FileText className="h-4 w-4" />} title={t('section_additional')}>
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="max-w-xl space-y-5">
           {field(
             'club',
             t('label_club'),
@@ -540,10 +548,13 @@ export function ProfileForm({
           {submitError}
         </p>
       )}
-      <Button type="submit" disabled={saving}>
-        <Save />
-        {t('save')}
-      </Button>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button type="submit" disabled={saving}>
+          {saved && !dirty ? <Check /> : <Save />}
+          {t(saving ? 'saving' : saved && !dirty ? 'saved' : 'save')}
+        </Button>
+        {dirty ? <p className="text-sm text-text-secondary">{t('unsaved')}</p> : null}
+      </div>
     </form>
   );
 }

@@ -33,6 +33,7 @@ import { useTransactionError } from '@/features/transactions/hooks/use-transacti
 import { isSellerOnboardingRequiredError } from '@/features/transactions/lib/errors';
 import { useMe } from '@/features/users/hooks/use-me';
 import { usePublicProfile } from '@/features/users/hooks/use-public-profile';
+import { trackEvent } from '@/lib/track';
 import { useValidationMessage } from '@/lib/use-validation-message';
 import { cn } from '@/lib/utils';
 import { formatPrice } from '@dorsal/domain';
@@ -111,6 +112,14 @@ function listingValues(listing: MyDorsal): Partial<FormInput> {
     sale_reason: listing.sale_reason ?? '',
   };
 }
+
+// Lo que se cuenta al pasar de cada paso al siguiente.
+const STEP_EVENTS = [
+  'publish_step_photo',
+  'publish_step_race',
+  'publish_step_items',
+  'publish_step_price',
+] as const;
 
 export function PublishWizard({
   draftOwnerId,
@@ -201,6 +210,7 @@ export function PublishWizard({
     const callbacks = {
       onSuccess: (saved: { dorsal_id: string } | MyDorsal) => {
         if (!listing) clearPublishDraft(draftOwnerId);
+        if (publishMode && !editingPublished) trackEvent('published');
         toast.success(
           editingPublished
             ? t('toast_updated')
@@ -250,8 +260,15 @@ export function PublishWizard({
 
   async function next() {
     const fields = [...(STEPS[step]?.fields ?? [])];
-    if (await form.trigger(fields)) setStep((current) => Math.min(current + 1, LAST_STEP));
+    if (!(await form.trigger(fields))) return;
+    const reached = STEP_EVENTS[step];
+    if (reached && !listing) trackEvent(reached);
+    setStep((current) => Math.min(current + 1, LAST_STEP));
   }
+
+  useEffect(() => {
+    if (!listing) trackEvent('publish_started');
+  }, [listing]);
 
   const itemLabels = {
     chip: t('item_chip'),
@@ -262,9 +279,9 @@ export function PublishWizard({
   };
 
   return (
-    <div className="space-y-8">
-      {/* Vista previa de la tarjeta: arriba, para verla mientras se rellena. No se puede pulsar ni la leen los lectores de pantalla. */}
-      <section className="grid items-start gap-6 md:grid-cols-[280px_minmax(0,1fr)]">
+    <div className="flex flex-col gap-8">
+      {/* Vista previa de la tarjeta: arriba en escritorio, para verla mientras se rellena; en móvil, detrás. No se puede pulsar ni la leen los lectores de pantalla. */}
+      <section className="order-last grid items-start gap-6 md:order-none md:grid-cols-[280px_minmax(0,1fr)]">
         <aside className="mx-auto w-full max-w-[280px]">
           <p className="mb-2 font-mono text-xs text-text-muted">{t('preview_title')}</p>
           <div inert aria-hidden="true">
@@ -333,7 +350,7 @@ export function PublishWizard({
                 />
                 <span
                   className={cn(
-                    'truncate text-[11px] font-bold sm:text-sm',
+                    'truncate text-xs font-bold sm:text-sm',
                     index === step ? 'text-text-primary' : 'text-text-muted',
                   )}
                 >

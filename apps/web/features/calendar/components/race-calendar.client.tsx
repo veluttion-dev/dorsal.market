@@ -20,6 +20,7 @@ import {
   parseAsStringEnum,
   useQueryStates,
 } from 'nuqs';
+import { useState } from 'react';
 import { type RaceFilters, filterRaces, groupByMonth, hasFilters } from '../lib/filter-races';
 
 const PARSERS = {
@@ -53,6 +54,10 @@ export function RaceCalendar({ races }: { races: Race[] }) {
   };
   const visible = filterRaces(races, filters);
   const groups = groupByMonth(visible);
+  // El año entero es demasiado largo: un mes cada vez, salvo cuando se busca algo concreto.
+  const [monthsShown, setMonthsShown] = useState(1);
+  const shownGroups = filters.q || filters.province ? groups : groups.slice(0, monthsShown);
+  const nextGroup = groups[shownGroups.length];
   const provinces = [...new Set(races.map((race) => race.province))].sort((a, b) =>
     a.localeCompare(b, 'es'),
   );
@@ -84,44 +89,41 @@ export function RaceCalendar({ races }: { races: Race[] }) {
           onChange={(next) => void setQuery({ distance: next.length ? next : null })}
         />
 
-        <div className="grid gap-3 sm:grid-cols-2">
-          <label className="space-y-1 text-xs font-bold uppercase tracking-wide text-text-muted">
-            {t('filter_month')}
-            <select
-              ref={monthRef}
-              className={SELECT}
-              value={query.month}
-              onChange={(event) => void setQuery({ month: Number(event.target.value) || null })}
-            >
-              <option value={0}>{t('all_months')}</option>
-              {months.map((month) => (
-                <option key={month} value={month}>
-                  {t(`months.${month}`)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="space-y-1 text-xs font-bold uppercase tracking-wide text-text-muted">
-            {t('filter_province')}
-            <select
-              ref={provinceRef}
-              className={SELECT}
-              value={query.province}
-              onChange={(event) => void setQuery({ province: event.target.value || null })}
-            >
-              <option value="">{t('all_provinces')}</option>
-              {provinces.map((province) => (
-                <option key={province} value={province}>
-                  {province}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
+        <label className="block space-y-1 text-xs font-bold uppercase tracking-wide text-text-muted">
+          {t('filter_province')}
+          <select
+            ref={provinceRef}
+            className={SELECT}
+            value={query.province}
+            onChange={(event) => void setQuery({ province: event.target.value || null })}
+          >
+            <option value="">{t('all_provinces')}</option>
+            {provinces.map((province) => (
+              <option key={province} value={province}>
+                {province}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
 
-      <div className="flex min-h-11 items-center justify-between gap-3">
-        <p aria-live="polite" className="font-mono text-sm font-bold">
+      {/* Se queda a la vista al desplazarse: saltar de mes no obliga a volver arriba. */}
+      <div className="sticky top-16 z-20 flex flex-wrap items-center gap-3 border-b-2 border-text-primary bg-bg-primary py-2">
+        <select
+          ref={monthRef}
+          aria-label={t('filter_month')}
+          className={cn(SELECT, 'w-auto')}
+          value={query.month}
+          onChange={(event) => void setQuery({ month: Number(event.target.value) || null })}
+        >
+          <option value={0}>{t('all_months')}</option>
+          {months.map((month) => (
+            <option key={month} value={month}>
+              {t(`months.${month}`)}
+            </option>
+          ))}
+        </select>
+        <p aria-live="polite" className="flex-1 font-mono text-sm font-bold">
           {t('count', { count: visible.length })}
         </p>
         {hasFilters(filters) ? (
@@ -129,6 +131,7 @@ export function RaceCalendar({ races }: { races: Race[] }) {
             type="button"
             variant="outline"
             size="sm"
+            className="min-h-11"
             onClick={() => void setQuery({ q: null, distance: null, month: null, province: null })}
           >
             <X aria-hidden="true" />
@@ -143,11 +146,11 @@ export function RaceCalendar({ races }: { races: Race[] }) {
           <p className="mt-2 text-text-secondary">{t('empty_body')}</p>
         </div>
       ) : (
-        groups.map((group) => (
+        shownGroups.map((group) => (
           <section key={group.month} aria-labelledby={`month-${group.month}`}>
             <h2
               id={`month-${group.month}`}
-              className="display sticky top-16 z-10 border-b-2 border-text-primary bg-bg-primary py-2 text-3xl"
+              className="display border-b-2 border-border py-2 text-3xl"
             >
               {t(`months.${group.month}`)}
             </h2>
@@ -161,6 +164,16 @@ export function RaceCalendar({ races }: { races: Race[] }) {
           </section>
         ))
       )}
+      {nextGroup ? (
+        <Button
+          type="button"
+          variant="outline"
+          className="min-h-12 w-full"
+          onClick={() => setMonthsShown(shownGroups.length + 1)}
+        >
+          {t('show_month', { month: t(`months.${nextGroup.month}`) })}
+        </Button>
+      ) : null}
     </div>
   );
 }

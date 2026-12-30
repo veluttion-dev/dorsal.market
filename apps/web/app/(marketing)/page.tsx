@@ -83,8 +83,6 @@ export default async function Home({
         />
       </header>
 
-      <EscrowGuide />
-
       <section className="container mx-auto space-y-6 px-4 py-12">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <h2 className="display text-5xl">{t('latest')}</h2>
@@ -101,7 +99,9 @@ export default async function Home({
         ) : null}
       </section>
 
-      <section className="container mx-auto space-y-12 px-4 pb-6">
+      <EscrowGuide />
+
+      <section className="container mx-auto space-y-12 px-4 pb-6 pt-12">
         <p className="rounded-lg border-2 border-dashed border-accent p-5">
           <strong>{t('warning_strong')}</strong> {t('warning')}
         </p>

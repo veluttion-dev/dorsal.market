@@ -41,8 +41,10 @@ function setup(searchParams = '') {
 }
 
 describe('RaceCalendar', () => {
-  it('lists every race grouped by month', () => {
+  it('shows one month at a time and loads the next one on demand', () => {
     setup();
+    expect(screen.queryByRole('heading', { name: 'Diciembre' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Ver las carreras de Diciembre' }));
     expect(screen.getByRole('heading', { name: 'Mayo' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Diciembre' })).toBeInTheDocument();
     expect(screen.getByText('Zegama-Aizkorri')).toBeInTheDocument();
@@ -81,6 +83,7 @@ describe('RaceCalendar', () => {
 
   it('offers an alert on every race card', () => {
     setup();
+    fireEvent.click(screen.getByRole('button', { name: 'Ver las carreras de Diciembre' }));
     const item = screen.getByText('Zegama-Aizkorri').closest('li') as HTMLElement;
     expect(within(item).getByRole('button', { name: 'Avisarme de Zegama-Aizkorri' })).toBeVisible();
     expect(screen.getAllByRole('button', { name: /^Avisarme de/ })).toHaveLength(2);

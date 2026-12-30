@@ -29,5 +29,7 @@ test('buyer can reserve a dorsal and open transaction tracking', async ({ page }
   await page.getByRole('link', { name: /ver seguimiento/i }).click();
   await expect(page).toHaveURL(/\/compra\/[a-f0-9-]+$/);
   await expect(page.getByRole('heading', { name: /seguimiento/i })).toBeVisible();
-  await expect(page.getByText('Pago retenido')).toBeVisible();
+  // El recorrido fecha cada paso cumplido; no hay un historial aparte.
+  await expect(page.getByText('Retenido', { exact: true })).toBeVisible();
+  await expect(page.getByText(/^Paso 1/)).toContainText('·');
 });

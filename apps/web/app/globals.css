@@ -185,3 +185,24 @@
 .race-map .leaflet-tooltip-top::before {
   border-top-color: #e63b2e;
 }
+
+/* El dorsal cambia de manos al liberarse el pago; sin animación, se queda ya entregado. */
+.bib-handover {
+  left: calc(100% - 6.25rem);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bib-handover {
+    animation: bib-handover 1.4s cubic-bezier(0.3, 0, 0.2, 1) 0.3s both;
+  }
+}
+@keyframes bib-handover {
+  from {
+    left: 2.75rem;
+  }
+  50% {
+    transform: translateY(-80%) rotate(-8deg);
+  }
+  to {
+    left: calc(100% - 6.25rem);
+  }
+}

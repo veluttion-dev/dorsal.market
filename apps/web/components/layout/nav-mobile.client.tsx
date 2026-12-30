@@ -1,4 +1,5 @@
 'use client';
+import { openFeedback } from '@/components/feedback/open-feedback';
 import { Button } from '@/components/ui/button';
 import {
   Sheet,
@@ -66,6 +67,15 @@ export function NavMobile({
               </Link>
             </SheetClose>
           ))}
+          <SheetClose asChild>
+            <button
+              type="button"
+              onClick={openFeedback}
+              className="-mx-2 rounded-md px-2 py-3 text-left text-lg font-medium text-text-secondary transition-colors hover:bg-bg-elevated hover:text-text-primary"
+            >
+              {t('feedback')}
+            </button>
+          </SheetClose>
         </nav>
 
         <div className="mt-auto flex flex-col gap-2 border-t border-border pt-6">

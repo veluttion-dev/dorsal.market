@@ -13,7 +13,7 @@ import {
 import { useConfirmTransfer } from '@/features/transactions/hooks/use-confirm-transfer';
 import { useTransactionError } from '@/features/transactions/hooks/use-transaction-error';
 import type { TransactionStatus } from '@dorsal/schemas';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, Loader2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 
@@ -50,7 +50,7 @@ export function ConfirmAction({
           <Dialog>
             <DialogTrigger asChild>
               <Button type="button" disabled={confirm.isPending}>
-                <CheckCircle2 />
+                {confirm.isPending ? <Loader2 className="animate-spin" /> : <CheckCircle2 />}
                 {t('confirm')}
               </Button>
             </DialogTrigger>

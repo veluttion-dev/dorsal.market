@@ -2,6 +2,7 @@ export * from './common';
 export * from './error-map';
 export * from './dorsal';
 export * from './race';
+export * from './usage';
 export * from './user';
 export * from './transaction';
 export * from './review';

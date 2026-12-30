@@ -35,7 +35,7 @@ describe('ProfileForm', () => {
     expect(screen.queryByLabelText('Tiempo estimado')).not.toBeInTheDocument();
     expect(screen.queryByLabelText('Talla camiseta')).not.toBeInTheDocument();
     expect(screen.getByLabelText('Contacto de emergencia (opcional)')).toBeVisible();
-    expect(screen.getByText('* Campos obligatorios')).toBeVisible();
+    expect(screen.getByText(/lo que no marca «\(opcional\)» es obligatorio/i)).toBeVisible();
   });
 
   it('submits only changed fields as a PATCH payload', async () => {
@@ -57,7 +57,7 @@ describe('ProfileForm', () => {
 
     render(<ProfileForm user={user} onSubmit={onSubmit} />);
 
-    await actor.click(screen.getByRole('combobox', { name: 'Genero' }));
+    await actor.click(screen.getByRole('combobox', { name: 'Género' }));
     await actor.click(await screen.findByRole('option', { name: 'Masculino' }));
     await actor.click(screen.getByRole('button', { name: 'Guardar perfil' }));
 
@@ -126,8 +126,8 @@ describe('ProfileForm', () => {
 
     render(<ProfileForm user={incompleteUser} onSubmit={onSubmit} />);
 
-    fireEvent.change(screen.getByLabelText('Codigo postal'), { target: { value: '1'.repeat(21) } });
-    fireEvent.change(screen.getByLabelText('Direccion'), { target: { value: 'a'.repeat(256) } });
+    fireEvent.change(screen.getByLabelText('Código postal'), { target: { value: '1'.repeat(21) } });
+    fireEvent.change(screen.getByLabelText('Dirección'), { target: { value: 'a'.repeat(256) } });
     fireEvent.change(screen.getByLabelText('Contacto de emergencia (opcional)'), {
       target: { value: '1'.repeat(3) },
     });
@@ -135,10 +135,10 @@ describe('ProfileForm', () => {
     fireEvent.change(screen.getByLabelText('Licencia federativa'), {
       target: { value: 'a'.repeat(121) },
     });
-    fireEvent.change(screen.getByLabelText('Informacion medica'), {
+    fireEvent.change(screen.getByLabelText('Información médica'), {
       target: { value: 'a'.repeat(501) },
     });
-    fireEvent.change(screen.getByLabelText('Informacion adicional'), {
+    fireEvent.change(screen.getByLabelText('Información adicional'), {
       target: { value: 'a'.repeat(501) },
     });
 
@@ -147,18 +147,18 @@ describe('ProfileForm', () => {
     expect(await screen.findByText('El nombre es obligatorio')).toBeVisible();
     expect(screen.getByText('Los apellidos son obligatorios')).toBeVisible();
     expect(screen.getByText('El documento de identidad es obligatorio')).toBeVisible();
-    expect(screen.getByText('Selecciona un genero')).toBeVisible();
+    expect(screen.getByText('Selecciona un género')).toBeVisible();
     expect(screen.getByText('La edad es obligatoria')).toBeVisible();
-    expect(screen.getByText('El codigo postal no puede superar 20 caracteres')).toBeVisible();
-    expect(screen.getByText('La direccion no puede superar 255 caracteres')).toBeVisible();
+    expect(screen.getByText('El código postal no puede superar 20 caracteres')).toBeVisible();
+    expect(screen.getByText('La dirección no puede superar 255 caracteres')).toBeVisible();
     expect(screen.getByText(/Introduce un teléfono válido/)).toBeVisible();
     expect(screen.getByText('El club no puede superar 120 caracteres')).toBeVisible();
     expect(
       screen.getByText('La licencia federativa no puede superar 120 caracteres'),
     ).toBeVisible();
-    expect(screen.getByText('La informacion medica no puede superar 500 caracteres')).toBeVisible();
+    expect(screen.getByText('La información médica no puede superar 500 caracteres')).toBeVisible();
     expect(
-      screen.getByText('La informacion adicional no puede superar 500 caracteres'),
+      screen.getByText('La información adicional no puede superar 500 caracteres'),
     ).toBeVisible();
     expect(onSubmit).not.toHaveBeenCalled();
   });
@@ -171,7 +171,7 @@ describe('ProfileForm', () => {
     const actor = userEvent.setup();
     render(<ProfileForm user={user} onSubmit={onSubmit} />);
 
-    fireEvent.change(screen.getByLabelText('Telefono'), { target: { value } });
+    fireEvent.change(screen.getByLabelText('Teléfono'), { target: { value } });
     fireEvent.change(screen.getByLabelText('Contacto de emergencia (opcional)'), {
       target: { value },
     });
@@ -187,7 +187,7 @@ describe('ProfileForm', () => {
 
   it('keeps only digits and adds the Spanish prefix by default', () => {
     render(<ProfileForm user={user} onSubmit={vi.fn()} />);
-    const phone = screen.getByLabelText('Telefono');
+    const phone = screen.getByLabelText('Teléfono');
 
     fireEvent.change(phone, { target: { value: 'Pedro 600 12a' } });
 
@@ -199,8 +199,8 @@ describe('ProfileForm', () => {
     const actor = userEvent.setup();
     render(<ProfileForm user={user} onSubmit={vi.fn()} />);
 
-    await actor.clear(screen.getByLabelText('Telefono'));
-    await actor.type(screen.getByLabelText('Telefono'), '600');
+    await actor.clear(screen.getByLabelText('Teléfono'));
+    await actor.type(screen.getByLabelText('Teléfono'), '600');
     await actor.tab();
 
     expect(await screen.findByText(/Introduce un teléfono válido/)).toBeVisible();
@@ -211,8 +211,8 @@ describe('ProfileForm', () => {
     const actor = userEvent.setup();
     render(<ProfileForm user={user} onSubmit={onSubmit} />);
 
-    await actor.clear(screen.getByLabelText('Telefono'));
-    await actor.type(screen.getByLabelText('Telefono'), '611222333');
+    await actor.clear(screen.getByLabelText('Teléfono'));
+    await actor.type(screen.getByLabelText('Teléfono'), '611222333');
     await actor.clear(screen.getByLabelText('Contacto de emergencia (opcional)'));
     await actor.click(screen.getByRole('button', { name: 'Guardar perfil' }));
 
@@ -227,7 +227,7 @@ describe('ProfileForm', () => {
   it('offers a numeric tel keyboard', () => {
     render(<ProfileForm user={user} onSubmit={vi.fn()} />);
 
-    const phone = screen.getByLabelText('Telefono');
+    const phone = screen.getByLabelText('Teléfono');
     expect(phone).toHaveAttribute('type', 'tel');
     expect(phone).toHaveAttribute('inputmode', 'numeric');
   });

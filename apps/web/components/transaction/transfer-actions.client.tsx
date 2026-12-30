@@ -1,6 +1,7 @@
 'use client';
 import { ProofUploader } from '@/components/transaction/proof-uploader.client';
 import { Button } from '@/components/ui/button';
+import { useTransactionError } from '@/features/transactions/hooks/use-transaction-error';
 import { useTransferInProgress } from '@/features/transactions/hooks/use-transfer-in-progress';
 import type { TransactionStatus } from '@dorsal/schemas';
 import { Loader2, PlayCircle } from 'lucide-react';
@@ -15,6 +16,7 @@ export function TransferActions({
   status: TransactionStatus;
 }) {
   const t = useTranslations('seller_actions');
+  const transactionError = useTransactionError();
   const transfer = useTransferInProgress(transactionId);
   const canStart = status === 'PAYMENT_RECEIVED';
   // El back solo admite la prueba con la venta ya aceptada.
@@ -24,7 +26,12 @@ export function TransferActions({
   if (!canStart && !canUpload) return null;
 
   async function start() {
-    await transfer.mutateAsync();
+    try {
+      await transfer.mutateAsync();
+    } catch (error) {
+      toast.error(transactionError(error));
+      return;
+    }
     toast.success(t('started_toast'));
   }
 

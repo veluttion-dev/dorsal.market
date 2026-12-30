@@ -1,6 +1,7 @@
 'use client';
 import { Button } from '@/components/ui/button';
 import { useMe } from '@/features/users/hooks/use-me';
+import { trackEvent } from '@/lib/track';
 import { type DorsalStatus, minSaleDate } from '@dorsal/schemas';
 import { ShoppingCart } from 'lucide-react';
 import { useSession } from 'next-auth/react';
@@ -48,7 +49,7 @@ export function BuyButton({
 
   return (
     <Button asChild size="lg" className="w-full">
-      <Link href={href}>
+      <Link href={href} onClick={() => trackEvent('buy_clicked')}>
         <ShoppingCart />
         {t('buy')}
       </Link>

@@ -4,10 +4,10 @@ import { gotoWithMock, signInThroughLoginPage } from './helpers/auth';
 // Las alertas van con MSW en los e2e (el módulo `alerts` no está en NEXT_PUBLIC_REAL_API_MODULES).
 // El mock de la API vive en la memoria de la página: un `goto` entero lo vaciaría, así que se navega dentro de la app.
 async function clickAlertsTab(page: Page) {
-  await page
-    .getByRole('navigation', { name: /secciones del perfil/i })
-    .getByRole('link', { name: 'Alertas' })
-    .click();
+  const sections = page.getByRole('navigation', { name: /secciones del perfil/i });
+  // Primero el grupo (Avisos) y dentro, la página.
+  await sections.getByRole('link', { name: 'Avisos' }).click();
+  await sections.getByRole('link', { name: 'Alertas' }).click();
   await expect(page).toHaveURL(/\/perfil\/alertas$/);
 }
 

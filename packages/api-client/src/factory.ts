@@ -6,6 +6,7 @@ import {
   TransactionsHttpAdapter,
   UploadsHttpAdapter,
   UploadsMockAdapter,
+  UsageHttpAdapter,
   UsersHttpAdapter,
   WalletHttpAdapter,
 } from './adapters';
@@ -17,6 +18,7 @@ import type {
   ReviewsPort,
   TransactionsPort,
   UploadsPort,
+  UsagePort,
   UsersPort,
   WalletPort,
 } from './ports';
@@ -31,6 +33,7 @@ export interface Api {
   uploads: UploadsPort;
   wallet: WalletPort;
   alerts: AlertsPort;
+  usage: UsagePort;
 }
 
 export type ApiFactoryOptions = HttpClientOptions & {
@@ -49,6 +52,7 @@ export function createApi(opts: ApiFactoryOptions): Api {
     reviews: new ReviewsHttpAdapter(http),
     wallet: new WalletHttpAdapter(http),
     alerts: new AlertsHttpAdapter(http),
+    usage: new UsageHttpAdapter(http),
     // El mock inventa la URL de la foto: en producción se sube siempre de verdad.
     uploads:
       realModules.includes('dorsals') || process.env.NODE_ENV === 'production'

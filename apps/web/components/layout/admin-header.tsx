@@ -14,8 +14,16 @@ export async function AdminHeader({ userName }: { userName: string | null }) {
           <Wordmark />
           <span className="text-sm font-bold uppercase text-accent">{t('panel')}</span>
         </Link>
-        <div className="flex items-center gap-3">
-          {userName ? <span className="text-sm text-text-secondary">{userName}</span> : null}
+        <div className="flex min-w-0 flex-wrap items-center justify-end gap-2 sm:gap-3">
+          <Link
+            href="/admin/uso"
+            className="inline-flex min-h-11 items-center text-sm font-bold underline underline-offset-4"
+          >
+            {t('usage_link')}
+          </Link>
+          {userName ? (
+            <span className="hidden text-sm text-text-secondary sm:inline">{userName}</span>
+          ) : null}
           <LanguageSelect />
           <NotificationBell />
           <SignOutButton />

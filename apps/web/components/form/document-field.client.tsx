@@ -7,7 +7,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
 const SELECT_CLASS =
-  'h-10 w-full rounded-md border border-border bg-bg-elevated px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral';
+  'h-11 sm:h-10 w-full rounded-md border border-border bg-bg-elevated px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral';
 
 /**
  * Documento de identidad: DNI o NIE tal cual; pasaporte con su país (`FR:12AB34567`). El tipo se

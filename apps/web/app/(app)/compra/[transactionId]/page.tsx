@@ -4,6 +4,8 @@ import { ConfirmAction } from '@/components/transaction/confirm-action.client';
 import { Countdown } from '@/components/transaction/countdown.client';
 import { DeadlineNotice } from '@/components/transaction/deadline-notice';
 import { DisputeThread } from '@/components/transaction/dispute-thread.client';
+import { ReleasedMoment } from '@/components/transaction/released-moment';
+import { SellerContactCard } from '@/components/transaction/seller-contact-card';
 import { SellerProblemReport } from '@/components/transaction/seller-problem-report.client';
 import { SellerProofCard } from '@/components/transaction/seller-proof-card';
 import { TrackingCourse } from '@/components/transaction/tracking-course.client';
@@ -44,6 +46,9 @@ const DISPUTE_STATUSES: TransactionStatus[] = [
   'RELEASED_TO_SELLER',
 ];
 
+// Fuera del recorrido normal, las fechas no caben en los pasos y se listan aparte.
+const HISTORY_STATUSES: TransactionStatus[] = ['IN_DISPUTE', 'REFUNDED_TO_BUYER', 'CANCELLED'];
+
 // Ancla del hilo para los enlaces de «Mis disputas» y de las notificaciones.
 const DISPUTE_ANCHOR = 'disputa';
 
@@ -61,14 +66,14 @@ function Header({
   role: 'buyer' | 'seller';
 }) {
   const t = useTranslations('tracking');
-  const statusNames = useTranslations('status_label');
+  const steps = useTranslations(`next_step.${role}`);
   return (
     <header className="mb-8">
       <p className="text-sm font-medium uppercase text-accent">
         {role === 'buyer' ? t('role_buyer') : t('role_seller')}
       </p>
       <h1 className="display mt-1 text-5xl">{t('heading')}</h1>
-      <p className="mt-2 text-text-secondary">{statusNames(tx.status)}</p>
+      <p className="mt-2 text-text-secondary">{steps(tx.status)}</p>
     </header>
   );
 }
@@ -234,7 +239,8 @@ export default function TransactionTrackingPage({
         </aside>
 
         <div className="min-w-0 space-y-8">
-          <TrackingCourse status={tx.status}>
+          <TrackingCourse status={tx.status} events={tx.timeline}>
+            {tx.status === 'RELEASED_TO_SELLER' && <ReleasedMoment role={role} />}
             {deadline ? (
               <>
                 <Countdown until={deadline} />
@@ -288,6 +294,9 @@ export default function TransactionTrackingPage({
             />
           )}
 
+          {role === 'buyer' && 'seller_contact' in tx && (
+            <SellerContactCard contact={tx.seller_contact} />
+          )}
           {role === 'seller' && isSellerTransaction(tx) && tx.buyer_profile && (
             <BuyerDataCard contact={tx.buyer_contact} profile={tx.buyer_profile} />
           )}
@@ -299,10 +308,13 @@ export default function TransactionTrackingPage({
           {role === 'seller' && SELLER_PROBLEM_STATUSES.includes(tx.status) && (
             <SellerProblemReport transactionId={tx.transaction_id} />
           )}
-          <section>
-            <h2 className="mb-3 text-sm font-semibold text-text-secondary">{t('history')}</h2>
-            <TrackingTimeline events={tx.timeline} />
-          </section>
+          {/* En el recorrido normal las fechas ya van en cada paso. */}
+          {HISTORY_STATUSES.includes(tx.status) && (
+            <section>
+              <h2 className="mb-3 text-sm font-semibold text-text-secondary">{t('history')}</h2>
+              <TrackingTimeline events={tx.timeline} />
+            </section>
+          )}
         </div>
       </div>
     </main>

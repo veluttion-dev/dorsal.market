@@ -1,11 +1,29 @@
 'use client';
+import { formatEventDate } from '@/features/transactions/lib/labels';
 import { cn } from '@/lib/utils';
-import type { TransactionStatus } from '@dorsal/schemas';
+import type { TimelineEvent, TransactionStatus } from '@dorsal/schemas';
 import { Check, Trophy, X } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 
 const STEPS = [0, 1, 2, 3, 4] as const;
+
+// Eventos que fechan cada paso, con los nombres del back y del mock.
+const STEP_EVENTS: readonly (readonly string[])[] = [
+  ['payment_held', 'payment_succeeded'],
+  ['data_released', 'payment_succeeded'],
+  ['proof_submitted'],
+  ['completed', 'transfer_confirmed'],
+  ['completed', 'funds_released'],
+];
+
+function stepDate(events: TimelineEvent[], index: number): string | null {
+  const event = events.find((item) =>
+    STEP_EVENTS[index]?.includes('type' in item ? item.type : item.key),
+  );
+  if (!event) return null;
+  return 'at' in event ? event.at : event.completed_at;
+}
 
 /** Parciales cumplidos y parcial en curso (`null`: el recorrido se ha detenido). */
 const PROGRESS: Record<TransactionStatus, { done: number; current: number | null }> = {
@@ -40,13 +58,16 @@ function Marker({ state }: { state: 'done' | 'current' | 'todo' | 'stopped' }) {
 /** El recorrido de la compra: los cinco parciales de siempre; `children` es lo que toca ahora. */
 export function TrackingCourse({
   status,
+  events = [],
   children,
 }: {
   status: TransactionStatus;
+  events?: TimelineEvent[];
   children: ReactNode;
 }) {
   const t = useTranslations('course');
   const escrow = useTranslations('escrow');
+  const locale = useLocale();
   const { done, current } = PROGRESS[status];
   const won = status === 'RELEASED_TO_SELLER';
 
@@ -63,6 +84,7 @@ export function TrackingCourse({
       ) : null}
       {STEPS.map((index) => {
         const state = index === current ? 'current' : index < done ? 'done' : 'todo';
+        const date = state === 'todo' ? null : stepDate(events, index);
         return (
           <li
             key={index}
@@ -72,7 +94,7 @@ export function TrackingCourse({
               index < STEPS.length - 1 &&
                 'after:absolute after:bottom-0 after:left-[14px] after:top-8 after:w-1',
               index < done ? 'after:bg-coral' : 'after:bg-border',
-              state === 'todo' && 'opacity-55',
+              state === 'todo' && 'text-text-secondary',
             )}
           >
             <Marker state={state} />
@@ -83,8 +105,14 @@ export function TrackingCourse({
               )}
             >
               <div>
-                <p className="font-led text-sm font-black text-accent">
+                <p className="font-mono text-xs font-bold text-accent">
                   {escrow('step', { n: index + 1 })}
+                  {date ? (
+                    <span className="font-normal text-text-secondary">
+                      {' '}
+                      · {formatEventDate(date, locale)}
+                    </span>
+                  ) : null}
                 </p>
                 <p className="text-lg font-bold">
                   {index === 0 && status === 'PENDING_PAYMENT'
