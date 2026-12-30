@@ -14,15 +14,15 @@ const current = () => document.querySelector('[aria-current="step"]');
 
 describe('TrackingCourse', () => {
   it.each([
-    ['PENDING_PAYMENT', 'SALIDA'],
-    ['PAYMENT_RECEIVED', '10K'],
-    ['TRANSFER_IN_PROGRESS', '10K'],
-    ['TRANSFER_SUBMITTED', '21K'],
-    ['IN_DISPUTE', '21K'],
-    ['RELEASED_TO_SELLER', 'META'],
-  ] as const)('puts what to do next inside the current split (%s)', (status, km) => {
+    ['PENDING_PAYMENT', 'Paso 1'],
+    ['PAYMENT_RECEIVED', 'Paso 3'],
+    ['TRANSFER_IN_PROGRESS', 'Paso 3'],
+    ['TRANSFER_SUBMITTED', 'Paso 4'],
+    ['IN_DISPUTE', 'Paso 4'],
+    ['RELEASED_TO_SELLER', 'Paso 5'],
+  ] as const)('puts what to do next inside the current split (%s)', (status, step) => {
     show(status);
-    expect(current()).toHaveTextContent(km);
+    expect(current()).toHaveTextContent(step);
     expect(current()).toHaveTextContent('lo que toca');
   });
 

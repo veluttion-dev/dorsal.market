@@ -8,6 +8,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
+import { useMe } from '@/features/users/hooks/use-me';
 import { Menu } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
@@ -23,6 +24,7 @@ export function NavMobile({
   session: { user?: UserAvatarUser } | null | undefined;
 }) {
   const t = useTranslations('nav');
+  const picture = useMe().data?.avatar_url;
   const [open, setOpen] = useState(false);
 
   const LINKS = [
@@ -38,8 +40,13 @@ export function NavMobile({
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label={t('open_menu')}>
-          <Menu className="h-5 w-5" />
+        <Button
+          variant="ghost"
+          size="icon"
+          className="size-11 [&_svg]:size-7"
+          aria-label={t('open_menu')}
+        >
+          <Menu className="size-7" />
         </Button>
       </SheetTrigger>
       <SheetContent side="right" className="flex w-72 flex-col gap-0">
@@ -77,7 +84,7 @@ export function NavMobile({
                   href="/perfil"
                   className="-mx-2 flex items-center gap-3 rounded-md px-2 py-2 font-medium transition-colors hover:bg-bg-elevated"
                 >
-                  <UserAvatar user={session.user} />
+                  <UserAvatar user={picture ? { ...session.user, image: picture } : session.user} />
                   <span className="truncate">{session.user.name ?? t('profile')}</span>
                 </Link>
               </SheetClose>

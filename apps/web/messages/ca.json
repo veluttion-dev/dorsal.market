@@ -22,7 +22,6 @@
     "go_home": "Kmbio, ves a la portada",
     "calendar": "Calendari de curses",
     "wallet": "La meva cartera",
-    "transactions": "Compres i vendes",
     "listings": "Els meus anuncis"
   },
   "footer": {
@@ -129,7 +128,8 @@
   "seller_card": {
     "label": "Venedor",
     "sales": "{count} vendes",
-    "fallback": "Venedor"
+    "fallback": "Venedor",
+    "see_reviews": "Veure comentaris"
   },
   "buy_button": {
     "checking_profile": "Comprovant el perfil",
@@ -155,7 +155,9 @@
     "from": "des de {value} €",
     "to": "fins a {value} €",
     "min_price": "Mín €",
-    "max_price": "Màx €"
+    "max_price": "Màx €",
+    "scroll_previous": "Anteriors",
+    "scroll_next": "Veure’n més"
   },
   "pagination": {
     "previous": "Anterior",
@@ -193,7 +195,9 @@
     "checking_stripe": "Has tornat de Stripe. Estem comprovant l'estat del teu compte…",
     "charges_in_progress": "Configuració començada: Stripe encara necessita dades",
     "cta_continue": "Continuar la configuració",
-    "ready_cta": "Publicar un dorsal"
+    "ready_cta": "Publicar un dorsal",
+    "country_label": "País del teu compte bancari",
+    "country_hint": "Després no es podrà canviar. De moment, només països de la zona euro."
   },
   "history": {
     "title": "Historial",
@@ -285,7 +289,7 @@
   },
   "buyer_data": {
     "title": "Dades per a la transferència",
-    "description": "Què veurà el venedor: nom, DNI, correu, telèfon, talla, temps estimat, contacte d'emergència i les dades mèdiques que hagis omplert. Les necessita per al canvi de titular.",
+    "description": "Què veurà el venedor: nom, document d’identitat, correu, telèfon, talla, temps estimat, contacte d'emergència i les dades mèdiques que hagis omplert. Les necessita per al canvi de titular.",
     "need_login": "Inicia la sessió per validar el teu perfil abans de pagar.",
     "checking": "Comprovant el teu perfil...",
     "complete_pending": "Completa les dades pendents abans de reservar.",
@@ -503,7 +507,7 @@
     "label_city": "Ciutat",
     "city_placeholder": "Selecciona una ciutat",
     "city_needs_province": "Selecciona primer la província",
-    "location_required": "Selecciona la província i la ciutat de la cursa",
+    "location_required": "Indica on és la cursa: província i ciutat a Espanya, o país i ciutat fora",
     "buyer_data_title": "Dades que ha d'aportar el comprador",
     "buyer_data_note": "El pagament només demanarà les dades que activis aquí.",
     "no_fixed_size": "Sense talla fixa",
@@ -517,7 +521,8 @@
     "edit_locked": "Aquest anunci ja no es pot editar perquè està reservat o venut.",
     "edit_error": "No s'ha pogut carregar l'anunci.",
     "edit_loading": "Carregant l'anunci…",
-    "back_to_listings": "Torna als meus anuncis"
+    "back_to_listings": "Torna als meus anuncis",
+    "label_country": "País"
   },
   "review": {
     "title": "Valora aquesta operació",
@@ -529,14 +534,14 @@
     "prompt_cta": "Valorar",
     "dialog_title": "Com va anar?",
     "dialog_description": "Puntua de l'1 al 5 medalles l'altra persona de l'operació.",
-    "private_note": "El teu comentari és privat: només el veurà l'altra persona al seu perfil. La resta d'usuaris només veuen la mitjana de medalles.",
     "skip": "Ara no",
     "tier_1": "Va sortir malament",
     "tier_2": "Millorable",
     "tier_3": "Correcte",
     "tier_4": "Molt bé",
     "tier_5": "Medalla d'or!",
-    "dialog_description_named": "Què tal amb {name}? Puntua d’1 a 5 medalles."
+    "dialog_description_named": "Què tal amb {name}? Puntua d’1 a 5 medalles.",
+    "public_note": "El teu comentari és públic: qualsevol el podrà llegir al costat del teu nom i la inicial del cognom."
   },
   "profile": {
     "title": "Perfil",
@@ -557,7 +562,7 @@
     "section_additional": "Informació addicional",
     "label_first_name": "Nom",
     "label_last_name": "Cognoms",
-    "label_dni": "DNI",
+    "label_dni": "Document d’identitat",
     "label_gender": "Gènere",
     "label_gender_select": "Selecciona una opció",
     "label_age": "Edat",
@@ -609,7 +614,7 @@
     "enter_link": "Entra",
     "label_full_name": "Nom complet",
     "label_email": "Correu electrònic",
-    "label_dni": "DNI",
+    "label_dni": "Document d’identitat",
     "label_gender": "Gènere",
     "label_birth_date": "Data de naixement",
     "label_password": "Contrasenya",
@@ -692,13 +697,13 @@
     "intro": "Els teus diners queden en custòdia mentre el venedor canvia la titularitat. S'alliberen quan confirmes el canvi, o 5 dies després de rebre la prova si no respons.",
     "cta_label": "Explora dorsals",
     "step1_title": "Crea el teu compte i completa les dades de corredor",
-    "step1_body": "El canvi de titularitat requereix les teves dades reals (nom, DNI, talla, temps estimat…). Sense el perfil de corredor complet no podràs comprar.",
+    "step1_body": "El canvi de titularitat requereix les teves dades reals (nom, document d’identitat, talla, temps estimat…). Sense el perfil de corredor complet no podràs comprar.",
     "step2_title": "Explora i filtra dorsals",
     "step2_body": "Cerca per cursa, distància, preu o ubicació. Els filtres s'apliquen a l'instant.",
     "step3_title": "Reserva i paga",
     "step3_body": "En comprar, l'import es reté en custòdia (escrow). El venedor encara no rep els diners.",
     "step4_title": "El venedor fa el canvi",
-    "step4_body": "Amb les teves dades, el venedor tramita el canvi de titularitat amb l'organització de la cursa i puja la prova. Té 7 dies: si no l'envia, se't retornen els diners. El venedor veu el teu nom, DNI, correu, telèfon, talla, temps estimat, contacte d'emergència i les dades mèdiques que hagis omplert.",
+    "step4_body": "Amb les teves dades, el venedor tramita el canvi de titularitat amb l'organització de la cursa i puja la prova. Té 7 dies: si no l'envia, se't retornen els diners. El venedor veu el teu nom, document d’identitat, correu, telèfon, talla, temps estimat, contacte d'emergència i les dades mèdiques que hagis omplert.",
     "step5_title": "Confirma el canvi",
     "step5_body": "Revisa que el dorsal ja està a nom teu i confirma-ho. Tens 5 dies des que s'envia la prova per confirmar o obrir una disputa.",
     "step6_title": "S'alliberen els fons i valores",
@@ -718,38 +723,35 @@
     "title": "Dades per al canvi de titularitat",
     "use_only": "Fes-les servir només per canviar el nom del dorsal amb l'organització de la cursa.",
     "full_name": "Nom",
-    "dni": "DNI",
+    "dni": "Document d’identitat",
     "email": "Correu",
     "phone": "Telèfon",
     "shirt_size": "Talla de samarreta",
     "estimated_time": "Temps estimat",
     "emergency_contact": "Contacte d'emergència",
-    "medical_info": "Informació mèdica"
+    "medical_info": "Informació mèdica",
+    "passport": "Passaport"
   },
   "escrow": {
-    "title": "Els teus diners, parcial a parcial",
+    "title": "Els teus diners, pas a pas",
     "pause": "Pausa",
-    "hint": "Toca un parcial i prem «Més detalls» per veure aquest pas explicat.",
+    "hint": "Toca un pas i prem «Més detalls» per veure’l explicat.",
     "you": "Tu",
     "vault": "Custòdia",
     "seller": "Venedor",
     "example": "Exemple il·lustratiu",
-    "s0_km": "SORTIDA",
+    "step": "Pas {n}",
     "s0_title": "Pagues",
     "s0_body": "Amb targeta, a través de Stripe.",
-    "s1_km": "5K",
     "s1_title": "Retingut",
     "s1_body": "El venedor encara no cobra.",
-    "s2_km": "10K",
     "s2_title": "Canvi de titular",
     "s2_body": "7 dies de termini. Si no arriba, reemborsament.",
-    "s3_km": "21K",
     "s3_title": "Confirmes",
     "s3_body": "Comproves que el dorsal està a nom teu.",
-    "s4_km": "META",
     "s4_title": "Alliberat",
     "s4_body": "Si no respons ni obres cap disputa en 5 dies, s'allibera sol.",
-    "s0_detail": "Reserves el dorsal i pagues amb targeta a través de Stripe. La reserva dura 30 minuts i, mentrestant, ningú més el pot comprar.",
+    "s0_detail": "Reserves el dorsal i pagues amb targeta a través de Stripe. La reserva dura 10 minuts i, mentrestant, ningú més el pot comprar.",
     "s1_detail": "Els diners no arriben al venedor: queden en custòdia. El venedor rep les teves dades, també les mèdiques si les has omplert, per fer el canvi de titular.",
     "s2_detail": "El venedor posa el dorsal a nom teu amb l'organització de la cursa i puja una prova. Té 7 dies; si no arriba, se't retornen els diners.",
     "s3_detail": "Comproves amb la cursa que el dorsal està a nom teu i ho confirmes. Si alguna cosa no quadra, obres una disputa i els diners continuen retinguts.",
@@ -933,7 +935,7 @@
       "race_date": "Data de la cursa",
       "price": "Preu",
       "email": "Correu electrònic",
-      "dni": "DNI",
+      "dni": "Document d’identitat",
       "age": "Edat"
     },
     "known": {
@@ -1082,10 +1084,10 @@
     "additional_info": "Qualsevol informació que vulguis compartir..."
   },
   "profile_errors": {
-    "dni_format": "El DNI ha de tenir 8 números i una lletra",
+    "dni_format": "Revisa el document: DNI (12345678Z), NIE (X1234567L) o passaport amb el seu país",
     "first_name_required": "El nom és obligatori",
     "last_name_required": "Els cognoms són obligatoris",
-    "dni_required": "El DNI és obligatori",
+    "dni_required": "El document d’identitat és obligatori",
     "gender_required": "Selecciona un gènere",
     "age_required": "L'edat és obligatòria",
     "first_name_max": "El nom no pot superar els 100 caràcters",
@@ -1141,11 +1143,11 @@
     "owner_title": "Qui tracta les teves dades",
     "owner": "[TITULAR], amb NIF [NIF] i domicili a [DOMICILIO]. Contacte: [CORREO].",
     "data_title": "Quines dades es demanen",
-    "data": "Nom, DNI, correu, telèfon, adreça, edat, gènere, talla, temps estimat, contacte d'emergència i, si els vols omplir, club, llicència federativa i dades mèdiques.",
+    "data": "Nom, document d’identitat, correu, telèfon, adreça, edat, gènere, talla, temps estimat, contacte d'emergència i, si els vols omplir, club, llicència federativa i dades mèdiques.",
     "purpose_title": "Per a què",
     "purpose": "Per crear el teu compte, cobrar i pagar les compres i perquè el venedor pugui posar el dorsal a nom del comprador. [BASE JURÍDICA]",
     "recipients_title": "Qui les rep",
-    "runner_data": "DNI, telèfon, talla, temps estimat i contacte d'emergència",
+    "runner_data": "Document d’identitat, telèfon, talla, temps estimat i contacte d'emergència",
     "to_seller": "El venedor, després de la compra",
     "medical": "Dades mèdiques que hagis omplert",
     "card": "Dades de la targeta",
@@ -1164,7 +1166,7 @@
     "service_title": "Què és el servei",
     "service": "Kmbio, de [TITULAR], posa en contacte qui ven un dorsal de cursa amb qui el compra, i reté el pagament mentre es fa el canvi de titular.",
     "escrow_title": "Custòdia i terminis",
-    "reservation": "La reserva per pagar dura 30 minuts.",
+    "reservation": "La reserva per pagar dura 10 minuts.",
     "seller_deadline": "El venedor té 7 dies per enviar la prova del canvi. Si no l'envia, es retornen els diners al comprador.",
     "buyer_deadline": "El comprador té 5 dies des de la prova per confirmar o obrir una disputa. Si no fa cap de les dues coses, el pagament s'allibera al venedor.",
     "disputes_title": "Disputes",
@@ -1230,15 +1232,15 @@
     "none": "Encara sense valoracions",
     "sales": "{count, plural, =0 {sense vendes} one {# venda} other {# vendes}}",
     "loading": "Carregant valoracions...",
-    "panel_intro": "Així et veuen els altres: només la mitjana de medalles. Els comentaris que et deixen només els veus tu.",
+    "panel_intro": "Així et veuen els altres: la mitjana de medalles i els comentaris que et deixen.",
     "as_seller": "Com a venedor",
     "as_buyer": "Com a comprador",
     "purchases": "{count, plural, =0 {sense compres} one {# compra} other {# compres}}",
-    "private_title": "Comentaris rebuts",
-    "private_body": "Privats: només els veus tu.",
     "empty": "Encara ningú t'ha valorat. Després de cada operació acabada, comprador i venedor es valoren.",
     "no_comment": "Sense comentari",
-    "load_error": "No s'han pogut carregar les valoracions."
+    "load_error": "No s'han pogut carregar les valoracions.",
+    "comments_title": "Comentaris rebuts",
+    "comments_body": "Són públics. Només tu veus el nom complet de qui ha comentat."
   },
   "wallet": {
     "title": "La meva cartera",
@@ -1349,7 +1351,7 @@
     "q_race_allows": "Puc vendre el dorsal de qualsevol cursa?",
     "a_race_allows": "No. No totes les curses deixen cedir el dorsal. Consulta'n el reglament abans de publicar o comprar; si no ho permet, no ho facis.",
     "q_seller_data": "Quines dades veu el venedor?",
-    "a_seller_data": "Les necessàries per tramitar el canvi de titularitat: el teu nom, DNI, correu, telèfon, talla, temps estimat, contacte d'emergència i les dades mèdiques que hagis omplert.",
+    "a_seller_data": "Les necessàries per tramitar el canvi de titularitat: el teu nom, document d’identitat, correu, telèfon, talla, temps estimat, contacte d'emergència i les dades mèdiques que hagis omplert.",
     "q_payout": "Com cobro quan venc?",
     "a_payout": "Primer actives els teus cobraments. Quan el comprador confirma el canvi, o passen 5 dies sense resposta després d'enviar la prova, els diners arriben a la teva cartera de Kmbio.",
     "q_alerts": "Com m'assabento si surt un dorsal de la meva cursa?",
@@ -1435,5 +1437,47 @@
     "choose": "Tria un fitxer",
     "none": "No hi ha cap fitxer seleccionat",
     "rejected": "Aquest tipus de fitxer no s'admet."
+  },
+  "avatar": {
+    "title": "Foto de perfil",
+    "hint": "La veuran altres usuaris al costat del teu nom. La pots canviar quan vulguis.",
+    "choose": "Puja una foto",
+    "change": "Canvia la foto",
+    "remove": "Treu-la",
+    "saved": "Foto de perfil actualitzada",
+    "error": "No s'ha pogut desar la foto. Torna-ho a provar.",
+    "rejected": "Tria una imatge JPG, PNG o WebP de menys de 15 MB."
+  },
+  "public_profile": {
+    "as_seller": "Com a venedor",
+    "as_buyer": "Com a comprador",
+    "comments_title": "Comentaris rebuts",
+    "fallback": "Usuari de Kmbio",
+    "not_found": "No trobem aquest usuari.",
+    "see_user": "Veure les valoracions de {name}"
+  },
+  "nearby": {
+    "cta": "Busca curses a prop meu",
+    "title": "Curses a prop teu",
+    "subtitle": "Poblacions amb dorsals a la venda ara mateix.",
+    "back": "Torna al calendari",
+    "locating": "Cercant la teva ubicació…",
+    "ready": "Ordenades per proximitat. La teva ubicació no surt del navegador.",
+    "denied": "Sense accés a la teva ubicació: et mostrem el mapa d'Espanya.",
+    "retry": "Torna-ho a provar",
+    "map_label": "Mapa de curses amb dorsals a la venda",
+    "you": "Ets aquí",
+    "distance": "A {km} km",
+    "on_sale": "{count, plural, one {# dorsal} other {# dorsals}}",
+    "empty": "Ara mateix no hi ha dorsals a la venda.",
+    "unplaced": "Sense situar al mapa"
+  },
+  "document": {
+    "label": "Document d’identitat",
+    "type": "Tipus de document",
+    "dni": "DNI o NIE",
+    "passport": "Passaport",
+    "country": "País del passaport",
+    "passport_number": "Número de passaport"
   }
 }

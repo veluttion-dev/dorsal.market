@@ -2,13 +2,15 @@ export const colors = {
   coral: {
     DEFAULT: 'var(--coral)',
     hover: 'var(--coral-hover)',
+    button: 'var(--coral-button)',
+    'button-hover': 'var(--coral-button-hover)',
     glow: 'var(--coral-glow)',
     subtle: 'var(--coral-subtle)',
   },
   /** Coral legible como texto sobre el fondo de cada tema. */
   accent: 'var(--accent)',
   /** Texto sobre coral: el blanco no llega a 4.5:1. */
-  'on-coral': '#111111',
+  'on-coral': '#ffffff',
   /** Materiales fijos: el dorsal de papel y el marcador no cambian con el tema. */
   paper: '#ffffff',
   ink: '#111111',

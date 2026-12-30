@@ -1,5 +1,6 @@
 'use client';
 import { Button } from '@/components/ui/button';
+import { AvatarSection } from '@/features/users/components/avatar-section.client';
 import { ProfileForm } from '@/features/users/components/profile-form.client';
 import { useMe } from '@/features/users/hooks/use-me';
 import { usePatchProfile } from '@/features/users/hooks/use-patch-profile';
@@ -54,6 +55,7 @@ export function ProfilePage({ completeMode = false }: { completeMode?: boolean }
           {t('subtitle')}
         </p>
       </div>
+      {completeMode ? null : <AvatarSection user={me.data} />}
       <ProfileForm
         user={me.data}
         onSubmit={async (input) => {

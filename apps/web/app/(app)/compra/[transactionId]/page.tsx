@@ -17,6 +17,7 @@ import {
 } from '@/features/transactions/hooks/use-dispute-thread';
 import { useSellerTransaction } from '@/features/transactions/hooks/use-seller-transaction';
 import { useTransactionError } from '@/features/transactions/hooks/use-transaction-error';
+import { CounterpartReviews } from '@/features/users/components/counterpart-reviews';
 import { ReviewPrompt } from '@/features/users/components/review-prompt.client';
 import { useMe } from '@/features/users/hooks/use-me';
 import { NotFoundError } from '@dorsal/api-client';
@@ -273,6 +274,19 @@ export default function TransactionTrackingPage({
               </>
             )}
           </TrackingCourse>
+
+          {role === 'buyer' && 'seller_contact' in tx && (
+            <CounterpartReviews
+              userId={tx.seller_contact.seller_id}
+              name={tx.seller_contact.full_name}
+            />
+          )}
+          {role === 'seller' && isSellerTransaction(tx) && (
+            <CounterpartReviews
+              userId={tx.buyer_contact.buyer_id}
+              name={tx.buyer_contact.full_name}
+            />
+          )}
 
           {role === 'seller' && isSellerTransaction(tx) && tx.buyer_profile && (
             <BuyerDataCard contact={tx.buyer_contact} profile={tx.buyer_profile} />

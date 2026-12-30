@@ -14,6 +14,7 @@ import {
   ReserveListingResponse,
   ResolveDisputeInput,
   type RunnerDataInput,
+  type SellerCountry,
   SellerOnboardingResponse,
   type SellerProblemCategory,
   SellerProblemReportCreated,
@@ -73,8 +74,10 @@ function disputeImageForm(file: File) {
 export class TransactionsHttpAdapter implements TransactionsPort {
   constructor(private http: HttpClient) {}
 
-  async onboardSeller() {
-    return SellerOnboardingResponse.parse(await this.http.post('api/v1/sellers/onboard'));
+  async onboardSeller(country?: SellerCountry) {
+    return SellerOnboardingResponse.parse(
+      await this.http.post('api/v1/sellers/onboard', country ? { body: { country } } : undefined),
+    );
   }
 
   async reserveListing(input: { dorsalId: string; runnerData?: RunnerDataInput }) {

@@ -1,6 +1,12 @@
 'use client';
 import { Button } from '@/components/ui/button';
-import { type CropArea, PHOTO_ASPECT, cropImage } from '@/features/dorsals/lib/crop-image';
+import {
+  AVATAR_WIDTH,
+  type CropArea,
+  PHOTO_ASPECT,
+  cropImage,
+} from '@/features/dorsals/lib/crop-image';
+import { cn } from '@/lib/utils';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import Cropper from 'react-easy-crop';
@@ -14,10 +20,13 @@ export function PhotoEditor({
   file,
   onConfirm,
   onCancel,
+  avatar = false,
 }: {
   file: File;
   onConfirm: (cropped: File) => void;
   onCancel: () => void;
+  /** Recorte cuadrado con guía redonda, para la foto de perfil. */
+  avatar?: boolean;
 }) {
   const t = useTranslations('photo_upload');
   const [url, setUrl] = useState<string>();
@@ -36,7 +45,7 @@ export function PhotoEditor({
     if (!area) return;
     setSaving(true);
     try {
-      onConfirm(await cropImage(file, area));
+      onConfirm(await cropImage(file, area, avatar ? AVATAR_WIDTH : undefined));
     } catch {
       toast.error(t('crop_error'));
       setSaving(false);
@@ -45,14 +54,20 @@ export function PhotoEditor({
 
   return (
     <div className="mx-auto w-full max-w-xl space-y-3">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-border bg-ink">
+      <div
+        className={cn(
+          'relative overflow-hidden rounded-lg border border-border bg-ink',
+          avatar ? 'mx-auto aspect-square max-w-xs' : 'aspect-[4/3]',
+        )}
+      >
         {url ? (
           <Cropper
             image={url}
             crop={crop}
             zoom={zoom}
             maxZoom={MAX_ZOOM}
-            aspect={PHOTO_ASPECT}
+            aspect={avatar ? 1 : PHOTO_ASPECT}
+            cropShape={avatar ? 'round' : 'rect'}
             // El marco ocupa todo el editor también con fotos verticales.
             objectFit="cover"
             onCropChange={setCrop}

@@ -30,6 +30,11 @@ vi.mock('@/features/users/components/profile-form.client', () => ({
   ProfileForm: () => <div>Profile form</div>,
 }));
 
+// La foto de perfil tiene su propia consulta y mutación.
+vi.mock('@/features/users/components/avatar-section.client', () => ({
+  AvatarSection: () => null,
+}));
+
 vi.mock('next-auth/react', () => ({
   signOut: mocks.signOut,
 }));

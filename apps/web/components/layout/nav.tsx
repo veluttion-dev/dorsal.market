@@ -5,7 +5,6 @@ import { NotificationBell } from '../notifications/notification-bell.client';
 import { Wordmark } from './brand-mark';
 import { LanguageSelect } from './language-select.client';
 import { NavMobile } from './nav-mobile.client';
-import { TransactionsLink } from './transactions-link';
 import { type UserAvatarUser, UserMenu } from './user-avatar';
 
 async function Brand() {
@@ -48,7 +47,6 @@ export async function Nav({
           <LanguageSelect />
           {session?.user ? (
             <div className="flex items-center gap-2">
-              <TransactionsLink label={t('transactions')} />
               <NotificationBell />
               <UserMenu user={session.user} />
             </div>
@@ -65,7 +63,6 @@ export async function Nav({
         </div>
 
         <div className="flex items-center gap-1 md:hidden">
-          {session?.user ? <TransactionsLink label={t('transactions')} /> : null}
           <NavMobile session={session} />
         </div>
       </div>

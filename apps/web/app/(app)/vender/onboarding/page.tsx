@@ -1,14 +1,20 @@
 'use client';
 import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
 import { useOnboardSeller } from '@/features/transactions/hooks/use-onboard-seller';
 import { useTransactionError } from '@/features/transactions/hooks/use-transaction-error';
 import { isTransactionsMocked } from '@/features/transactions/lib/environment';
 import { useMe } from '@/features/users/hooks/use-me';
-import type { PayoutsStatus, SellerOnboardingResponse } from '@dorsal/schemas';
+import {
+  type PayoutsStatus,
+  SELLER_COUNTRIES,
+  type SellerCountry,
+  type SellerOnboardingResponse,
+} from '@dorsal/schemas';
 import { useQueryClient } from '@tanstack/react-query';
 import { CheckCircle2, ExternalLink, Loader2 } from 'lucide-react';
 import { useSession } from 'next-auth/react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
@@ -23,6 +29,20 @@ export default function SellerOnboardingPage() {
   const queryClient = useQueryClient();
   const [lastResult, setLastResult] = useState<SellerOnboardingResponse | null>(null);
   const mockedTransactions = isTransactionsMocked();
+  const locale = useLocale();
+  const [country, setCountry] = useState<SellerCountry>('ES');
+  // Los nombres se calculan en el navegador, que no siempre los escribe como el servidor.
+  const [countries, setCountries] = useState<{ code: string; name: string }[]>([
+    { code: 'ES', name: 'España' },
+  ]);
+  useEffect(() => {
+    const names = new Intl.DisplayNames([locale], { type: 'region' });
+    setCountries(
+      SELLER_COUNTRIES.map((code) => ({ code, name: names.of(code) ?? code })).sort((a, b) =>
+        a.name.localeCompare(b.name, locale),
+      ),
+    );
+  }, [locale]);
   const status = useSearchParams()?.get('status') ?? null;
   const returnedFromStripe = status === 'complete';
   // Al volver de Stripe se comprueba el estado una vez, sin que la persona tenga que pulsar de nuevo.
@@ -44,7 +64,7 @@ export default function SellerOnboardingPage() {
   useEffect(() => {
     if (!returnedFromStripe || checkedOnReturn.current || !sessionUserId || !profileId) return;
     checkedOnReturn.current = true;
-    runOnboarding()
+    runOnboarding(undefined)
       .then(async (result) => {
         setLastResult(result);
         await queryClient.invalidateQueries({ queryKey: ['users', 'me'] });
@@ -78,7 +98,7 @@ export default function SellerOnboardingPage() {
       return;
     }
     try {
-      const result = await onboard.mutateAsync();
+      const result = await onboard.mutateAsync(country);
       setLastResult(result);
       await refreshProfile();
       if (result.onboarding_url) {
@@ -129,6 +149,25 @@ export default function SellerOnboardingPage() {
           </p>
           {mockedTransactions && <p className="mt-2 text-sm text-text-muted">{t('mock_notice')}</p>}
         </div>
+        {/* Solo antes de crear la cuenta: Stripe no permite cambiar su país. */}
+        {payouts === 'not_started' && (
+          <div className="space-y-1.5">
+            <Label htmlFor="seller_country">{t('country_label')}</Label>
+            <select
+              id="seller_country"
+              value={country}
+              onChange={(event) => setCountry(event.target.value as SellerCountry)}
+              className="h-10 w-full rounded-md border border-border bg-bg-elevated px-3 text-sm"
+            >
+              {countries.map(({ code, name }) => (
+                <option key={code} value={code}>
+                  {name}
+                </option>
+              ))}
+            </select>
+            <p className="text-sm text-text-secondary">{t('country_hint')}</p>
+          </div>
+        )}
         {payouts === 'enabled' ? (
           <Button asChild>
             <Link href="/vender">{t('ready_cta')}</Link>

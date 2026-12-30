@@ -87,7 +87,7 @@ export function ReviewForm({
           onChange={(event) => setComment(event.target.value)}
         />
         <CharCounter id="review-comment-counter" count={comment.length} max={REVIEW_COMMENT_MAX} />
-        <p className="text-xs text-text-secondary">{t('private_note')}</p>
+        <p className="text-xs text-text-secondary">{t('public_note')}</p>
       </div>
       <Button type="submit" className="mt-4 w-full" disabled={createReview.isPending}>
         {t('save')}

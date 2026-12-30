@@ -22,7 +22,6 @@
     "go_home": "Kmbio, joan hasierako orrira",
     "calendar": "Lasterketen egutegia",
     "wallet": "Nire diru-zorroa",
-    "transactions": "Erosketak eta salmentak",
     "listings": "Nire iragarkiak"
   },
   "footer": {
@@ -129,7 +128,8 @@
   "seller_card": {
     "label": "Saltzailea",
     "sales": "{count} salmenta",
-    "fallback": "Saltzailea"
+    "fallback": "Saltzailea",
+    "see_reviews": "Ikusi iruzkinak"
   },
   "buy_button": {
     "checking_profile": "Profila egiaztatzen",
@@ -155,7 +155,9 @@
     "from": "{value} €-tik aurrera",
     "to": "{value} € arte",
     "min_price": "Gutx. €",
-    "max_price": "Geh. €"
+    "max_price": "Geh. €",
+    "scroll_previous": "Aurrekoak",
+    "scroll_next": "Ikusi gehiago"
   },
   "pagination": {
     "previous": "Aurrekoa",
@@ -193,7 +195,9 @@
     "checking_stripe": "Stripe-tik itzuli zara. Zure kontuaren egoera egiaztatzen ari gara…",
     "charges_in_progress": "Konfigurazioa hasita: Stripe-k datuak behar ditu oraindik",
     "cta_continue": "Jarraitu konfigurazioarekin",
-    "ready_cta": "Dortsal bat argitaratu"
+    "ready_cta": "Dortsal bat argitaratu",
+    "country_label": "Zure banku-kontuaren herrialdea",
+    "country_hint": "Gero ezin da aldatu. Oraingoz, euroguneko herrialdeak soilik."
   },
   "history": {
     "title": "Historia",
@@ -285,7 +289,7 @@
   },
   "buyer_data": {
     "title": "Transferentziarako datuak",
-    "description": "Saltzaileak zer ikusiko duen: izena, NANa, posta elektronikoa, telefonoa, neurria, aurreikusitako denbora, larrialdietarako kontaktua eta bete dituzun datu medikoak. Titularra aldatzeko behar ditu.",
+    "description": "Saltzaileak zer ikusiko duen: izena, nortasun-agiria, posta elektronikoa, telefonoa, neurria, aurreikusitako denbora, larrialdietarako kontaktua eta bete dituzun datu medikoak. Titularra aldatzeko behar ditu.",
     "need_login": "Hasi saioa ordaindu aurretik zure profila egiaztatzeko.",
     "checking": "Zure profila egiaztatzen...",
     "complete_pending": "Osatu falta diren datuak erreserbatu aurretik.",
@@ -503,7 +507,7 @@
     "label_city": "Herria",
     "city_placeholder": "Aukeratu herria",
     "city_needs_province": "Aukeratu lehenik probintzia",
-    "location_required": "Aukeratu lasterketaren probintzia eta herria",
+    "location_required": "Adierazi non den lasterketa: probintzia eta hiria Espainian, edo herrialdea eta hiria kanpoan",
     "buyer_data_title": "Erosleak eman behar dituen datuak",
     "buyer_data_note": "Ordainketan hemen aktibatzen dituzun datuak baino ez dira eskatuko.",
     "no_fixed_size": "Neurri finkorik gabe",
@@ -517,7 +521,8 @@
     "edit_locked": "Iragarki hau ezin da editatu, erreserbatuta edo salduta dagoelako.",
     "edit_error": "Ezin izan da iragarkia kargatu.",
     "edit_loading": "Iragarkia kargatzen…",
-    "back_to_listings": "Itzuli nire iragarkietara"
+    "back_to_listings": "Itzuli nire iragarkietara",
+    "label_country": "Herrialdea"
   },
   "review": {
     "title": "Baloratu eragiketa hau",
@@ -529,14 +534,14 @@
     "prompt_cta": "Baloratu",
     "dialog_title": "Nola joan zen?",
     "dialog_description": "Eman 1etik 5era domina eragiketako beste pertsonari.",
-    "private_note": "Zure iruzkina pribatua da: beste pertsonak bakarrik ikusiko du bere profilean. Gainerako erabiltzaileek dominen batez bestekoa bakarrik ikusten dute.",
     "skip": "Orain ez",
     "tier_1": "Gaizki atera zen",
     "tier_2": "Hobetzeko modukoa",
     "tier_3": "Zuzena",
     "tier_4": "Oso ondo",
     "tier_5": "Urrezko domina!",
-    "dialog_description_named": "Zer moduz {name} erabiltzailearekin? Eman 1etik 5era domina."
+    "dialog_description_named": "Zer moduz {name} erabiltzailearekin? Eman 1etik 5era domina.",
+    "public_note": "Zure iruzkina publikoa da: edonork irakurri ahal izango du zure izenaren eta abizenaren hasierakoaren ondoan."
   },
   "profile": {
     "title": "Profila",
@@ -557,7 +562,7 @@
     "section_additional": "Informazio gehigarria",
     "label_first_name": "Izena",
     "label_last_name": "Abizenak",
-    "label_dni": "NAN",
+    "label_dni": "Nortasun-agiria",
     "label_gender": "Generoa",
     "label_gender_select": "Aukeratu bat",
     "label_age": "Adina",
@@ -609,7 +614,7 @@
     "enter_link": "Sartu",
     "label_full_name": "Izen-abizenak",
     "label_email": "Posta elektronikoa",
-    "label_dni": "NAN",
+    "label_dni": "Nortasun-agiria",
     "label_gender": "Generoa",
     "label_birth_date": "Jaioteguna",
     "label_password": "Pasahitza",
@@ -692,13 +697,13 @@
     "intro": "Zure dirua gordailuan geratzen da saltzaileak titulartasuna aldatzen duen bitartean. Aldaketa berresten duzunean askatzen da, edo froga jaso eta 5 egunera erantzuten ez baduzu.",
     "cta_label": "Arakatu dortsalak",
     "step1_title": "Sortu kontua eta osatu korrikalari-datuak",
-    "step1_body": "Titulartasun-aldaketak zure benetako datuak behar ditu (izena, NANa, neurria, aurreikusitako denbora…). Korrikalari-profila osatu gabe ezin duzu erosi.",
+    "step1_body": "Titulartasun-aldaketak zure benetako datuak behar ditu (izena, nortasun-agiria, neurria, aurreikusitako denbora…). Korrikalari-profila osatu gabe ezin duzu erosi.",
     "step2_title": "Arakatu eta iragazi dortsalak",
     "step2_body": "Bilatu lasterketa, distantzia, prezio edo kokalekuaren arabera. Iragazkiak berehala aplikatzen dira.",
     "step3_title": "Erreserbatu eta ordaindu",
     "step3_body": "Erostean, zenbatekoa gordailuan atxikitzen da (escrow). Saltzaileak ez du oraindik dirua jasotzen.",
     "step4_title": "Saltzaileak aldaketa egiten du",
-    "step4_body": "Zure datuekin, saltzaileak titulartasun-aldaketa izapidetzen du lasterketaren antolatzaileekin eta froga igotzen du. 7 egun ditu: bidaltzen ez badu, dirua itzultzen zaizu. Saltzaileak zure izena, NANa, posta, telefonoa, neurria, aurreikusitako denbora, larrialdietarako kontaktua eta bete dituzun datu medikoak ikusten ditu.",
+    "step4_body": "Zure datuekin, saltzaileak titulartasun-aldaketa izapidetzen du lasterketaren antolatzaileekin eta froga igotzen du. 7 egun ditu: bidaltzen ez badu, dirua itzultzen zaizu. Saltzaileak zure izena, nortasun-agiria, posta, telefonoa, neurria, aurreikusitako denbora, larrialdietarako kontaktua eta bete dituzun datu medikoak ikusten ditu.",
     "step5_title": "Berretsi aldaketa",
     "step5_body": "Egiaztatu dortsala zure izenean dagoela eta berretsi. Froga bidaltzen denetik 5 egun dituzu berresteko edo erreklamazioa irekitzeko.",
     "step6_title": "Funtsak askatzen dira eta baloratzen duzu",
@@ -718,38 +723,35 @@
     "title": "Titulartasun-aldaketarako datuak",
     "use_only": "Erabili soilik lasterketaren antolatzaileekin dortsalaren izena aldatzeko.",
     "full_name": "Izena",
-    "dni": "NAN",
+    "dni": "Nortasun-agiria",
     "email": "Posta",
     "phone": "Telefonoa",
     "shirt_size": "Kamisetaren neurria",
     "estimated_time": "Aurreikusitako denbora",
     "emergency_contact": "Larrialdietarako kontaktua",
-    "medical_info": "Informazio medikoa"
+    "medical_info": "Informazio medikoa",
+    "passport": "Pasaportea"
   },
   "escrow": {
-    "title": "Zure dirua, tartez tarte",
+    "title": "Zure dirua, urratsez urrats",
     "pause": "Pausatu",
-    "hint": "Ukitu tarte bat eta sakatu «Xehetasun gehiago» urrats hori azalduta ikusteko.",
+    "hint": "Ukitu urrats bat eta sakatu «Xehetasun gehiago» azalpena ikusteko.",
     "you": "Zu",
     "vault": "Gordailua",
     "seller": "Saltzailea",
     "example": "Adibide ilustragarria",
-    "s0_km": "IRTEERA",
+    "step": "{n}. urratsa",
     "s0_title": "Ordaintzen duzu",
     "s0_body": "Txartelarekin, Stripe bidez.",
-    "s1_km": "5K",
     "s1_title": "Atxikita",
     "s1_body": "Saltzaileak oraindik ez du kobratzen.",
-    "s2_km": "10K",
     "s2_title": "Titular-aldaketa",
     "s2_body": "7 eguneko epea. Iristen ez bada, itzulketa.",
-    "s3_km": "21K",
     "s3_title": "Berresten duzu",
     "s3_body": "Dortsala zure izenean dagoela egiaztatzen duzu.",
-    "s4_km": "HELMUGA",
     "s4_title": "Askatuta",
     "s4_body": "5 egunetan erantzun eta erreklamaziorik irekitzen ez baduzu, berez askatzen da.",
-    "s0_detail": "Dortsala erreserbatu eta txartelarekin ordaintzen duzu Stripe bidez. Erreserbak 30 minutu irauten du eta, bitartean, beste inork ezin du erosi.",
+    "s0_detail": "Dortsala erreserbatu eta txartelarekin ordaintzen duzu Stripe bidez. Erreserbak 10 minutu irauten du eta, bitartean, beste inork ezin du erosi.",
     "s1_detail": "Dirua ez da saltzailearengana iristen: gordailuan geratzen da. Saltzaileak zure datuak jasotzen ditu, medikoak ere bai bete badituzu, titularra aldatzeko.",
     "s2_detail": "Saltzaileak dortsala zure izenean jartzen du lasterketaren antolatzaileekin eta froga bat igotzen du. 7 egun ditu; iristen ez bada, dirua itzultzen zaizu.",
     "s3_detail": "Lasterketarekin egiaztatzen duzu dortsala zure izenean dagoela eta berresten duzu. Zerbait ez badator bat, erreklamazioa irekitzen duzu eta dirua atxikita geratzen da.",
@@ -933,7 +935,7 @@
       "race_date": "Lasterketaren data",
       "price": "Prezioa",
       "email": "Posta elektronikoa",
-      "dni": "NAN",
+      "dni": "Nortasun-agiria",
       "age": "Adina"
     },
     "known": {
@@ -1082,10 +1084,10 @@
     "additional_info": "Partekatu nahi duzun edozein informazio..."
   },
   "profile_errors": {
-    "dni_format": "NANak 8 zenbaki eta letra bat izan behar du",
+    "dni_format": "Egiaztatu agiria: NAN (12345678Z), AIZ (X1234567L) edo pasaportea bere herrialdearekin",
     "first_name_required": "Izena nahitaezkoa da",
     "last_name_required": "Abizenak nahitaezkoak dira",
-    "dni_required": "NANa nahitaezkoa da",
+    "dni_required": "Nortasun-agiria nahitaezkoa da",
     "gender_required": "Aukeratu generoa",
     "age_required": "Adina nahitaezkoa da",
     "first_name_max": "Izenak ezin ditu 100 karaktere gainditu",
@@ -1141,11 +1143,11 @@
     "owner_title": "Nork tratatzen dituen zure datuak",
     "owner": "[TITULAR], IFZ: [NIF], helbidea: [DOMICILIO]. Kontaktua: [CORREO].",
     "data_title": "Zer datu eskatzen diren",
-    "data": "Izena, NANa, posta, telefonoa, helbidea, adina, generoa, neurria, aurreikusitako denbora, larrialdietarako kontaktua eta, bete nahi badituzu, kluba, federazio-lizentzia eta datu medikoak.",
+    "data": "Izena, nortasun-agiria, posta, telefonoa, helbidea, adina, generoa, neurria, aurreikusitako denbora, larrialdietarako kontaktua eta, bete nahi badituzu, kluba, federazio-lizentzia eta datu medikoak.",
     "purpose_title": "Zertarako",
     "purpose": "Zure kontua sortzeko, erosketak kobratu eta ordaintzeko, eta saltzaileak dortsala eroslearen izenean jar dezan. [BASE JURÍDICA]",
     "recipients_title": "Nork jasotzen dituen",
-    "runner_data": "NANa, telefonoa, neurria, aurreikusitako denbora eta larrialdietarako kontaktua",
+    "runner_data": "Nortasun-agiria, telefonoa, neurria, aurreikusitako denbora eta larrialdietarako kontaktua",
     "to_seller": "Saltzailea, erosi ondoren",
     "medical": "Bete dituzun datu medikoak",
     "card": "Txartelaren datuak",
@@ -1164,7 +1166,7 @@
     "service_title": "Zer den zerbitzua",
     "service": "Kmbio ([TITULAR]) zerbitzuak lasterketa-dortsal bat saltzen duena eta erosten duena harremanetan jartzen ditu, eta ordainketa atxikitzen du titularra aldatzen den bitartean.",
     "escrow_title": "Gordailua eta epeak",
-    "reservation": "Ordaintzeko erreserbak 30 minutu irauten du.",
+    "reservation": "Ordaintzeko erreserbak 10 minutu irauten du.",
     "seller_deadline": "Saltzaileak 7 egun ditu aldaketaren froga bidaltzeko. Bidaltzen ez badu, erosleari dirua itzultzen zaio.",
     "buyer_deadline": "Erosleak 5 egun ditu frogatik berresteko edo erreklamazioa irekitzeko. Bietako bat ere egiten ez badu, ordainketa saltzaileari askatzen zaio.",
     "disputes_title": "Erreklamazioak",
@@ -1230,15 +1232,15 @@
     "none": "Oraindik baloraziorik ez",
     "sales": "{count, plural, =0 {salmentarik ez} one {salmenta #} other {# salmenta}}",
     "loading": "Balorazioak kargatzen...",
-    "panel_intro": "Horrela ikusten zaituzte besteek: dominen batez bestekoa bakarrik. Utzi dizkizuten iruzkinak zuk bakarrik ikusten dituzu.",
+    "panel_intro": "Horrela ikusten zaituzte: zure dominen batezbestekoa eta jasotako iruzkinak.",
     "as_seller": "Saltzaile gisa",
     "as_buyer": "Erosle gisa",
     "purchases": "{count, plural, =0 {erosketarik ez} one {erosketa #} other {# erosketa}}",
-    "private_title": "Jasotako iruzkinak",
-    "private_body": "Pribatuak: zuk bakarrik ikusten dituzu.",
     "empty": "Oraindik inork ez zaitu baloratu. Eragiketa bakoitza amaitu ondoren, erosleak eta saltzaileak elkar baloratzen dute.",
     "no_comment": "Iruzkinik gabe",
-    "load_error": "Ezin izan dira balorazioak kargatu."
+    "load_error": "Ezin izan dira balorazioak kargatu.",
+    "comments_title": "Jasotako iruzkinak",
+    "comments_body": "Publikoak dira. Zuk bakarrik ikusten duzu iruzkina egin duenaren izen osoa."
   },
   "wallet": {
     "title": "Nire diru-zorroa",
@@ -1349,7 +1351,7 @@
     "q_race_allows": "Edozein lasterketaren dortsala sal dezaket?",
     "a_race_allows": "Ez. Lasterketa guztiek ez dute dortsala lagatzen uzten. Begiratu araudia argitaratu edo erosi aurretik; onartzen ez badu, ez egin.",
     "q_seller_data": "Zer datu ikusten ditu saltzaileak?",
-    "a_seller_data": "Titulartasun-aldaketa izapidetzeko beharrezkoak: zure izena, NAN, posta elektronikoa, telefonoa, tailla, aurreikusitako denbora, larrialdietarako kontaktua eta bete dituzun datu medikoak.",
+    "a_seller_data": "Titulartasun-aldaketa izapidetzeko beharrezkoak: zure izena, nortasun-agiria, posta elektronikoa, telefonoa, tailla, aurreikusitako denbora, larrialdietarako kontaktua eta bete dituzun datu medikoak.",
     "q_payout": "Nola kobratzen dut saltzen dudanean?",
     "a_payout": "Lehenengo, zure kobrantzak aktibatzen dituzu. Erosleak aldaketa berresten duenean, edo froga bidali eta 5 egun erantzunik gabe igarotzen direnean, dirua zure Kmbio zorroan sartzen da.",
     "q_alerts": "Nola jakingo dut nire lasterketaren dortsal bat ateratzen bada?",
@@ -1435,5 +1437,47 @@
     "choose": "Aukeratu fitxategia",
     "none": "Ez da fitxategirik aukeratu",
     "rejected": "Fitxategi mota hori ez da onartzen."
+  },
+  "avatar": {
+    "title": "Profileko argazkia",
+    "hint": "Beste erabiltzaileek zure izenaren ondoan ikusiko dute. Nahi duzunean alda dezakezu.",
+    "choose": "Igo argazkia",
+    "change": "Aldatu argazkia",
+    "remove": "Kendu",
+    "saved": "Profileko argazkia eguneratuta",
+    "error": "Ezin izan da argazkia gorde. Saiatu berriro.",
+    "rejected": "Aukeratu 15 MB baino gutxiagoko JPG, PNG edo WebP irudi bat."
+  },
+  "public_profile": {
+    "as_seller": "Saltzaile gisa",
+    "as_buyer": "Erosle gisa",
+    "comments_title": "Jasotako iruzkinak",
+    "fallback": "Kmbio erabiltzailea",
+    "not_found": "Ez dugu erabiltzaile hori aurkitu.",
+    "see_user": "Ikusi {name} erabiltzailearen balorazioak"
+  },
+  "nearby": {
+    "cta": "Bilatu nire inguruko lasterketak",
+    "title": "Zure inguruko lasterketak",
+    "subtitle": "Une honetan dortsalak salgai dituzten herriak.",
+    "back": "Itzuli egutegira",
+    "locating": "Zure kokapena bilatzen…",
+    "ready": "Hurbiltasunaren arabera ordenatuta. Zure kokapena ez da nabigatzailetik ateratzen.",
+    "denied": "Ezin dugu zure kokapena ikusi: Espainiako mapa erakusten dizugu.",
+    "retry": "Saiatu berriro",
+    "map_label": "Dortsalak salgai dituzten lasterketen mapa",
+    "you": "Hemen zaude",
+    "distance": "{km} km-ra",
+    "on_sale": "{count, plural, one {# dortsal} other {# dortsal}}",
+    "empty": "Une honetan ez dago dortsalik salgai.",
+    "unplaced": "Mapan kokatu gabe"
+  },
+  "document": {
+    "label": "Nortasun-agiria",
+    "type": "Agiri mota",
+    "dni": "NAN edo AIZ",
+    "passport": "Pasaportea",
+    "country": "Pasaportearen herrialdea",
+    "passport_number": "Pasaporte-zenbakia"
   }
 }

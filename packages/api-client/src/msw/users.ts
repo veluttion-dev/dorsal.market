@@ -53,6 +53,17 @@ function ensureUser(request: Request) {
   return created;
 }
 
+// El mock no guarda archivos: cualquier subida deja esta imagen.
+const DEMO_AVATAR = '/brand/kmbio-logo-dorsal.svg';
+
+function setAvatar(request: Request, avatarUrl: string | null) {
+  const user = ensureUser(request);
+  if (!user) return HttpResponse.json({ detail: 'not found' }, { status: 404 });
+  const updated = { ...user, avatar_url: avatarUrl };
+  mockStore.users.set(user.id, updated);
+  return HttpResponse.json(updated);
+}
+
 export const usersHandlers = [
   http.post(`${BASE}/api/v1/auth/login`, async ({ request }) => {
     const body = LoginInput.parse(await request.json());
@@ -129,12 +140,17 @@ export const usersHandlers = [
     return HttpResponse.json(updated);
   }),
 
+  http.post(`${BASE}/api/v1/me/avatar`, ({ request }) => setAvatar(request, DEMO_AVATAR)),
+
+  http.delete(`${BASE}/api/v1/me/avatar`, ({ request }) => setAvatar(request, null)),
+
   http.get(`${BASE}/api/v1/users/:id/public`, ({ params }) => {
     const user = mockStore.users.get(params.id as string);
     if (!user) return HttpResponse.json({ detail: 'not found' }, { status: 404 });
     return HttpResponse.json({
       id: user.id,
       full_name: displayName(user),
+      avatar_url: user.avatar_url ?? null,
       avg_rating_seller: null,
       avg_rating_buyer: null,
       total_sales: 0,

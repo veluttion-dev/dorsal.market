@@ -11,6 +11,12 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useUpdateDorsal } from '@/features/dorsals/hooks/use-my-dorsal';
 import { usePublishDorsal } from '@/features/dorsals/hooks/use-publish-dorsal';
+import {
+  SPAIN,
+  countryOptions,
+  formatWorldLocation,
+  parseWorldLocation,
+} from '@/features/dorsals/lib/countries';
 import { distanceLabel } from '@/features/dorsals/lib/distances';
 import {
   clearPublishDraft,
@@ -39,7 +45,7 @@ import {
 } from '@dorsal/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Camera, CreditCard, MapPin, Phone, Trophy, Wallet } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -78,7 +84,8 @@ function FieldError({ message }: { message: string | undefined }) {
 }
 
 function draftLocation(location: unknown): string {
-  return typeof location === 'string' && parseSpainLocation(location) ? location : '';
+  if (typeof location !== 'string') return '';
+  return parseSpainLocation(location) || parseWorldLocation(location) ? location : '';
 }
 
 /** Los datos guardados de un anuncio propio, como valores del formulario. */
@@ -150,6 +157,13 @@ export function PublishWizard({
     () => parseSpainLocation(draftLocation(persistedDraft?.location))?.province ?? '',
   );
   const provinceCities = getProvinceCities(province);
+  const [country, setCountry] = useState(
+    () => parseWorldLocation(draftLocation(persistedDraft?.location))?.countryCode ?? SPAIN,
+  );
+  const locale = useLocale();
+  // Tras montar: Node y el navegador no nombran igual todos los países y la hidratación fallaría.
+  const [countries, setCountries] = useState([{ code: SPAIN, name: '' }]);
+  useEffect(() => setCountries(countryOptions(locale)), [locale]);
   const [step, setStep] = useState(0);
   // Dorsal recién publicado: abre el modal de «¡Compártelo!» antes de ir a su ficha.
   const [published, setPublished] = useState<PublishedDorsal | null>(null);
@@ -390,45 +404,84 @@ export function PublishWizard({
                 />
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="location_province">{t('label_province')}</Label>
+                <Label htmlFor="location_country">{t('label_country')}</Label>
                 <select
-                  id="location_province"
-                  value={province}
+                  id="location_country"
+                  value={country}
                   onChange={(event) => {
-                    setProvince(event.target.value);
+                    setCountry(event.target.value);
+                    setProvince('');
                     form.setValue('location', '', { shouldDirty: true });
                   }}
                   className="w-full rounded-md border border-border bg-bg-elevated px-3 py-2 text-sm"
                 >
-                  <option value="">{t('province_placeholder')}</option>
-                  {SPAIN_PROVINCES.map((p) => (
-                    <option key={p.name} value={p.name}>
-                      {p.name}
+                  {countries.map((option) => (
+                    <option key={option.code} value={option.code}>
+                      {option.name}
                     </option>
                   ))}
                 </select>
               </div>
-              <div className="space-y-1.5">
-                <Label htmlFor="location">{t('label_city')}</Label>
-                <select
-                  id="location"
-                  disabled={!province}
-                  {...form.register('location')}
-                  className="w-full rounded-md border border-border bg-bg-elevated px-3 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  <option value="">
-                    {province ? t('city_placeholder') : t('city_needs_province')}
-                  </option>
-                  {provinceCities.map((city) => (
-                    <option key={city} value={formatSpainLocation(city, province)}>
-                      {city}
-                    </option>
-                  ))}
-                </select>
-                <FieldError
-                  message={form.formState.errors.location ? t('location_required') : undefined}
-                />
-              </div>
+              {country === SPAIN ? (
+                <>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="location_province">{t('label_province')}</Label>
+                    <select
+                      id="location_province"
+                      value={province}
+                      onChange={(event) => {
+                        setProvince(event.target.value);
+                        form.setValue('location', '', { shouldDirty: true });
+                      }}
+                      className="w-full rounded-md border border-border bg-bg-elevated px-3 py-2 text-sm"
+                    >
+                      <option value="">{t('province_placeholder')}</option>
+                      {SPAIN_PROVINCES.map((p) => (
+                        <option key={p.name} value={p.name}>
+                          {p.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="location">{t('label_city')}</Label>
+                    <select
+                      id="location"
+                      disabled={!province}
+                      {...form.register('location')}
+                      className="w-full rounded-md border border-border bg-bg-elevated px-3 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      <option value="">
+                        {province ? t('city_placeholder') : t('city_needs_province')}
+                      </option>
+                      {provinceCities.map((city) => (
+                        <option key={city} value={formatSpainLocation(city, province)}>
+                          {city}
+                        </option>
+                      ))}
+                    </select>
+                    <FieldError
+                      message={form.formState.errors.location ? t('location_required') : undefined}
+                    />
+                  </div>
+                </>
+              ) : (
+                <div className="space-y-1.5">
+                  <Label htmlFor="location_city">{t('label_city')}</Label>
+                  <Input
+                    id="location_city"
+                    value={parseWorldLocation(String(values.location ?? ''))?.city ?? ''}
+                    onChange={(event) =>
+                      form.setValue('location', formatWorldLocation(event.target.value, country), {
+                        shouldDirty: true,
+                      })
+                    }
+                  />
+                  <FieldError
+                    message={form.formState.errors.location ? t('location_required') : undefined}
+                  />
+                </div>
+              )}
               <div className="space-y-1.5">
                 <Label htmlFor="distance">{t('label_distance')}</Label>
                 <select

@@ -133,7 +133,7 @@ describe('SellerOnboardingPage', () => {
     await user.click(screen.getByRole('button', { name: 'Configurar pagos' }));
 
     await waitFor(() => expect(screen.getByText('Cuenta lista para cobrar')).toBeVisible());
-    expect(mocks.mutateAsync).toHaveBeenCalledWith();
+    expect(mocks.mutateAsync).toHaveBeenCalledWith('ES');
   });
 
   it('sends the seller to Stripe and refreshes the profile when the button is pressed', async () => {

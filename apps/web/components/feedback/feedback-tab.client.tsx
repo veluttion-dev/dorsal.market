@@ -38,7 +38,7 @@ export function FeedbackTab() {
           ref={tabRef}
           type="button"
           aria-label={t('tab_aria')}
-          className="hidden md:block fixed right-[-66px] top-1/2 z-40 h-11 w-44 whitespace-nowrap -translate-y-1/2 -rotate-90 rounded-t-md bg-coral text-sm font-bold text-on-coral shadow-elevated transition-colors hover:bg-coral-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
+          className="hidden md:block fixed right-[-66px] top-1/2 z-40 h-11 w-44 whitespace-nowrap -translate-y-1/2 -rotate-90 rounded-t-md bg-coral-button text-sm font-bold text-on-coral shadow-elevated transition-colors hover:bg-coral-button-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
           onClick={() => setOpen(true)}
         >
           {t('tab_button')}
@@ -48,7 +48,7 @@ export function FeedbackTab() {
         <button
           ref={fabRef}
           type="button"
-          className="fixed bottom-4 right-4 z-40 flex min-h-12 items-center gap-2 rounded-full bg-coral px-4 text-sm font-bold text-on-coral shadow-elevated transition-colors hover:bg-coral-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary md:hidden"
+          className="fixed bottom-4 right-4 z-40 flex min-h-12 items-center gap-2 rounded-full bg-coral-button px-4 text-sm font-bold text-on-coral shadow-elevated transition-colors hover:bg-coral-button-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary md:hidden"
           onClick={() => setOpen(true)}
         >
           <MessageSquareHeart aria-hidden="true" className="size-5" />

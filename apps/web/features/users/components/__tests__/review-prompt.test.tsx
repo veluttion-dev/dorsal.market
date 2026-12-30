@@ -29,7 +29,7 @@ describe('ReviewPrompt', () => {
     render(<ReviewPrompt transactionId={TX} status="RELEASED_TO_SELLER" />);
 
     expect(await screen.findByRole('dialog')).toBeVisible();
-    expect(screen.getByText(/solo lo verá la otra persona/i)).toBeVisible();
+    expect(screen.getByText(/tu comentario es público/i)).toBeVisible();
   });
 
   it('does not open again on a later visit, but leaves a button to rate', async () => {

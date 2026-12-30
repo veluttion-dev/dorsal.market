@@ -11,6 +11,10 @@ vi.mock('next-auth/react', () => ({
   signOut: mocks.signOut,
 }));
 
+vi.mock('@/features/users/hooks/use-me', () => ({
+  useMe: () => ({ data: undefined }),
+}));
+
 describe('userInitials', () => {
   it.each([
     [{ name: 'Lucía Martín' }, 'LM'],

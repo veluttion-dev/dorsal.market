@@ -90,7 +90,7 @@ export function EscrowGuide() {
               <button
                 type="button"
                 onClick={() => goTo((step + 1) % STEPS.length, false)}
-                className="min-h-11 rounded-md bg-coral px-5 font-bold text-ink"
+                className="min-h-11 rounded-md bg-coral-button px-5 font-bold text-on-coral"
               >
                 {t('resume')}
               </button>
@@ -167,8 +167,8 @@ export function EscrowGuide() {
                   className={cn('h-1.5 w-full', index <= step ? 'bg-coral' : 'bg-paper/20')}
                   aria-hidden="true"
                 />
-                <span className="whitespace-nowrap font-led text-xs font-black text-led sm:text-2xl">
-                  {t(`s${index}_km`)}
+                <span className="whitespace-nowrap font-mono text-xs font-bold text-led sm:font-led sm:text-2xl sm:font-black">
+                  {t('step', { n: index + 1 })}
                 </span>
                 <span className="hidden font-bold sm:block">{t(`s${index}_title`)}</span>
                 <span className="hidden text-sm text-paper/75 sm:block">{t(`s${index}_body`)}</span>
@@ -200,7 +200,7 @@ export function EscrowGuide() {
           className="min-h-32 border-t-2 border-dashed border-paper/20 pt-4 sm:min-h-20"
         >
           <span className="block font-bold sm:hidden">{t(`s${step}_title`)}</span>
-          <span className="block max-w-2xl text-base sm:text-lg">{t(`s${step}_detail`)}</span>
+          <span className="block text-base sm:text-lg">{t(`s${step}_detail`)}</span>
         </p>
         <p className="font-mono text-xs text-paper/60">
           {t('hint')} {t('example')}.

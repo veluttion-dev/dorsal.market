@@ -1,4 +1,5 @@
 'use client';
+import { ScrollRow } from '@/components/ui/scroll-row.client';
 import { DISTANCE_TONE } from '@/features/dorsals/lib/distance-colors';
 import { distanceLabel } from '@/features/dorsals/lib/distances';
 import { cn } from '@/lib/utils';
@@ -66,9 +67,14 @@ export function DistanceChips({
   value: Distance[];
   onChange: (next: Distance[]) => void;
 }) {
+  const t = useTranslations('filters');
   return (
-    <div className="-mx-1 flex gap-2 overflow-x-auto p-1">
+    <ScrollRow
+      className="-mx-1 flex gap-2 p-1"
+      previousLabel={t('scroll_previous')}
+      nextLabel={t('scroll_next')}
+    >
       <DistanceChipItems value={value} onChange={onChange} />
-    </div>
+    </ScrollRow>
   );
 }

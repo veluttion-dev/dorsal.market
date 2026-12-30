@@ -32,23 +32,23 @@ describe('EscrowGuide', () => {
 
   it('chains the steps on its own', () => {
     render(<EscrowGuide />);
-    expect(currentStep()).toHaveTextContent('SALIDA');
+    expect(currentStep()).toHaveTextContent('Paso 1');
     wait(2800);
-    expect(currentStep()).toHaveTextContent('5K');
+    expect(currentStep()).toHaveTextContent('Paso 2');
     expect(screen.queryByRole('button', { name: 'Reanudar animación' })).not.toBeInTheDocument();
   });
 
   it('stays on the chosen step with its explanation until the animation is resumed', () => {
     render(<EscrowGuide />);
-    fireEvent.click(screen.getByRole('button', { name: /10K/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Paso 3/ }));
     wait(12000);
-    expect(currentStep()).toHaveTextContent('10K');
+    expect(currentStep()).toHaveTextContent('Paso 3');
     expect(screen.getByText(/sube una prueba/)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Reanudar animación' }));
-    expect(currentStep()).toHaveTextContent('21K');
+    expect(currentStep()).toHaveTextContent('Paso 4');
     wait(2800);
-    expect(currentStep()).toHaveTextContent('META');
+    expect(currentStep()).toHaveTextContent('Paso 5');
   });
 
   it('invites to open every split with a visible «Más detalles» label', () => {
@@ -58,21 +58,21 @@ describe('EscrowGuide', () => {
     expect(steps.map((step) => step.getAttribute('aria-controls'))).toEqual(
       Array(5).fill('escrow-detail'),
     );
-    expect(screen.getByRole('button', { name: /^SALIDA/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^5K/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^10K/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^21K/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^META/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Paso 1/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Paso 2/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Paso 3/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Paso 4/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Paso 5/ })).toBeInTheDocument();
   });
 
   it('pauses and resumes the chain from the same button', () => {
     render(<EscrowGuide />);
     fireEvent.click(screen.getByRole('button', { name: 'Pausar' }));
     wait(6000);
-    expect(currentStep()).toHaveTextContent('SALIDA');
+    expect(currentStep()).toHaveTextContent('Paso 1');
 
     fireEvent.click(screen.getByRole('button', { name: 'Reanudar animación' }));
     wait(2800);
-    expect(currentStep()).toHaveTextContent('5K');
+    expect(currentStep()).toHaveTextContent('Paso 2');
   });
 });

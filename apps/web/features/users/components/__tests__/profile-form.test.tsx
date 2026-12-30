@@ -63,17 +63,35 @@ describe('ProfileForm', () => {
 
     await waitFor(() => expect(onSubmit).toHaveBeenCalledWith({ gender: 'male' }));
   });
+  it('accepts a passport with its country', async () => {
+    const onSubmit = vi.fn(async () => undefined);
+    const actor = userEvent.setup();
+
+    render(<ProfileForm user={user} onSubmit={onSubmit} />);
+
+    await actor.selectOptions(screen.getByLabelText('Tipo de documento'), 'passport');
+    await actor.selectOptions(screen.getByLabelText('País del pasaporte'), 'FR');
+    await actor.type(screen.getByLabelText('Documento de identidad'), '12ab 34567');
+    await actor.click(screen.getByRole('button', { name: 'Guardar perfil' }));
+
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledWith({ dni: 'FR:12AB34567' }));
+  });
+
   it('shows a DNI validation error before submitting malformed values', async () => {
     const onSubmit = vi.fn(async () => undefined);
     const actor = userEvent.setup();
 
     render(<ProfileForm user={user} onSubmit={onSubmit} />);
 
-    await actor.clear(screen.getByLabelText('DNI'));
-    await actor.type(screen.getByLabelText('DNI'), '888888888L');
+    await actor.clear(screen.getByLabelText('Documento de identidad'));
+    await actor.type(screen.getByLabelText('Documento de identidad'), '888888888L');
     await actor.click(screen.getByRole('button', { name: 'Guardar perfil' }));
 
-    expect(await screen.findByText('El DNI debe tener 8 numeros y una letra')).toBeVisible();
+    expect(
+      await screen.findByText(
+        'Revisa el documento: DNI (12345678Z), NIE (X1234567L) o pasaporte con su país',
+      ),
+    ).toBeVisible();
     expect(onSubmit).not.toHaveBeenCalled();
   });
 
@@ -83,10 +101,14 @@ describe('ProfileForm', () => {
 
     render(<ProfileForm user={user} onSubmit={onSubmit} />);
 
-    await actor.clear(screen.getByLabelText('DNI'));
-    await actor.type(screen.getByLabelText('DNI'), '888888888L');
+    await actor.clear(screen.getByLabelText('Documento de identidad'));
+    await actor.type(screen.getByLabelText('Documento de identidad'), '888888888L');
 
-    expect(await screen.findByText('El DNI debe tener 8 numeros y una letra')).toBeVisible();
+    expect(
+      await screen.findByText(
+        'Revisa el documento: DNI (12345678Z), NIE (X1234567L) o pasaporte con su país',
+      ),
+    ).toBeVisible();
     expect(onSubmit).not.toHaveBeenCalled();
   });
 
@@ -124,7 +146,7 @@ describe('ProfileForm', () => {
 
     expect(await screen.findByText('El nombre es obligatorio')).toBeVisible();
     expect(screen.getByText('Los apellidos son obligatorios')).toBeVisible();
-    expect(screen.getByText('El DNI es obligatorio')).toBeVisible();
+    expect(screen.getByText('El documento de identidad es obligatorio')).toBeVisible();
     expect(screen.getByText('Selecciona un genero')).toBeVisible();
     expect(screen.getByText('La edad es obligatoria')).toBeVisible();
     expect(screen.getByText('El codigo postal no puede superar 20 caracteres')).toBeVisible();

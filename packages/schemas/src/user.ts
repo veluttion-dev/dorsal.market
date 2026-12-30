@@ -6,11 +6,52 @@ export type Gender = z.infer<typeof Gender>;
 export const ShirtSize = z.enum(['XS', 'S', 'M', 'L', 'XL', 'XXL']);
 export type ShirtSize = z.infer<typeof ShirtSize>;
 
+/**
+ * DNI, NIE o pasaporte. Los tres van en el campo `dni`; el pasaporte lleva delante su país
+ * (`FR:12AB34567`), porque dos países pueden repetir número.
+ */
+export const IDENTITY_DOCUMENT_PATTERN =
+  /^(\d{8}[A-Za-z]|[XYZxyz]\d{7}[A-Za-z]|[A-Za-z]{2}:[A-Za-z0-9]{5,15})$/;
+export const IdentityDocument = z.string().regex(IDENTITY_DOCUMENT_PATTERN);
+
+/** `null` si no es un pasaporte. */
+export function passportParts(value: string): { country: string; number: string } | null {
+  const separator = value.indexOf(':');
+  if (separator < 0) return null;
+  return { country: value.slice(0, separator), number: value.slice(separator + 1) };
+}
+
+/** Países donde se pueden activar los cobros: la zona euro, porque la cartera opera en euros. */
+export const SELLER_COUNTRIES = [
+  'AT',
+  'BE',
+  'BG',
+  'CY',
+  'DE',
+  'EE',
+  'ES',
+  'FI',
+  'FR',
+  'GR',
+  'HR',
+  'IE',
+  'IT',
+  'LT',
+  'LU',
+  'LV',
+  'MT',
+  'NL',
+  'PT',
+  'SI',
+  'SK',
+] as const;
+export type SellerCountry = (typeof SELLER_COUNTRIES)[number];
+
 export const RegisterInput = z.object({
   email: z.string().email(),
   password: z.string().min(8),
   full_name: z.string().min(1),
-  dni: z.string().min(8).max(12),
+  dni: IdentityDocument,
   gender: Gender,
   birth_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
 });
@@ -75,6 +116,7 @@ export const UserProfile = z.object({
   runner_data_complete: z.boolean(),
   // Opcional: un back anterior a este campo no lo envía (se trata como `not_started`).
   payouts_status: PayoutsStatus.optional(),
+  avatar_url: z.string().nullable().optional(),
 });
 export type UserProfile = z.infer<typeof UserProfile>;
 
@@ -87,9 +129,11 @@ export const PatchUserProfileInput = UserProfile.omit({
   profile_complete: true,
   runner_data_complete: true,
   payouts_status: true,
+  avatar_url: true,
 })
   .partial()
   .extend({
+    dni: z.preprocess(blankToNull, IdentityDocument.nullable()).optional(),
     phone_number: z.preprocess(blankToNull, PhoneNumber.nullable()).optional(),
     emergency_contact: z.preprocess(blankToNull, PhoneNumber.nullable()).optional(),
   });
@@ -103,6 +147,7 @@ export const PublicUserProfile = z.object({
   total_sales: z.number().int().nonnegative(),
   total_purchases: z.number().int().nonnegative(),
   profile_complete: z.boolean(),
+  avatar_url: z.string().nullable().optional(),
 });
 export type PublicUserProfile = z.infer<typeof PublicUserProfile>;
 

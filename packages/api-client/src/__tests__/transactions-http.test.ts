@@ -24,8 +24,11 @@ describe('TransactionsHttpAdapter', () => {
 
     const result = await adapter.onboardSeller();
 
-    expect(post).toHaveBeenCalledWith('api/v1/sellers/onboard');
+    expect(post).toHaveBeenCalledWith('api/v1/sellers/onboard', undefined);
     expect(result.charges_enabled).toBe(true);
+
+    await adapter.onboardSeller('FR');
+    expect(post).toHaveBeenLastCalledWith('api/v1/sellers/onboard', { body: { country: 'FR' } });
   });
 
   it('reserves a listing through the real backend endpoint shape', async () => {

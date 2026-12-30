@@ -16,6 +16,9 @@
   --text-muted: #686261;
   --coral: #e63b2e;
   --coral-hover: #ef5a4e;
+  /* Fondo de botones y etiquetas rojas con texto blanco: 5,3:1 (el rojo de marca se queda en 4,2). */
+  --coral-button: #cc2f23;
+  --coral-button-hover: #a7281e;
   --coral-glow: rgba(230, 59, 46, 0.2);
   --coral-subtle: rgba(230, 59, 46, 0.1);
   --accent: #a7281e;
@@ -158,4 +161,27 @@
     opacity: 0;
     transform: scale(0.3) rotate(-20deg);
   }
+}
+
+/* Mapa de carreras: negro en los dos temas, como el marcador. */
+.race-map.leaflet-container {
+  background: #0b0c0d;
+  font-family: inherit;
+}
+.race-map .leaflet-popup-content-wrapper,
+.race-map .leaflet-popup-tip,
+.race-map .leaflet-tooltip,
+.race-map .leaflet-bar a,
+.race-map.leaflet-container .leaflet-control-attribution,
+.race-map .leaflet-bar a.leaflet-disabled {
+  background: #111111;
+  color: #ffffff;
+  border-color: #e63b2e;
+}
+.race-map .leaflet-popup-content a,
+.race-map .leaflet-control-attribution a {
+  color: #e63b2e;
+}
+.race-map .leaflet-tooltip-top::before {
+  border-top-color: #e63b2e;
 }

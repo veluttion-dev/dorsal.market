@@ -1,6 +1,8 @@
 /** Proporción con la que la ficha del dorsal muestra la foto. */
 export const PHOTO_ASPECT = 4 / 3;
 const MAX_WIDTH = 1600;
+/** Lado máximo de una foto de perfil. */
+export const AVATAR_WIDTH = 512;
 
 export interface CropArea {
   x: number;
@@ -10,13 +12,13 @@ export interface CropArea {
 }
 
 /** Recorta `file` a `area` (píxeles de la imagen original) y devuelve un JPEG listo para subir. */
-export async function cropImage(file: File, area: CropArea): Promise<File> {
+export async function cropImage(file: File, area: CropArea, maxWidth = MAX_WIDTH): Promise<File> {
   const url = URL.createObjectURL(file);
   try {
     const image = new Image();
     image.src = url;
     await image.decode();
-    const scale = Math.min(1, MAX_WIDTH / area.width);
+    const scale = Math.min(1, maxWidth / area.width);
     const canvas = document.createElement('canvas');
     canvas.width = Math.round(area.width * scale);
     canvas.height = Math.round(area.height * scale);

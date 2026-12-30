@@ -325,9 +325,7 @@ describe('PublishWizard', () => {
 
     await publish(user);
 
-    expect(
-      await screen.findByText('Selecciona la provincia y la ciudad de la carrera'),
-    ).toBeInTheDocument();
+    expect(await screen.findByText(/selecciona la ubicación de la carrera/i)).toBeInTheDocument();
     expect(mocks.mutate).not.toHaveBeenCalled();
   });
 
