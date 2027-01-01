@@ -1,0 +1,29 @@
+segment;unit;profile;role;context;alternative;motivation;early;incident;repeat;late;reason;value;offer_a;offer_b
+pago_privado;P1;P1V;vendedor;media agotada con cesion y pago entre corredores;Bizum a un desconocido;recuperar la inscripcion;C;plazo de cesion a 6 dias;C;-;cobro bien y repite una vez;si;gratis;gratis
+pago_privado;P1;P1B;comprador;media agotada con cesion y pago entre corredores;Bizum a un desconocido;correr con plaza legal;C;plazo de cesion a 6 dias;C;C;la retencion le decide frente a Bizum;si;prueba;prueba
+pago_privado;P2;P2V;vendedor;10K agotado con cesion y pago entre corredores;EntrySwap enlazado por la organizacion;recuperar 20 euros;C;la organizacion recomienda otra plataforma;-;-;sigue el enlace oficial la segunda vez;-;-;-
+pago_privado;P2;P2B;comprador;10K agotado con cesion y pago entre corredores;EntrySwap enlazado por la organizacion;correr el 10K;C;la organizacion recomienda otra plataforma;R;-;mira Kmbio pero compra en la via recomendada;no;gratis;gratis
+pago_privado;P3;P3V;vendedor;maraton de otono con cesion;Dorsal Pro sin comision;recuperar 100 euros;R;alta de cobro pendiente de verificar;-;-;abandona en la verificacion bancaria;-;-;-
+pago_privado;P3;P3B;comprador;maraton de otono con cesion;Dorsal Pro sin comision;correr su primer maraton;R;alta de cobro pendiente de verificar;R;-;se queda sin vendedor y busca en otra web;no;prueba;gratis
+pago_privado;P4;P4V;vendedor;carrera nocturna de ciudad con cesion;foro;no perder 25 euros;C;el vendedor tarda 5 dias;C;C;le compensa porque cobra seguro;si;gratis;gratis
+pago_privado;P4;P4B;comprador;carrera nocturna de ciudad con cesion;foro;correr con amigos;C;el vendedor tarda 5 dias;C;-;se muda y deja de correr alli;si;prueba;gratis
+liquida_organizacion;O1;O1V;vendedor;media agotada donde la organizacion cobra y devuelve;marketplace oficial;recuperar la inscripcion;-;el nuevo titular debe pagar a la organizacion;-;-;usa Gestiona tu inscripcion y cobra de la organizacion;-;-;-
+liquida_organizacion;O1;O1B;comprador;media agotada donde la organizacion cobra y devuelve;marketplace oficial;conseguir plaza;R;el nuevo titular debe pagar a la organizacion;-;-;descubre que tendria que pagar dos veces;-;-;-
+liquida_organizacion;O2;O2V;vendedor;maraton donde la organizacion cobra y devuelve;lista de espera de EntrySwap;recuperar casi todo;R;el nuevo titular debe pagar a la organizacion;-;-;publica y retira el anuncio;-;-;-
+liquida_organizacion;O2;O2B;comprador;maraton donde la organizacion cobra y devuelve;lista de espera de EntrySwap;conseguir plaza;-;el nuevo titular debe pagar a la organizacion;-;-;ya esta en otra lista de espera;-;-;-
+liquida_organizacion;O3;O3V;vendedor;clasica de otono con devolucion menos 6 euros;cambio oficial con un conocido;no perder dinero;-;el enlace caduca a los 3 dias;R;-;solo publica cuando no conoce a nadie;no;gratis;gratis
+liquida_organizacion;O3;O3B;comprador;clasica de otono con devolucion menos 6 euros;cambio oficial con un conocido;correr la clasica;R;el enlace caduca a los 3 dias;R;-;solo necesita encontrar a alguien y no la custodia;no;gratis;gratis
+liquida_organizacion;O4;O4V;vendedor;maraton con marketplace oficial y plazas libres;inscripcion oficial;recuperar parte;R;quedan dorsales oficiales;-;-;no aparece comprador;-;-;-
+liquida_organizacion;O4;O4B;comprador;maraton con marketplace oficial y plazas libres;inscripcion oficial;pagar menos;-;quedan dorsales oficiales;-;-;se inscribe por la via oficial;-;-;-
+cesion_prohibida;X1;X1V;vendedor;media cuyo reglamento prohibe ceder;entregar el dorsal en mano;no perder 30 euros;R;no existe cambio que demostrar;-;-;no puede subir la prueba;-;-;-
+cesion_prohibida;X1;X1B;comprador;media cuyo reglamento prohibe ceder;entregar el dorsal en mano;correr barato;R;no existe cambio que demostrar;-;-;se le reembolsa y corre con dorsal ajeno de otro;-;-;-
+cesion_prohibida;X2;X2V;vendedor;popular intransferible;regalarlo en el club;ayudar a alguien;-;no existe cambio que demostrar;-;-;lo regala;-;-;-
+cesion_prohibida;X2;X2B;comprador;popular intransferible;regalarlo en el club;correr con el club;-;no existe cambio que demostrar;-;-;acepta el regalo;-;-;-
+cesion_prohibida;X3;X3V;vendedor;media agotada intransferible;Bibready;recuperar 45 euros;R;la organizacion anula el dorsal;-;-;vende fuera;-;-;-
+cesion_prohibida;X3;X3B;comprador;media agotada intransferible;Bibready;correr la agotada;C;la organizacion anula el dorsal;-;-;pierde la confianza al anularse el dorsal;-;-;-
+red_de_confianza;C1;C1V;vendedor;grupo de club con 200 miembros;WhatsApp y Bizum;vender rapido;-;el comprador del club falla;C;-;prueba una vez al no haber interesados en el club;no;gratis;gratis
+red_de_confianza;C1;C1B;comprador;grupo de club con 200 miembros;WhatsApp y Bizum;correr con el club;-;el comprador del club falla;C;-;compra pero vuelve al grupo;no;prueba;gratis
+red_de_confianza;C2;C2V;vendedor;companeros de trabajo corredores;cesion directa;dar salida al dorsal;-;ninguno aparece;-;-;lo resuelve en un dia;-;-;-
+red_de_confianza;C2;C2B;comprador;companeros de trabajo corredores;cesion directa;correr sin lio;-;ninguno aparece;-;-;paga a un conocido;-;-;-
+red_de_confianza;C3;C3V;vendedor;club de trail;Telegram;recuperar 60 euros;-;un desconocido pide senal;R;-;publica en varios sitios a la vez;no;gratis;gratis
+red_de_confianza;C3;C3B;comprador;club de trail;Telegram;evitar un timo;R;un desconocido pide senal;C;C;un intento de estafa le hace cambiar;si;prueba;prueba
